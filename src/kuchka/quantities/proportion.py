@@ -50,6 +50,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -218,6 +224,10 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: ElectricFieldStrength) -> ElectricFieldStrength: ...
     @overload
     def __mul__(self, other: ElectricFluxDensity) -> ElectricFluxDensity: ...
+    @overload
+    def __mul__(self, other: ElectricalConductivity) -> ElectricalConductivity: ...
+    @overload
+    def __mul__(self, other: ElectricalResistivity) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Energy) -> Energy: ...
     @overload
@@ -398,6 +408,10 @@ class Proportion(LinearQuantity):
     def __truediv__(self, other: AmountOfSubstance) -> EntitiesPerAmount: ...
     @overload
     def __truediv__(self, other: Conductance) -> Resistance: ...
+    @overload
+    def __truediv__(self, other: ElectricalConductivity) -> ElectricalResistivity: ...
+    @overload
+    def __truediv__(self, other: ElectricalResistivity) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: EntitiesPerAmount) -> AmountOfSubstance: ...
     @overload

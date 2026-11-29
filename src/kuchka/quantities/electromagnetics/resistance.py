@@ -27,6 +27,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
@@ -41,6 +44,7 @@ if TYPE_CHECKING:
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.kinematics.velocity import Velocity
+    from kuchka.quantities.length import Length
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
@@ -61,6 +65,8 @@ class Resistance(LinearQuantity):
     def __mul__(self, other: Conductance) -> Fraction: ...
     @overload
     def __mul__(self, other: Current) -> Voltage: ...
+    @overload
+    def __mul__(self, other: Length) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: MagneticFieldStrength) -> ElectricFieldStrength: ...
     @overload

@@ -66,6 +66,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -77,6 +83,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
     )
+    from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
@@ -221,6 +228,8 @@ class Time(LinearQuantity):
     @overload
     def __mul__(self, other: DataRate) -> Data: ...
     @overload
+    def __mul__(self, other: ElectricalConductivity) -> Permittivity: ...
+    @overload
     def __mul__(self, other: EnergyDensity) -> DynamicViscosity: ...
     @overload
     def __mul__(self, other: EquivalentDoseRate) -> EquivalentDose: ...
@@ -305,9 +314,13 @@ class Time(LinearQuantity):
     @overload
     def __truediv__(self, other: Conductance) -> Inductance: ...
     @overload
+    def __truediv__(self, other: ElectricalResistivity) -> Permittivity: ...
+    @overload
     def __truediv__(self, other: Frequency) -> TimeSquared: ...
     @overload
     def __truediv__(self, other: Inductance) -> Conductance: ...
+    @overload
+    def __truediv__(self, other: Permittivity) -> ElectricalResistivity: ...
     @overload
     def __truediv__(self, other: Proportion) -> Time: ...
     @overload
@@ -463,6 +476,8 @@ class Frequency(LinearQuantity):
     def __mul__(self, other: MassFlowRate) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: Momentum) -> Force: ...
+    @overload
+    def __mul__(self, other: Permittivity) -> ElectricalConductivity: ...
     @overload
     def __mul__(self, other: Proportion) -> Frequency: ...
     @overload

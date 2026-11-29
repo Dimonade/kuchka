@@ -32,6 +32,8 @@ from kuchka.quantities import Data
 from kuchka.quantities import DataRate
 from kuchka.quantities import Density
 from kuchka.quantities import DynamicViscosity
+from kuchka.quantities import ElectricalConductivity
+from kuchka.quantities import ElectricalResistivity
 from kuchka.quantities import ElectricFieldStrength
 from kuchka.quantities import ElectricFluxDensity
 from kuchka.quantities import Energy
@@ -390,6 +392,7 @@ from kuchka.units import KilonewtonMetre
 from kuchka.units import KilonewtonPerMetre
 from kuchka.units import KilonewtonSecond
 from kuchka.units import Kiloohm
+from kuchka.units import KiloohmCentimetre
 from kuchka.units import Kiloparsec
 from kuchka.units import Kilopascal
 from kuchka.units import KilopoundPerSquareInch
@@ -454,6 +457,7 @@ from kuchka.units import MegajoulePerKilogram
 from kuchka.units import MegajoulePerSquareMetre
 from kuchka.units import Meganewton
 from kuchka.units import Megaohm
+from kuchka.units import MegaohmCentimetre
 from kuchka.units import Megaparsec
 from kuchka.units import Megapascal
 from kuchka.units import MegasamplesPerSecond
@@ -515,6 +519,7 @@ from kuchka.units import MicromolePerLiter
 from kuchka.units import MicromolePerLitre
 from kuchka.units import Micronewton
 from kuchka.units import Microohm
+from kuchka.units import MicroohmCentimetre
 from kuchka.units import MicropascalSecond
 from kuchka.units import Microroentgen
 from kuchka.units import MicroroentgenPerHour
@@ -523,6 +528,7 @@ from kuchka.units import MicrosecondCubed
 from kuchka.units import MicrosecondFourthPower
 from kuchka.units import MicrosecondSquared
 from kuchka.units import Microsiemens
+from kuchka.units import MicrosiemensPerCentimetre
 from kuchka.units import Microsievert
 from kuchka.units import MicrosievertPerHour
 from kuchka.units import Microsteradian
@@ -597,6 +603,7 @@ from kuchka.units import MillinewtonMetre
 from kuchka.units import MillinewtonPerMetre
 from kuchka.units import MillinewtonSecond
 from kuchka.units import Milliohm
+from kuchka.units import MilliohmCentimetre
 from kuchka.units import MillipascalSecond
 from kuchka.units import Millirad
 from kuchka.units import MilliradPerHour
@@ -609,6 +616,7 @@ from kuchka.units import MillisecondCubed
 from kuchka.units import MillisecondFourthPower
 from kuchka.units import MillisecondSquared
 from kuchka.units import Millisiemens
+from kuchka.units import MillisiemensPerCentimetre
 from kuchka.units import Millisievert
 from kuchka.units import MillisievertPerHour
 from kuchka.units import Millisteradian
@@ -681,6 +689,8 @@ from kuchka.units import NewtonMetreSecond
 from kuchka.units import NewtonPerMetre
 from kuchka.units import NewtonSecond
 from kuchka.units import Ohm
+from kuchka.units import OhmCentimetre
+from kuchka.units import OhmMetre
 from kuchka.units import Ounce
 from kuchka.units import OunceInch
 from kuchka.units import Parsec
@@ -757,6 +767,8 @@ from kuchka.units import SecondCubed
 from kuchka.units import SecondFourthPower
 from kuchka.units import SecondSquared
 from kuchka.units import Siemens
+from kuchka.units import SiemensPerCentimetre
+from kuchka.units import SiemensPerMetre
 from kuchka.units import Sievert
 from kuchka.units import SievertPerHour
 from kuchka.units import SievertPerSecond
@@ -961,6 +973,8 @@ __all__ = [
     "EarthMass",
     "ElectricFieldStrength",
     "ElectricFluxDensity",
+    "ElectricalConductivity",
+    "ElectricalResistivity",
     "Electronvolt",
     "Energy",
     "EnergyDensity",
@@ -1156,6 +1170,7 @@ __all__ = [
     "KilonewtonPerMetre",
     "KilonewtonSecond",
     "Kiloohm",
+    "KiloohmCentimetre",
     "Kiloparsec",
     "Kilopascal",
     "KilopoundPerSquareInch",
@@ -1236,6 +1251,7 @@ __all__ = [
     "MegajoulePerSquareMetre",
     "Meganewton",
     "Megaohm",
+    "MegaohmCentimetre",
     "Megaparsec",
     "Megapascal",
     "MegasamplesPerSecond",
@@ -1297,6 +1313,7 @@ __all__ = [
     "MicromolePerLitre",
     "Micronewton",
     "Microohm",
+    "MicroohmCentimetre",
     "MicropascalSecond",
     "Microroentgen",
     "MicroroentgenPerHour",
@@ -1305,6 +1322,7 @@ __all__ = [
     "MicrosecondFourthPower",
     "MicrosecondSquared",
     "Microsiemens",
+    "MicrosiemensPerCentimetre",
     "Microsievert",
     "MicrosievertPerHour",
     "Microsteradian",
@@ -1379,6 +1397,7 @@ __all__ = [
     "MillinewtonPerMetre",
     "MillinewtonSecond",
     "Milliohm",
+    "MilliohmCentimetre",
     "MillipascalSecond",
     "Millirad",
     "MilliradPerHour",
@@ -1391,6 +1410,7 @@ __all__ = [
     "MillisecondFourthPower",
     "MillisecondSquared",
     "Millisiemens",
+    "MillisiemensPerCentimetre",
     "Millisievert",
     "MillisievertPerHour",
     "Millisteradian",
@@ -1474,6 +1494,8 @@ __all__ = [
     "NewtonPerMetre",
     "NewtonSecond",
     "Ohm",
+    "OhmCentimetre",
+    "OhmMetre",
     "Ounce",
     "OunceInch",
     "Parsec",
@@ -1560,6 +1582,8 @@ __all__ = [
     "SecondFourthPower",
     "SecondSquared",
     "Siemens",
+    "SiemensPerCentimetre",
+    "SiemensPerMetre",
     "Sievert",
     "SievertPerHour",
     "SievertPerSecond",

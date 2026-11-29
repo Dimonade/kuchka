@@ -21,6 +21,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
     )
@@ -31,6 +37,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.temporal import Frequency
+    from kuchka.quantities.temporal import Time
 
 
 class Permittivity(LinearQuantity):
@@ -42,6 +50,10 @@ class Permittivity(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> ElectricFluxDensity: ...
+    @overload
+    def __mul__(self, other: ElectricalResistivity) -> Time: ...
+    @overload
+    def __mul__(self, other: Frequency) -> ElectricalConductivity: ...
     @overload
     def __mul__(self, other: Length) -> Capacitance: ...
     @overload
@@ -63,9 +75,13 @@ class Permittivity(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: ElectricalConductivity) -> Time: ...
+    @overload
     def __truediv__(self, other: Permittivity) -> Proportion: ...
     @overload
     def __truediv__(self, other: Proportion) -> Permittivity: ...
+    @overload
+    def __truediv__(self, other: Time) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: Numeric) -> Permittivity: ...
     @overload

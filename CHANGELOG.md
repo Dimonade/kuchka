@@ -9,6 +9,14 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+#### New quantities
+
+- **Electrical conductivity and resistivity:**
+  `ElectricalConductivity` (S/m, S/cm, mS/cm, µS/cm) and `ElectricalResistivity` (Ω·m, Ω·cm, µΩ·cm, mΩ·cm, kΩ·cm, MΩ·cm) are the properties of a material behind `J = σE` and `E = ρJ`.
+  `CurrentDensity / ElectricFieldStrength` is an `ElectricalConductivity` and `ElectricFieldStrength / CurrentDensity` an `ElectricalResistivity`, and both raised `UnrepresentableDimensionError` before.
+  `Conductance / Length` and `Resistance * Length` give the conductivity and the resistivity of a conductor of a given shape, and `ElectricalConductivity * Length` and `ElectricalResistivity / Length` give the conductance and the resistance back.
+  The water-quality spellings `uS/cm` and `umhos/cm` are read, and a conductivity in %IACS is a `Proportion` of 58 MS/m.
+
 #### Display
 
 - **`auto_scale()`:**

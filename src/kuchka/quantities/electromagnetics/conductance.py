@@ -22,6 +22,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
@@ -37,6 +43,7 @@ if TYPE_CHECKING:
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.kinematics.velocity import Velocity
+    from kuchka.quantities.length import Length
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
@@ -51,6 +58,8 @@ class Conductance(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> MagneticFieldStrength: ...
+    @overload
+    def __mul__(self, other: ElectricalResistivity) -> Length: ...
     @overload
     def __mul__(self, other: Inductance) -> Time: ...
     @overload
@@ -82,7 +91,11 @@ class Conductance(LinearQuantity):
     @overload
     def __truediv__(self, other: Conductance) -> Proportion: ...
     @overload
+    def __truediv__(self, other: ElectricalConductivity) -> Length: ...
+    @overload
     def __truediv__(self, other: Frequency) -> Capacitance: ...
+    @overload
+    def __truediv__(self, other: Length) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: Permittivity) -> Velocity: ...
     @overload

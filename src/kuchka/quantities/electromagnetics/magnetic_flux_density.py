@@ -23,6 +23,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -38,6 +44,9 @@ if TYPE_CHECKING:
         SurfaceChargeDensity,
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.volume_charge_density import (
+        VolumeChargeDensity,
+    )
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
@@ -65,6 +74,8 @@ class MagneticFluxDensity(LinearQuantity):
     @overload
     def __mul__(self, other: Current) -> SurfaceTension: ...
     @overload
+    def __mul__(self, other: ElectricalConductivity) -> VolumeChargeDensity: ...
+    @overload
     def __mul__(self, other: KinematicViscosity) -> Voltage: ...
     @overload
     def __mul__(self, other: LinearChargeDensity) -> DynamicViscosity: ...
@@ -91,6 +102,8 @@ class MagneticFluxDensity(LinearQuantity):
     @overload
     def __truediv__(self, other: CurrentDensity) -> Inductance: ...
     @overload
+    def __truediv__(self, other: ElectricalResistivity) -> VolumeChargeDensity: ...
+    @overload
     def __truediv__(self, other: Inductance) -> CurrentDensity: ...
     @overload
     def __truediv__(self, other: MagneticFieldStrength) -> Permeability: ...
@@ -104,6 +117,8 @@ class MagneticFluxDensity(LinearQuantity):
     def __truediv__(self, other: Resistance) -> SurfaceChargeDensity: ...
     @overload
     def __truediv__(self, other: SurfaceChargeDensity) -> Resistance: ...
+    @overload
+    def __truediv__(self, other: VolumeChargeDensity) -> ElectricalResistivity: ...
     @overload
     def __truediv__(self, other: Numeric) -> MagneticFluxDensity: ...
     @overload

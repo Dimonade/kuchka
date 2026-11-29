@@ -66,6 +66,8 @@ from kuchka.quantities.electromagnetics.charge import *
 from kuchka.quantities.electromagnetics.conductance import *
 from kuchka.quantities.electromagnetics.current_density import *
 from kuchka.quantities.electromagnetics.electric_field_strength import *
+from kuchka.quantities.electromagnetics.electrical_conductivity import *
+from kuchka.quantities.electromagnetics.electrical_resistivity import *
 from kuchka.quantities.electromagnetics.inductance import *
 from kuchka.quantities.electromagnetics.linear_charge_density import *
 from kuchka.quantities.electromagnetics.magnetic_field_strength import *
