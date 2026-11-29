@@ -162,6 +162,7 @@ from kuchka.units.thermodynamics.heat_flux import *
 from kuchka.units.thermodynamics.heating_rate import *
 from kuchka.units.thermodynamics.specific_entropy import *
 from kuchka.units.thermodynamics.specific_heat_capacity import *
+from kuchka.units.thermodynamics.temperature_gradient import *
 from kuchka.units.thermodynamics.thermal_conductivity import *
 
 if TYPE_CHECKING:
@@ -220,6 +221,7 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.HeatCapacity: HEAT_CAPACITY_UNITS,
     quantities.HeatFlux: HEAT_FLUX_UNITS,
     quantities.HeatingRate: HEATING_RATE_UNITS,
+    quantities.TemperatureGradient: TEMPERATURE_GRADIENT_UNITS,
     quantities.Impulse: IMPULSE_UNITS,
     quantities.MassFlowRate: MASS_FLOW_RATE_UNITS,
     quantities.Molality: MOLALITY_UNITS,

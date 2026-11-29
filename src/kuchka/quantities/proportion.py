@@ -161,6 +161,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
@@ -373,6 +376,8 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: SurfaceTension) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: TemperatureDelta) -> TemperatureDelta: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> TemperatureGradient: ...
     @overload
     def __mul__(self, other: ThermalConductivity) -> ThermalConductivity: ...
     @overload

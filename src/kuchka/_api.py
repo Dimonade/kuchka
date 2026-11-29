@@ -110,6 +110,7 @@ from kuchka.quantities import SurfaceChargeDensity
 from kuchka.quantities import SurfaceTension
 from kuchka.quantities import Temperature
 from kuchka.quantities import TemperatureDelta
+from kuchka.quantities import TemperatureGradient
 from kuchka.quantities import ThermalConductivity
 from kuchka.quantities import Time
 from kuchka.quantities import TimeCubed
@@ -157,7 +158,11 @@ from kuchka.units import Calorie
 from kuchka.units import Candela
 from kuchka.units import CandelaPerSquareMetre
 from kuchka.units import Celsius
+from kuchka.units import CelsiusPerCentimetre
 from kuchka.units import CelsiusPerHour
+from kuchka.units import CelsiusPerKilometre
+from kuchka.units import CelsiusPerMetre
+from kuchka.units import CelsiusPerMillimetre
 from kuchka.units import CelsiusPerMinute
 from kuchka.units import CelsiusPerSecond
 from kuchka.units import Centigray
@@ -223,8 +228,12 @@ from kuchka.units import Electronvolt
 from kuchka.units import EnzymeUnit
 from kuchka.units import Erg
 from kuchka.units import Fahrenheit
+from kuchka.units import FahrenheitPerFoot
+from kuchka.units import FahrenheitPerHundredFeet
+from kuchka.units import FahrenheitPerInch
 from kuchka.units import FahrenheitPerMinute
 from kuchka.units import FahrenheitPerSecond
+from kuchka.units import FahrenheitPerThousandFeet
 from kuchka.units import Farad
 from kuchka.units import FaradPerMetre
 from kuchka.units import Femtofarad
@@ -312,7 +321,11 @@ from kuchka.units import JouleSecondPerTurn
 from kuchka.units import JulianYear
 from kuchka.units import Katal
 from kuchka.units import Kelvin
+from kuchka.units import KelvinPerCentimetre
 from kuchka.units import KelvinPerHour
+from kuchka.units import KelvinPerKilometre
+from kuchka.units import KelvinPerMetre
+from kuchka.units import KelvinPerMillimetre
 from kuchka.units import KelvinPerMinute
 from kuchka.units import KelvinPerSecond
 from kuchka.units import Kibibit
@@ -908,7 +921,11 @@ __all__ = [
     "Capacitance",
     "CatalyticActivity",
     "Celsius",
+    "CelsiusPerCentimetre",
     "CelsiusPerHour",
+    "CelsiusPerKilometre",
+    "CelsiusPerMetre",
+    "CelsiusPerMillimetre",
     "CelsiusPerMinute",
     "CelsiusPerSecond",
     "Centigray",
@@ -995,8 +1012,12 @@ __all__ = [
     "Exposure",
     "ExposureRate",
     "Fahrenheit",
+    "FahrenheitPerFoot",
+    "FahrenheitPerHundredFeet",
+    "FahrenheitPerInch",
     "FahrenheitPerMinute",
     "FahrenheitPerSecond",
+    "FahrenheitPerThousandFeet",
     "Farad",
     "FaradPerMetre",
     "Femtofarad",
@@ -1097,7 +1118,11 @@ __all__ = [
     "JulianYear",
     "Katal",
     "Kelvin",
+    "KelvinPerCentimetre",
     "KelvinPerHour",
+    "KelvinPerKilometre",
+    "KelvinPerMetre",
+    "KelvinPerMillimetre",
     "KelvinPerMinute",
     "KelvinPerSecond",
     "Kibibit",
@@ -1644,6 +1669,7 @@ __all__ = [
     "TebibytePerSecond",
     "Temperature",
     "TemperatureDelta",
+    "TemperatureGradient",
     "Terabecquerel",
     "Terabit",
     "TerabitPerSecond",

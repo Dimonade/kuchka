@@ -76,6 +76,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Velocity(LinearQuantity):
@@ -125,6 +129,8 @@ class Velocity(LinearQuantity):
     def __mul__(self, other: Proportion) -> Velocity: ...
     @overload
     def __mul__(self, other: SurfaceChargeDensity) -> MagneticFieldStrength: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> HeatingRate: ...
     @overload
     def __mul__(self, other: Time) -> Length: ...
     @overload

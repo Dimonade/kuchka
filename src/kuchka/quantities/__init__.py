@@ -146,6 +146,7 @@ from kuchka.quantities.thermodynamics.heat_capacity import *
 from kuchka.quantities.thermodynamics.heat_flux import *
 from kuchka.quantities.thermodynamics.heating_rate import *
 from kuchka.quantities.thermodynamics.specific_heat_capacity import *
+from kuchka.quantities.thermodynamics.temperature_gradient import *
 from kuchka.quantities.thermodynamics.thermal_conductivity import *
 
 __all__: list[str] = []

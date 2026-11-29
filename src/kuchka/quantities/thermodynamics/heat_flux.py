@@ -44,6 +44,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.radiation.surface_activity import SurfaceActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
+    from kuchka.quantities.thermodynamics.thermal_conductivity import (
+        ThermalConductivity,
+    )
 
 
 class HeatFlux(LinearQuantity):
@@ -108,6 +114,10 @@ class HeatFlux(LinearQuantity):
     def __truediv__(self, other: SurfaceActivity) -> Energy: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> Frequency: ...
+    @overload
+    def __truediv__(self, other: TemperatureGradient) -> ThermalConductivity: ...
+    @overload
+    def __truediv__(self, other: ThermalConductivity) -> TemperatureGradient: ...
     @overload
     def __truediv__(self, other: Voltage) -> CurrentDensity: ...
     @overload
