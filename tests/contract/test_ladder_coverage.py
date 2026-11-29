@@ -39,6 +39,7 @@ NO_LADDER = {
     "MolarVolume": NOT_PREFIXED,
     "Momentum": NOT_PREFIXED,
     "Proportion": NOT_PREFIXED,
+    "TemperatureGradient": NOT_PREFIXED,
     "TimeCubed": BY_A_MILLION,
     "TimeFourthPower": BY_A_MILLION,
     "TimeSquared": BY_A_MILLION,
