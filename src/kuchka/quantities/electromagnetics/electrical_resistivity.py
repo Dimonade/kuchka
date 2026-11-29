@@ -38,10 +38,14 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
+    from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
@@ -93,6 +97,8 @@ class ElectricalResistivity(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: Area) -> ResistancePerLength: ...
+    @overload
     def __truediv__(self, other: ElectricalResistivity) -> Proportion: ...
     @overload
     def __truediv__(self, other: Inductance) -> Velocity: ...
@@ -106,6 +112,8 @@ class ElectricalResistivity(LinearQuantity):
     def __truediv__(self, other: Proportion) -> ElectricalResistivity: ...
     @overload
     def __truediv__(self, other: Resistance) -> Length: ...
+    @overload
+    def __truediv__(self, other: ResistancePerLength) -> Area: ...
     @overload
     def __truediv__(self, other: Velocity) -> Inductance: ...
     @overload

@@ -42,6 +42,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -146,6 +149,8 @@ class Length(LinearQuantity):
     def __mul__(self, other: Proportion) -> Length: ...
     @overload
     def __mul__(self, other: Resistance) -> ElectricalResistivity: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> Resistance: ...
     @overload
     def __mul__(self, other: SurfaceChargeDensity) -> LinearChargeDensity: ...
     @overload

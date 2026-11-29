@@ -36,6 +36,9 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -73,6 +76,8 @@ class LinearChargeDensity(LinearQuantity):
     def __mul__(self, other: MagneticFluxDensity) -> DynamicViscosity: ...
     @overload
     def __mul__(self, other: Proportion) -> LinearChargeDensity: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> MagneticFluxDensity: ...
     @overload
     def __mul__(self, other: Velocity) -> Current: ...
     @overload

@@ -39,6 +39,9 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.permeability import Permeability
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -113,11 +116,15 @@ class Resistance(LinearQuantity):
     @overload
     def __truediv__(self, other: Inductance) -> Frequency: ...
     @overload
+    def __truediv__(self, other: Length) -> ResistancePerLength: ...
+    @overload
     def __truediv__(self, other: Permeability) -> Velocity: ...
     @overload
     def __truediv__(self, other: Proportion) -> Resistance: ...
     @overload
     def __truediv__(self, other: Resistance) -> Proportion: ...
+    @overload
+    def __truediv__(self, other: ResistancePerLength) -> Length: ...
     @overload
     def __truediv__(self, other: Velocity) -> Permeability: ...
     @overload

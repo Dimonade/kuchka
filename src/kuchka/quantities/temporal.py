@@ -83,8 +83,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
     )
+    from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.surface_charge_density import (
@@ -269,6 +273,8 @@ class Time(LinearQuantity):
     def __mul__(self, other: Proportion) -> Time: ...
     @overload
     def __mul__(self, other: Resistance) -> Inductance: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> Permeability: ...
     @overload
     def __mul__(self, other: Snap) -> Jerk: ...
     @overload
@@ -476,6 +482,8 @@ class Frequency(LinearQuantity):
     def __mul__(self, other: MassFlowRate) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: Momentum) -> Force: ...
+    @overload
+    def __mul__(self, other: Permeability) -> ResistancePerLength: ...
     @overload
     def __mul__(self, other: Permittivity) -> ElectricalConductivity: ...
     @overload
