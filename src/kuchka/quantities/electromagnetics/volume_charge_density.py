@@ -22,6 +22,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
     )
@@ -29,6 +35,9 @@ if TYPE_CHECKING:
         MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
+    from kuchka.quantities.electromagnetics.magnetic_flux_density import (
+        MagneticFluxDensity,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
@@ -53,6 +62,8 @@ class VolumeChargeDensity(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: Area) -> LinearChargeDensity: ...
+    @overload
+    def __mul__(self, other: ElectricalResistivity) -> MagneticFluxDensity: ...
     @overload
     def __mul__(self, other: KinematicViscosity) -> MagneticFieldStrength: ...
     @overload
@@ -83,6 +94,10 @@ class VolumeChargeDensity(LinearQuantity):
     # BEGIN GENERATED __truediv__
     @overload
     def __truediv__(self, other: Density) -> SpecificCharge: ...
+    @overload
+    def __truediv__(self, other: ElectricalConductivity) -> MagneticFluxDensity: ...
+    @overload
+    def __truediv__(self, other: MagneticFluxDensity) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: MolarCharge) -> MolarConcentration: ...
     @overload

@@ -26,8 +26,17 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
+    )
+    from kuchka.quantities.electromagnetics.magnetic_field_strength import (
+        MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
@@ -70,6 +79,8 @@ class Voltage(LinearQuantity):
     @overload
     def __mul__(self, other: CurrentDensity) -> HeatFlux: ...
     @overload
+    def __mul__(self, other: ElectricalConductivity) -> MagneticFieldStrength: ...
+    @overload
     def __mul__(self, other: LinearChargeDensity) -> Force: ...
     @overload
     def __mul__(self, other: MolarCharge) -> MolarEnergy: ...
@@ -100,11 +111,15 @@ class Voltage(LinearQuantity):
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> Length: ...
     @overload
+    def __truediv__(self, other: ElectricalResistivity) -> MagneticFieldStrength: ...
+    @overload
     def __truediv__(self, other: Frequency) -> MagneticFlux: ...
     @overload
     def __truediv__(self, other: KinematicViscosity) -> MagneticFluxDensity: ...
     @overload
     def __truediv__(self, other: Length) -> ElectricFieldStrength: ...
+    @overload
+    def __truediv__(self, other: MagneticFieldStrength) -> ElectricalResistivity: ...
     @overload
     def __truediv__(self, other: MagneticFlux) -> Frequency: ...
     @overload

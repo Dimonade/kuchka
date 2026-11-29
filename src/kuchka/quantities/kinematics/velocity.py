@@ -23,6 +23,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
+    from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
     )
@@ -97,6 +101,8 @@ class Velocity(LinearQuantity):
     def __mul__(self, other: Frequency) -> Acceleration: ...
     @overload
     def __mul__(self, other: Impulse) -> Energy: ...
+    @overload
+    def __mul__(self, other: Inductance) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Length) -> KinematicViscosity: ...
     @overload

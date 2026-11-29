@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
@@ -27,6 +30,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.kinematics.time_squared import TimeSquared
+    from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
@@ -52,6 +56,8 @@ class Inductance(LinearQuantity):
     def __mul__(self, other: Frequency) -> Resistance: ...
     @overload
     def __mul__(self, other: Proportion) -> Inductance: ...
+    @overload
+    def __mul__(self, other: Velocity) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Numeric) -> Inductance: ...
     @overload

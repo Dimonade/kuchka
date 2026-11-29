@@ -18,6 +18,15 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.charge import Charge
+    from kuchka.quantities.electromagnetics.electric_field_strength import (
+        ElectricFieldStrength,
+    )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
@@ -60,6 +69,8 @@ class CurrentDensity(LinearQuantity):
     @overload
     def __mul__(self, other: Area) -> Current: ...
     @overload
+    def __mul__(self, other: ElectricalResistivity) -> ElectricFieldStrength: ...
+    @overload
     def __mul__(self, other: Inductance) -> MagneticFluxDensity: ...
     @overload
     def __mul__(self, other: Length) -> MagneticFieldStrength: ...
@@ -87,6 +98,10 @@ class CurrentDensity(LinearQuantity):
     def __truediv__(self, other: Charge) -> SurfaceActivity: ...
     @overload
     def __truediv__(self, other: CurrentDensity) -> Proportion: ...
+    @overload
+    def __truediv__(self, other: ElectricFieldStrength) -> ElectricalConductivity: ...
+    @overload
+    def __truediv__(self, other: ElectricalConductivity) -> ElectricFieldStrength: ...
     @overload
     def __truediv__(self, other: Frequency) -> SurfaceChargeDensity: ...
     @overload

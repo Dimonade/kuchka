@@ -17,6 +17,9 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.current import Current
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
     )
@@ -24,6 +27,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
     )
+    from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
@@ -79,6 +83,8 @@ class KinematicViscosity(LinearQuantity):
     def __mul__(self, other: MagneticFluxDensity) -> Voltage: ...
     @overload
     def __mul__(self, other: MassFlowRate) -> Energy: ...
+    @overload
+    def __mul__(self, other: Permeability) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Proportion) -> KinematicViscosity: ...
     @overload
