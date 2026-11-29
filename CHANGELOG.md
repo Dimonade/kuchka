@@ -12,10 +12,13 @@ See the `Stability` section in `README.md` for what versioning means.
 #### New quantities
 
 - **Electrical conductivity and resistivity:**
-  `ElectricalConductivity` (S/m, S/cm, mS/cm, µS/cm) and `ElectricalResistivity` (Ω·m, Ω·cm, µΩ·cm, mΩ·cm, kΩ·cm, MΩ·cm) are the properties of a material behind `J = σE` and `E = ρJ`.
+  `ElectricalConductivity` (S/m, S/cm, mS/cm, µS/cm, m/(Ω·mm²)) and `ElectricalResistivity` (Ω·m, Ω·cm, µΩ·cm, mΩ·cm, kΩ·cm, MΩ·cm, Ω·mm²/m) are the properties of a material behind `J = σE` and `E = ρJ`.
   `CurrentDensity / ElectricFieldStrength` is an `ElectricalConductivity` and `ElectricFieldStrength / CurrentDensity` an `ElectricalResistivity`, and both raised `UnrepresentableDimensionError` before.
   `Conductance / Length` and `Resistance * Length` give the conductivity and the resistivity of a conductor of a given shape, and `ElectricalConductivity * Length` and `ElectricalResistivity / Length` give the conductance and the resistance back.
   The water-quality spellings `uS/cm` and `umhos/cm` are read, and a conductivity in %IACS is a `Proportion` of 58 MS/m.
+- **Resistance per length:**
+  `ResistancePerLength` (Ω/m, Ω/km, µΩ/m, mΩ/m, kΩ/m) is the figure of cable datasheets and wire tables.
+  `ElectricalResistivity / Area` is a `ResistancePerLength`, `ResistancePerLength * Length` a `Resistance`, `ResistancePerLength * Area` an `ElectricalResistivity`, and `ResistancePerLength * Current` an `ElectricFieldStrength`, so the resistance of a conductor is written `resistivity / area * length`.
 
 #### Display
 
