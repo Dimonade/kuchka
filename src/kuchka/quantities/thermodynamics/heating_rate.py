@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.mechanics.specific_power import SpecificPower
     from kuchka.quantities.proportion import Proportion
@@ -25,6 +26,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
+    )
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
     )
 
 
@@ -71,6 +75,10 @@ class HeatingRate(LinearQuantity):
     def __truediv__(self, other: Proportion) -> HeatingRate: ...
     @overload
     def __truediv__(self, other: TemperatureDelta) -> Frequency: ...
+    @overload
+    def __truediv__(self, other: TemperatureGradient) -> Velocity: ...
+    @overload
+    def __truediv__(self, other: Velocity) -> TemperatureGradient: ...
     @overload
     def __truediv__(self, other: Numeric) -> HeatingRate: ...
     @overload

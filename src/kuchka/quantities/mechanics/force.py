@@ -51,6 +51,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.radiation.specific_activity import SpecificActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Force(LinearQuantity):
@@ -103,6 +107,8 @@ class Force(LinearQuantity):
     @overload
     def __truediv__(self, other: Frequency) -> Impulse: ...
     @overload
+    def __truediv__(self, other: HeatCapacity) -> TemperatureGradient: ...
+    @overload
     def __truediv__(self, other: Impulse) -> Frequency: ...
     @overload
     def __truediv__(self, other: KinematicViscosity) -> DynamicViscosity: ...
@@ -126,6 +132,8 @@ class Force(LinearQuantity):
     def __truediv__(self, other: Proportion) -> Force: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> Length: ...
+    @overload
+    def __truediv__(self, other: TemperatureGradient) -> HeatCapacity: ...
     @overload
     def __truediv__(self, other: Velocity) -> MassFlowRate: ...
     @overload

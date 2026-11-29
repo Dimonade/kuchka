@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.chemistry.molality import Molality
     from kuchka.quantities.chemistry.molar_heat_capacity import MolarHeatCapacity
     from kuchka.quantities.chemistry.molar_mass import MolarMass
+    from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
     from kuchka.quantities.mechanics.specific_energy import SpecificEnergy
     from kuchka.quantities.mechanics.specific_power import SpecificPower
@@ -29,6 +30,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
@@ -67,6 +71,8 @@ class SpecificHeatCapacity(LinearQuantity):
     def __mul__(self, other: Proportion) -> SpecificHeatCapacity: ...
     @overload
     def __mul__(self, other: TemperatureDelta) -> SpecificEnergy: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> Acceleration: ...
     @overload
     def __mul__(self, other: Numeric) -> SpecificHeatCapacity: ...
     @overload
