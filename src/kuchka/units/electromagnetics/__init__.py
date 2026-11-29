@@ -35,6 +35,7 @@ from kuchka.units.electromagnetics import permeability
 from kuchka.units.electromagnetics import permittivity
 from kuchka.units.electromagnetics import reactance
 from kuchka.units.electromagnetics import resistance
+from kuchka.units.electromagnetics import resistance_per_length
 from kuchka.units.electromagnetics import specific_charge
 from kuchka.units.electromagnetics import specific_current
 from kuchka.units.electromagnetics import surface_charge_density
@@ -60,6 +61,7 @@ from kuchka.units.electromagnetics.permeability import *
 from kuchka.units.electromagnetics.permittivity import *
 from kuchka.units.electromagnetics.reactance import *
 from kuchka.units.electromagnetics.resistance import *
+from kuchka.units.electromagnetics.resistance_per_length import *
 from kuchka.units.electromagnetics.specific_charge import *
 from kuchka.units.electromagnetics.specific_current import *
 from kuchka.units.electromagnetics.surface_charge_density import *
@@ -77,6 +79,7 @@ __all__ += current_density.__all__
 __all__ += electric_field_strength.__all__
 __all__ += electrical_conductivity.__all__
 __all__ += electrical_resistivity.__all__
+__all__ += resistance_per_length.__all__
 __all__ += electric_flux_density.__all__
 __all__ += linear_charge_density.__all__
 __all__ += magnetic_field_strength.__all__

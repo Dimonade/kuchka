@@ -73,6 +73,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.resistance import Impedance
     from kuchka.quantities.electromagnetics.resistance import Reactance
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.surface_charge_density import (
@@ -336,6 +339,8 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: ReactivePower) -> ReactivePower: ...
     @overload
     def __mul__(self, other: Resistance) -> Resistance: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> ResistancePerLength: ...
     @overload
     def __mul__(self, other: SampleRate) -> SampleRate: ...
     @overload

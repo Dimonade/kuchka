@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electric_field_strength import (
+        ElectricFieldStrength,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -33,6 +36,9 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.surface_charge_density import (
@@ -74,6 +80,8 @@ class Current(LinearQuantity):
     def __mul__(self, other: Proportion) -> Current: ...
     @overload
     def __mul__(self, other: Resistance) -> Voltage: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> ElectricFieldStrength: ...
     @overload
     def __mul__(self, other: Time) -> Charge: ...
     @overload

@@ -92,6 +92,7 @@ from kuchka.quantities import Proportion
 from kuchka.quantities import Reactance
 from kuchka.quantities import ReactivePower
 from kuchka.quantities import Resistance
+from kuchka.quantities import ResistancePerLength
 from kuchka.quantities import SampleRate
 from kuchka.quantities import SamplingPeriod
 from kuchka.quantities import Snap
@@ -393,6 +394,7 @@ from kuchka.units import KilonewtonPerMetre
 from kuchka.units import KilonewtonSecond
 from kuchka.units import Kiloohm
 from kuchka.units import KiloohmCentimetre
+from kuchka.units import KiloohmPerMetre
 from kuchka.units import Kiloparsec
 from kuchka.units import Kilopascal
 from kuchka.units import KilopoundPerSquareInch
@@ -474,6 +476,7 @@ from kuchka.units import MeterPerSecondCubed
 from kuchka.units import MeterPerSecondFourthPower
 from kuchka.units import MeterPerSecondSquared
 from kuchka.units import Metre
+from kuchka.units import MetrePerOhmSquareMillimetre
 from kuchka.units import MetrePerSecond
 from kuchka.units import MetrePerSecondCubed
 from kuchka.units import MetrePerSecondFourthPower
@@ -520,6 +523,7 @@ from kuchka.units import MicromolePerLitre
 from kuchka.units import Micronewton
 from kuchka.units import Microohm
 from kuchka.units import MicroohmCentimetre
+from kuchka.units import MicroohmPerMetre
 from kuchka.units import MicropascalSecond
 from kuchka.units import Microroentgen
 from kuchka.units import MicroroentgenPerHour
@@ -604,6 +608,7 @@ from kuchka.units import MillinewtonPerMetre
 from kuchka.units import MillinewtonSecond
 from kuchka.units import Milliohm
 from kuchka.units import MilliohmCentimetre
+from kuchka.units import MilliohmPerMetre
 from kuchka.units import MillipascalSecond
 from kuchka.units import Millirad
 from kuchka.units import MilliradPerHour
@@ -691,6 +696,9 @@ from kuchka.units import NewtonSecond
 from kuchka.units import Ohm
 from kuchka.units import OhmCentimetre
 from kuchka.units import OhmMetre
+from kuchka.units import OhmPerKilometre
+from kuchka.units import OhmPerMetre
+from kuchka.units import OhmSquareMillimetrePerMetre
 from kuchka.units import Ounce
 from kuchka.units import OunceInch
 from kuchka.units import Parsec
@@ -1171,6 +1179,7 @@ __all__ = [
     "KilonewtonSecond",
     "Kiloohm",
     "KiloohmCentimetre",
+    "KiloohmPerMetre",
     "Kiloparsec",
     "Kilopascal",
     "KilopoundPerSquareInch",
@@ -1268,6 +1277,7 @@ __all__ = [
     "MeterPerSecondFourthPower",
     "MeterPerSecondSquared",
     "Metre",
+    "MetrePerOhmSquareMillimetre",
     "MetrePerSecond",
     "MetrePerSecondCubed",
     "MetrePerSecondFourthPower",
@@ -1314,6 +1324,7 @@ __all__ = [
     "Micronewton",
     "Microohm",
     "MicroohmCentimetre",
+    "MicroohmPerMetre",
     "MicropascalSecond",
     "Microroentgen",
     "MicroroentgenPerHour",
@@ -1398,6 +1409,7 @@ __all__ = [
     "MillinewtonSecond",
     "Milliohm",
     "MilliohmCentimetre",
+    "MilliohmPerMetre",
     "MillipascalSecond",
     "Millirad",
     "MilliradPerHour",
@@ -1496,6 +1508,9 @@ __all__ = [
     "Ohm",
     "OhmCentimetre",
     "OhmMetre",
+    "OhmPerKilometre",
+    "OhmPerMetre",
+    "OhmSquareMillimetrePerMetre",
     "Ounce",
     "OunceInch",
     "Parsec",
@@ -1568,6 +1583,7 @@ __all__ = [
     "Rem",
     "RemPerHour",
     "Resistance",
+    "ResistancePerLength",
     "RevolutionPerMinute",
     "RevolutionPerMinutePerSecond",
     "Roentgen",

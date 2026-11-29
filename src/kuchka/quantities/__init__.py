@@ -76,6 +76,7 @@ from kuchka.quantities.electromagnetics.magnetic_flux_density import *
 from kuchka.quantities.electromagnetics.permeability import *
 from kuchka.quantities.electromagnetics.permittivity import *
 from kuchka.quantities.electromagnetics.resistance import *
+from kuchka.quantities.electromagnetics.resistance_per_length import *
 from kuchka.quantities.electromagnetics.specific_charge import *
 from kuchka.quantities.electromagnetics.specific_current import *
 from kuchka.quantities.electromagnetics.surface_charge_density import *
