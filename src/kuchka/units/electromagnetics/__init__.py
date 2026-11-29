@@ -22,6 +22,8 @@ from kuchka.units.electromagnetics import conductance
 from kuchka.units.electromagnetics import current_density
 from kuchka.units.electromagnetics import electric_field_strength
 from kuchka.units.electromagnetics import electric_flux_density
+from kuchka.units.electromagnetics import electrical_conductivity
+from kuchka.units.electromagnetics import electrical_resistivity
 from kuchka.units.electromagnetics import impedance
 from kuchka.units.electromagnetics import inductance
 from kuchka.units.electromagnetics import linear_charge_density
@@ -45,6 +47,8 @@ from kuchka.units.electromagnetics.conductance import *
 from kuchka.units.electromagnetics.current_density import *
 from kuchka.units.electromagnetics.electric_field_strength import *
 from kuchka.units.electromagnetics.electric_flux_density import *
+from kuchka.units.electromagnetics.electrical_conductivity import *
+from kuchka.units.electromagnetics.electrical_resistivity import *
 from kuchka.units.electromagnetics.impedance import *
 from kuchka.units.electromagnetics.inductance import *
 from kuchka.units.electromagnetics.linear_charge_density import *
@@ -71,6 +75,8 @@ __all__ += impedance.__all__
 __all__ += inductance.__all__
 __all__ += current_density.__all__
 __all__ += electric_field_strength.__all__
+__all__ += electrical_conductivity.__all__
+__all__ += electrical_resistivity.__all__
 __all__ += electric_flux_density.__all__
 __all__ += linear_charge_density.__all__
 __all__ += magnetic_field_strength.__all__

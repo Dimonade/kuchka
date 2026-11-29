@@ -71,6 +71,8 @@ from kuchka.units.electromagnetics.conductance import *
 from kuchka.units.electromagnetics.current_density import *
 from kuchka.units.electromagnetics.electric_field_strength import *
 from kuchka.units.electromagnetics.electric_flux_density import *
+from kuchka.units.electromagnetics.electrical_conductivity import *
+from kuchka.units.electromagnetics.electrical_resistivity import *
 from kuchka.units.electromagnetics.impedance import *
 from kuchka.units.electromagnetics.inductance import *
 from kuchka.units.electromagnetics.linear_charge_density import *
@@ -175,6 +177,8 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.CurrentDensity: CURRENT_DENSITY_UNITS,
     quantities.DynamicViscosity: DYNAMIC_VISCOSITY_UNITS,
     quantities.ElectricFieldStrength: ELECTRIC_FIELD_STRENGTH_UNITS,
+    quantities.ElectricalConductivity: ELECTRICAL_CONDUCTIVITY_UNITS,
+    quantities.ElectricalResistivity: ELECTRICAL_RESISTIVITY_UNITS,
     quantities.ElectricFluxDensity: ELECTRIC_FLUX_DENSITY_UNITS,
     quantities.KinematicViscosity: KINEMATIC_VISCOSITY_UNITS,
     quantities.ReactivePower: REACTIVE_POWER_UNITS,
@@ -313,6 +317,8 @@ _LADDERS_OF = {
     quantities.Density: DENSITY_LADDERS,
     quantities.DynamicViscosity: DYNAMIC_VISCOSITY_LADDERS,
     quantities.ElectricFieldStrength: ELECTRIC_FIELD_STRENGTH_LADDERS,
+    quantities.ElectricalConductivity: ELECTRICAL_CONDUCTIVITY_LADDERS,
+    quantities.ElectricalResistivity: ELECTRICAL_RESISTIVITY_LADDERS,
     quantities.ElectricFluxDensity: SURFACE_CHARGE_DENSITY_LADDERS,
     quantities.Energy: ENERGY_LADDERS,
     quantities.EnergyDensity: ENERGY_DENSITY_LADDERS,
