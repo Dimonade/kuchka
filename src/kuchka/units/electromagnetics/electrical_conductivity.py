@@ -4,7 +4,8 @@
 between opposite faces of a cube of one metre.
 Its canonical unit is the siemens per metre (`S/m`).
 The module provides it with the siemens per centimetre and its milli and micro forms,
-the units of water quality, electrolytes, and membranes:
+the units of water quality, electrolytes, and membranes, and with the metre per ohm
+square millimetre of cable and wire tables:
 
 >>> from kuchka import MicrosiemensPerCentimetre
 >>> from kuchka import SiemensPerMetre
@@ -20,6 +21,8 @@ water and what is dissolved in it:
   electrolytes, and body fluids, and in the same numbers as the decisiemens per metre
   of soil science;
 * siemens per centimetre (S/cm) for solid electrolytes and fuel-cell membranes;
+* metres per ohm square millimetre (m/(Ω·mm²)) for wire and cable tables, copper at
+  56 to 58;
 * siemens per metre (S/m) for seawater, tissue, and metals, and as the unit of SI
   calculations.
 
@@ -78,8 +81,9 @@ The conversions between the units are exact: 1 S/cm is 100 S/m, 1 mS/cm is 0.1 S
 and 1 µS/cm is 0.0001 S/m.
 The conductivity of an electrolyte rises by about 2 % per kelvin, so a reading belongs
 to a temperature, and 25 °C is the usual reference.
-The annealed copper standard is 58 MS/m at 20 °C, and a value in %IACS is a
-`Proportion` of it, so no unit stands for %IACS.
+A metre per ohm square millimetre is 10⁶ S/m.
+The annealed copper standard is 58 m/(Ω·mm²), which is 58 MS/m, at 20 °C, and a value
+in %IACS is a `Proportion` of it, so no unit stands for %IACS.
 
 Older water-quality reports write the unit as micromho per centimetre (``"umho/cm"``,
 ``"µmhos/cm"``), and the table reads those spellings.
@@ -111,13 +115,17 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import ELECTRICAL_CONDUCTIVITY
 from kuchka.internal import prefixes
+from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
 from kuchka.numeric import to_exact
 from kuchka.quantities import ElectricalConductivity
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.conductance import SIEMENS
+from kuchka.units.electromagnetics.resistance import OHM
+from kuchka.units.geometry.area import SQUARE_MILLIMETRE
 from kuchka.units.length import CENTIMETRE
+from kuchka.units.length import METRE
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -140,6 +148,21 @@ SIEMENS_PER_CENTIMETRE = UnitDef(
     ELECTRICAL_CONDUCTIVITY,
     aliases=("S cm-1", "S·cm-1", "S cm^-1", "S·cm^-1", "mho/cm", "mhos/cm"),
     words=("siemens per centimetre", "siemens per centimeter"),
+)
+METRE_PER_OHM_SQUARE_MILLIMETRE = UnitDef(
+    "metre_per_ohm_square_millimetre",
+    f"m/(Ω·mm{symbols.SUPERSCRIPT_TWO})",
+    METRE.scale / (OHM.scale * SQUARE_MILLIMETRE.scale),
+    ELECTRICAL_CONDUCTIVITY,
+    aliases=(
+        "m/(Ω mm2)",
+        "m/(Ω·mm2)",
+        "m/(Ω*mm2)",
+        "m/(ohm mm2)",
+        "m/(ohm·mm2)",
+        "m/(ohm*mm2)",
+    ),
+    words=("metre per ohm square millimetre", "meter per ohm square millimeter"),
 )
 MILLISIEMENS_PER_CENTIMETRE = with_prefix(prefixes.MILLI, SIEMENS_PER_CENTIMETRE)
 MICROSIEMENS_PER_CENTIMETRE = with_prefix(prefixes.MICRO, SIEMENS_PER_CENTIMETRE)
@@ -235,6 +258,49 @@ def SiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     )
 
 
+def MetrePerOhmSquareMillimetre(value: Numeric) -> ElectricalConductivity:
+    """Construct an ElectricalConductivity from a magnitude in metres per ohm mm².
+
+    Parameters
+    ----------
+    value : Numeric
+        Conductivity magnitude in metres per ohm square millimetre.
+
+    Returns
+    -------
+    ElectricalConductivity
+        ElectricalConductivity represented in metres per ohm square millimetre.
+
+    Examples
+    --------
+    Electrical-installation tables give the length of a wire of 1 mm² that has a
+    resistance of 1 Ω, which is about 56 m/(Ω·mm²) for copper and 35 for aluminium:
+
+    >>> copper = MetrePerOhmSquareMillimetre(56)
+    >>> copper
+    56 m/(Ω·mm²)
+
+    A metre per ohm square millimetre is a million siemens per metre:
+
+    >>> from kuchka.units import SIEMENS_PER_METRE
+    >>> copper.to(SIEMENS_PER_METRE)
+    56000000 S/m
+
+    The annealed copper standard is 58 m/(Ω·mm²), and a value in %IACS is a proportion
+    of it:
+
+    >>> from kuchka import Percent
+    >>> alloy = MetrePerOhmSquareMillimetre(58) * Percent(101)
+    >>> alloy.to(METRE_PER_OHM_SQUARE_MILLIMETRE)
+    58.58 m/(Ω·mm²)
+
+    """
+    return ElectricalConductivity(
+        to_exact(value) * METRE_PER_OHM_SQUARE_MILLIMETRE.scale,
+        METRE_PER_OHM_SQUARE_MILLIMETRE,
+    )
+
+
 def MillisiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     """Construct an ElectricalConductivity from a magnitude in millisiemens per cm.
 
@@ -321,6 +387,7 @@ ELECTRICAL_CONDUCTIVITY_UNITS: Mapping[
     "ELECTRICAL_CONDUCTIVITY_UNITS",
     {
         SIEMENS_PER_METRE: SiemensPerMetre,
+        METRE_PER_OHM_SQUARE_MILLIMETRE: MetrePerOhmSquareMillimetre,
         SIEMENS_PER_CENTIMETRE: SiemensPerCentimetre,
         MILLISIEMENS_PER_CENTIMETRE: MillisiemensPerCentimetre,
         MICROSIEMENS_PER_CENTIMETRE: MicrosiemensPerCentimetre,
@@ -342,10 +409,12 @@ The run is the siemens per centimetre and its prefixed forms, smallest first.
 __all__ = [
     "ELECTRICAL_CONDUCTIVITY_LADDERS",
     "ELECTRICAL_CONDUCTIVITY_UNITS",
+    "METRE_PER_OHM_SQUARE_MILLIMETRE",
     "MICROSIEMENS_PER_CENTIMETRE",
     "MILLISIEMENS_PER_CENTIMETRE",
     "SIEMENS_PER_CENTIMETRE",
     "SIEMENS_PER_METRE",
+    "MetrePerOhmSquareMillimetre",
     "MicrosiemensPerCentimetre",
     "MillisiemensPerCentimetre",
     "SiemensPerCentimetre",

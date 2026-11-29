@@ -4,7 +4,8 @@
 between opposite faces of a cube of one metre.
 Its canonical unit is the ohm metre (`Ω·m`).
 The module provides it with the ohm centimetre and its micro, milli, kilo, and mega
-forms, the units of metals, semiconductors, and water:
+forms, the units of metals, semiconductors, and water, and with the ohm square
+millimetre per metre of cable and wire tables:
 
 >>> from kuchka import MegaohmCentimetre
 >>> from kuchka import MicroohmCentimetre
@@ -25,6 +26,8 @@ The scale runs from the metals to the insulators, and each field has its own uni
   and detectors;
 * megaohm centimetres (MΩ·cm) for the purity of laboratory water, at 18.2 for the
   purest grade at 25 °C;
+* ohm square millimetres per metre (Ω·mm²/m) for wire and cable tables, copper at
+  0.0168 and constantan at 0.49;
 * ohm metres (Ω·m) for soil, rock, and seawater in geophysics and earthing design, and
   as the unit of SI calculations.
 
@@ -92,8 +95,8 @@ it in siemens per metre.
 
 The conversions between the units are exact: 1 Ω·cm is 0.01 Ω·m, 1 µΩ·cm is 10⁻⁸ Ω·m,
 and 1 MΩ·cm is 10⁴ Ω·m.
-Cable tables quote resistivity in ohm square millimetres per metre, which is a
-microohm metre, so copper at 0.0168 Ω·mm²/m is 1.68 µΩ·cm.
+An ohm square millimetre per metre is 10⁻⁶ Ω·m, so copper at 0.0168 Ω·mm²/m is
+1.68 µΩ·cm.
 The resistivity of a metal rises with temperature, by about 0.4 % per kelvin for
 copper, so a value belongs to a temperature, and 20 °C is the usual reference for
 metals.
@@ -125,13 +128,16 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import ELECTRICAL_RESISTIVITY
 from kuchka.internal import prefixes
+from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
 from kuchka.numeric import to_exact
 from kuchka.quantities import ElectricalResistivity
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.resistance import OHM
+from kuchka.units.geometry.area import SQUARE_MILLIMETRE
 from kuchka.units.length import CENTIMETRE
+from kuchka.units.length import METRE
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -154,6 +160,24 @@ OHM_CENTIMETRE = UnitDef(
     ELECTRICAL_RESISTIVITY,
     aliases=("Ω cm", "Ω*cm", "Ω-cm", "Ωcm", "ohm cm", "ohm-cm", "ohm·cm", "ohm*cm"),
     words=("ohm centimetre", "ohm centimeter"),
+)
+OHM_SQUARE_MILLIMETRE_PER_METRE = UnitDef(
+    "ohm_square_millimetre_per_metre",
+    f"Ω·mm{symbols.SUPERSCRIPT_TWO}/m",
+    OHM.scale * SQUARE_MILLIMETRE.scale / METRE.scale,
+    ELECTRICAL_RESISTIVITY,
+    aliases=(
+        "Ω mm2/m",
+        "Ω·mm2/m",
+        "Ω*mm2/m",
+        "Ω mm^2/m",
+        "Ωmm2/m",
+        "ohm mm2/m",
+        "ohm·mm2/m",
+        "ohm*mm2/m",
+        "ohm mm^2/m",
+    ),
+    words=("ohm square millimetre per metre", "ohm square millimeter per meter"),
 )
 MICROOHM_CENTIMETRE = with_prefix(prefixes.MICRO, OHM_CENTIMETRE)
 MILLIOHM_CENTIMETRE = with_prefix(prefixes.MILLI, OHM_CENTIMETRE)
@@ -243,6 +267,50 @@ def OhmCentimetre(value: Numeric) -> ElectricalResistivity:
 
     """
     return ElectricalResistivity(to_exact(value) * OHM_CENTIMETRE.scale, OHM_CENTIMETRE)
+
+
+def OhmSquareMillimetrePerMetre(value: Numeric) -> ElectricalResistivity:
+    """Construct an ElectricalResistivity from a magnitude in ohm mm² per metre.
+
+    Parameters
+    ----------
+    value : Numeric
+        Resistivity magnitude in ohm square millimetres per metre.
+
+    Returns
+    -------
+    ElectricalResistivity
+        ElectricalResistivity represented in ohm square millimetres per metre.
+
+    Examples
+    --------
+    Wire tables give the resistance of one metre of wire with a cross-section of one
+    square millimetre, which is 0.0168 Ω·mm²/m for copper and 0.49 for constantan, the
+    alloy of precision resistors:
+
+    >>> constantan = OhmSquareMillimetrePerMetre(0.49)
+    >>> constantan
+    0.49 Ω·mm²/m
+
+    A coil of 100 m of constantan wire of 0.5 mm² has the resistivity over the
+    cross-section per length, times the length:
+
+    >>> from kuchka import Metre
+    >>> from kuchka import SquareMillimetre
+    >>> constantan / SquareMillimetre(0.5) * Metre(100)
+    98 Ω
+
+    The same alloy in microohm centimetres is 49:
+
+    >>> from kuchka.units import MICROOHM_CENTIMETRE
+    >>> constantan.to(MICROOHM_CENTIMETRE)
+    49 µΩ·cm
+
+    """
+    return ElectricalResistivity(
+        to_exact(value) * OHM_SQUARE_MILLIMETRE_PER_METRE.scale,
+        OHM_SQUARE_MILLIMETRE_PER_METRE,
+    )
 
 
 def MicroohmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -399,6 +467,7 @@ ELECTRICAL_RESISTIVITY_UNITS: Mapping[
     {
         OHM_METRE: OhmMetre,
         OHM_CENTIMETRE: OhmCentimetre,
+        OHM_SQUARE_MILLIMETRE_PER_METRE: OhmSquareMillimetrePerMetre,
         MICROOHM_CENTIMETRE: MicroohmCentimetre,
         MILLIOHM_CENTIMETRE: MilliohmCentimetre,
         KILOOHM_CENTIMETRE: KiloohmCentimetre,
@@ -429,10 +498,12 @@ __all__ = [
     "MILLIOHM_CENTIMETRE",
     "OHM_CENTIMETRE",
     "OHM_METRE",
+    "OHM_SQUARE_MILLIMETRE_PER_METRE",
     "KiloohmCentimetre",
     "MegaohmCentimetre",
     "MicroohmCentimetre",
     "MilliohmCentimetre",
     "OhmCentimetre",
     "OhmMetre",
+    "OhmSquareMillimetrePerMetre",
 ]
