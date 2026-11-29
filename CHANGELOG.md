@@ -11,6 +11,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 #### New quantities
 
+- **Temperature gradient:**
+  `TemperatureGradient` (K/m, K/mm, K/cm, K/km, °C/mm, °C/cm, °C/m, °C/km, °F/in, °F/ft, °F/100ft, °F/1000ft) gives Fourier's law a route: `TemperatureDelta / Length` is a `TemperatureGradient`, `ThermalConductivity * TemperatureGradient` a `HeatFlux`, and `HeatFlux / ThermalConductivity` a `TemperatureGradient`.
+  A degree Celsius or Fahrenheit in the numerator is a difference, as in `HeatingRate`, and a gradient and a heat flux are magnitudes, so the law reads `q = k * |∇T|`.
 - **Electrical conductivity and resistivity:**
   `ElectricalConductivity` (S/m, S/cm, mS/cm, µS/cm, m/(Ω·mm²)) and `ElectricalResistivity` (Ω·m, Ω·cm, µΩ·cm, mΩ·cm, kΩ·cm, MΩ·cm, Ω·mm²/m) are the properties of a material behind `J = σE` and `E = ρJ`.
   `CurrentDensity / ElectricFieldStrength` is an `ElectricalConductivity` and `ElectricFieldStrength / CurrentDensity` an `ElectricalResistivity`, and both raised `UnrepresentableDimensionError` before.
