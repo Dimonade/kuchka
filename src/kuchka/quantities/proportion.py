@@ -47,6 +47,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
@@ -222,6 +223,8 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: Current) -> Current: ...
     @overload
     def __mul__(self, other: CurrentDensity) -> CurrentDensity: ...
+    @overload
+    def __mul__(self, other: CurrentSquared) -> CurrentSquared: ...
     @overload
     def __mul__(self, other: Data) -> Data: ...
     @overload

@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electrical_resistivity import (
         ElectricalResistivity,
     )
@@ -32,6 +33,7 @@ if TYPE_CHECKING:
     )
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
+    from kuchka.quantities.mechanics.force import Force
     from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
@@ -45,6 +47,8 @@ class Permeability(LinearQuantity):
     __slots__ = ()
 
     # BEGIN GENERATED __mul__
+    @overload
+    def __mul__(self, other: CurrentSquared) -> Force: ...
     @overload
     def __mul__(self, other: Frequency) -> ResistancePerLength: ...
     @overload

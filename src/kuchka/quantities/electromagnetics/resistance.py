@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
@@ -74,6 +75,8 @@ class Resistance(LinearQuantity):
     def __mul__(self, other: Conductance) -> Fraction: ...
     @overload
     def __mul__(self, other: Current) -> Voltage: ...
+    @overload
+    def __mul__(self, other: CurrentSquared) -> Power: ...
     @overload
     def __mul__(self, other: HeatFlux) -> ElectricFieldStrengthSquared: ...
     @overload

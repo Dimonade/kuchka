@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.charge import Charge
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
@@ -74,6 +75,8 @@ class Conductance(LinearQuantity):
     def __mul__(self, other: MagneticFlux) -> Charge: ...
     @overload
     def __mul__(self, other: MagneticFluxDensity) -> SurfaceChargeDensity: ...
+    @overload
+    def __mul__(self, other: Power) -> CurrentSquared: ...
     @overload
     def __mul__(self, other: Proportion) -> Conductance: ...
     @overload

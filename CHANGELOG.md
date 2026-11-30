@@ -11,9 +11,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 #### New quantities
 
-- **Squares of a voltage and of a field strength:**
-  `VoltageSquared` (nV², µV², mV², V², kV², MV²) and `ElectricFieldStrengthSquared` (V²/m², V²/cm², V²/mm², kV²/m², kV²/cm², kV²/mm², MV²/m², mV²/m², µV²/m²), so that a product of three factors has one value in every order.
-  `0.5 * eps * E * E`, `E * E * eps * 0.5`, and `eps * E ** 2 * 0.5` read the same `EnergyDensity`, `V * V / R`, `V ** 2 / R`, and `V * (V / R)` the same `Power`, and `C * V * V` and `V * V * C` the same `Energy`; `E * E`, `V * V`, `Voltage ** 2` and `ElectricFieldStrength ** 2` raised before.
+- **Squares of a voltage, a current, and a field strength:**
+  `VoltageSquared` (nV², µV², mV², V², kV², MV²), `CurrentSquared` (pA², nA², µA², mA², A², kA², MA²), and `ElectricFieldStrengthSquared` (V²/m², V²/cm², V²/mm², kV²/m², kV²/cm², kV²/mm², MV²/m², mV²/m², µV²/m²), so that a product of three factors has one value in every order.
+  `0.5 * eps * E * E`, `E * E * eps * 0.5`, and `eps * E ** 2 * 0.5` read the same `EnergyDensity`, `V * V / R`, `V ** 2 / R`, `V * (V / R)`, and `I * I * R` the same `Power`, and `C * V * V` and `V * V * C` the same `Energy`; `E * E`, `V * V`, `I * I`, and the powers of those quantities raised before; `Power / Resistance` is a `CurrentSquared`.
   `Conductance * ElectricFieldStrengthSquared` is a `HeatFlux`, the irradiance of a wave.
 - **Temperature gradient:**
   `TemperatureGradient` (K/m, K/mm, K/cm, K/km, °C/mm, °C/cm, °C/m, °C/km, °F/in, °F/ft, °F/100ft, °F/1000ft) gives Fourier's law a route: `TemperatureDelta / Length` is a `TemperatureGradient`, `ThermalConductivity * TemperatureGradient` a `HeatFlux`, and `HeatFlux / ThermalConductivity` a `TemperatureGradient`.

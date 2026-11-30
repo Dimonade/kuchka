@@ -1,4 +1,4 @@
-"""ElectricFieldStrengthSquared and VoltageSquared: the squares of a field and voltage.
+"""The squares of a field, a voltage, and a current.
 
 A product of three factors gives one value in every grouping: `0.5 * eps * E * E`,
 `E * E * eps * 0.5`, and `eps * E ** 2 * 0.5` read the same energy density.
@@ -11,6 +11,7 @@ from fractions import Fraction
 
 import pytest
 
+from kuchka import CurrentSquared
 from kuchka import ElectricFieldStrengthSquared
 from kuchka import Energy
 from kuchka import EnergyDensity
@@ -19,8 +20,10 @@ from kuchka import Power
 from kuchka import Resistance
 from kuchka import VoltageSquared
 from kuchka.internal import symbols
+from kuchka.units import current
 from kuchka.units.electromagnetics import capacitance
 from kuchka.units.electromagnetics import conductance
+from kuchka.units.electromagnetics import current_squared as i2
 from kuchka.units.electromagnetics import electric_field_strength as efs
 from kuchka.units.electromagnetics import electric_field_strength_squared as efs2
 from kuchka.units.electromagnetics import permittivity
@@ -180,4 +183,81 @@ def test_the_tables_list_the_units_by_symbol() -> None:
             ("k", "mm"),
             ("M", "m"),
         )
+    }
+
+
+def test_the_joule_heating_is_the_same_in_every_grouping() -> None:
+    amps = current.Ampere(10)
+    load = resistance.Ohm(2)
+    first = amps * amps * load
+    second = load * amps * amps
+    third = amps**2 * load
+    assert type(first) is type(second) is type(third) is Power
+    assert first == second == third == power.Watt(200)
+
+
+def test_a_current_times_itself_is_a_current_squared() -> None:
+    square = current.Ampere(10) * current.Ampere(10)
+    assert type(square) is CurrentSquared
+    assert square == current.Ampere(10) ** 2 == i2.SquareAmpere(100)
+
+
+def test_the_power_of_a_load_is_the_same_from_all_angles() -> None:
+    volts = voltage.Volt(100)
+    ohms = resistance.Ohm(25)
+    amps = volts / ohms
+    assert volts * amps == volts**2 / ohms == amps**2 * ohms == power.Watt(400)
+
+
+@pytest.mark.parametrize(
+    ("build", "expected_type", "expected"),
+    [
+        (
+            lambda: power.Watt(400) / resistance.Ohm(25),
+            CurrentSquared,
+            i2.SquareAmpere(16),
+        ),
+        (lambda: power.Watt(400) / i2.SquareAmpere(16), Resistance, resistance.Ohm(25)),
+        (lambda: i2.SquareAmpere(16) * resistance.Ohm(25), Power, power.Watt(400)),
+        (
+            lambda: i2.SquareAmpere(16) / conductance.Siemens(Decimal("0.04")),
+            Power,
+            power.Watt(400),
+        ),
+        (
+            lambda: power.Watt(400) / v2.SquareVolt(10_000),
+            type(conductance.Siemens(1)),
+            conductance.Siemens(Decimal("0.04")),
+        ),
+    ],
+    ids=["P/R", "P/I2", "I2*R", "I2/G", "P/V2"],
+)
+def test_the_products_of_a_current_squared_have_a_type(
+    build, expected_type, expected
+) -> None:
+    result = build()
+    assert type(result) is expected_type
+    assert result == expected
+
+
+@pytest.mark.parametrize(
+    ("unit", "amperes_squared"),
+    [
+        (i2.SquarePicoampere, Fraction(1, 10**24)),
+        (i2.SquareNanoampere, Fraction(1, 10**18)),
+        (i2.SquareMicroampere, Fraction(1, 10**12)),
+        (i2.SquareMilliampere, Fraction(1, 10**6)),
+        (i2.SquareKiloampere, 10**6),
+        (i2.SquareMegaampere, 10**12),
+    ],
+    ids=["pA2", "nA2", "uA2", "mA2", "kA2", "MA2"],
+)
+def test_the_current_squared_units_are_exact_squares(unit, amperes_squared) -> None:
+    assert unit(1) == i2.SquareAmpere(amperes_squared)
+
+
+def test_the_current_squared_table_lists_the_units_by_symbol() -> None:
+    micro, two = symbols.MICRO, symbols.SUPERSCRIPT_TWO
+    assert set(i2.CURRENT_SQUARED_UNITS) == {
+        f"{prefix}A{two}" for prefix in ("p", "n", micro, "m", "", "k", "M")
     }

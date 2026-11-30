@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.electromagnetics.charge import Charge
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
         MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
+    from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
@@ -99,6 +101,8 @@ class Force(LinearQuantity):
     @overload
     def __truediv__(self, other: Charge) -> ElectricFieldStrength: ...
     @overload
+    def __truediv__(self, other: CurrentSquared) -> Permeability: ...
+    @overload
     def __truediv__(self, other: DynamicViscosity) -> KinematicViscosity: ...
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> Charge: ...
@@ -128,6 +132,8 @@ class Force(LinearQuantity):
     def __truediv__(self, other: MassFlowRate) -> Velocity: ...
     @overload
     def __truediv__(self, other: Momentum) -> Frequency: ...
+    @overload
+    def __truediv__(self, other: Permeability) -> CurrentSquared: ...
     @overload
     def __truediv__(self, other: Permittivity) -> VoltageSquared: ...
     @overload

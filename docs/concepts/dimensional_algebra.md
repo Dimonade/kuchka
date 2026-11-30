@@ -154,7 +154,7 @@ Type checkers see the square, the cube, and the fourth power of a type whose pow
 ## Products of three factors
 
 Python evaluates `a * b * c` as `(a * b) * c`, and each step is a product the registry gives a type.
-The squares in common formulas have kinds of their own (`TimeSquared`, `TimeCubed`, `AngularVelocitySquared`, `VelocitySquared`, `VoltageSquared`, `ElectricFieldStrengthSquared`, `Area`), so those formulas read the same in every order:
+The squares in common formulas have kinds of their own (`TimeSquared`, `TimeCubed`, `AngularVelocitySquared`, `VelocitySquared`, `VoltageSquared`, `CurrentSquared`, `ElectricFieldStrengthSquared`, `Area`), so those formulas read the same in every order:
 
 ```python
 from kuchka import Metre
