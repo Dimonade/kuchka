@@ -752,6 +752,7 @@ The units of `kuchka.units.electromagnetics`.
 | Permeability                    | `NanohenryPerMetre` through `HenryPerMetre`                                                                                        |
 | Field Strength                  | `MicroamperePerMetre` through `MegaamperePerMetre`                                                                                 |
 | Magnetization                   | reached via `MagneticFieldStrength.to_magnetization()`                                                                             |
+| Current squared                 | `SquarePicoampere` through `SquareMegaampere`                                                                                      |
 | Voltage squared                 | `SquareNanovolt` through `SquareMegavolt`                                                                                          |
 | Electric field strength squared | `SquareVoltPerSquareMetre` and the per-centimetre, per-millimetre, kilovolt, megavolt, millivolt, and microvolt forms              |
 

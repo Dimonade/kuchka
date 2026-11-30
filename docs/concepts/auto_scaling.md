@@ -124,7 +124,7 @@ Modular and logarithmic quantities, the angle and the decibel, have no ladders e
 
 A quantity has no ladder when its units have no family of prefixes in steps of a thousand.
 Some are not prefixed that way at all: the angular quantities, `Velocity`, `Momentum`, `Proportion`, `HeatingRate`, `MolarVolume`, `EntitiesPerAmount`, `FirstMomentOfMass`, `LuminousEfficacy`, `LuminousEnergy`, and `LuminousIntensity`.
-Others have prefixes that step by a million or more, because the prefix applies to a square or a cube: `Area`, `KinematicViscosity`, `VelocitySquared`, `VoltageSquared`, `ElectricFieldStrengthSquared`, `TimeSquared`, `TimeCubed`, and `TimeFourthPower`.
+Others have prefixes that step by a million or more, because the prefix applies to a square or a cube: `Area`, `KinematicViscosity`, `VelocitySquared`, `VoltageSquared`, `CurrentSquared`, `ElectricFieldStrengthSquared`, `TimeSquared`, `TimeCubed`, and `TimeFourthPower`.
 `Instant` is a point in time, whose unit starts away from zero.
 Calling `auto_scale()` on any of them is allowed and returns the measurement as it is.
 
