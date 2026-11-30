@@ -73,6 +73,8 @@ See Also
     A capacitance times a voltage squared is an energy.
 ~kuchka.quantities.ElectricFieldStrengthSquared
     A voltage squared over an area is a field strength squared.
+~kuchka.quantities.CurrentSquared
+    The current side of the same power: a current squared times a resistance.
 
 """
 

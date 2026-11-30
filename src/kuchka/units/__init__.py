@@ -69,6 +69,7 @@ from kuchka.units.electromagnetics.capacitance import *
 from kuchka.units.electromagnetics.charge import *
 from kuchka.units.electromagnetics.conductance import *
 from kuchka.units.electromagnetics.current_density import *
+from kuchka.units.electromagnetics.current_squared import *
 from kuchka.units.electromagnetics.electric_field_strength import *
 from kuchka.units.electromagnetics.electric_field_strength_squared import *
 from kuchka.units.electromagnetics.electric_flux_density import *
@@ -287,6 +288,7 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.Velocity: VELOCITY_UNITS,
     quantities.Voltage: VOLTAGE_UNITS,
     quantities.VoltageSquared: VOLTAGE_SQUARED_UNITS,
+    quantities.CurrentSquared: CURRENT_SQUARED_UNITS,
     quantities.ElectricFieldStrengthSquared: ELECTRIC_FIELD_STRENGTH_SQUARED_UNITS,
     quantities.Volume: VOLUME_UNITS,
     quantities.VolumeChargeDensity: VOLUME_CHARGE_DENSITY_UNITS,

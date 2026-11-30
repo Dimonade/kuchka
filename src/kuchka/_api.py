@@ -28,6 +28,7 @@ from kuchka.quantities import Conductance
 from kuchka.quantities import ConvertibleToFrequency
 from kuchka.quantities import Current
 from kuchka.quantities import CurrentDensity
+from kuchka.quantities import CurrentSquared
 from kuchka.quantities import Data
 from kuchka.quantities import DataRate
 from kuchka.quantities import Density
@@ -796,6 +797,7 @@ from kuchka.units import Sievert
 from kuchka.units import SievertPerHour
 from kuchka.units import SievertPerSecond
 from kuchka.units import SolarMass
+from kuchka.units import SquareAmpere
 from kuchka.units import SquareArcMinute
 from kuchka.units import SquareArcSecond
 from kuchka.units import SquareCentimeter
@@ -803,6 +805,7 @@ from kuchka.units import SquareCentimetre
 from kuchka.units import SquareCentimetrePerSecond
 from kuchka.units import SquareDegree
 from kuchka.units import SquareInch
+from kuchka.units import SquareKiloampere
 from kuchka.units import SquareKilometer
 from kuchka.units import SquareKilometre
 from kuchka.units import SquareKilometrePerSecondSquared
@@ -810,21 +813,26 @@ from kuchka.units import SquareKilovolt
 from kuchka.units import SquareKilovoltPerSquareCentimetre
 from kuchka.units import SquareKilovoltPerSquareMetre
 from kuchka.units import SquareKilovoltPerSquareMillimetre
+from kuchka.units import SquareMegaampere
 from kuchka.units import SquareMegavolt
 from kuchka.units import SquareMegavoltPerSquareMetre
 from kuchka.units import SquareMeter
 from kuchka.units import SquareMetre
 from kuchka.units import SquareMetrePerSecond
 from kuchka.units import SquareMetrePerSecondSquared
+from kuchka.units import SquareMicroampere
 from kuchka.units import SquareMicrometrePerSecond
 from kuchka.units import SquareMicrovolt
 from kuchka.units import SquareMicrovoltPerSquareMetre
+from kuchka.units import SquareMilliampere
 from kuchka.units import SquareMillimeter
 from kuchka.units import SquareMillimetre
 from kuchka.units import SquareMillimetrePerSecond
 from kuchka.units import SquareMillivolt
 from kuchka.units import SquareMillivoltPerSquareMetre
+from kuchka.units import SquareNanoampere
 from kuchka.units import SquareNanovolt
+from kuchka.units import SquarePicoampere
 from kuchka.units import SquareVolt
 from kuchka.units import SquareVoltPerSquareCentimetre
 from kuchka.units import SquareVoltPerSquareMetre
@@ -985,6 +993,7 @@ __all__ = [
     "CuriePerSquareKilometre",
     "Current",
     "CurrentDensity",
+    "CurrentSquared",
     "Dalton",
     "Data",
     "DataRate",
@@ -1656,6 +1665,7 @@ __all__ = [
     "SpecificEntropy",
     "SpecificHeatCapacity",
     "SpecificPower",
+    "SquareAmpere",
     "SquareArcMinute",
     "SquareArcSecond",
     "SquareCentimeter",
@@ -1663,6 +1673,7 @@ __all__ = [
     "SquareCentimetrePerSecond",
     "SquareDegree",
     "SquareInch",
+    "SquareKiloampere",
     "SquareKilometer",
     "SquareKilometre",
     "SquareKilometrePerSecondSquared",
@@ -1670,21 +1681,26 @@ __all__ = [
     "SquareKilovoltPerSquareCentimetre",
     "SquareKilovoltPerSquareMetre",
     "SquareKilovoltPerSquareMillimetre",
+    "SquareMegaampere",
     "SquareMegavolt",
     "SquareMegavoltPerSquareMetre",
     "SquareMeter",
     "SquareMetre",
     "SquareMetrePerSecond",
     "SquareMetrePerSecondSquared",
+    "SquareMicroampere",
     "SquareMicrometrePerSecond",
     "SquareMicrovolt",
     "SquareMicrovoltPerSquareMetre",
+    "SquareMilliampere",
     "SquareMillimeter",
     "SquareMillimetre",
     "SquareMillimetrePerSecond",
     "SquareMillivolt",
     "SquareMillivoltPerSquareMetre",
+    "SquareNanoampere",
     "SquareNanovolt",
+    "SquarePicoampere",
     "SquareVolt",
     "SquareVoltPerSquareCentimetre",
     "SquareVoltPerSquareMetre",
