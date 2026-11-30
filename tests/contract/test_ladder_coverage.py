@@ -39,6 +39,7 @@ NO_LADDER = {
     "MolarVolume": NOT_PREFIXED,
     "Momentum": NOT_PREFIXED,
     "Proportion": NOT_PREFIXED,
+    "CurrentSquared": BY_A_MILLION,
     "ElectricFieldStrengthSquared": BY_A_MILLION,
     "TemperatureGradient": NOT_PREFIXED,
     "VoltageSquared": BY_A_MILLION,
