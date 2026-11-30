@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.electrical_conductivity import (
         ElectricalConductivity,
     )
@@ -42,11 +45,14 @@ if TYPE_CHECKING:
         SurfaceChargeDensity,
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
+    from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
 
 
 class Conductance(LinearQuantity):
@@ -58,6 +64,8 @@ class Conductance(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> MagneticFieldStrength: ...
+    @overload
+    def __mul__(self, other: ElectricFieldStrengthSquared) -> HeatFlux: ...
     @overload
     def __mul__(self, other: ElectricalResistivity) -> Length: ...
     @overload
@@ -74,6 +82,8 @@ class Conductance(LinearQuantity):
     def __mul__(self, other: Time) -> Capacitance: ...
     @overload
     def __mul__(self, other: Voltage) -> Current: ...
+    @overload
+    def __mul__(self, other: VoltageSquared) -> Power: ...
     @overload
     def __mul__(self, other: Numeric) -> Conductance: ...
     @overload

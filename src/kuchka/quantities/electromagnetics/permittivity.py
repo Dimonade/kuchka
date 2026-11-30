@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.electrical_conductivity import (
         ElectricalConductivity,
     )
@@ -34,8 +37,11 @@ if TYPE_CHECKING:
         ElectricFluxDensity,
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
+    from kuchka.quantities.mechanics.energy_density import EnergyDensity
+    from kuchka.quantities.mechanics.force import Force
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
@@ -51,6 +57,8 @@ class Permittivity(LinearQuantity):
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> ElectricFluxDensity: ...
     @overload
+    def __mul__(self, other: ElectricFieldStrengthSquared) -> EnergyDensity: ...
+    @overload
     def __mul__(self, other: ElectricalResistivity) -> Time: ...
     @overload
     def __mul__(self, other: Frequency) -> ElectricalConductivity: ...
@@ -62,6 +70,8 @@ class Permittivity(LinearQuantity):
     def __mul__(self, other: Velocity) -> Conductance: ...
     @overload
     def __mul__(self, other: Voltage) -> LinearChargeDensity: ...
+    @overload
+    def __mul__(self, other: VoltageSquared) -> Force: ...
     @overload
     def __mul__(self, other: Numeric) -> Permittivity: ...
     @overload

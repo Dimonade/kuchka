@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import ClassVar
+from typing import Literal
 from typing import overload
 
 from kuchka.dimensions import VOLTAGE
@@ -48,6 +49,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.energy import Energy
     from kuchka.quantities.mechanics.force import Force
@@ -94,6 +96,8 @@ class Voltage(LinearQuantity):
     def __mul__(self, other: SurfaceChargeDensity) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: Time) -> MagneticFlux: ...
+    @overload
+    def __mul__(self, other: Voltage) -> VoltageSquared: ...
     @overload
     def __mul__(self, other: Numeric) -> Voltage: ...
     @overload
@@ -142,6 +146,18 @@ class Voltage(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    # BEGIN GENERATED __pow__
+    @overload
+    def __pow__(self, exponent: Literal[2]) -> VoltageSquared: ...
+    @overload
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction:
+        return super().__pow__(exponent)
 
 
 _register(VOLTAGE, Voltage)

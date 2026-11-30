@@ -50,6 +50,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.electrical_conductivity import (
         ElectricalConductivity,
     )
@@ -85,6 +88,7 @@ if TYPE_CHECKING:
         SurfaceChargeDensity,
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
@@ -228,6 +232,10 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: DynamicViscosity) -> DynamicViscosity: ...
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> ElectricFieldStrength: ...
+    @overload
+    def __mul__(
+        self, other: ElectricFieldStrengthSquared
+    ) -> ElectricFieldStrengthSquared: ...
     @overload
     def __mul__(self, other: ElectricFluxDensity) -> ElectricFluxDensity: ...
     @overload
@@ -396,6 +404,8 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: VelocitySquared) -> VelocitySquared: ...
     @overload
     def __mul__(self, other: Voltage) -> Voltage: ...
+    @overload
+    def __mul__(self, other: VoltageSquared) -> VoltageSquared: ...
     @overload
     def __mul__(self, other: Volume) -> Volume: ...
     @overload
