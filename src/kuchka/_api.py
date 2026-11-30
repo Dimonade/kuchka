@@ -35,6 +35,7 @@ from kuchka.quantities import DynamicViscosity
 from kuchka.quantities import ElectricalConductivity
 from kuchka.quantities import ElectricalResistivity
 from kuchka.quantities import ElectricFieldStrength
+from kuchka.quantities import ElectricFieldStrengthSquared
 from kuchka.quantities import ElectricFluxDensity
 from kuchka.quantities import Energy
 from kuchka.quantities import EnergyDensity
@@ -120,6 +121,7 @@ from kuchka.quantities import Torque
 from kuchka.quantities import Velocity
 from kuchka.quantities import VelocitySquared
 from kuchka.quantities import Voltage
+from kuchka.quantities import VoltageSquared
 from kuchka.quantities import Volume
 from kuchka.quantities import VolumeChargeDensity
 from kuchka.quantities import VolumetricFlowRate
@@ -804,14 +806,29 @@ from kuchka.units import SquareInch
 from kuchka.units import SquareKilometer
 from kuchka.units import SquareKilometre
 from kuchka.units import SquareKilometrePerSecondSquared
+from kuchka.units import SquareKilovolt
+from kuchka.units import SquareKilovoltPerSquareCentimetre
+from kuchka.units import SquareKilovoltPerSquareMetre
+from kuchka.units import SquareKilovoltPerSquareMillimetre
+from kuchka.units import SquareMegavolt
+from kuchka.units import SquareMegavoltPerSquareMetre
 from kuchka.units import SquareMeter
 from kuchka.units import SquareMetre
 from kuchka.units import SquareMetrePerSecond
 from kuchka.units import SquareMetrePerSecondSquared
 from kuchka.units import SquareMicrometrePerSecond
+from kuchka.units import SquareMicrovolt
+from kuchka.units import SquareMicrovoltPerSquareMetre
 from kuchka.units import SquareMillimeter
 from kuchka.units import SquareMillimetre
 from kuchka.units import SquareMillimetrePerSecond
+from kuchka.units import SquareMillivolt
+from kuchka.units import SquareMillivoltPerSquareMetre
+from kuchka.units import SquareNanovolt
+from kuchka.units import SquareVolt
+from kuchka.units import SquareVoltPerSquareCentimetre
+from kuchka.units import SquareVoltPerSquareMetre
+from kuchka.units import SquareVoltPerSquareMillimetre
 from kuchka.units import Steradian
 from kuchka.units import Stilb
 from kuchka.units import Stokes
@@ -997,6 +1014,7 @@ __all__ = [
     "DyneSecond",
     "EarthMass",
     "ElectricFieldStrength",
+    "ElectricFieldStrengthSquared",
     "ElectricFluxDensity",
     "ElectricalConductivity",
     "ElectricalResistivity",
@@ -1648,14 +1666,29 @@ __all__ = [
     "SquareKilometer",
     "SquareKilometre",
     "SquareKilometrePerSecondSquared",
+    "SquareKilovolt",
+    "SquareKilovoltPerSquareCentimetre",
+    "SquareKilovoltPerSquareMetre",
+    "SquareKilovoltPerSquareMillimetre",
+    "SquareMegavolt",
+    "SquareMegavoltPerSquareMetre",
     "SquareMeter",
     "SquareMetre",
     "SquareMetrePerSecond",
     "SquareMetrePerSecondSquared",
     "SquareMicrometrePerSecond",
+    "SquareMicrovolt",
+    "SquareMicrovoltPerSquareMetre",
     "SquareMillimeter",
     "SquareMillimetre",
     "SquareMillimetrePerSecond",
+    "SquareMillivolt",
+    "SquareMillivoltPerSquareMetre",
+    "SquareNanovolt",
+    "SquareVolt",
+    "SquareVoltPerSquareCentimetre",
+    "SquareVoltPerSquareMetre",
+    "SquareVoltPerSquareMillimetre",
     "Steradian",
     "Stilb",
     "Stokes",
@@ -1711,6 +1744,7 @@ __all__ = [
     "VoltPerMetre",
     "VoltPerMillimetre",
     "Voltage",
+    "VoltageSquared",
     "Volume",
     "VolumeChargeDensity",
     "VolumetricFlowRate",

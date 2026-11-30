@@ -70,6 +70,7 @@ from kuchka.units.electromagnetics.charge import *
 from kuchka.units.electromagnetics.conductance import *
 from kuchka.units.electromagnetics.current_density import *
 from kuchka.units.electromagnetics.electric_field_strength import *
+from kuchka.units.electromagnetics.electric_field_strength_squared import *
 from kuchka.units.electromagnetics.electric_flux_density import *
 from kuchka.units.electromagnetics.electrical_conductivity import *
 from kuchka.units.electromagnetics.electrical_resistivity import *
@@ -89,6 +90,7 @@ from kuchka.units.electromagnetics.specific_charge import *
 from kuchka.units.electromagnetics.specific_current import *
 from kuchka.units.electromagnetics.surface_charge_density import *
 from kuchka.units.electromagnetics.voltage import *
+from kuchka.units.electromagnetics.voltage_squared import *
 from kuchka.units.electromagnetics.volume_charge_density import *
 from kuchka.units.geometry.area import *
 from kuchka.units.geometry.volume import *
@@ -284,6 +286,8 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.TimeSquared: TIME_SQUARED_UNITS,
     quantities.Velocity: VELOCITY_UNITS,
     quantities.Voltage: VOLTAGE_UNITS,
+    quantities.VoltageSquared: VOLTAGE_SQUARED_UNITS,
+    quantities.ElectricFieldStrengthSquared: ELECTRIC_FIELD_STRENGTH_SQUARED_UNITS,
     quantities.Volume: VOLUME_UNITS,
     quantities.VolumeChargeDensity: VOLUME_CHARGE_DENSITY_UNITS,
     quantities.VolumetricFlowRate: VOLUMETRIC_FLOW_RATE_UNITS,

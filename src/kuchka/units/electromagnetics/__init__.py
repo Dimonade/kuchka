@@ -21,6 +21,7 @@ from kuchka.units.electromagnetics import charge
 from kuchka.units.electromagnetics import conductance
 from kuchka.units.electromagnetics import current_density
 from kuchka.units.electromagnetics import electric_field_strength
+from kuchka.units.electromagnetics import electric_field_strength_squared
 from kuchka.units.electromagnetics import electric_flux_density
 from kuchka.units.electromagnetics import electrical_conductivity
 from kuchka.units.electromagnetics import electrical_resistivity
@@ -40,6 +41,7 @@ from kuchka.units.electromagnetics import specific_charge
 from kuchka.units.electromagnetics import specific_current
 from kuchka.units.electromagnetics import surface_charge_density
 from kuchka.units.electromagnetics import voltage
+from kuchka.units.electromagnetics import voltage_squared
 from kuchka.units.electromagnetics import volume_charge_density
 from kuchka.units.electromagnetics.ac_power import *
 from kuchka.units.electromagnetics.capacitance import *
@@ -47,6 +49,7 @@ from kuchka.units.electromagnetics.charge import *
 from kuchka.units.electromagnetics.conductance import *
 from kuchka.units.electromagnetics.current_density import *
 from kuchka.units.electromagnetics.electric_field_strength import *
+from kuchka.units.electromagnetics.electric_field_strength_squared import *
 from kuchka.units.electromagnetics.electric_flux_density import *
 from kuchka.units.electromagnetics.electrical_conductivity import *
 from kuchka.units.electromagnetics.electrical_resistivity import *
@@ -66,6 +69,7 @@ from kuchka.units.electromagnetics.specific_charge import *
 from kuchka.units.electromagnetics.specific_current import *
 from kuchka.units.electromagnetics.surface_charge_density import *
 from kuchka.units.electromagnetics.voltage import *
+from kuchka.units.electromagnetics.voltage_squared import *
 from kuchka.units.electromagnetics.volume_charge_density import *
 
 __all__: list[str] = []
@@ -94,4 +98,6 @@ __all__ += specific_charge.__all__
 __all__ += specific_current.__all__
 __all__ += surface_charge_density.__all__
 __all__ += voltage.__all__
+__all__ += voltage_squared.__all__
+__all__ += electric_field_strength_squared.__all__
 __all__ += volume_charge_density.__all__
