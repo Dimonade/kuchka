@@ -27,7 +27,9 @@ if TYPE_CHECKING:
         MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
+    from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.angular_velocity import AngularVelocity
@@ -127,6 +129,8 @@ class Force(LinearQuantity):
     @overload
     def __truediv__(self, other: Momentum) -> Frequency: ...
     @overload
+    def __truediv__(self, other: Permittivity) -> VoltageSquared: ...
+    @overload
     def __truediv__(self, other: Pressure) -> Area: ...
     @overload
     def __truediv__(self, other: Proportion) -> Force: ...
@@ -138,6 +142,8 @@ class Force(LinearQuantity):
     def __truediv__(self, other: Velocity) -> MassFlowRate: ...
     @overload
     def __truediv__(self, other: Voltage) -> LinearChargeDensity: ...
+    @overload
+    def __truediv__(self, other: VoltageSquared) -> Permittivity: ...
     @overload
     def __truediv__(self, other: Numeric) -> Force: ...
     @overload

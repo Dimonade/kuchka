@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.electrical_resistivity import (
         ElectricalResistivity,
     )
@@ -38,6 +41,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
@@ -83,6 +87,8 @@ class Area(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: CurrentDensity) -> Current: ...
+    @overload
+    def __mul__(self, other: ElectricFieldStrengthSquared) -> VoltageSquared: ...
     @overload
     def __mul__(self, other: ElectricFluxDensity) -> Charge: ...
     @overload

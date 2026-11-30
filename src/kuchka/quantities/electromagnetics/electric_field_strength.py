@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import ClassVar
+from typing import Literal
 from typing import overload
 
 from kuchka.dimensions import ELECTRIC_FIELD_STRENGTH
@@ -28,6 +29,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.electrical_conductivity import (
         ElectricalConductivity,
     )
@@ -80,6 +84,8 @@ class ElectricFieldStrength(LinearQuantity):
     def __mul__(self, other: Charge) -> Force: ...
     @overload
     def __mul__(self, other: Conductance) -> MagneticFieldStrength: ...
+    @overload
+    def __mul__(self, other: ElectricFieldStrength) -> ElectricFieldStrengthSquared: ...
     @overload
     def __mul__(self, other: ElectricFluxDensity) -> EnergyDensity: ...
     @overload
@@ -142,6 +148,18 @@ class ElectricFieldStrength(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    # BEGIN GENERATED __pow__
+    @overload
+    def __pow__(self, exponent: Literal[2]) -> ElectricFieldStrengthSquared: ...
+    @overload
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction:
+        return super().__pow__(exponent)
 
 
 _register(ELECTRIC_FIELD_STRENGTH, ElectricFieldStrength)

@@ -21,9 +21,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.chemistry.entities_per_amount import EntitiesPerAmount
     from kuchka.quantities.chemistry.molar_energy import MolarEnergy
     from kuchka.quantities.current import Current
+    from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.kinematics.acceleration import Acceleration
@@ -111,6 +113,8 @@ class Energy(LinearQuantity):
     @overload
     def __truediv__(self, other: Area) -> Fluence: ...
     @overload
+    def __truediv__(self, other: Capacitance) -> VoltageSquared: ...
+    @overload
     def __truediv__(self, other: Charge) -> Voltage: ...
     @overload
     def __truediv__(self, other: Current) -> MagneticFlux: ...
@@ -166,6 +170,8 @@ class Energy(LinearQuantity):
     def __truediv__(self, other: VelocitySquared) -> Mass: ...
     @overload
     def __truediv__(self, other: Voltage) -> Charge: ...
+    @overload
+    def __truediv__(self, other: VoltageSquared) -> Capacitance: ...
     @overload
     def __truediv__(self, other: Volume) -> EnergyDensity: ...
     @overload
