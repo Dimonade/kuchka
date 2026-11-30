@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.charge import Charge
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
+    from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
@@ -119,6 +121,8 @@ class Energy(LinearQuantity):
     @overload
     def __truediv__(self, other: Current) -> MagneticFlux: ...
     @overload
+    def __truediv__(self, other: CurrentSquared) -> Inductance: ...
+    @overload
     def __truediv__(self, other: DynamicViscosity) -> VolumetricFlowRate: ...
     @overload
     def __truediv__(self, other: Energy) -> Proportion: ...
@@ -134,6 +138,8 @@ class Energy(LinearQuantity):
     def __truediv__(self, other: HeatCapacity) -> TemperatureDelta: ...
     @overload
     def __truediv__(self, other: Impulse) -> Velocity: ...
+    @overload
+    def __truediv__(self, other: Inductance) -> CurrentSquared: ...
     @overload
     def __truediv__(self, other: KinematicViscosity) -> MassFlowRate: ...
     @overload

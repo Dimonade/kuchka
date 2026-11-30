@@ -7,6 +7,7 @@ from kuchka.quantities.electromagnetics import capacitance
 from kuchka.quantities.electromagnetics import charge
 from kuchka.quantities.electromagnetics import conductance
 from kuchka.quantities.electromagnetics import current_density
+from kuchka.quantities.electromagnetics import current_squared
 from kuchka.quantities.electromagnetics import electric_field_strength
 from kuchka.quantities.electromagnetics import electric_field_strength_squared
 from kuchka.quantities.electromagnetics import electrical_conductivity
@@ -31,6 +32,7 @@ from kuchka.quantities.electromagnetics.capacitance import *
 from kuchka.quantities.electromagnetics.charge import *
 from kuchka.quantities.electromagnetics.conductance import *
 from kuchka.quantities.electromagnetics.current_density import *
+from kuchka.quantities.electromagnetics.current_squared import *
 from kuchka.quantities.electromagnetics.electric_field_strength import *
 from kuchka.quantities.electromagnetics.electric_field_strength_squared import *
 from kuchka.quantities.electromagnetics.electrical_conductivity import *
@@ -75,4 +77,5 @@ __all__ += surface_charge_density.__all__
 __all__ += voltage.__all__
 __all__ += electric_field_strength_squared.__all__
 __all__ += voltage_squared.__all__
+__all__ += current_squared.__all__
 __all__ += volume_charge_density.__all__
