@@ -12,7 +12,7 @@
 `kuchka` is a library of strongly-typed engineering quantities and units for Python.
 `Volt(5)` is a `Voltage`, `Kilogram(1000)` is a `Mass`, and the physics between them is built in: `Voltage / Resistance` is a `Current`, and `Mass * Acceleration` is a `Force`.
 A `Current` passed where a `Voltage` is expected is an error that `mypy` and `pyright` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
-It needs no registry and no plugin, and it can be adopted one function signature at a time.
+It can be adopted one function signature at a time.
 Key features are:
 
 - **Checked before it runs**: a wrong dimension is a static type error in `mypy` and `pyright`, on ordinary Python types.
