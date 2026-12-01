@@ -39,26 +39,26 @@ and with `--profile` to see where the time of one construction goes, per functio
 ```text
 environment:
   python:   3.11.16 (CPython)
-  platform: Linux-6.18.62-1-lts-x86_64-with-glibc2.44
+  platform: Linux-6.18.65-2-lts-x86_64-with-glibc2.44
   machine:  x86_64
   decimal:  decimal
   kuchka:   /home/dimonade/repositories/kuchka/src/kuchka/__init__.py
   method:   best of 7 repeats, each at least 0.2 s
-  loop:     6.1 ns per empty iteration
+  loop:     7.4 ns per empty iteration
 ```
 
 | Case                                                              | us/sample |   MSa/s | spread |
 | ----------------------------------------------------------------- | --------: | ------: | -----: |
-| raw float divide (no correctness guarantees)                      |    0.0145 | 69.2011 |   2.2% |
-| Fraction(x) \* scale (kuchka's own construction cost, no wrapper) |    0.8519 |  1.1738 |   0.3% |
-| Millivolt(x): a single kuchka construction                        |    2.8187 |  0.3548 |   0.1% |
-| Millivolt(x) over a batch of 1000 raw readings                    |    2.8741 |  0.3479 |   0.1% |
-| parse("2350 mV", Voltage): reading a value from text              |    7.9880 |  0.1252 |   0.1% |
-| repr(Millivolt): display cost, not construction                   |    3.8490 |  0.2598 |   0.2% |
-| Voltage + Voltage (steady-state hot-loop addition)                |    1.9597 |  0.5103 |   0.3% |
-| Voltage < Voltage (a threshold check)                             |    0.3396 |  2.9447 |   0.5% |
-| Voltage \* Current -> Power (one multiplication)                  |    5.1116 |  0.1956 |   0.3% |
-| Voltage / Current -> Resistance (Ohm's law, one division)         |    5.3796 |  0.1859 |   0.8% |
+| raw float divide (no correctness guarantees)                      |    0.0152 | 65.9100 |   0.2% |
+| Fraction(x) \* scale (kuchka's own construction cost, no wrapper) |    0.8590 |  1.1642 |   0.3% |
+| Millivolt(x): a single kuchka construction                        |    2.8837 |  0.3468 |   0.0% |
+| Millivolt(x) over a batch of 1000 raw readings                    |    2.8323 |  0.3531 |   1.2% |
+| parse("2350 mV", Voltage): reading a value from text              |    8.3692 |  0.1195 |   0.3% |
+| repr(Millivolt): display cost, not construction                   |    3.9620 |  0.2524 |   0.3% |
+| Voltage + Voltage (steady-state hot-loop addition)                |    1.9351 |  0.5168 |   1.9% |
+| Voltage < Voltage (a threshold check)                             |    0.3428 |  2.9168 |   0.4% |
+| Voltage \* Current -> Power (one multiplication)                  |    5.0966 |  0.1962 |   0.2% |
+| Voltage / Current -> Resistance (Ohm's law, one division)         |    5.3588 |  0.1866 |   0.4% |
 
 ## Conclusion
 
