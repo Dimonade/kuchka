@@ -1,7 +1,7 @@
 [project]
 name = "kuchka"
 version = "0.2.0"
-description = "Type-checked physical quantities and units for Python: Volt / Ohm is a Current, to mypy, pyright, and at runtime. Exact arithmetic and bridges."
+description = "Type-checked physical quantities and units for Python -- dimensional arithmetic, exact conversions, strict parsing, and Pydantic, attrs, and msgspec bridges."
 readme = "README.md"
 keywords = [
   "units",
