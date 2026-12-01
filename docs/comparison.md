@@ -135,9 +135,8 @@ The defensible claim is narrow:
 That is a different optimization target from a general-purpose unit system.
 It does not require the established libraries to be wrong, and it does not imply that `kuchka` is a replacement for them.
 
-The open question is whether this narrower mechanism actually changes engineering practice enough to justify its costs.
-`kuchka` has no adoption history that can answer that yet.
-What it can do is make the mechanism explicit and testable:
+That claim is checkable, because the mechanism is explicit and held by tests: on every change, mypy and pyright must infer what the runtime returns for a representative set of operand pairs, and refuse what the runtime refuses.
+The two designs differ in what they optimize for:
 
 ```text
 General-purpose unit libraries
@@ -150,4 +149,4 @@ kuchka
 ```
 
 The value proposition is therefore not "all other unit libraries chose the wrong design".
-It is "there is a useful engineering niche where a smaller, statically visible vocabulary is a better fit than a general-purpose unit language".
+It is that engineering application code, where the vocabulary is known ahead of time, is served better by a smaller, statically visible vocabulary than by a general-purpose unit language, and that the cost of curating it is paid once, by the library.

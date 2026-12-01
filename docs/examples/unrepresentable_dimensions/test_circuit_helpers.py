@@ -1,7 +1,7 @@
-"""Tests for resistor_network.py.
+"""Tests for circuit_helpers.py.
 
 This directory is documentation, not part of the installed `kuchka` package, so
-`resistor_network` is imported by adding this directory to `sys.path`, not through a
+`circuit_helpers` is imported by adding this directory to `sys.path`, not through a
 package import.
 
 Run with `pytest docs/examples/unrepresentable_dimensions` from the repository root,
@@ -17,15 +17,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import pytest
-from resistor_network import parallel
-from resistor_network import power_dissipation
-from resistor_network import series
+from circuit_helpers import melts_fuse
+from circuit_helpers import parallel
+from circuit_helpers import series
 
+from kuchka import Ampere
+from kuchka import Kiloampere
+from kuchka import Milliampere
+from kuchka import Millisecond
 from kuchka import Ohm
-from kuchka import Power
 from kuchka import Resistance
-from kuchka import Volt
-from kuchka import Watt
+from kuchka import Second
 
 
 def test_parallel_of_two_equal_resistors_halves_the_value() -> None:
@@ -75,12 +77,21 @@ def test_parallel_scale_is_exact_not_approximate() -> None:
     assert parallel(Ohm(Decimal("3.3")), Ohm(Decimal("3.3"))) == Ohm(Decimal("1.65"))
 
 
-def test_power_dissipation_matches_the_textbook_formula() -> None:
-    power = power_dissipation(Volt(10), Ohm(5))
-    assert isinstance(power, Power)
-    assert power == power.to(power.unit)  # sanity: a real, comparable Power
-    assert power == Watt(20)
+def test_a_fault_at_the_melting_energy_melts_the_fuse() -> None:
+    assert melts_fuse(Ampere(100), Second(1), Decimal(10_000))
 
 
-def test_power_dissipation_scales_with_the_square_of_voltage() -> None:
-    assert power_dissipation(Volt(20), Ohm(5)) == Watt(80)  # 4x the power at 2x V
+def test_a_fault_below_the_melting_energy_spares_the_fuse() -> None:
+    assert not melts_fuse(Ampere(100), Millisecond(999), Decimal(10_000))
+
+
+def test_the_prefix_of_the_inputs_does_not_matter() -> None:
+    fuse = Decimal(10_000)
+    assert melts_fuse(Kiloampere(2), Millisecond(5), fuse)
+    assert melts_fuse(Milliampere(2_000_000), Second(Decimal("0.005")), fuse)
+
+
+def test_the_energy_is_the_square_of_the_current() -> None:
+    fuse = Decimal(10_000)
+    assert not melts_fuse(Ampere(50), Second(2), fuse)  # 5000 A2s
+    assert melts_fuse(Ampere(100), Second(1), fuse)  # 4x the energy for 2x the current
