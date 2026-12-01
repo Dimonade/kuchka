@@ -7,42 +7,35 @@
 
 ---
 
-A pile of strongly-typed physical quantities and engineering units for Python.
+**Physical quantities as ordinary Python types: wrong dimensions are type errors, and every value is exact.**
 
-`kuchka` turns engineering values into first-class Python types instead of raw numbers.
-`Volt(5)` returns a `Voltage`; `Kilogram(1000)` returns a `Mass`; `Mass * Acceleration` returns a `Force` automatically, and that physical meaning travels with the value through the rest of your code.
-`mypy`/`ty` can catch a `Current` passed where a `Voltage` is expected before the program ever runs, and runtime checks cover the boundaries static analysis can't see: configuration data, hardware readings, unit conversion, dimensional arithmetic.
-Existing projects can adopt this incrementally, by typing the values and interfaces that matter first.
+`kuchka` is a library of strongly-typed engineering quantities and units for Python.
+`Volt(5)` is a `Voltage`, `Kilogram(1000)` is a `Mass`, and the physics between them is built in: `Voltage / Resistance` is a `Current`, and `Mass * Acceleration` is a `Force`.
+A `Current` passed where a `Voltage` is expected is an error that `mypy` and `pyright` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
+It needs no registry and no plugin, and it can be adopted one function signature at a time.
+Key features are:
 
-Here's a small example that goes from an electrical measurement straight to a duration, using Ohm's law and a battery's rated charge capacity:
+- **Checked before it runs**: a wrong dimension is a static type error in `mypy` and `pyright`, on ordinary Python types.
+- **Physics in the arithmetic**: over 120 quantities and more than 700 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
+- **Exact**: magnitudes are rational numbers, so `Volt(0.1) + Volt(0.2) == Volt(0.3)`, and a conversion never rounds.
+- **Strict at the boundary**: `parse("2800 mV", Voltage)` reads text, a bare number is refused, no unit spelling can mean two units, and `Bounds` limits a range in any unit.
+- **Interoperable**: Pydantic v2 models, `msgspec` structs, and `attrs` classes read and write measurements as exact text.
+- **Readable**: a value shows in the unit that reads best, `auto_scale()` picks the prefix, and an error names the quantities that collided and their dimensions.
+- **Light**: pure Python, and no dependencies at all from Python 3.12.
 
-```python
-from kuchka import AmpereHour
-from kuchka import Ohm
-from kuchka import Volt
-from kuchka.units import HOUR
-
-supply = Volt(3.7)
-load = Ohm(148)
-battery = AmpereHour(2)
-
-current = supply / load  # Ohm's law -> Current.
-runtime = (battery / current).to(HOUR)  # Charge / Current -> Time.
-
-print(current)
-# 0.025 A
-print(runtime)
-# 80 h
-```
-
-The important part is not the arithmetic itself.
-Each result is a real `kuchka` quantity, and the relationships between the inputs determine the resulting physical type.
-The same dimensional machinery is used whether the calculation is mechanical, electrical, geometric, or signal-related.
+To learn more, take the [Quick start](#quick-start), read how `kuchka` compares with [other unit libraries][docs/comparison.md], or run one of the [worked examples](#examples).
 
 ## Contents
 
 <!-- BEGIN TOC -->
 
+- [`kuchka` in action](#kuchka-in-action)
+  - [The unit lives in the value, not in the variable name](#the-unit-lives-in-the-value-not-in-the-variable-name)
+  - [The type checker catches the wrong dimension](#the-type-checker-catches-the-wrong-dimension)
+  - [Physics travels through the arithmetic](#physics-travels-through-the-arithmetic)
+  - [Text is read strictly, and the numbers are exact](#text-is-read-strictly-and-the-numbers-are-exact)
+- [Why not just a `NewType` or a dataclass?](#why-not-just-a-newtype-or-a-dataclass)
+- [Where `kuchka` fits](#where-kuchka-fits)
 - [Installation](#installation)
 - [Quick start](#quick-start)
   - [1. Put the physical meaning in the signature](#1-put-the-physical-meaning-in-the-signature)
@@ -54,9 +47,7 @@ The same dimensional machinery is used whether the calculation is mechanical, el
   - [Affine quantities](#affine-quantities)
   - [Modular quantities](#modular-quantities)
   - [Logarithmic quantities](#logarithmic-quantities)
-- [Why `kuchka`?](#why-kuchka)
-- [Where `kuchka` fits](#where-kuchka-fits)
-- [What's included in 0.1.x](#whats-included-in-01x)
+- [What's included](#whats-included)
   - [Core](#core)
   - [Chemistry](#chemistry)
   - [Electromagnetics](#electromagnetics)
@@ -89,6 +80,121 @@ The same dimensional machinery is used whether the calculation is mechanical, el
 - [Further reading](#further-reading)
 
 <!-- END TOC -->
+
+## `kuchka` in action
+
+### The unit lives in the value, not in the variable name
+
+Plain numbers carry their unit in a variable name, and a name cannot stop a mistake:
+
+```python
+voltage_mv = 4200
+current_ma = 150
+power_w = voltage_mv * current_ma  # 630000: microwatts, named watts.
+```
+
+With `kuchka` the product is a `Power`, whatever the prefixes of the factors are:
+
+```python
+from kuchka import Milliampere
+from kuchka import Millivolt
+
+power = Millivolt(4200) * Milliampere(150)
+
+power  # 0.63 W
+type(power)  # `<class 'kuchka.quantities.mechanics.power.Power'>`
+```
+
+### The type checker catches the wrong dimension
+
+A function that asks for a `Voltage` says so in its signature, and the checker reads it:
+
+<!-- doc-test: skip static type errors, shown for the checker -->
+
+```python
+from kuchka import Ampere
+from kuchka import Volt
+from kuchka import Voltage
+
+
+def set_limit(limit: Voltage) -> None: ...
+
+
+set_limit(Volt(3.3))
+set_limit(Ampere(1))
+# error: Argument 1 to "set_limit" has incompatible type "Current"; expected "Voltage"
+Volt(1) + Ampere(1)
+# error: Unsupported operand types for + ("Voltage" and "Current")
+```
+
+At runtime the same mistakes raise `IncompatibleDimensionError`, with the dimension of each side in the message.
+
+### Physics travels through the arithmetic
+
+An electrical measurement goes straight to a duration, using Ohm's law and a battery's rated charge capacity:
+
+```python
+from kuchka import AmpereHour
+from kuchka import Ohm
+from kuchka import Volt
+from kuchka.units import HOUR
+
+supply = Volt(3.7)
+load = Ohm(148)
+battery = AmpereHour(2)
+
+current = supply / load  # Ohm's law -> Current.
+runtime = (battery / current).to(HOUR)  # Charge / Current -> Time.
+
+print(current)
+# 0.025 A
+print(runtime)
+# 80 h
+```
+
+The important part is not the arithmetic itself.
+Each result is a real `kuchka` quantity, and the relationships between the inputs determine the resulting physical type.
+The same dimensional machinery is used whether the calculation is mechanical, electrical, geometric, or signal-related.
+
+### Text is read strictly, and the numbers are exact
+
+```python
+from kuchka import Volt
+from kuchka import Voltage
+from kuchka import parse
+
+parse("2800 mV", Voltage)  # 2800 mV
+parse("2800", Voltage)  # rejected: `ParseError`.
+0.1 + 0.2 == 0.3  # False
+Volt(0.1) + Volt(0.2) == Volt(0.3)  # True
+```
+
+The [Quick start](#quick-start) reads the same measurements from TOML, JSON, and CSV through Pydantic, `attrs`, and `msgspec`.
+
+## Why not just a `NewType` or a dataclass?
+
+A `NewType("Voltage", float)` or a frozen dataclass with a `volts` field is a fair answer for one quantity and no arithmetic.
+It stops being one when the program has to read `"2800 mV"`, divide a `Voltage` by a `Resistance`, compare `0.1 V + 0.2 V` with `0.3 V`, or accept a `Current` field from a configuration file:
+
+| You need                                | A hand-rolled wrapper                        | `kuchka`                                              |
+| --------------------------------------- | -------------------------------------------- | ----------------------------------------------------- |
+| `Voltage / Resistance` is a `Current`   | one function per formula, written and tested | `Volt(3.3) / Ohm(100)`, typed by the checker          |
+| Read `"2800 mV"` from text              | a parser, a prefix table, and error messages | `parse("2800 mV", Voltage)`                           |
+| `0.1 V + 0.2 V == 0.3 V`                | false with `float`                           | true: exact rational arithmetic                       |
+| mV, V, and kV in one program            | converted by hand at every use               | `.to(VOLT)`, and display in the unit that reads best  |
+| A Pydantic, `msgspec`, or `attrs` field | a validator per field and per serializer     | `kuchka.pydantic`, `kuchka.msgspec`, `kuchka.attrs`   |
+| The next hundred quantities             | written and maintained by you                | included: over 120 quantities and more than 700 units |
+
+If the program needs one quantity and no arithmetic, a `NewType` is the right tool.
+
+## Where `kuchka` fits
+
+`kuchka` is aimed at engineering application code where the physical vocabulary is known ahead of time and correctness matters more than arbitrary unit flexibility.
+Typical examples include device configuration, hardware interfaces, control logic, protocol handling, test infrastructure, and reports.
+
+It is less suited to scientific workloads where quantities are primarily NumPy arrays, units are user-defined or discovered at runtime, or arbitrary compound units need to be parsed.
+In those cases, an established general-purpose library may fit the problem better.
+See [Comparison with existing tools][docs/comparison.md] for the trade-offs.
 
 ## Installation
 
@@ -333,7 +439,7 @@ for text in (
 
 Symbols such as `mV` are compared exactly, because `mV` and `MV` are different units, and spoken forms such as `degrees celsius` are compared ignoring case.
 A spelling that could mean more than one unit in a table, like `deg` for temperature, is refused rather than guessed.
-See [Unit spellings](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md).
+See [Unit spellings][docs/concepts/unit_spellings.md].
 
 The caller names the type because the same text can mean different quantities: `"5 s"` is a `Time`, an `Instant`, or a `SamplingPeriod`, so there is no untyped `parse`.
 
@@ -367,9 +473,9 @@ wire.to_dict(Volt(1) / 3)  # {'value': '1/3', 'unit': 'V'}
 `to_dict` writes the number and the unit as two fields, for a JSON document or a database row, and `from_dict` reads them back exactly.
 
 Every refusal is a `ParseError`, which is a `ValueError`, so a validation framework reports it without a wrapper.
-A `msgspec` struct reads and writes the same text through the hooks of `kuchka.msgspec` (`pip install kuchka[msgspec]`); see [The wire form](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md) and [Bounds](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md).
+A `msgspec` struct reads and writes the same text through the hooks of `kuchka.msgspec` (`pip install kuchka[msgspec]`); see [The wire form][docs/concepts/wire_form.md] and [Bounds][docs/concepts/bounds.md].
 
-The [limits-file example](https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md) reads one realistic file all four ways, and migrates the legacy file it came from.
+The [limits-file example][docs/examples/config_migration/README.md] reads one realistic file all four ways, and migrates the legacy file it came from.
 
 ### 3. Compose real engineering relationships
 
@@ -450,7 +556,7 @@ Mixing up two of these, say energy with power, is rejected as soon as it runs:
 supply_energy + supply_power  # rejected: `IncompatibleDimensionError`.
 ```
 
-The products and quotients the library knows are declared on the quantity types, so editors and type checkers see them, and [Dimensional algebra](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md) describes how a result gets its type.
+The products and quotients the library knows are declared on the quantity types, so editors and type checkers see them, and [Dimensional algebra][docs/concepts/dimensional_algebra.md] describes how a result gets its type.
 
 ### 4. Bring raw sensor data into a control path
 
@@ -519,7 +625,7 @@ Second(2) ** -1
 # 0.5 Hz
 ```
 
-See [dimensional algebra](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md) for the products and powers the registry knows.
+See [dimensional algebra][docs/concepts/dimensional_algebra.md] for the products and powers the registry knows.
 
 ### Affine quantities
 
@@ -622,60 +728,9 @@ LogarithmicRatio.from_power_ratio(Ratio(100)) == Decibel(20)
 
 Levels that are not whole decades convert to the precision of the active `decimal` context.
 
-See [Quantity shapes and semantics](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/quantity_shapes.md) for the full semantics.
+See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics.
 
-## Why `kuchka`?
-
-A raw `float` does not remember what it means.
-Passing floats through an engineering pipeline makes unit mistakes easy to write and hard to catch because the code remains syntactically valid even when it is semantically wrong.
-
-Consider:
-
-```python
-voltage_mv = 4200
-current_ma = 150
-power_w = voltage_mv * current_ma
-```
-
-This looks reasonable at first glance, but `4200 mV * 150 mA` is `630 mW`, not `630000 W`.
-The mistake is hidden because the units exist only in variable names.
-
-With `kuchka`, physical meaning is part of the value itself:
-
-```python
-from kuchka import Milliampere
-from kuchka import Millivolt
-
-voltage = Millivolt(4200)
-current = Milliampere(150)
-power = voltage * current
-
-power  # 0.63 W
-type(power)  # `<class 'kuchka.quantities.mechanics.power.Power'>`
-```
-
-A function can require `Voltage`, a configuration loader can construct a `Voltage`, and an engineering formula can produce a `Power`.
-The unit does not have to be carried in a variable name, a comment, or an application-specific string convention.
-
-That is the niche `kuchka` is aiming for: a curated set of engineering quantities that behave as ordinary Python types and are checked by ordinary Python type checkers, with runtime validation still available at untyped boundaries.
-
-This is deliberately narrower than a general-purpose unit language.
-`kuchka` does not try to accept arbitrary unit expressions, provide a mutable application-wide unit registry, or make every physical quantity array-native.
-Those are useful capabilities, but they optimize for a different problem.
-See [Comparison with existing tools](https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md) for the trade-offs.
-
-## Where `kuchka` fits
-
-`kuchka` is aimed at engineering application code where the physical vocabulary is known ahead of time and correctness matters more than arbitrary unit flexibility.
-Typical examples include device configuration, hardware interfaces, control logic, protocol handling, test infrastructure, and reports.
-
-It is less suited to scientific workloads where quantities are primarily NumPy arrays, units are user-defined or discovered at runtime, or arbitrary compound units need to be parsed.
-In those cases, an established general-purpose library may fit the problem better.
-
-The point is not to replace every unit library.
-The point is to make one particular style of engineering code feel natural: ordinary Python functions taking and returning ordinary Python types that happen to carry physical meaning.
-
-## What's included in 0.1.x
+## What's included
 
 `kuchka` currently covers a growing vocabulary of engineering and scientific quantities.
 Units are represented as typed values, with exact conversions where the unit definition permits them.
@@ -912,7 +967,7 @@ parse("3 arshin", Length, allow_archaic=True)  # 3 arshin
 The error for a refused archaic unit says how to read it.
 
 The traditions today are German (the Meilen), Hebrew, Japanese, and Russian.
-See the [archaic units README](https://github.com/Dimonade/kuchka/blob/HEAD/src/kuchka/units/archaic/README.md) for what each provides, and [How to extend kuchka](https://github.com/Dimonade/kuchka/blob/HEAD/docs/how-to/README.md) for adding more.
+See the [archaic units README][src/kuchka/units/archaic/README.md] for what each provides, and [How to extend kuchka][docs/how-to/README.md] for adding more.
 
 ## A few important distinctions
 
@@ -1084,7 +1139,7 @@ Radian(math.pi).is_close(Degree(180), tolerance=Radian(1e-12))  # True
 ```
 
 The tolerance has no default and is a quantity of the right type (a `TemperatureDelta` for a `Temperature`), so a bare number is rejected.
-See [Exactness, angles, and tolerance](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/exactness.md) for why equality stays exact and how each shape measures distance.
+See [Exactness, angles, and tolerance][docs/concepts/exactness.md] for why equality stays exact and how each shape measures distance.
 
 ## Physical constants
 
@@ -1177,38 +1232,55 @@ parts = Millisecond(5_025_500).clock_parts()
 ```
 
 A quantity without prefixed units, a temperature in degrees Celsius, and an angle keep their unit.
-See [Readable units](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md) for the ladders, the rule that picks a unit, and the quantities that have none.
+See [Readable units][docs/concepts/auto_scaling.md] for the ladders, the rule that picks a unit, and the quantities that have none.
 
 ## Examples
 
 The repository contains longer, task-oriented examples:
 
-- **[A heated beaker on a stepper-driven lever](https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md)** - reads a TOML spec and a CSV run log whose cells mix `V`, `mV`, `°C`, and `°F`, then measures the run with angles that wrap, temperature differences, tolerances, and power into energy.
-- **[A limits file, read four ways](https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md)** - one realistic configuration for an LED test fixture, read with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from; every rung refuses the same mistakes, and the limits are checked against what the hardware can do.
-- **[Working around an unrepresentable intermediate dimension](https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/unrepresentable_dimensions/README.md)** - shows how to handle formulas such as `P = V²/R` and parallel resistor networks when an intermediate dimension has no registered type.
-- **[Hiroshimas per datacenter](https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md)** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
+- **[A heated beaker on a stepper-driven lever][docs/examples/heated_beaker/README.md]** - reads a TOML spec and a CSV run log whose cells mix `V`, `mV`, `°C`, and `°F`, then measures the run with angles that wrap, temperature differences, tolerances, and power into energy.
+- **[A limits file, read four ways][docs/examples/config_migration/README.md]** - one realistic configuration for an LED test fixture, read with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from; every rung refuses the same mistakes, and the limits are checked against what the hardware can do.
+- **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
+- **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
 
 These examples show `kuchka` in application code, with arithmetic serving the larger engineering task.
 
 ## Performance
 
-`kuchka` uses exact rational arithmetic (`Fraction`) for correctness.
-The intended use is at configuration, application, control, and reporting boundaries, not inside a per-sample hot loop processing live streams at very high rates.
+`kuchka` stores every magnitude as an exact `Fraction`, so an operation costs microseconds.
+Measured on CPython 3.11, on one machine:
 
-See [`benchmarks`](https://github.com/Dimonade/kuchka/blob/HEAD/benchmarks/README.md) for current measurements.
+| Operation                                 |   Time | Rate                   |
+| ----------------------------------------- | -----: | ---------------------- |
+| A construction, `Millivolt(x)`            | 2.8 µs | 355 000 per second     |
+| A threshold check, `Voltage < Voltage`    | 0.3 µs | 2.9 million per second |
+| Reading text, `parse("2350 mV", Voltage)` | 8.0 µs | 125 000 per second     |
+| A product, `Voltage * Current`            | 5.1 µs | 196 000 per second     |
+
+That is far above the rate at which measurements enter and leave an application: an instrument polled at kilohertz rates, a PLC scan, a control loop, a configuration file, a test report, a REST or gRPC service.
+The price of exactness is real next to a bare `float` multiplication, which takes 0.015 µs and carries no unit, and it buys results that are correct to the last digit.
+A stream of millions of samples per second belongs in an array, not in one Python object per sample.
+
+See [`benchmarks`][benchmarks/README.md] for the method and every case.
 
 ## What this is not yet
 
-The vocabulary is intentionally curated and will remain finite. Current gaps include:
+The vocabulary is intentionally curated and will remain finite, and `kuchka` is a library of scalar quantities.
+Current gaps include:
 
-- There is no NumPy/Pandas integration.
-- There are no integrations for NumPy, Pandas, or ORMs; `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
+- There is no NumPy or Pandas integration, and no array of quantities.
+- There are no complex or phasor quantities, no spatial vectors, and no measurement uncertainty.
+- Referenced logarithmic units such as dBm, dBu, and dBFS are not provided; the pure decibel is.
+
+`kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, `Uncertain[Q]`, and `ReferenceLogarithmicQuantity`.
 
 ## Stability
 
-`kuchka` follows [semantic versioning](https://semver.org/).
+`kuchka` follows [semantic versioning][semver].
 Before `1.0.0`, a breaking change comes with a minor version bump and is listed under `Changed` or `Removed` in the changelog.
 A patch release keeps existing code working.
+`1.0.0` follows `0.2.0` after a stability period of about a month, in which the API is expected to hold.
 
 ### Compatibility
 
@@ -1258,15 +1330,37 @@ Ruff is configured with `select = ["ALL"]`; disabled rules in `pyproject.toml` c
 The README intentionally gives the usage model before the implementation story.
 Deeper design material is kept separately:
 
-- **[Quantity shapes and semantics](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/quantity_shapes.md)** - Linear, Affine, Modular, and Logarithmic quantities, including temperature, angle, and decibel semantics.
-- **[Dimensional algebra and derived quantities](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md)** - exponent-vector arithmetic, registered results, reciprocal relationships, and the boundary between runtime algebra and static overloads.
-- **[Where the radian meets a length](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md)** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
-- **[Copying, pickling, and persistence](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/persistence.md)** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
-- **[Bounds](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md)** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
-- **[The wire form](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md)** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
-- **[Unit spellings](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md)** - what the `*_UNITS` tables accept, how case and plurals are treated, and why no spelling can mean two units.
-- **[Readable units](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md)** - `auto_scale()` and its ladders of prefixed units, the rule that picks a unit, the quantities without a ladder, and `Time.clock_parts()`.
-- **[Exactness, angles, and tolerance](https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/exactness.md)** - `Fraction` storage, decimal materialization, float input normalization, angles and pi, and comparing with a tolerance.
-- **[How to extend kuchka](https://github.com/Dimonade/kuchka/blob/HEAD/docs/how-to/README.md)** - adding a unit, a quantity, a dimension, or archaic units, splitting a module, and the tests and documentation each needs, with an imaginary krakenpeople example.
-- **[Design proposal](https://github.com/Dimonade/kuchka/blob/HEAD/docs/introduction/design_proposal.md)** - the original pre-implementation design: constructor functions, unit definitions, canonical types, string-resolution boundaries, and the reasons for a curated vocabulary.
-- **[Comparison with existing tools](https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md)** - the deliberate trade-offs versus Pint, physipy, impunity, and related libraries.
+- **[Quantity shapes and semantics][docs/concepts/quantity_shapes.md]** - Linear, Affine, Modular, and Logarithmic quantities, including temperature, angle, and decibel semantics.
+- **[Dimensional algebra and derived quantities][docs/concepts/dimensional_algebra.md]** - exponent-vector arithmetic, registered results, reciprocal relationships, and the boundary between runtime algebra and static overloads.
+- **[Where the radian meets a length][docs/concepts/angle_bridges.md]** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
+- **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
+- **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
+- **[The wire form][docs/concepts/wire_form.md]** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
+- **[Unit spellings][docs/concepts/unit_spellings.md]** - what the `*_UNITS` tables accept, how case and plurals are treated, and why no spelling can mean two units.
+- **[Readable units][docs/concepts/auto_scaling.md]** - `auto_scale()` and its ladders of prefixed units, the rule that picks a unit, the quantities without a ladder, and `Time.clock_parts()`.
+- **[Exactness, angles, and tolerance][docs/concepts/exactness.md]** - `Fraction` storage, decimal materialization, float input normalization, angles and pi, and comparing with a tolerance.
+- **[How to extend kuchka][docs/how-to/README.md]** - adding a unit, a quantity, a dimension, or archaic units, splitting a module, and the tests and documentation each needs, with an imaginary krakenpeople example.
+- **[Design proposal][docs/introduction/design_proposal.md]** - the original pre-implementation design: constructor functions, unit definitions, canonical types, string-resolution boundaries, and the reasons for a curated vocabulary.
+- **[Comparison with existing tools][docs/comparison.md]** - the deliberate trade-offs versus Pint, physipy, impunity, and related libraries.
+
+---
+
+[benchmarks/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/benchmarks/README.md
+[docs/comparison.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md
+[docs/concepts/angle_bridges.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md
+[docs/concepts/auto_scaling.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md
+[docs/concepts/bounds.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md
+[docs/concepts/dimensional_algebra.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md
+[docs/concepts/exactness.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/exactness.md
+[docs/concepts/persistence.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/persistence.md
+[docs/concepts/quantity_shapes.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/quantity_shapes.md
+[docs/concepts/unit_spellings.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md
+[docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
+[docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
+[docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
+[docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
+[docs/examples/unrepresentable_dimensions/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/unrepresentable_dimensions/README.md
+[docs/how-to/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/how-to/README.md
+[docs/introduction/design_proposal.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/introduction/design_proposal.md
+[semver]: https://semver.org/
+[src/kuchka/units/archaic/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/src/kuchka/units/archaic/README.md

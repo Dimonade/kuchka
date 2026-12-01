@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use kuchka in your work, please cite it as below.
 title: kuchka
 type: software
-abstract: A pile of strongly-typed physical quantities and engineering units for Python.
+abstract: Type-checked physical quantities and units for Python: Volt / Ohm is a Current, to mypy, pyright, and at runtime. Exact arithmetic and bridges.
 authors:
   - alias: dimonade
 repository-code: "https://github.com/Dimonade/kuchka"

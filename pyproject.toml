@@ -1,14 +1,19 @@
 [project]
 name = "kuchka"
 version = "0.1.5"
-description = "A pile of strongly-typed physical quantities and engineering units for Python."
+description = "Type-checked physical quantities and units for Python: Volt / Ohm is a Current, to mypy, pyright, and at runtime. Exact arithmetic and bridges."
 readme = "README.md"
 keywords = [
   "units",
   "quantities",
+  "units-of-measurement",
   "dimensional-analysis",
   "physical-quantities",
   "typing",
+  "static-typing",
+  "mypy",
+  "pyright",
+  "pydantic",
   "exact-arithmetic",
   "engineering",
 ]
