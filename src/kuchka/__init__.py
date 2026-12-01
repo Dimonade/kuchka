@@ -1,4 +1,4 @@
-"""kuchka -- A pile of strongly-typed physical quantities and engineering units.
+"""kuchka -- Type-checked physical quantities and units for Python.
 
     from kuchka import Milliampere
     from kuchka import Volt
