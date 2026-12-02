@@ -728,6 +728,20 @@ LogarithmicRatio.from_power_ratio(Ratio(100)) == Decibel(20)
 
 Levels that are not whole decades convert to the precision of the active `decimal` context.
 
+A level against a fixed reference, such as a power in dBm, is a point on the scale and not a ratio, as a temperature is a point and not a difference.
+A gain shifts it, the difference of two levels is a gain, and two levels do not add:
+
+```python
+from kuchka import Decibel
+from kuchka import DecibelMilliwatt
+from kuchka import Watt
+
+DecibelMilliwatt(-10) + Decibel(20) == DecibelMilliwatt(10)  # through an amplifier.
+DecibelMilliwatt(-72) - DecibelMilliwatt(-90) == Decibel(18)  # a margin, in dB.
+DecibelMilliwatt(30).to_power() == Watt(1)  # whole decades are exact.
+DecibelMilliwatt(-3) + DecibelMilliwatt(-3)  # rejected: levels do not add.
+```
+
 See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics.
 
 ## What's included
@@ -859,6 +873,7 @@ The units of `kuchka.units.mechanics`.
 | Energy               | `Picojoule` through `Petajoule`, `Electronvolt` through `Teraelectronvolt`, `MilliwattHour` through `KilowattHour`                                            |
 | _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `TonneOfTNT` through `MegatonneOfTNT`                                                                                        |
 | Power                | `Picowatt` through `Petawatt`, `Horsepower`, `MetricHorsepower`, `JoulePerMinute`, `JoulePerHour`, `KilojoulePerHour`, `MegajoulePerHour`, `GigajoulePerHour` |
+| Power level          | `DecibelWatt`, `DecibelMilliwatt` |
 | Torque               | `NewtonMetre`, `MillinewtonMetre`, `KilonewtonMetre`, `PoundForceFoot`, `PoundForceInch`, `JoulePerTurn`                                                      |
 | Density              | `KilogramPerCubicMetre`, `GramPerCubicCentimetre`, `KilogramPerLitre`, `GramPerLitre`, `MilligramPerLitre`, `MicrogramPerLitre`                               |
 | Energy density       | `JoulePerCubicMetre`, `KilojoulePerCubicMetre`, `MegajoulePerCubicMetre`, `WattHourPerLitre`                                                                  |
@@ -1270,10 +1285,10 @@ Current gaps include:
 
 - There is no NumPy or Pandas integration, and no array of quantities.
 - There are no complex or phasor quantities, no spatial vectors, and no measurement uncertainty.
-- Referenced logarithmic units such as dBm, dBu, and dBFS are not provided; the pure decibel is.
+- Of the levels against a reference, only the power levels dBW and dBm are provided, beside the pure decibel; dBV, dBu, and dBFS are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
-Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, `Uncertain[Q]`, and `ReferenceLogarithmicQuantity`.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.
 
 ## Stability
 

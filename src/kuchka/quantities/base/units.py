@@ -1,6 +1,7 @@
 """Unit-definition types: the data behind every unit constructor.
 
-`UnitDef`, `AffineUnitDef`, and `LogarithmicUnitDef` are internal machinery.
+`UnitDef`, `AffineUnitDef`, `LogarithmicUnitDef`, and `ReferencedLogarithmicUnitDef` are
+internal machinery.
 Application code never constructs any of them directly -- see each class's own
 docstring.
 
@@ -535,12 +536,71 @@ class LogarithmicUnitDef(_Unit):
         return f"LogarithmicUnitDef({self.name!r}, {self.symbol!r})"
 
 
+class ReferencedLogarithmicUnitDef(_Unit):
+    """A named unit of level relative to a reference, e.g. the decibel-milliwatt.
+
+    The referenced counterpart to `LogarithmicUnitDef`.
+    A level against a reference is a point on a logarithmic scale, so its units differ
+    by an offset as well as a scale: 0 dBm is 30 dB below 1 W, which is -30 dBW.
+    `scale` is the size of one of these units in decibels, and `offset` is the level
+    of the unit's zero in the canonical unit of the quantity, in decibels, so that
+    ``canonical = value * scale + offset``.
+    Both are normalized to exact `Fraction`s at construction.
+    Application code never constructs one directly.
+    It imports the unit constants (`DECIBEL_WATT`, `DECIBEL_MILLIWATT`) from
+    `kuchka.units`.
+    """
+
+    __slots__ = ("aliases", "name", "offset", "scale", "symbol", "words")
+    aliases: tuple[str, ...]
+    name: str
+    offset: Fraction
+    scale: Fraction
+    symbol: str
+    words: tuple[str, ...]
+
+    def __init__(  # noqa: PLR0913 -- the two spelling lists are keyword-only extras
+        self,
+        name: str,
+        symbol: str,
+        scale: Numeric,
+        offset: Numeric,
+        *,
+        aliases: tuple[str, ...] = (),
+        words: tuple[str, ...] = (),
+    ) -> None:
+        """Store name, symbol, scale/offset (as ``Fraction``), and other spellings."""
+        self._store(
+            name=_checked_text("unit", "name", name, name),
+            symbol=_checked_text("unit", "symbol", symbol, name),
+            scale=_positive_scale("unit", name, scale),
+            offset=to_exact(offset),
+            aliases=_checked_spellings("unit", name, aliases),
+            words=_checked_spellings("unit", name, words),
+        )
+
+    @override
+    def _fields(self) -> tuple[object, ...]:
+        return (
+            self.name,
+            self.symbol,
+            self.scale,
+            self.offset,
+            self.aliases,
+            self.words,
+        )
+
+    @override
+    def __repr__(self) -> str:
+        return f"ReferencedLogarithmicUnitDef({self.name!r}, {self.symbol!r})"
+
+
 class _DisplayUnit(Protocol):  # noqa: PYI046 -- bound for the scalar-storage generic parameter, not used within this file.
     """Structural shape a scalar-storage display unit must have.
 
     A name, a display symbol, and the other spellings the unit is known by.
-    `UnitDef`, `AffineUnitDef`, and `LogarithmicUnitDef` satisfy this without declaring
-    it explicitly.
+    `UnitDef`, `AffineUnitDef`, `LogarithmicUnitDef`, and `ReferencedLogarithmicUnitDef`
+    satisfy this without declaring it explicitly.
     """
 
     name: str
@@ -549,4 +609,9 @@ class _DisplayUnit(Protocol):  # noqa: PYI046 -- bound for the scalar-storage ge
     words: tuple[str, ...]
 
 
-__all__ = ["AffineUnitDef", "LogarithmicUnitDef", "UnitDef"]
+__all__ = [
+    "AffineUnitDef",
+    "LogarithmicUnitDef",
+    "ReferencedLogarithmicUnitDef",
+    "UnitDef",
+]

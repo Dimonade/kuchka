@@ -9,10 +9,12 @@ import pytest
 from kuchka.dimensions import VOLTAGE
 from kuchka.quantities.base import AffineUnitDef
 from kuchka.quantities.base import LogarithmicUnitDef
+from kuchka.quantities.base import ReferencedLogarithmicUnitDef
 from kuchka.quantities.base import UnitDef
 from kuchka.units import logarithmic
 from kuchka.units import thermal
 from kuchka.units.electromagnetics import voltage
+from kuchka.units.mechanics import power_level
 
 if TYPE_CHECKING:
     from kuchka.quantities.base.units import _Unit
@@ -21,6 +23,14 @@ FIELDS = {
     UnitDef: ["name", "symbol", "scale", "dimension", "aliases", "words"],
     AffineUnitDef: ["name", "symbol", "scale", "offset", "aliases", "words"],
     LogarithmicUnitDef: ["name", "symbol", "scale", "aliases", "words"],
+    ReferencedLogarithmicUnitDef: [
+        "name",
+        "symbol",
+        "scale",
+        "offset",
+        "aliases",
+        "words",
+    ],
 }
 
 
@@ -30,6 +40,7 @@ FIELD_CASES = [
         (voltage.VOLT, FIELDS[UnitDef]),
         (thermal.CELSIUS, FIELDS[AffineUnitDef]),
         (logarithmic.DECIBEL, FIELDS[LogarithmicUnitDef]),
+        (power_level.DECIBEL_MILLIWATT, FIELDS[ReferencedLogarithmicUnitDef]),
     )
     for field in fields
 ]

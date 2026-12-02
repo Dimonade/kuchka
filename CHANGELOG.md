@@ -5,6 +5,16 @@ All notable changes to kuchka are documented here.
 The format tries to follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 See the `Stability` section in `README.md` for what versioning means.
 
+## [develop]
+
+### Added
+
+- **Power levels:**
+  `PowerLevel` (dBW, dBm) is the level of a power against a reference, the first quantity of a new shape, `ReferencedLogarithmicQuantity`.
+  A level against a reference is a point on a logarithmic scale: `DecibelMilliwatt(-10) + Decibel(20)` is `10 dBm`, the difference of two levels is a `LogarithmicRatio`, and two levels do not add.
+  `DecibelWatt(-30) == DecibelMilliwatt(0)` exactly, and `PowerLevel.to_power()` and `PowerLevel.from_power()` convert to and from the `Power` a level describes, exactly for whole decades, so `DecibelMilliwatt(30).to_power() == Watt(1)`.
+  `dBm`, `dBW`, and their spelled-out forms are read by `parse`.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

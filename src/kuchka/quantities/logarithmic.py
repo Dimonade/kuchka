@@ -21,17 +21,14 @@ exactly, since the result is an exact power of ten.
 
 from __future__ import annotations
 
-from decimal import Decimal
-from decimal import Overflow
 from fractions import Fraction
 from typing import TYPE_CHECKING
 from typing import ClassVar
 from typing import Self
 
 from kuchka.dimensions import DIMENSIONLESS
-from kuchka.errors import InvalidMeasurementError
-from kuchka.numeric import to_decimal
-from kuchka.numeric import to_exact
+from kuchka.internal.logarithm import log10_of
+from kuchka.internal.logarithm import power_of_ten
 from kuchka.quantities.base import PureLogarithmicQuantity
 from kuchka.quantities.base.registry import _register
 from kuchka.quantities.proportion import Proportion
@@ -45,18 +42,9 @@ _FIELD_DIVISOR = Fraction(20)
 
 def _linear_ratio(level: Fraction, divisor: Fraction) -> Proportion:
     """Evaluate ``10 ** (level / divisor)`` as a `Proportion`."""
-    exponent = to_decimal(level / divisor)
-    msg = (
-        f"cannot express a level of {float(level)} dB as a linear ratio: "
-        "the ratio is outside the range `Decimal` can represent."
-    )
-    try:
-        ratio = Decimal(10) ** exponent
-    except Overflow as exc:
-        raise InvalidMeasurementError(msg) from exc
-    if ratio == 0:
-        raise InvalidMeasurementError(msg)
-    return Proportion(to_exact(ratio), Proportion._canonical_unit)  # noqa: SLF001 -- Proportion's own canonical unit
+    what = f"a level of {float(level)} dB as a linear ratio"
+    ratio = power_of_ten(level / divisor, what=what)
+    return Proportion(ratio, Proportion._canonical_unit)  # noqa: SLF001 -- Proportion's own canonical unit
 
 
 def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
@@ -68,13 +56,7 @@ def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
         )
         raise TypeError(msg)
     value = ratio.magnitude
-    if value <= 0:
-        msg = (
-            f"cannot express a ratio of {float(value)} logarithmically: "
-            "only a positive ratio has a logarithm."
-        )
-        raise InvalidMeasurementError(msg)
-    return to_exact(to_decimal(value).log10()) * divisor
+    return log10_of(value, what=f"a ratio of {float(value)}", kind="ratio") * divisor
 
 
 class LogarithmicRatio(PureLogarithmicQuantity):

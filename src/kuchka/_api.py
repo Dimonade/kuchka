@@ -89,6 +89,7 @@ from kuchka.quantities import Momentum
 from kuchka.quantities import Permeability
 from kuchka.quantities import Permittivity
 from kuchka.quantities import Power
+from kuchka.quantities import PowerLevel
 from kuchka.quantities import Pressure
 from kuchka.quantities import Proportion
 from kuchka.quantities import Reactance
@@ -206,6 +207,8 @@ from kuchka.units import CuriePerSquareKilometre
 from kuchka.units import Dalton
 from kuchka.units import Day
 from kuchka.units import Decibel
+from kuchka.units import DecibelMilliwatt
+from kuchka.units import DecibelWatt
 from kuchka.units import Decimeter
 from kuchka.units import Decimetre
 from kuchka.units import Degree
@@ -999,6 +1002,8 @@ __all__ = [
     "DataRate",
     "Day",
     "Decibel",
+    "DecibelMilliwatt",
+    "DecibelWatt",
     "Decimeter",
     "Decimetre",
     "Degree",
@@ -1618,6 +1623,7 @@ __all__ = [
     "PoundSquareFoot",
     "PoundSquareInch",
     "Power",
+    "PowerLevel",
     "Pressure",
     "Proportion",
     "Rad",
