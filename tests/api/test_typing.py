@@ -41,6 +41,11 @@ FIXTURES: dict[str, tuple[Path, str | None, tuple[str, ...]]] = {
         ("mypy", "pyright"),
     ),
     "wire_mapping": (_FIXTURES / "wire_mapping.py", None, ("mypy", "pyright")),
+    "uncertainty_container": (
+        _FIXTURES / "uncertainty_container.py",
+        None,
+        ("mypy", "pyright"),
+    ),
     "msgspec_fields": (
         _FIXTURES / "msgspec_fields.py",
         "msgspec",
