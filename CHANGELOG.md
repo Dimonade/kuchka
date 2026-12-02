@@ -5,7 +5,7 @@ All notable changes to kuchka are documented here.
 The format tries to follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 See the `Stability` section in `README.md` for what versioning means.
 
-## [develop]
+## [0.2.0] - 2026-12-02
 
 ### Added
 
@@ -85,6 +85,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 #### Documentation
 
+- **A README that leads with what `kuchka` does:**
+  the opening names the key features and shows the unit in the value, the type error for a wrong dimension, physics in the arithmetic, and exact, strict text; a section compares it with a `NewType` or a dataclass, the performance section states rates, the links are reference links, and the unreleased vocabulary and the planned features are listed.
+- **The fuse example replaces the voltage one:**
+  `docs/examples/unrepresentable_dimensions` rates a fuse by `I²t`, since `Voltage * Voltage` is a `VoltageSquared` now.
 - **The limits-file example, read four ways:**
   `docs/examples/config_migration` reads one realistic configuration for an LED test fixture with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from, and `demo.py` walks the four rungs and breaks the file on purpose.
   Every rung refuses the same nine mistakes, checks the limits against what the hardware can do with `Bounds`, and a test holds the README excerpts to the modules.
