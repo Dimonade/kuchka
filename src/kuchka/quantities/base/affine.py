@@ -91,6 +91,12 @@ class AffineQuantity(
     _scales_by_size: ClassVar[bool] = True
     __slots__ = ()
 
+    @classmethod
+    @override
+    def _uncertainty_type(cls) -> type[LinearQuantity]:
+        """Return the delta type: the uncertainty of a point is a difference."""
+        return cls._delta_type
+
     def _require_unit(self, unit: object) -> None:
         """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
         if not isinstance(unit, AffineUnitDef):

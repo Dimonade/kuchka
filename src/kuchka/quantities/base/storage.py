@@ -227,6 +227,16 @@ class _ScalarStorage(Generic[_UnitT]):
             )
             raise InvalidConversionError(msg)
 
+    @classmethod
+    def _uncertainty_type(cls) -> type[_ScalarStorage[Any]]:
+        """Return the type of a standard uncertainty of a value of this type.
+
+        The uncertainty of a measurement is an amount of the quantity itself, so this is
+        the type; a shape whose values are points, and whose uncertainty is a
+        difference, overrides it.
+        """
+        return cls
+
     def _tolerance_limit(
         self, other: object, tolerance: object, tolerance_type: type
     ) -> Fraction:
