@@ -93,6 +93,9 @@ The quantity types already do that, and the declarations are generated from the 
 
 - `Uncertain` is invariant in `Q`, so `Uncertain[Voltage] + Uncertain[Current]` is an error and not a join to `LinearQuantity`.
 - `.uncertainty` is typed by a descriptor with overloaded `__get__`: the delta type for an affine `Q`, and `Q` for the rest.
+- The constructor and `plus_minus` take a type variable constrained to every quantity type that is its own uncertainty type, which the generator writes out, so `plus_minus(Volt(5), Ampere(1))` is an error.
+  A bound would not do: a checker joins a voltage and a current to `LinearQuantity`, and a constraint is never joined.
+  The constructor is `__new__`, because ty reads the class again from the arguments of an `__init__`.
 - `+`, `-`, and scaling are a few generic overloads. Only the products and quotients of two quantity types need a table, one entry per pair the runtime accepts.
 
 ### What a spike measured
