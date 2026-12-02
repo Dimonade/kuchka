@@ -33,6 +33,7 @@ from kuchka import MolarFlowRate
 from kuchka import MolarHeatCapacity
 from kuchka import Momentum
 from kuchka import Power
+from kuchka import PowerLevel
 from kuchka import Pressure
 from kuchka import Proportion
 from kuchka import Reactance
@@ -86,7 +87,7 @@ SHARED = {
     TEMPERATURE_DELTA: (TemperatureDelta, Temperature),
     DIMENSIONLESS: (Proportion, LogarithmicRatio),
     PRESSURE: (Pressure, Stress, EnergyDensity),
-    POWER: (Power, ApparentPower, ReactivePower),
+    POWER: (Power, PowerLevel, ApparentPower, ReactivePower),
     MAGNETIC_FIELD_STRENGTH: (MagneticFieldStrength, Magnetization),
     RESISTANCE: (Resistance, Reactance, Impedance),
     ANGLE: (Angle, AngularDisplacement),
@@ -130,7 +131,7 @@ def test_a_dimensionless_kind_is_catalogued() -> None:
 
 @pytest.mark.parametrize(
     "kind",
-    [Angle, Instant, Temperature, LogarithmicRatio, Proportion],
+    [Angle, Instant, Temperature, LogarithmicRatio, PowerLevel, Proportion],
     ids=lambda k: k.__name__,
 )
 def test_a_kind_arithmetic_cannot_produce_is_never_principal(kind: type) -> None:
