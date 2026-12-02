@@ -118,6 +118,7 @@ from kuchka.quantities.mechanics.mass_flow_rate import *
 from kuchka.quantities.mechanics.moment_of_inertia import *
 from kuchka.quantities.mechanics.momentum import *
 from kuchka.quantities.mechanics.power import *
+from kuchka.quantities.mechanics.power_level import *
 from kuchka.quantities.mechanics.pressure import *
 from kuchka.quantities.mechanics.specific_energy import *
 from kuchka.quantities.mechanics.specific_power import *
