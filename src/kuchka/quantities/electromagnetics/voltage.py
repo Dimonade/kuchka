@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import ClassVar
+from typing import Literal
 from typing import overload
 
 from kuchka.dimensions import VOLTAGE
@@ -26,8 +27,17 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
+    )
+    from kuchka.quantities.electromagnetics.magnetic_field_strength import (
+        MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
@@ -39,6 +49,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.energy import Energy
     from kuchka.quantities.mechanics.force import Force
@@ -70,6 +81,8 @@ class Voltage(LinearQuantity):
     @overload
     def __mul__(self, other: CurrentDensity) -> HeatFlux: ...
     @overload
+    def __mul__(self, other: ElectricalConductivity) -> MagneticFieldStrength: ...
+    @overload
     def __mul__(self, other: LinearChargeDensity) -> Force: ...
     @overload
     def __mul__(self, other: MolarCharge) -> MolarEnergy: ...
@@ -83,6 +96,8 @@ class Voltage(LinearQuantity):
     def __mul__(self, other: SurfaceChargeDensity) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: Time) -> MagneticFlux: ...
+    @overload
+    def __mul__(self, other: Voltage) -> VoltageSquared: ...
     @overload
     def __mul__(self, other: Numeric) -> Voltage: ...
     @overload
@@ -100,11 +115,15 @@ class Voltage(LinearQuantity):
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> Length: ...
     @overload
+    def __truediv__(self, other: ElectricalResistivity) -> MagneticFieldStrength: ...
+    @overload
     def __truediv__(self, other: Frequency) -> MagneticFlux: ...
     @overload
     def __truediv__(self, other: KinematicViscosity) -> MagneticFluxDensity: ...
     @overload
     def __truediv__(self, other: Length) -> ElectricFieldStrength: ...
+    @overload
+    def __truediv__(self, other: MagneticFieldStrength) -> ElectricalResistivity: ...
     @overload
     def __truediv__(self, other: MagneticFlux) -> Frequency: ...
     @overload
@@ -127,6 +146,18 @@ class Voltage(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    # BEGIN GENERATED __pow__
+    @overload
+    def __pow__(self, exponent: Literal[2]) -> VoltageSquared: ...
+    @overload
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction:
+        return super().__pow__(exponent)
 
 
 _register(VOLTAGE, Voltage)

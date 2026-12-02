@@ -691,7 +691,36 @@ TIME_UNITS: UnitTable[Time] = unit_table(
     },
 )
 
+TIME_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
+    (
+        FEMTOSECOND,
+        PICOSECOND,
+        NANOSECOND,
+        MICROSECOND,
+        MILLISECOND,
+        SECOND,
+    ),
+)
+"""The units `auto_scale` moves a time along, smallest first."""
+
+CLOCK_UNITS: tuple[UnitDef, ...] = (
+    DAY,
+    HOUR,
+    MINUTE,
+    SECOND,
+    MILLISECOND,
+    MICROSECOND,
+    NANOSECOND,
+    PICOSECOND,
+    FEMTOSECOND,
+)
+"""The units `clock_parts` splits a time into, largest first.
+
+A day is exactly 86 400 s, so the split holds no calendar.
+"""
+
 __all__ = [
+    "CLOCK_UNITS",
     "DAY",
     "FEMTOSECOND",
     "FORTNIGHT",
@@ -704,6 +733,7 @@ __all__ = [
     "NANOSECOND",
     "PICOSECOND",
     "SECOND",
+    "TIME_LADDERS",
     "TIME_UNITS",
     "WEEK",
     "Day",

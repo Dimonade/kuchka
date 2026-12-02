@@ -23,6 +23,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
+    from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
     )
@@ -72,6 +76,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Velocity(LinearQuantity):
@@ -98,6 +106,8 @@ class Velocity(LinearQuantity):
     @overload
     def __mul__(self, other: Impulse) -> Energy: ...
     @overload
+    def __mul__(self, other: Inductance) -> ElectricalResistivity: ...
+    @overload
     def __mul__(self, other: Length) -> KinematicViscosity: ...
     @overload
     def __mul__(self, other: LinearChargeDensity) -> Current: ...
@@ -119,6 +129,8 @@ class Velocity(LinearQuantity):
     def __mul__(self, other: Proportion) -> Velocity: ...
     @overload
     def __mul__(self, other: SurfaceChargeDensity) -> MagneticFieldStrength: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> HeatingRate: ...
     @overload
     def __mul__(self, other: Time) -> Length: ...
     @overload

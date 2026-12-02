@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.chemistry.molar_heat_capacity import MolarHeatCapacity
     from kuchka.quantities.mass import Mass
     from kuchka.quantities.mechanics.energy import Energy
+    from kuchka.quantities.mechanics.force import Force
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
@@ -33,6 +34,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
+    )
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
     )
 
 
@@ -66,6 +70,8 @@ class HeatCapacity(LinearQuantity):
     def __mul__(self, other: Proportion) -> HeatCapacity: ...
     @overload
     def __mul__(self, other: TemperatureDelta) -> Energy: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> Force: ...
     @overload
     def __mul__(self, other: Numeric) -> HeatCapacity: ...
     @overload

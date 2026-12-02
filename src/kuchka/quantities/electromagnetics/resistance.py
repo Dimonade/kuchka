@@ -24,8 +24,15 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
+    )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
     )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
@@ -36,14 +43,21 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.permeability import Permeability
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.kinematics.velocity import Velocity
+    from kuchka.quantities.length import Length
+    from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
 
 
 class Resistance(LinearQuantity):
@@ -62,7 +76,15 @@ class Resistance(LinearQuantity):
     @overload
     def __mul__(self, other: Current) -> Voltage: ...
     @overload
+    def __mul__(self, other: CurrentSquared) -> Power: ...
+    @overload
+    def __mul__(self, other: HeatFlux) -> ElectricFieldStrengthSquared: ...
+    @overload
+    def __mul__(self, other: Length) -> ElectricalResistivity: ...
+    @overload
     def __mul__(self, other: MagneticFieldStrength) -> ElectricFieldStrength: ...
+    @overload
+    def __mul__(self, other: Power) -> VoltageSquared: ...
     @overload
     def __mul__(self, other: Proportion) -> Resistance: ...
     @overload
@@ -107,11 +129,15 @@ class Resistance(LinearQuantity):
     @overload
     def __truediv__(self, other: Inductance) -> Frequency: ...
     @overload
+    def __truediv__(self, other: Length) -> ResistancePerLength: ...
+    @overload
     def __truediv__(self, other: Permeability) -> Velocity: ...
     @overload
     def __truediv__(self, other: Proportion) -> Resistance: ...
     @overload
     def __truediv__(self, other: Resistance) -> Proportion: ...
+    @overload
+    def __truediv__(self, other: ResistancePerLength) -> Length: ...
     @overload
     def __truediv__(self, other: Velocity) -> Permeability: ...
     @overload

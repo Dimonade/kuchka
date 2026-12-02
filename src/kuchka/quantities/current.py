@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import ClassVar
+from typing import Literal
 from typing import overload
 
 from kuchka.dimensions import CURRENT
@@ -21,6 +22,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
+    from kuchka.quantities.electromagnetics.electric_field_strength import (
+        ElectricFieldStrength,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -33,6 +38,9 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.surface_charge_density import (
@@ -65,6 +73,8 @@ class Current(LinearQuantity):
 
     # BEGIN GENERATED __mul__
     @overload
+    def __mul__(self, other: Current) -> CurrentSquared: ...
+    @overload
     def __mul__(self, other: Inductance) -> MagneticFlux: ...
     @overload
     def __mul__(self, other: MagneticFlux) -> Energy: ...
@@ -74,6 +84,8 @@ class Current(LinearQuantity):
     def __mul__(self, other: Proportion) -> Current: ...
     @overload
     def __mul__(self, other: Resistance) -> Voltage: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> ElectricFieldStrength: ...
     @overload
     def __mul__(self, other: Time) -> Charge: ...
     @overload
@@ -146,6 +158,18 @@ class Current(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    # BEGIN GENERATED __pow__
+    @overload
+    def __pow__(self, exponent: Literal[2]) -> CurrentSquared: ...
+    @overload
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __pow__(self, exponent: int) -> LinearQuantity | Fraction:
+        return super().__pow__(exponent)
 
 
 _register(CURRENT, Current)

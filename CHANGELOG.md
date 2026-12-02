@@ -5,6 +5,118 @@ All notable changes to kuchka are documented here.
 The format tries to follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 See the `Stability` section in `README.md` for what versioning means.
 
+## [0.2.0] - 2026-12-02
+
+### Added
+
+#### New quantities
+
+- **Squares of a voltage, a current, and a field strength:**
+  `VoltageSquared` (nV², µV², mV², V², kV², MV²), `CurrentSquared` (pA², nA², µA², mA², A², kA², MA²), and `ElectricFieldStrengthSquared` (V²/m², V²/cm², V²/mm², kV²/m², kV²/cm², kV²/mm², MV²/m², mV²/m², µV²/m²), so that a product of three factors has one value in every order.
+  `0.5 * eps * E * E`, `E * E * eps * 0.5`, and `eps * E ** 2 * 0.5` read the same `EnergyDensity`, `V * V / R`, `V ** 2 / R`, `V * (V / R)`, and `I * I * R` the same `Power`, and `C * V * V` and `V * V * C` the same `Energy`; `E * E`, `V * V`, `I * I`, and the powers of those quantities raised before; `Power / Resistance` is a `CurrentSquared`.
+  `Conductance * ElectricFieldStrengthSquared` is a `HeatFlux`, the irradiance of a wave.
+- **Temperature gradient:**
+  `TemperatureGradient` (K/m, K/mm, K/cm, K/km, °C/mm, °C/cm, °C/m, °C/km, °F/in, °F/ft, °F/100ft, °F/1000ft) gives Fourier's law a route: `TemperatureDelta / Length` is a `TemperatureGradient`, `ThermalConductivity * TemperatureGradient` a `HeatFlux`, and `HeatFlux / ThermalConductivity` a `TemperatureGradient`.
+  A degree Celsius or Fahrenheit in the numerator is a difference, as in `HeatingRate`, and a gradient and a heat flux are magnitudes, so the law reads `q = k * |∇T|`.
+- **Electrical conductivity and resistivity:**
+  `ElectricalConductivity` (S/m, S/cm, mS/cm, µS/cm, m/(Ω·mm²)) and `ElectricalResistivity` (Ω·m, Ω·cm, µΩ·cm, mΩ·cm, kΩ·cm, MΩ·cm, Ω·mm²/m) are the properties of a material behind `J = σE` and `E = ρJ`.
+  `CurrentDensity / ElectricFieldStrength` is an `ElectricalConductivity` and `ElectricFieldStrength / CurrentDensity` an `ElectricalResistivity`, and both raised `UnrepresentableDimensionError` before.
+  `Conductance / Length` and `Resistance * Length` give the conductivity and the resistivity of a conductor of a given shape, and `ElectricalConductivity * Length` and `ElectricalResistivity / Length` give the conductance and the resistance back.
+  The water-quality spellings `uS/cm` and `umhos/cm` are read, and a conductivity in %IACS is a `Proportion` of 58 MS/m.
+- **Resistance per length:**
+  `ResistancePerLength` (Ω/m, Ω/km, µΩ/m, mΩ/m, kΩ/m) is the figure of cable datasheets and wire tables.
+  `ElectricalResistivity / Area` is a `ResistancePerLength`, `ResistancePerLength * Length` a `Resistance`, `ResistancePerLength * Area` an `ElectricalResistivity`, and `ResistancePerLength * Current` an `ElectricFieldStrength`, so the resistance of a conductor is written `resistivity / area * length`.
+
+#### Display
+
+- **`auto_scale()`:**
+  `Ampere(0.000045).auto_scale()` returns the same measurement in the unit of its ladder that suits its size, here `45 µA`.
+  The value is unchanged, the result has the type of the measurement, and `str()` and `f"{q}"` keep showing the unit the measurement was given.
+  A ladder is the run of prefixed units of a quantity, such as the nanoampere to the megaampere; a measurement moves along the ladder of the unit it displays in, and a unit on no ladder keeps its display unit.
+  Every quantity whose units come in decimal or binary prefixes has one ladder for each family of prefixed units: `Data` has the bit and the byte in both, and `Energy` has the joule, the electronvolt, the watt-hour, and the tonne of TNT.
+  `Temperature` has the kelvin scale only, since the size of a reading in degrees Celsius is no size of the temperature.
+
+- **`Time.clock_parts()`:**
+  `Millisecond(5_025_500).clock_parts()` splits a span into whole days, hours, minutes, seconds, and the smaller units, here `(1 h, 23 min, 45 s, 500 ms)`.
+  The parts add up to the span exactly, zero parts are left out, every part has the sign of the span, and the femtosecond takes the exact remainder.
+  A day is exactly 86 400 s, so the split holds no calendar.
+
+#### Reading text
+
+- **Fractions in `parse`:**
+  `parse("1/3 V", Voltage)` reads exactly one third of a volt, which no decimal holds.
+  A fraction is two whole numbers around a slash, written without spaces and without an exponent.
+- **A proportion without a unit:**
+  `parse("0.25", Proportion)` is a ratio of a quarter, the same as `parse("0.25 1", Proportion)`.
+  A unit table may name a bare unit, the unit a number with no unit is read in, and `PROPORTION_UNITS` names the ratio; every other quantity still needs its unit, and any other unit after the number of a proportion is an `UnknownUnitError`.
+
+- **`kuchka.wire`:**
+  `wire.dump(Volt(1) / 3)` writes a measurement as one string, `"1/3 V"`: the exact magnitude in the unit it displays in, a decimal when it terminates and a fraction when it does not, and the unit's symbol.
+  `wire.load(value, Voltage)` reads what a boundary delivers: an instance of the type, text, a `{"value", "unit"}` mapping, or, for a `Proportion`, a number.
+  Every refusal is a `ParseError`, which is a `ValueError`, so a validation framework reports it without a wrapper.
+
+- **`kuchka.attrs`:**
+  `attrs.field(converter=parse_field(Voltage))` makes a field a `Voltage` whatever arrives: an instance, text, a `{"value", "unit"}` mapping, or for a `Proportion` a number.
+  The module imports nothing from `attrs`, and `pyright` types the `__init__` from the converter, so a bare number for a voltage is a static error.
+  `mypy` reads only named functions as converters, so it types the attribute and leaves the `__init__` parameter as `Any`.
+
+- **`kuchka.pydantic`:**
+  `Annotated[Voltage, Quantity]` makes a Pydantic v2 field a `Voltage` whatever arrives, reading as `wire.load` reads and reporting every refusal as a `ValidationError`.
+  `model_dump()` keeps the quantity, `model_dump(mode="json")` writes `"2800 mV"` and reads back exactly, and the JSON Schema is a string that names the quantity.
+  It is the `kuchka[pydantic]` extra; `import kuchka` loads no integration library.
+
+- **`kuchka.msgspec`:**
+  `kuchka_dec_hook` and `kuchka_enc_hook` let `msgspec` decode and encode a struct field typed `Voltage`: `msgspec.json.decode(b'{"v": "4.2 V"}', type=Payload, dec_hook=kuchka_dec_hook)`.
+  A refusal is a `msgspec.ValidationError` with the path of the field, the hooks raise `NotImplementedError` for what is not a quantity so they chain with an application's own, and `kuchka_schema_hook` lets `msgspec.json.schema` describe the quantity types.
+  It is the `kuchka[msgspec]` extra.
+
+- **`kuchka.bounds`:**
+  `Bounds(gt=Volt(0), le=Volt(60))` holds the range a field accepts, compared exactly in any unit, and `check` raises `BoundsError`, a `ValueError`, that writes the value and the bound.
+  `kuchka.pydantic.Bounds` is the `Annotated` marker beside `Quantity`, and `kuchka.attrs.Bounds` is the `attrs` validator; a `msgspec` struct calls `check` in `__post_init__`.
+  A quantity with no ordering, such as an `Angle`, has no bounds, and both checkers report it.
+
+- **`wire.to_dict` and `wire.from_dict`:**
+  `wire.to_dict(Volt(1) / 3)` writes `{"value": "1/3", "unit": "V"}`, the exact data of the text form as two fields for a JSON document or a database row, and `wire.from_dict(data, Voltage)` reads it back with the strictness of `parse`.
+  `unit="V"` writes the measurement in another unit of its quantity, converted exactly, and `form=ValueForm.Float` writes a JSON number for a consumer that accepts nothing else, refusing a magnitude a `float` would corrupt; a unit that is no unit of the quantity and a form that is no `ValueForm` are refused.
+
+- **`format_parts`:**
+  `Volt(1234.5).format_parts(".2f")` returns `("1234.50", "V")`, the formatted magnitude and the unit symbol apart, for a table, a CSV column, or a protocol that renders them separately.
+  It is the one rule behind `format`, `str`, and `repr`, which now join its two parts, so the rounding and the 28-digit default are the same everywhere.
+
+#### Documentation
+
+- **A README that leads with what `kuchka` does:**
+  the opening names the key features and shows the unit in the value, the type error for a wrong dimension, physics in the arithmetic, and exact, strict text; a section compares it with a `NewType` or a dataclass, the performance section states rates, the links are reference links, and the unreleased vocabulary and the planned features are listed.
+- **The fuse example replaces the voltage one:**
+  `docs/examples/unrepresentable_dimensions` rates a fuse by `I²t`, since `Voltage * Voltage` is a `VoltageSquared` now.
+- **The limits-file example, read four ways:**
+  `docs/examples/config_migration` reads one realistic configuration for an LED test fixture with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from, and `demo.py` walks the four rungs and breaks the file on purpose.
+  Every rung refuses the same nine mistakes, checks the limits against what the hardware can do with `Bounds`, and a test holds the README excerpts to the modules.
+- **Quick start 2 follows the same ladder:**
+  the README reads one limits file with Pydantic, `attrs`, `parse`, and the unit tables, and writes it back with `wire`.
+
+#### New units of existing quantities
+
+- **Prefix families without gaps:**
+  `Gigavolt` and `Teravolt` between `Megavolt` and `Petavolt`; `Nanocurie`, with `MillicuriePerGram`, `MicrocuriePerGram`, and `NanocuriePerGram` for specific activity; `KilojoulePerSquareMetre`; and `MillicoulombPerSquareCentimetre`, which electric flux density reads too.
+  A test requires every family of prefixed units to hold each step of a thousand between its smallest and largest unit.
+- **Temperature:**
+  `Millikelvin`, `Microkelvin`, `Millicelsius`, and `Microcelsius`, each with a `Delta` form.
+  A prefix keeps the zero of the scale, so `Millicelsius(0)` is 273.15 K, and `m°C` is the spelling of the millidegree.
+
+### Fixed
+
+- **`value_in` refuses a unit that is no unit of the quantity:**
+  `Millivolt(2800).value_in(AMPERE)` returned `14/5`, a voltage expressed in amperes, and a value that was no unit at all raised an `AttributeError`.
+  It now raises `InvalidConversionError`, as `to` always did, in all four shapes, and the two methods share one check.
+  The display unit that `repr`, `format`, and `wire` pass is trusted and skips it.
+- **A level is made from a `Proportion`:**
+  `LogarithmicRatio.from_power_ratio` and `from_field_ratio` leaked an `AttributeError` for anything else, and raise a `TypeError` that says what they take.
+- **A unit definition is built from text and a `Dimension`:**
+  `UnitDef`, `AffineUnitDef`, and `LogarithmicUnitDef` checked their scale and their spellings and took anything for a name, a symbol, or a dimension, so `UnitDef(None, None, 1, "banana")` was a unit that failed far from the line that built it; they raise `InvalidMeasurementError`.
+- **A format specification is a string:**
+  `format_parts(None)` was taken for an empty specification, and raises a `TypeError`, as `format(x, None)` does.
+
 ## [0.1.5] - 2026-11-16
 
 ### Added

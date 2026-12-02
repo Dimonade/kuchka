@@ -16,6 +16,10 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
@@ -24,9 +28,16 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
+    from kuchka.quantities.mechanics.force import Force
+    from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
     from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.temporal import Frequency
+    from kuchka.quantities.temporal import Time
 
 
 class Permeability(LinearQuantity):
@@ -36,6 +47,12 @@ class Permeability(LinearQuantity):
     __slots__ = ()
 
     # BEGIN GENERATED __mul__
+    @overload
+    def __mul__(self, other: CurrentSquared) -> Force: ...
+    @overload
+    def __mul__(self, other: Frequency) -> ResistancePerLength: ...
+    @overload
+    def __mul__(self, other: KinematicViscosity) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Length) -> Inductance: ...
     @overload
@@ -60,6 +77,10 @@ class Permeability(LinearQuantity):
     def __truediv__(self, other: Permeability) -> Proportion: ...
     @overload
     def __truediv__(self, other: Proportion) -> Permeability: ...
+    @overload
+    def __truediv__(self, other: ResistancePerLength) -> Time: ...
+    @overload
+    def __truediv__(self, other: Time) -> ResistancePerLength: ...
     @overload
     def __truediv__(self, other: Numeric) -> Permeability: ...
     @overload

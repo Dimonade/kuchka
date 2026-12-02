@@ -19,6 +19,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
     )
@@ -26,12 +32,16 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
     )
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         ElectricFluxDensity,
     )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
@@ -78,6 +88,8 @@ class Area(LinearQuantity):
     @overload
     def __mul__(self, other: CurrentDensity) -> Current: ...
     @overload
+    def __mul__(self, other: ElectricFieldStrengthSquared) -> VoltageSquared: ...
+    @overload
     def __mul__(self, other: ElectricFluxDensity) -> Charge: ...
     @overload
     def __mul__(self, other: EnergyDensity) -> Force: ...
@@ -103,6 +115,8 @@ class Area(LinearQuantity):
     def __mul__(self, other: Pressure) -> Force: ...
     @overload
     def __mul__(self, other: Proportion) -> Area: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: SurfaceActivity) -> Activity: ...
     @overload

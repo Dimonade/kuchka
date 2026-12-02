@@ -29,6 +29,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
     )
@@ -39,6 +45,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
+    from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
@@ -78,6 +85,8 @@ class MagneticFieldStrength(LinearQuantity):
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> HeatFlux: ...
     @overload
+    def __mul__(self, other: ElectricalResistivity) -> Voltage: ...
+    @overload
     def __mul__(self, other: Length) -> Current: ...
     @overload
     def __mul__(self, other: MagneticFlux) -> Force: ...
@@ -112,6 +121,8 @@ class MagneticFieldStrength(LinearQuantity):
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> Conductance: ...
     @overload
+    def __truediv__(self, other: ElectricalConductivity) -> Voltage: ...
+    @overload
     def __truediv__(self, other: Frequency) -> LinearChargeDensity: ...
     @overload
     def __truediv__(self, other: KinematicViscosity) -> VolumeChargeDensity: ...
@@ -129,6 +140,8 @@ class MagneticFieldStrength(LinearQuantity):
     def __truediv__(self, other: SurfaceChargeDensity) -> Velocity: ...
     @overload
     def __truediv__(self, other: Velocity) -> SurfaceChargeDensity: ...
+    @overload
+    def __truediv__(self, other: Voltage) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: VolumeChargeDensity) -> KinematicViscosity: ...
     @overload

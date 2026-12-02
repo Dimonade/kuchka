@@ -47,6 +47,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.specific_heat_capacity import (
+        SpecificHeatCapacity,
+    )
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Acceleration(LinearQuantity):
@@ -115,7 +121,11 @@ class Acceleration(LinearQuantity):
     @overload
     def __truediv__(self, other: SpecificCharge) -> ElectricFieldStrength: ...
     @overload
+    def __truediv__(self, other: SpecificHeatCapacity) -> TemperatureGradient: ...
+    @overload
     def __truediv__(self, other: SurfaceActivity) -> VolumetricFlowRate: ...
+    @overload
+    def __truediv__(self, other: TemperatureGradient) -> SpecificHeatCapacity: ...
     @overload
     def __truediv__(self, other: Time) -> Jerk: ...
     @overload

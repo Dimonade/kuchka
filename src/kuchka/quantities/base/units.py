@@ -15,10 +15,13 @@ from __future__ import annotations
 import functools
 import importlib
 import pickle
+from itertools import pairwise
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Protocol
 
+from kuchka.dimensions import Dimension
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.typing import override
 from kuchka.internal.unit_table import UnitTable
@@ -30,8 +33,11 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from fractions import Fraction
 
-    from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+
+
+_MINIMUM_LADDER = 2
+"""A ladder with one unit has nothing to move along."""
 
 
 def _checked_spellings(
@@ -44,6 +50,14 @@ def _checked_spellings(
         msg = f"{kind} {name!r} needs a tuple of non-empty strings, got {spellings!r}."
         raise InvalidMeasurementError(msg)
     return spellings
+
+
+def _checked_text(kind: str, field: str, value: object, name: object) -> str:
+    """Return `value`, which must be a non-empty string, for the `field` of a unit."""
+    if not isinstance(value, str) or not value.strip():
+        msg = f"{kind} {name!r} needs a non-empty string as its {field}, got {value!r}."
+        raise InvalidMeasurementError(msg)
+    return value
 
 
 def _positive_scale(kind: str, name: str, scale: Numeric) -> Fraction:
@@ -238,6 +252,121 @@ def extend_units(
             quantity_type._extension_tables = (*recorded, table)  # noqa: SLF001
 
 
+def _check_ladder(
+    quantity_type: type[Any], ladder: tuple[Any, ...], claimed: Mapping[object, object]
+) -> None:
+    """Raise `TypeError` unless `ladder` is a run of bound units that grow in size."""
+    name = quantity_type.__name__
+    if len(ladder) < _MINIMUM_LADDER:
+        msg = f"a ladder of {name} needs at least two units, got {ladder!r}."
+        raise TypeError(msg)
+    for unit in ladder:
+        if unit not in quantity_type._applicable_units:  # noqa: SLF001
+            msg = f"{unit!r} is not a unit of {name}, so it cannot be on its ladder."
+            raise TypeError(msg)
+        if getattr(unit, "offset", 0) != 0:
+            msg = (
+                f"{unit!r} starts its scale away from zero, so the size of a reading "
+                f"in it is no size of the {name}: it cannot be on a ladder."
+            )
+            raise TypeError(msg)
+        if unit in claimed:
+            msg = f"{unit!r} is on more than one ladder of {name}."
+            raise TypeError(msg)
+    for smaller, larger in pairwise(ladder):
+        if smaller.scale >= larger.scale:
+            msg = (
+                f"a ladder of {name} grows from each unit to the next, but "
+                f"{smaller!r} is followed by {larger!r}."
+            )
+            raise TypeError(msg)
+
+
+def bind_ladders(quantity_type: type[Any], ladders: Iterable[Iterable[Any]]) -> None:
+    """Bind the ladders `auto_scale` moves along for `quantity_type`.
+
+    This is called once per quantity type, after `bind_units`.
+
+    A ladder is a run of units of one family, such as the nanoampere to the megaampere,
+    given smallest first.
+    It has at least two units, each a bound unit of the type, and every unit is larger
+    than the one before.
+    A unit stands on one ladder of a type, and a quantity displayed in it moves along
+    that ladder.
+    A ladder holds only units that start at zero, since the size of a reading on a
+    scale with an offset, such as the degree Celsius, says nothing about the size of
+    the quantity.
+    Only a type whose magnitude is a size can have ladders, which leaves out the
+    modular and logarithmic shapes.
+
+    Raises `TypeError` for a type that has its ladders bound already, a type without
+    bound units or without a size, and a ladder that breaks the rules above, since each
+    is a defect in `kuchka`'s own unit modules.
+    """
+    name = quantity_type.__name__
+    if "_ladders" in vars(quantity_type):
+        msg = f"{name} already has its ladders bound."
+        raise TypeError(msg)
+    if "_applicable_units" not in vars(quantity_type):
+        msg = f"{name} has no bound units to build ladders from."
+        raise TypeError(msg)
+    if not quantity_type._scales_by_size:  # noqa: SLF001
+        msg = f"{name} has no ladders: the size of its magnitude does not pick a unit."
+        raise TypeError(msg)
+    runs = tuple(tuple(ladder) for ladder in ladders)
+    if not runs:
+        msg = f"{name} needs at least one ladder."
+        raise TypeError(msg)
+    claimed: dict[object, tuple[Any, ...]] = {}
+    for run in runs:
+        _check_ladder(quantity_type, run, claimed)
+        claimed.update(dict.fromkeys(run, run))
+    quantity_type._ladders = runs  # noqa: SLF001
+    quantity_type._ladder_of = MappingProxyType(claimed)  # noqa: SLF001
+
+
+def bind_clock_units(quantity_type: type[Any], units: Iterable[Any]) -> None:
+    """Bind the units `clock_parts` splits a measurement of `quantity_type` into.
+
+    This is called once per quantity type, after `bind_units`.
+
+    The units are given largest first, such as the day, the hour, and the minute down
+    to the femtosecond.
+    There are at least two, each a bound unit of the type that starts at zero, and
+    every unit is smaller than the one before.
+
+    Raises `TypeError` for a type that has its clock units bound already, a type
+    without bound units, and units that break the rules above, since each is a defect
+    in `kuchka`'s own unit modules.
+    """
+    name = quantity_type.__name__
+    if "_clock_units" in vars(quantity_type):
+        msg = f"{name} already has its clock units bound."
+        raise TypeError(msg)
+    if "_applicable_units" not in vars(quantity_type):
+        msg = f"{name} has no bound units to split into."
+        raise TypeError(msg)
+    run = tuple(units)
+    if len(run) < _MINIMUM_LADDER:
+        msg = f"the clock units of {name} need at least two units, got {run!r}."
+        raise TypeError(msg)
+    for unit in run:
+        if unit not in quantity_type._applicable_units:  # noqa: SLF001
+            msg = f"{unit!r} is not a unit of {name}, so it cannot split one."
+            raise TypeError(msg)
+        if getattr(unit, "offset", 0) != 0:
+            msg = f"{unit!r} starts its scale away from zero: it cannot split a {name}."
+            raise TypeError(msg)
+    for larger, smaller in pairwise(run):
+        if larger.scale <= smaller.scale:
+            msg = (
+                f"the clock units of {name} shrink from each unit to the next, but "
+                f"{larger!r} is followed by {smaller!r}."
+            )
+            raise TypeError(msg)
+    quantity_type._clock_units = run  # noqa: SLF001
+
+
 def _published_unit(name: str) -> _Unit:
     """Return the unit published as `name` by `kuchka.units`; unpickling calls this."""
     try:
@@ -279,9 +408,12 @@ class UnitDef(_Unit):
         words: tuple[str, ...] = (),
     ) -> None:
         """Store name, symbol, scale, dimension, and the other accepted spellings."""
+        if not isinstance(dimension, Dimension):
+            msg = f"unit {name!r} needs a Dimension, got {dimension!r}."
+            raise InvalidMeasurementError(msg)
         self._store(
-            name=name,
-            symbol=symbol,
+            name=_checked_text("unit", "name", name, name),
+            symbol=_checked_text("unit", "symbol", symbol, name),
             scale=_positive_scale("unit", name, scale),
             dimension=dimension,
             aliases=_checked_spellings("unit", name, aliases),
@@ -333,8 +465,8 @@ class AffineUnitDef(_Unit):
     ) -> None:
         """Store name, symbol, scale/offset (as ``Fraction``), and other spellings."""
         self._store(
-            name=name,
-            symbol=symbol,
+            name=_checked_text("unit", "name", name, name),
+            symbol=_checked_text("unit", "symbol", symbol, name),
             scale=_positive_scale("unit", name, scale),
             offset=to_exact(offset),
             aliases=_checked_spellings("unit", name, aliases),
@@ -387,8 +519,8 @@ class LogarithmicUnitDef(_Unit):
     ) -> None:
         """Store name, symbol, scale (as ``Fraction``), and other spellings."""
         self._store(
-            name=name,
-            symbol=symbol,
+            name=_checked_text("unit", "name", name, name),
+            symbol=_checked_text("unit", "symbol", symbol, name),
             scale=_positive_scale("unit", name, scale),
             aliases=_checked_spellings("unit", name, aliases),
             words=_checked_spellings("unit", name, words),

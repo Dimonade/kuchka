@@ -1,14 +1,19 @@
 [project]
 name = "kuchka"
-version = "0.1.5"
-description = "A small pile of strongly-typed engineering units for Python."
+version = "0.2.0"
+description = "Type-checked physical quantities and units for Python -- dimensional arithmetic, exact conversions, strict parsing, and Pydantic, attrs, and msgspec bridges."
 readme = "README.md"
 keywords = [
   "units",
   "quantities",
+  "units-of-measurement",
   "dimensional-analysis",
   "physical-quantities",
   "typing",
+  "static-typing",
+  "mypy",
+  "pyright",
+  "pydantic",
   "exact-arithmetic",
   "engineering",
 ]
@@ -39,6 +44,14 @@ classifiers = [
 license = "Apache-2.0"
 license-files = ["LICENSE-APACHE"]
 
+[project.optional-dependencies]
+# The integrations import their library only where they need it.
+# Therefore, `import kuchka` does not load any of them.
+# `kuchka.pedantic` needs pydantic.
+# `kuchka.attrs` does not need anything.
+msgspec = ["msgspec>=0.18.5"]
+pydantic = ["pydantic>=2.9"]
+
 [project.urls]
 Homepage = "https://github.com/Dimonade/kuchka"
 Source = "https://github.com/Dimonade/kuchka"
@@ -47,29 +60,38 @@ Changelog = "https://github.com/Dimonade/kuchka/blob/HEAD/CHANGELOG.md"
 Issues = "https://github.com/Dimonade/kuchka/issues"
 
 [build-system]
-requires = ["uv_build>=0.13.5,<0.14.0"]
+requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-test = ["coverage>=7.17.0", "hypothesis>=6.170.8", "pytest>=9.1.1"]
+# The libraries the integrations are tested and type-checked against.
+integrations = ["attrs>=26.1.0", "msgspec>=0.18.5", "pydantic>=2.9"]
+
+test = [
+  { include-group = "integrations" },
+  "coverage>=7.17.4",
+  "hypothesis>=6.170.17",
+  "pytest>=9.1.1",
+]
 
 typing = ["mypy>=2.4.0"]
 
 pyright = ["pyright>=1.1.414"]
 
 # The overload generator formats what it writes with ruff, and a test runs it.
-ruff = ["ruff>=0.17.2"]
+ruff = ["ruff>=0.17.6"]
 
 lint = [
   { include-group = "ruff" },
   { include-group = "typing" },
+  { include-group = "integrations" },
   "mccabe>=0.7.0",
   "pylsp-mypy>=0.8.2",
   "python-lsp-server>=1.15.0",
-  "ty>=0.0.91",
+  "ty>=0.0.107",
 ]
 
-dev = [{ include-group = "test" }, { include-group = "lint" }, "tox>=4.67.1"]
+dev = [{ include-group = "test" }, { include-group = "lint" }, "tox>=4.67.15"]
 
 [tool.coverage.run]
 branch = true
@@ -209,8 +231,8 @@ env_list = [
 description = "run the doctests and the test suite on Python {base_python}"
 # `typing` brings mypy in for the test that checks the static types agree with the runtime.
 dependency_groups = ["test", "typing", "ruff"]
-# The checkers an environment installs: a test that needs one fails, and does not skip, if it is missing.
-set_env = { KUCHKA_CHECKERS = "mypy" }
+# The checkers an environment installs, and the libraries the integrations are tested against: a test that needs one fails, and does not skip, if it is missing.
+set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
 commands = [
   [
     "pytest",
@@ -273,7 +295,7 @@ base_python = ["3.11"]
 dependency_groups = ["test"]
 # The floor of the type-checker policy in `README.md`: the oldest mypy that checks the library's own source cleanly.
 deps = ["mypy==1.11.2"]
-set_env = { KUCHKA_CHECKERS = "mypy" }
+set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
 commands = [
   [
     "mypy",
@@ -294,7 +316,7 @@ commands = [
 description = "check the consumer-side types on pyright"
 base_python = ["3.11"]
 dependency_groups = ["test", "pyright"]
-set_env = { KUCHKA_CHECKERS = "pyright" }
+set_env = { KUCHKA_CHECKERS = "pyright", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
 commands = [
   [
     "pytest",

@@ -37,12 +37,16 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
     )
+    from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -110,6 +114,8 @@ class EnergyDensity(LinearQuantity):
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> SurfaceChargeDensity: ...
     @overload
+    def __truediv__(self, other: ElectricFieldStrengthSquared) -> Permittivity: ...
+    @overload
     def __truediv__(self, other: EnergyDensity) -> Proportion: ...
     @overload
     def __truediv__(self, other: Frequency) -> DynamicViscosity: ...
@@ -125,6 +131,8 @@ class EnergyDensity(LinearQuantity):
     def __truediv__(self, other: MolarEnergy) -> MolarConcentration: ...
     @overload
     def __truediv__(self, other: Momentum) -> SurfaceActivity: ...
+    @overload
+    def __truediv__(self, other: Permittivity) -> ElectricFieldStrengthSquared: ...
     @overload
     def __truediv__(self, other: Pressure) -> Proportion: ...
     @overload

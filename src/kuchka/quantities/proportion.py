@@ -47,8 +47,18 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
+    )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
     )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
@@ -67,6 +77,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.resistance import Impedance
     from kuchka.quantities.electromagnetics.resistance import Reactance
     from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.surface_charge_density import (
@@ -76,6 +89,7 @@ if TYPE_CHECKING:
         SurfaceChargeDensity,
     )
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
@@ -152,6 +166,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
@@ -207,6 +224,8 @@ class Proportion(LinearQuantity):
     @overload
     def __mul__(self, other: CurrentDensity) -> CurrentDensity: ...
     @overload
+    def __mul__(self, other: CurrentSquared) -> CurrentSquared: ...
+    @overload
     def __mul__(self, other: Data) -> Data: ...
     @overload
     def __mul__(self, other: DataRate) -> DataRate: ...
@@ -217,7 +236,15 @@ class Proportion(LinearQuantity):
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> ElectricFieldStrength: ...
     @overload
+    def __mul__(
+        self, other: ElectricFieldStrengthSquared
+    ) -> ElectricFieldStrengthSquared: ...
+    @overload
     def __mul__(self, other: ElectricFluxDensity) -> ElectricFluxDensity: ...
+    @overload
+    def __mul__(self, other: ElectricalConductivity) -> ElectricalConductivity: ...
+    @overload
+    def __mul__(self, other: ElectricalResistivity) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Energy) -> Energy: ...
     @overload
@@ -327,6 +354,8 @@ class Proportion(LinearQuantity):
     @overload
     def __mul__(self, other: Resistance) -> Resistance: ...
     @overload
+    def __mul__(self, other: ResistancePerLength) -> ResistancePerLength: ...
+    @overload
     def __mul__(self, other: SampleRate) -> SampleRate: ...
     @overload
     def __mul__(self, other: SamplingPeriod) -> SamplingPeriod: ...
@@ -359,6 +388,8 @@ class Proportion(LinearQuantity):
     @overload
     def __mul__(self, other: TemperatureDelta) -> TemperatureDelta: ...
     @overload
+    def __mul__(self, other: TemperatureGradient) -> TemperatureGradient: ...
+    @overload
     def __mul__(self, other: ThermalConductivity) -> ThermalConductivity: ...
     @overload
     def __mul__(self, other: Time) -> Time: ...
@@ -376,6 +407,8 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: VelocitySquared) -> VelocitySquared: ...
     @overload
     def __mul__(self, other: Voltage) -> Voltage: ...
+    @overload
+    def __mul__(self, other: VoltageSquared) -> VoltageSquared: ...
     @overload
     def __mul__(self, other: Volume) -> Volume: ...
     @overload
@@ -398,6 +431,10 @@ class Proportion(LinearQuantity):
     def __truediv__(self, other: AmountOfSubstance) -> EntitiesPerAmount: ...
     @overload
     def __truediv__(self, other: Conductance) -> Resistance: ...
+    @overload
+    def __truediv__(self, other: ElectricalConductivity) -> ElectricalResistivity: ...
+    @overload
+    def __truediv__(self, other: ElectricalResistivity) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: EntitiesPerAmount) -> AmountOfSubstance: ...
     @overload

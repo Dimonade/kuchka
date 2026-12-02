@@ -21,9 +21,16 @@ if TYPE_CHECKING:
     from kuchka.quantities.current import Current
     from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.charge import Charge
+    from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
+    )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
     )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
@@ -34,6 +41,10 @@ if TYPE_CHECKING:
     )
     from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
+    from kuchka.quantities.electromagnetics.resistance import Resistance
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -75,6 +86,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.radiation.surface_activity import SurfaceActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermal import TemperatureDelta
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Length(LinearQuantity):
@@ -107,6 +122,8 @@ class Length(LinearQuantity):
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> Voltage: ...
     @overload
+    def __mul__(self, other: ElectricalConductivity) -> Conductance: ...
+    @overload
     def __mul__(self, other: EnergyDensity) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: FirstMomentOfMass) -> MomentOfInertia: ...
@@ -135,9 +152,15 @@ class Length(LinearQuantity):
     @overload
     def __mul__(self, other: Proportion) -> Length: ...
     @overload
+    def __mul__(self, other: Resistance) -> ElectricalResistivity: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> Resistance: ...
+    @overload
     def __mul__(self, other: SurfaceChargeDensity) -> LinearChargeDensity: ...
     @overload
     def __mul__(self, other: SurfaceTension) -> Force: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> TemperatureDelta: ...
     @overload
     def __mul__(self, other: Velocity) -> KinematicViscosity: ...
     @overload
@@ -158,6 +181,10 @@ class Length(LinearQuantity):
     def __truediv__(self, other: Acceleration) -> TimeSquared: ...
     @overload
     def __truediv__(self, other: AngularDisplacement) -> Length: ...
+    @overload
+    def __truediv__(self, other: Conductance) -> ElectricalResistivity: ...
+    @overload
+    def __truediv__(self, other: ElectricalResistivity) -> Conductance: ...
     @overload
     def __truediv__(self, other: Jerk) -> TimeCubed: ...
     @overload

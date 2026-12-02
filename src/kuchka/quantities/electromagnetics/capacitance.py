@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.inductance import Inductance
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -28,8 +31,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.length import Length
+    from kuchka.quantities.mechanics.energy import Energy
+    from kuchka.quantities.mechanics.surface_tension import SurfaceTension
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
@@ -45,6 +51,8 @@ class Capacitance(LinearQuantity):
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> LinearChargeDensity: ...
     @overload
+    def __mul__(self, other: ElectricFieldStrengthSquared) -> SurfaceTension: ...
+    @overload
     def __mul__(self, other: Frequency) -> Conductance: ...
     @overload
     def __mul__(self, other: Inductance) -> TimeSquared: ...
@@ -54,6 +62,8 @@ class Capacitance(LinearQuantity):
     def __mul__(self, other: Resistance) -> Time: ...
     @overload
     def __mul__(self, other: Voltage) -> Charge: ...
+    @overload
+    def __mul__(self, other: VoltageSquared) -> Energy: ...
     @overload
     def __mul__(self, other: Numeric) -> Capacitance: ...
     @overload

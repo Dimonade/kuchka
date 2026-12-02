@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.electromagnetics.charge import Charge
+    from kuchka.quantities.electromagnetics.current_squared import CurrentSquared
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
@@ -27,7 +28,10 @@ if TYPE_CHECKING:
         MagneticFieldStrength,
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
+    from kuchka.quantities.electromagnetics.permeability import Permeability
+    from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.angular_velocity import AngularVelocity
@@ -51,6 +55,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.radiation.specific_activity import SpecificActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Force(LinearQuantity):
@@ -93,6 +101,8 @@ class Force(LinearQuantity):
     @overload
     def __truediv__(self, other: Charge) -> ElectricFieldStrength: ...
     @overload
+    def __truediv__(self, other: CurrentSquared) -> Permeability: ...
+    @overload
     def __truediv__(self, other: DynamicViscosity) -> KinematicViscosity: ...
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> Charge: ...
@@ -102,6 +112,8 @@ class Force(LinearQuantity):
     def __truediv__(self, other: Force) -> Proportion: ...
     @overload
     def __truediv__(self, other: Frequency) -> Impulse: ...
+    @overload
+    def __truediv__(self, other: HeatCapacity) -> TemperatureGradient: ...
     @overload
     def __truediv__(self, other: Impulse) -> Frequency: ...
     @overload
@@ -121,15 +133,23 @@ class Force(LinearQuantity):
     @overload
     def __truediv__(self, other: Momentum) -> Frequency: ...
     @overload
+    def __truediv__(self, other: Permeability) -> CurrentSquared: ...
+    @overload
+    def __truediv__(self, other: Permittivity) -> VoltageSquared: ...
+    @overload
     def __truediv__(self, other: Pressure) -> Area: ...
     @overload
     def __truediv__(self, other: Proportion) -> Force: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> Length: ...
     @overload
+    def __truediv__(self, other: TemperatureGradient) -> HeatCapacity: ...
+    @overload
     def __truediv__(self, other: Velocity) -> MassFlowRate: ...
     @overload
     def __truediv__(self, other: Voltage) -> LinearChargeDensity: ...
+    @overload
+    def __truediv__(self, other: VoltageSquared) -> Permittivity: ...
     @overload
     def __truediv__(self, other: Numeric) -> Force: ...
     @overload

@@ -16,13 +16,18 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.electromagnetics.conductance import Conductance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
+    )
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.acceleration import Acceleration
@@ -44,6 +49,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.radiation.surface_activity import SurfaceActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
+    from kuchka.quantities.thermodynamics.thermal_conductivity import (
+        ThermalConductivity,
+    )
 
 
 class HeatFlux(LinearQuantity):
@@ -65,6 +76,8 @@ class HeatFlux(LinearQuantity):
     @overload
     def __mul__(self, other: Proportion) -> HeatFlux: ...
     @overload
+    def __mul__(self, other: Resistance) -> ElectricFieldStrengthSquared: ...
+    @overload
     def __mul__(self, other: Time) -> Fluence: ...
     @overload
     def __mul__(self, other: TimeCubed) -> Mass: ...
@@ -85,11 +98,15 @@ class HeatFlux(LinearQuantity):
     @overload
     def __truediv__(self, other: Acceleration) -> DynamicViscosity: ...
     @overload
+    def __truediv__(self, other: Conductance) -> ElectricFieldStrengthSquared: ...
+    @overload
     def __truediv__(self, other: CurrentDensity) -> Voltage: ...
     @overload
     def __truediv__(self, other: DynamicViscosity) -> Acceleration: ...
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> MagneticFieldStrength: ...
+    @overload
+    def __truediv__(self, other: ElectricFieldStrengthSquared) -> Conductance: ...
     @overload
     def __truediv__(self, other: Energy) -> SurfaceActivity: ...
     @overload
@@ -108,6 +125,10 @@ class HeatFlux(LinearQuantity):
     def __truediv__(self, other: SurfaceActivity) -> Energy: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> Frequency: ...
+    @overload
+    def __truediv__(self, other: TemperatureGradient) -> ThermalConductivity: ...
+    @overload
+    def __truediv__(self, other: ThermalConductivity) -> TemperatureGradient: ...
     @overload
     def __truediv__(self, other: Voltage) -> CurrentDensity: ...
     @overload

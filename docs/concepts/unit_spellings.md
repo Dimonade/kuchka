@@ -89,6 +89,7 @@ Some spellings are common and still refused, because accepting them would mean c
 | `calorie`        | `ENERGY_UNITS`                               | A small or a large calorie; `cal` and `Cal` are exact.                                            |
 | `kt`, `Mt`, `t`  | `ENERGY_UNITS`                               | Kilotonnes of what: the TNT equivalent has to be named, `kt TNT`.                                 |
 | `deg`, `degrees` | `TEMPERATURE_UNITS`                          | Celsius, Fahrenheit, or Kelvin.                                                                   |
+| `mC`, `uC`       | `TEMPERATURE_UNITS`                          | A millicoulomb or microcoulomb; the millidegree Celsius is `m°C`.                                 |
 | `bhp`            | `POWER_UNITS`                                | Brake horsepower is not the mechanical horsepower `hp`.                                           |
 | `gal`, `gpm`     | `VOLUME_UNITS`, `VOLUMETRIC_FLOW_RATE_UNITS` | The US and the imperial gallon differ; `US gal` and `US gal/min` are exact.                       |
 | `IU`             | `CATALYTIC_ACTIVITY_UNITS`                   | The international unit also measures vitamins and hormones; `U` is the enzyme unit.               |
@@ -130,6 +131,22 @@ The unit is read exactly as the table reads it, so everything on this page appli
 The caller names the type because the same text can mean different quantities, and there is no untyped `parse`.
 The text is normalized the way the tables normalize it, so a micro sign, a superscript, a non-breaking space, and the minus sign `−` read as the characters they stand for.
 A unit that starts with a digit, such as the `1` of a `Proportion`, takes a space after the number.
+
+The number is read exactly, as a decimal or as a fraction of two whole numbers:
+
+```python
+from kuchka import Proportion
+
+parse("0.1 V", Voltage)  # 0.1 V
+parse("1/3 V", Voltage)  # 0.3333333333333333333333333333 V, exactly one third
+```
+
+A fraction is written without spaces and without an exponent, and a denominator of zero is a `ParseError`.
+
+A number with no unit is read only where the table of the type names a bare unit, the unit it stands for.
+`PROPORTION_UNITS` names the ratio, so `parse("0.25", Proportion)` is the same measurement as `parse("0.25 1", Proportion)`, and `"25"` is a ratio of twenty-five, which is `2500 %`; a percent is written `"25 %"`.
+Every other table refuses a number with no unit, because `2.8` does not say whether it is volts.
+Any other unit written after the number of a proportion is an `UnknownUnitError`.
 
 ## Iterating a table
 

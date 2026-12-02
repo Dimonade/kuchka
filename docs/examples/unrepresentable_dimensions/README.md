@@ -2,34 +2,36 @@
 
 Some engineering formulas pass through a physical dimension that your application doesn't need as a first-class type.
 
-For example, power dissipation
+For example, a fuse datasheet rates the energy that melts the fuse as
 
-P = V² / R,
+I²t, in A²·s,
 
-requires squaring a `Voltage`.
-`Voltage * Voltage` is **not** `Power`, and unless your project defines that intermediate dimension, kuchka raises `UnrepresentableDimensionError`.
+the square of a `Current` times a `Time`.
+`Current * Current` is a `CurrentSquared`, but a current squared times a time has no registered type, and unless your project defines that intermediate dimension, kuchka raises `UnrepresentableDimensionError`.
 
 The same principle appears in resistor networks:
 parallel resistance is most naturally computed through `Conductance`, because `1 / Resistance` is already representable.
 
-| File                       | Purpose                                         |
-| -------------------------- | ----------------------------------------------- |
-| `resistor_network.py`      | `parallel()`, `series()`, `power_dissipation()` |
-| `demo.py`                  | Example execution                               |
-| `test_resistor_network.py` | Unit tests                                      |
+| File                      | Purpose                                  |
+| ------------------------- | ---------------------------------------- |
+| `circuit_helpers.py`      | `parallel()`, `series()`, `melts_fuse()` |
+| `demo.py`                 | Example execution                        |
+| `test_circuit_helpers.py` | Unit tests                               |
 
 ## The pattern
 
 Keep the public API fully typed.
-Drop to `.magnitude` only for the single unrepresentable intermediate, then immediately reconstruct a typed quantity.
+Drop to `.magnitude` only for the single unrepresentable intermediate, then immediately leave it with a typed quantity or a decision.
 
 ```python
-def power_dissipation(voltage: Voltage, resistance: Resistance) -> Power:
-    watts = voltage.magnitude * voltage.magnitude / resistance.magnitude
-    return Watt(watts)
+def melts_fuse(
+    fault_current: Current, clearing_time: Time, melting_i2t: Decimal
+) -> bool:
+    return fault_current.magnitude**2 * clearing_time.magnitude >= melting_i2t
 ```
 
-The function accepts `Voltage` and `Resistance`, returns `Power`, and exposes raw numbers only for the intermediate value that has no registered dimension.
+The function accepts a `Current` and a `Time`, and exposes raw numbers only for the intermediate value that has no registered dimension: the datasheet's A²·s.
+The magnitudes are always in canonical units, so `Kiloampere(2)` and `Milliampere(2_000_000)` give the same answer.
 
 ## Parallel and series resistance
 
@@ -56,4 +58,4 @@ pytest
 ## Takeaway
 
 Use typed quantities everywhere they are representable.
-When a formula genuinely requires an unregistered intermediate dimension, unwrap `.magnitude` for that step alone and immediately return to a typed quantity.
+When a formula genuinely requires an unregistered intermediate dimension, unwrap `.magnitude` for that step alone and immediately return to a typed quantity or a decision.

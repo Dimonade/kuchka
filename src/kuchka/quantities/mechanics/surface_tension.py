@@ -20,9 +20,13 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.current import Current
+    from kuchka.quantities.electromagnetics.capacitance import Capacitance
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
+    )
+    from kuchka.quantities.electromagnetics.electric_field_strength_squared import (
+        ElectricFieldStrengthSquared,
     )
     from kuchka.quantities.electromagnetics.linear_charge_density import (
         LinearChargeDensity,
@@ -104,6 +108,8 @@ class SurfaceTension(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: Capacitance) -> ElectricFieldStrengthSquared: ...
+    @overload
     def __truediv__(self, other: Current) -> MagneticFluxDensity: ...
     @overload
     def __truediv__(self, other: CurrentDensity) -> MagneticFlux: ...
@@ -111,6 +117,8 @@ class SurfaceTension(LinearQuantity):
     def __truediv__(self, other: DynamicViscosity) -> Velocity: ...
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> LinearChargeDensity: ...
+    @overload
+    def __truediv__(self, other: ElectricFieldStrengthSquared) -> Capacitance: ...
     @overload
     def __truediv__(self, other: EnergyDensity) -> Length: ...
     @overload

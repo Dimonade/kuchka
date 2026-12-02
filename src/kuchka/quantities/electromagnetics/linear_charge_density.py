@@ -22,13 +22,23 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
+    from kuchka.quantities.electromagnetics.electrical_resistivity import (
+        ElectricalResistivity,
+    )
     from kuchka.quantities.electromagnetics.magnetic_field_strength import (
         MagneticFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.electromagnetics.magnetic_flux_density import (
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -57,6 +67,8 @@ class LinearChargeDensity(LinearQuantity):
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> SurfaceTension: ...
     @overload
+    def __mul__(self, other: ElectricalResistivity) -> MagneticFlux: ...
+    @overload
     def __mul__(self, other: Frequency) -> MagneticFieldStrength: ...
     @overload
     def __mul__(self, other: Length) -> Charge: ...
@@ -64,6 +76,8 @@ class LinearChargeDensity(LinearQuantity):
     def __mul__(self, other: MagneticFluxDensity) -> DynamicViscosity: ...
     @overload
     def __mul__(self, other: Proportion) -> LinearChargeDensity: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> MagneticFluxDensity: ...
     @overload
     def __mul__(self, other: Velocity) -> Current: ...
     @overload
@@ -87,11 +101,15 @@ class LinearChargeDensity(LinearQuantity):
     @overload
     def __truediv__(self, other: ElectricFieldStrength) -> Capacitance: ...
     @overload
+    def __truediv__(self, other: ElectricalConductivity) -> MagneticFlux: ...
+    @overload
     def __truediv__(self, other: Length) -> SurfaceChargeDensity: ...
     @overload
     def __truediv__(self, other: LinearChargeDensity) -> Proportion: ...
     @overload
     def __truediv__(self, other: MagneticFieldStrength) -> Time: ...
+    @overload
+    def __truediv__(self, other: MagneticFlux) -> ElectricalConductivity: ...
     @overload
     def __truediv__(self, other: Permittivity) -> Voltage: ...
     @overload

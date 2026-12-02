@@ -11,6 +11,7 @@ that give multiplication and division a precise static type.
 from __future__ import annotations
 
 from fractions import Fraction
+from typing import TYPE_CHECKING
 from typing import ClassVar
 from typing import Self
 
@@ -29,6 +30,9 @@ from kuchka.quantities.base.registry import _promote
 from kuchka.quantities.base.registry import _ratio
 from kuchka.quantities.base.storage import _ScalarStorage
 from kuchka.quantities.base.units import UnitDef
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
@@ -49,6 +53,7 @@ class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
     _canonical_unit: ClassVar[UnitDef]
     _result_unit: ClassVar[UnitDef]
     _unit_type: ClassVar[type] = UnitDef
+    _scales_by_size: ClassVar[bool] = True
     __slots__ = ()
 
     @property
@@ -56,13 +61,8 @@ class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
         """Magnitude in this quantity's canonical unit."""
         return self._magnitude
 
-    def to(self, unit: UnitDef) -> Self:
-        """Return an equal measurement that displays as ``unit``.
-
-        This never changes the value being represented: ``Volt(1)`` and
-        ``Volt(1).to(MILLIVOLT)`` compare equal. It only changes what
-        ``repr()`` and ``value_in()`` return by default.
-        """
+    def _require_unit(self, unit: object) -> None:
+        """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
         if not isinstance(unit, UnitDef):
             msg = (
                 f"invalid conversion target {unit!r}: expected a Kuchka unit definition"
@@ -77,11 +77,38 @@ class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
             )
             raise InvalidConversionError(msg)
         self._reject_foreign_unit(unit)
+
+    def to(self, unit: UnitDef) -> Self:
+        """Return an equal measurement that displays as ``unit``.
+
+        This never changes the value being represented: ``Volt(1)`` and
+        ``Volt(1).to(MILLIVOLT)`` compare equal. It only changes what
+        ``repr()`` and ``value_in()`` return by default.
+
+        Raises
+        ------
+        InvalidConversionError
+            `unit` is no unit, or a unit of another dimension or of another quantity.
+
+        """
+        self._require_unit(unit)
         return type(self)(self._magnitude, unit)
 
     @override
     def value_in(self, unit: UnitDef) -> Fraction:
-        """Exact magnitude expressed in ``unit``."""
+        """Exact magnitude expressed in ``unit``, which has to be a unit of this type.
+
+        Raises
+        ------
+        InvalidConversionError
+            `unit` is no unit, or a unit of another dimension or of another quantity.
+
+        """
+        self._require_unit(unit)
+        return self._magnitude_in(unit)
+
+    @override
+    def _magnitude_in(self, unit: UnitDef) -> Fraction:
         return self._magnitude / unit.scale
 
     def __add__(self, other: Self) -> Self:
@@ -213,6 +240,30 @@ class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
         for _ in range(abs(exponent) - 1):
             power = power * self
         return power if exponent > 0 else 1 / power
+
+    def _split(self, units: Sequence[UnitDef]) -> tuple[Self, ...]:
+        """Return this measurement as whole counts of `units`, the largest first.
+
+        `units` are given from the largest to the smallest.
+        Each unit but the last takes as many whole counts as fit in what is left, and
+        the last takes the exact remainder, which can be a fraction of that unit.
+        A unit with a count of zero is left out, every part has the sign of the
+        measurement, and the parts add up to the measurement exactly.
+        A zero measurement is returned as it is.
+        """
+        if self._magnitude == 0:
+            return (self,)
+        sign = 1 if self._magnitude > 0 else -1
+        remainder = abs(self._magnitude)
+        parts: list[Self] = []
+        for unit in units[:-1]:
+            count = remainder // unit.scale
+            if count:
+                parts.append(type(self)(sign * count * unit.scale, unit))
+                remainder -= count * unit.scale
+        if remainder:
+            parts.append(type(self)(sign * remainder, units[-1]))
+        return tuple(parts)
 
     def __neg__(self) -> Self:
         return type(self)(-self._magnitude, self._display_unit)

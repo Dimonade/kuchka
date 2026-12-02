@@ -65,7 +65,11 @@ from kuchka.quantities.electromagnetics.capacitance import *
 from kuchka.quantities.electromagnetics.charge import *
 from kuchka.quantities.electromagnetics.conductance import *
 from kuchka.quantities.electromagnetics.current_density import *
+from kuchka.quantities.electromagnetics.current_squared import *
 from kuchka.quantities.electromagnetics.electric_field_strength import *
+from kuchka.quantities.electromagnetics.electric_field_strength_squared import *
+from kuchka.quantities.electromagnetics.electrical_conductivity import *
+from kuchka.quantities.electromagnetics.electrical_resistivity import *
 from kuchka.quantities.electromagnetics.inductance import *
 from kuchka.quantities.electromagnetics.linear_charge_density import *
 from kuchka.quantities.electromagnetics.magnetic_field_strength import *
@@ -74,10 +78,12 @@ from kuchka.quantities.electromagnetics.magnetic_flux_density import *
 from kuchka.quantities.electromagnetics.permeability import *
 from kuchka.quantities.electromagnetics.permittivity import *
 from kuchka.quantities.electromagnetics.resistance import *
+from kuchka.quantities.electromagnetics.resistance_per_length import *
 from kuchka.quantities.electromagnetics.specific_charge import *
 from kuchka.quantities.electromagnetics.specific_current import *
 from kuchka.quantities.electromagnetics.surface_charge_density import *
 from kuchka.quantities.electromagnetics.voltage import *
+from kuchka.quantities.electromagnetics.voltage_squared import *
 from kuchka.quantities.electromagnetics.volume_charge_density import *
 from kuchka.quantities.geometry.area import *
 from kuchka.quantities.geometry.volume import *
@@ -143,6 +149,7 @@ from kuchka.quantities.thermodynamics.heat_capacity import *
 from kuchka.quantities.thermodynamics.heat_flux import *
 from kuchka.quantities.thermodynamics.heating_rate import *
 from kuchka.quantities.thermodynamics.specific_heat_capacity import *
+from kuchka.quantities.thermodynamics.temperature_gradient import *
 from kuchka.quantities.thermodynamics.thermal_conductivity import *
 
 __all__: list[str] = []
