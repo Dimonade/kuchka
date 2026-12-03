@@ -49,6 +49,23 @@ of the voltage over the power:
 >>> Kilovolt(11) ** 2 / Megawatt(250)
 0.484 Ω
 
+The mean square of a signal is exact where its root is not.
+A sine wave of 2 V peak-to-peak has a mean square of half the square of its 1 V peak,
+and its effective (RMS) voltage is the root of that:
+
+>>> from kuchka import Ratio
+>>> peak = Volt(1)
+>>> mean_square = peak * peak * Ratio(0.5)
+>>> mean_square
+0.5 V²
+>>> f"{mean_square.sqrt():.4f}"
+'0.7071 V'
+
+The root of a perfect square is exact:
+
+>>> (Volt(3) ** 2).sqrt() == Volt(3)
+True
+
 A voltage and its square are different quantities, so the two refuse to add:
 
 >>> Volt(1) + SquareKilovolt(1)  # doctest: +ELLIPSIS
@@ -60,6 +77,8 @@ Notes
 -----
 A voltage that is a root mean square gives the mean square of a signal when squared,
 and its square over a resistance is the average power of a steady load.
+`VoltageSquared.sqrt()` returns the voltage; a root that is irrational is evaluated in
+`Decimal` at the active context precision.
 `VOLTAGE_SQUARED_UNITS` maps symbols such as ``"V²"``, ``"mV^2"``, and ``"kV**2"`` to
 their constructors, for boundary code that reads a unit as a string.
 
