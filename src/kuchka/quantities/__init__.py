@@ -83,6 +83,7 @@ from kuchka.quantities.electromagnetics.specific_charge import *
 from kuchka.quantities.electromagnetics.specific_current import *
 from kuchka.quantities.electromagnetics.surface_charge_density import *
 from kuchka.quantities.electromagnetics.voltage import *
+from kuchka.quantities.electromagnetics.voltage_level import *
 from kuchka.quantities.electromagnetics.voltage_squared import *
 from kuchka.quantities.electromagnetics.volume_charge_density import *
 from kuchka.quantities.geometry.area import *
