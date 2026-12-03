@@ -1,0 +1,10 @@
+# The output stage of the bench function generator, and how hard it may be driven.
+
+# The impedance the output stage presents to the cable.
+source_impedance = "50 Ω"
+
+# The most the display may read as peak-to-peak, keyed by the load the generator
+# has been told about, since the display is defined into that load.
+[maximum_peak_to_peak]
+"50 Ω" = "5 V"
+"High Z" = "10 V"
