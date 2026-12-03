@@ -14,6 +14,8 @@ See the `Stability` section in `README.md` for what versioning means.
   A level against a reference is a point on a logarithmic scale: `DecibelMilliwatt(-10) + Decibel(20)` is `10 dBm`, the difference of two levels is a `LogarithmicRatio`, and two levels do not add.
   `DecibelWatt(-30) == DecibelMilliwatt(0)` exactly, and `PowerLevel.to_power()` and `PowerLevel.from_power()` convert to and from the `Power` a level describes, exactly for whole decades, so `DecibelMilliwatt(30).to_power() == Watt(1)`.
   `dBm`, `dBW`, and their spelled-out forms are read by `parse`.
+- **Square root of a voltage squared:**
+  `VoltageSquared.sqrt()` returns the `Voltage` it is the square of, exactly for a perfect square (`(Volt(3) ** 2).sqrt() == Volt(3)`) and to the precision of the active `decimal` context otherwise.
 - **Voltage levels:**
   `VoltageLevel` (dBV, dBmV, dBµV, dBu) is the level of an effective voltage against a reference, with 20 decibels per factor of ten.
   `DecibelVolt(20).to_voltage() == Volt(10)`, and the units of one reference differ by exact offsets; the offset of the decibel-unloaded, whose reference is irrational, is held to 100 decimal places.

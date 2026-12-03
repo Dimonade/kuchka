@@ -7,9 +7,11 @@ from typing import ClassVar
 from typing import overload
 
 from kuchka.dimensions import VOLTAGE_SQUARED
+from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.registry import _register
+from kuchka.quantities.electromagnetics.voltage import Voltage
 
 if TYPE_CHECKING:
     from fractions import Fraction
@@ -23,7 +25,6 @@ if TYPE_CHECKING:
     )
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
-    from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.mechanics.energy import Energy
     from kuchka.quantities.mechanics.force import Force
@@ -43,10 +44,32 @@ class VoltageSquared(LinearQuantity):
     Capacitance` give the same result.
     `VoltageSquared / Area` is an `ElectricFieldStrengthSquared`.
     A power of a `Voltage` is a `VoltageSquared` for the exponent 2.
+
+    `sqrt()` returns the `Voltage` it is the square of, exactly when that voltage is
+    rational:
+
+        (Volt(3) ** 2).sqrt() == Volt(3)
+
+    The effective (RMS) voltage of a signal is the square root of its mean square, and
+    a mean square is exact where the root is not, so a signal is best kept as a
+    `VoltageSquared` until a voltage is read out of it.
     """
 
     dimension: ClassVar[Dimension] = VOLTAGE_SQUARED
     __slots__ = ()
+
+    def sqrt(self) -> Voltage:
+        """Return the voltage this is the square of, in volts.
+
+        The root of a perfect square is exact, so ``(Volt(3) ** 2).sqrt() ==
+        Volt(3)``, and 1/2 V² has the irrational root ``0.7071...`` V, evaluated in
+        `Decimal` at the active context precision and stored as the exact `Fraction`
+        of that `Decimal`.
+        Raises `InvalidMeasurementError` for a negative square, which has no real
+        root.
+        """
+        what = f"{float(self._magnitude)} V²"
+        return Voltage(square_root(self._magnitude, what=what), Voltage._canonical_unit)  # noqa: SLF001 -- Voltage's own canonical unit
 
     # BEGIN GENERATED __mul__
     @overload

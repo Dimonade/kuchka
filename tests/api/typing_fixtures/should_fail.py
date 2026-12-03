@@ -221,6 +221,7 @@ _bad_voltage_level_add = DecibelVolt(0) + DecibelVolt(0)  # type: ignore[operato
 
 output: PowerLevel = DecibelMilliwatt(20) + Decibel(-3.5)  # OK: a gain shifts a level.
 margin: LogarithmicRatio = DecibelWatt(-60) - DecibelMilliwatt(-90)  # OK: a gain.
+effective: Voltage = (Volt(1) ** 2).sqrt()  # OK: a root of a square is a voltage.
 bridge: PowerLevel = DecibelVolt(0).to_power_level(into=Ohm(50))  # OK
 _bad_bridge_load = DecibelVolt(0).to_power_level(into=Volt(50))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 wrong_margin: PowerLevel = DecibelMilliwatt(3) - DecibelMilliwatt(1)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
