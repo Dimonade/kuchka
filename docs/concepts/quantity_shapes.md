@@ -151,7 +151,7 @@ Whole multiples of 10 dB (power) or 20 dB (field) yield exact powers of ten and 
 ### Levels against a reference
 
 A level relative to a fixed reference, such as a power in dBm (against 1 mW) or dBW (against 1 W), is a point on a logarithmic scale, as a temperature is a point on a linear one.
-`PowerLevel` is the current example, and `ReferencedLogarithmicQuantity` is its shape.
+`PowerLevel` and `VoltageLevel` are the examples, and `ReferencedLogarithmicQuantity` is their shape.
 Its units differ by an exact offset, since 0 dBm is -30 dBW, and the level is stored in the canonical unit, the decibel-watt.
 
 The arithmetic is that of a point and the difference between two points, and the difference is a `LogarithmicRatio`:
@@ -180,6 +180,16 @@ each = DecibelMilliwatt(-3).to_power()
 PowerLevel.from_power(each + each)  # about 0.01 dBm.
 ```
 
-A level says how a quantity compares with a reference, so the quantity type of the reference fixes the number of decibels per factor of ten: 10 for a power.
-`PowerLevel.to_power()` and `PowerLevel.from_power()` convert, and the conversion is the one place a level leaves exact arithmetic: it is evaluated in `Decimal` at the active context precision and stored as the exact `Fraction` of that `Decimal`.
+A level says how a quantity compares with a reference, so the quantity type of the reference fixes the number of decibels per factor of ten: 10 for a power, and 20 for a voltage, since the power a voltage delivers goes with its square.
+`PowerLevel.to_power()` and `PowerLevel.from_power()` convert, as do `VoltageLevel.to_voltage()` and `VoltageLevel.from_voltage()`, and the conversion is the one place a level leaves exact arithmetic: it is evaluated in `Decimal` at the active context precision and stored as the exact `Fraction` of that `Decimal`.
 A level that is a whole multiple of 10 dB from the reference converts exactly, and a power of zero or less has no level.
+
+A voltage level and a power level describe one signal differently, and what links them is the resistance it works into.
+The conversion takes it as an argument, and only its logarithm enters:
+
+```python
+from kuchka import DecibelUnloaded
+from kuchka import Ohm
+
+DecibelUnloaded(0).to_power_level(into=Ohm(600))  # 0 dBm, a milliwatt in 600 ohms.
+```

@@ -742,6 +742,15 @@ DecibelMilliwatt(30).to_power() == Watt(1)  # whole decades are exact.
 DecibelMilliwatt(-3) + DecibelMilliwatt(-3)  # rejected: levels do not add.
 ```
 
+A voltage level converts to a power level through the resistance it works into, which the conversion names, since the same signal has a different power in a different load:
+
+```python
+from kuchka import DecibelMillivolt
+from kuchka import Ohm
+
+DecibelMillivolt(0).to_power_level(into=Ohm(75))  # -48.75 dBm in 75 ohms.
+```
+
 See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics.
 
 ## What's included
@@ -796,6 +805,7 @@ The units of `kuchka.units.electromagnetics`.
 | Quantity                        | Representative units                                                                                                               |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Voltage                         | `Nanovolt` through `Petavolt`                                                                                                      |
+| Voltage level                   | `DecibelVolt`, `DecibelMillivolt`, `DecibelMicrovolt`, `DecibelUnloaded` |
 | Apparent Power                  | `MillivoltAmpere` through `GigavoltAmpere`                                                                                         |
 | Reactive Power                  | `Millivar` through `Gigavar`                                                                                                       |
 | Resistance                      | `Microohm`, through `Gigaohm`                                                                                                      |
@@ -1285,7 +1295,7 @@ Current gaps include:
 
 - There is no NumPy or Pandas integration, and no array of quantities.
 - There are no complex or phasor quantities, no spatial vectors, and no measurement uncertainty.
-- Of the levels against a reference, only the power levels dBW and dBm are provided, beside the pure decibel; dBV, dBu, and dBFS are not.
+- Of the levels against a reference, the power levels dBW and dBm and the voltage levels dBV, dBmV, dBµV, and dBu are provided, beside the pure decibel; dBFS and the sound pressure level are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
 Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.

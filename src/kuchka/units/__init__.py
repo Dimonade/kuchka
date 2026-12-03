@@ -91,6 +91,7 @@ from kuchka.units.electromagnetics.specific_charge import *
 from kuchka.units.electromagnetics.specific_current import *
 from kuchka.units.electromagnetics.surface_charge_density import *
 from kuchka.units.electromagnetics.voltage import *
+from kuchka.units.electromagnetics.voltage_level import *
 from kuchka.units.electromagnetics.voltage_squared import *
 from kuchka.units.electromagnetics.volume_charge_density import *
 from kuchka.units.geometry.area import *
@@ -248,6 +249,7 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.LinearChargeDensity: LINEAR_CHARGE_DENSITY_UNITS,
     quantities.LogarithmicRatio: LOGARITHMIC_RATIO_UNITS,
     quantities.PowerLevel: POWER_LEVEL_UNITS,
+    quantities.VoltageLevel: VOLTAGE_LEVEL_UNITS,
     quantities.Luminance: LUMINANCE_UNITS,
     quantities.LuminousEfficacy: LUMINOUS_EFFICACY_UNITS,
     quantities.LuminousEnergy: LUMINOUS_ENERGY_UNITS,
