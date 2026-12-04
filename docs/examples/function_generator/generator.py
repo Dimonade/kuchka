@@ -23,6 +23,7 @@ from typing import TYPE_CHECKING
 from kuchka import PowerLevel
 from kuchka import Ratio
 from kuchka import Resistance
+from kuchka import Volt
 from kuchka import Voltage
 from kuchka import parse
 from kuchka.bounds import Bounds
@@ -73,6 +74,7 @@ class HighZ:
 
 
 HIGH_Z = HighZ()
+ZERO = Volt(0)
 Load = Resistance | HighZ
 
 
@@ -142,14 +144,17 @@ def parse_amplitude(text: str) -> Amplitude:
 
 @dataclass(frozen=True)
 class Signal:
-    """A signal at one point of the cable: its mean square, and its waveform.
+    """A signal at one point of the cable: its mean square, waveform, and offset.
 
+    The mean square is that of the alternating part, which is what an amplitude
+    describes, and the offset is the constant voltage the whole wave sits above zero.
     The mean square is the exact quantity, and the voltages and the power are read
     from it.
     """
 
     mean_square: VoltageSquared
     waveform: Waveform
+    offset: Voltage = ZERO
 
     @property
     def effective(self) -> Voltage:
@@ -165,6 +170,16 @@ class Signal:
     def peak_to_peak(self) -> Voltage:
         """The voltage between the two extremes of the signal."""
         return self.peak * 2
+
+    @property
+    def reach(self) -> Voltage:
+        """The largest voltage the signal has, above or below zero, offset included."""
+        return max(abs(self.offset + self.peak), abs(self.offset - self.peak))
+
+    @property
+    def true_effective(self) -> Voltage:
+        """The effective voltage a true-RMS meter reads, with the offset in it."""
+        return (self.mean_square + self.offset * self.offset).sqrt()
 
     def power_into(self, load: Resistance) -> Power:
         """Return the power the signal dissipates in `load`."""
@@ -183,7 +198,9 @@ class Signal:
 
     def after(self, gain: Proportion) -> Signal:
         """Return the signal after a voltage `gain`, which acts squared on the mean."""
-        return replace(self, mean_square=self.mean_square * gain * gain)
+        return replace(
+            self, mean_square=self.mean_square * gain * gain, offset=self.offset * gain
+        )
 
 
 @dataclass(frozen=True)
@@ -194,10 +211,11 @@ class Generator:
     source: Resistance
     configured_load: Load
 
-    def configured_signal(self, amplitude: Amplitude) -> Signal:
+    def configured_signal(self, amplitude: Amplitude, offset: Voltage = ZERO) -> Signal:
         """Return the signal across the load the generator was told about.
 
-        This is what the display means: the amplitude, into the configured load.
+        This is what the display means: the amplitude and the offset, into the
+        configured load.
         """
         match amplitude:
             case PeakToPeak(voltage=voltage):
@@ -210,18 +228,20 @@ class Generator:
                     msg = "a level in dBm needs a load that draws power, not High Z"
                     raise GeneratorError(msg)
                 mean_square = level.to_power() * self.configured_load
-        return Signal(mean_square, self.waveform)
+        return Signal(mean_square, self.waveform, offset)
 
-    def signal_into(self, amplitude: Amplitude, load: Load) -> Signal:
+    def signal_into(
+        self, amplitude: Amplitude, load: Load, offset: Voltage = ZERO
+    ) -> Signal:
         """Return the signal across `load`, the load that is really connected.
 
-        The generator sets the open-circuit voltage that gives the amplitude into
-        the load it was told about, and the load that is connected takes its share of
-        that.
+        The generator sets the open-circuit voltage that gives the amplitude and the
+        offset into the load it was told about, and the load that is connected takes
+        its share of that, offset included.
         """
         told = divider(self.configured_load, self.source)
         connected = divider(load, self.source)
-        return self.configured_signal(amplitude).after(connected / told)
+        return self.configured_signal(amplitude, offset).after(connected / told)
 
 
 class LimitError(GeneratorError):
@@ -239,18 +259,24 @@ class Spec:
         """Return a generator of this instrument."""
         return Generator(waveform, self.source, configured_load)
 
-    def check(self, generator: Generator, amplitude: Amplitude) -> Signal:
-        """Return the signal of `amplitude`, or raise `LimitError` if it is too large.
+    def check(
+        self, generator: Generator, amplitude: Amplitude, offset: Voltage = ZERO
+    ) -> Signal:
+        """Return the signal, or raise `LimitError` if it reaches farther than allowed.
 
-        The limit is on the peak-to-peak voltage into the configured load, so it
-        holds for an amplitude set in any of the three ways, once it is converted.
+        The limit is on the largest voltage the output reaches into the configured
+        load, above or below zero, so it holds for an amplitude set in any of the
+        three ways and for any offset, once the signal is converted.
         """
         load = generator.configured_load
-        signal = generator.configured_signal(amplitude)
+        signal = generator.configured_signal(amplitude, offset)
         bounds = self.limits[load]
-        if signal.peak_to_peak not in bounds:
+        if signal.reach not in bounds:
+            setting = f"{amplitude}"
+            if offset != ZERO:
+                setting += f" with an offset of {offset}"
             msg = (
-                f"{amplitude} is {signal.peak_to_peak:.2f} peak-to-peak into {load}, "
+                f"{setting} reaches {signal.reach:.2f} into {load}, "
                 f"and the limit is {bounds.describe()}"
             )
             raise LimitError(msg)
@@ -263,6 +289,6 @@ def load_spec(path: Path) -> Spec:
         data = tomllib.load(handle)
     limits: dict[Load, Bounds[Voltage]] = {
         parse_load(load): Bounds(le=parse(text, Voltage))
-        for load, text in data["maximum_peak_to_peak"].items()
+        for load, text in data["maximum_voltage"].items()
     }
     return Spec(parse(data["source_impedance"], Resistance), limits)

@@ -48,8 +48,8 @@ SINE_INTO_HIGH_Z = SPEC.generator(Waveform.SINE, HIGH_Z)
 
 def test_the_spec_is_read_with_its_units() -> None:
     assert SPEC.source == Ohm(50)
-    assert SPEC.limits[FIFTY].describe() == "at most 5 V"
-    assert SPEC.limits[HIGH_Z].describe() == "at most 10 V"
+    assert SPEC.limits[FIFTY].describe() == "at most 2.5 V"
+    assert SPEC.limits[HIGH_Z].describe() == "at most 5 V"
 
 
 @pytest.mark.parametrize(
@@ -174,7 +174,7 @@ def test_a_setting_inside_the_limit_is_accepted_in_any_notation(text: str) -> No
 
 @pytest.mark.parametrize("text", ["5.1 Vpp", "2.5 Vrms", "20 dBm"])
 def test_a_setting_over_the_limit_is_refused_in_any_notation(text: str) -> None:
-    with pytest.raises(LimitError, match="the limit is at most 5 V"):
+    with pytest.raises(LimitError, match=r"the limit is at most 2\.5 V"):
         SPEC.check(SINE_INTO_FIFTY, parse_amplitude(text))
 
 
@@ -197,3 +197,48 @@ def test_a_level_needs_a_load_that_takes_power() -> None:
     signal = SINE_INTO_HIGH_Z.configured_signal(parse_amplitude("2 Vpp"))
     with pytest.raises(GeneratorError, match="no power"):
         signal.level_into(HIGH_Z)
+
+
+def test_an_offset_shifts_both_extremes_of_the_wave() -> None:
+    signal = SINE_INTO_FIFTY.configured_signal(parse_amplitude("2 Vpp"), Volt(1))
+    assert signal.peak_to_peak == Volt(2)
+    assert signal.offset + signal.peak == Volt(2)
+    assert signal.offset - signal.peak == Volt(0)
+    assert signal.reach == Volt(2)
+
+
+def test_the_reach_is_the_larger_side_of_the_wave() -> None:
+    above = SINE_INTO_FIFTY.configured_signal(parse_amplitude("2 Vpp"), Volt(1.5))
+    below = SINE_INTO_FIFTY.configured_signal(parse_amplitude("2 Vpp"), Volt(-1.5))
+    assert above.reach == below.reach == Volt(Fraction(5, 2))
+
+
+def test_the_offset_is_defined_into_the_configured_load_too() -> None:
+    signal = SINE_INTO_FIFTY.signal_into(parse_amplitude("2 Vpp"), HIGH_Z, Volt(1.5))
+    assert signal.offset == Volt(3)
+    assert signal.peak_to_peak == Volt(4)
+
+
+def test_the_offset_is_in_the_reading_of_a_true_rms_meter() -> None:
+    signal = SINE_INTO_FIFTY.configured_signal(parse_amplitude("2 Vpp"), Volt(1))
+    assert signal.true_effective.is_close(
+        Millivolt(1224.7449), tolerance=Millivolt(0.001)
+    )
+    assert signal.effective.is_close(Millivolt(707.1068), tolerance=Millivolt(0.001))
+
+
+def test_the_offset_leaves_the_level_of_the_amplitude_alone() -> None:
+    plain = SINE_INTO_FIFTY.configured_signal(parse_amplitude("2 Vpp"))
+    shifted = SINE_INTO_FIFTY.configured_signal(parse_amplitude("2 Vpp"), Volt(1))
+    assert shifted.level_into(FIFTY) == plain.level_into(FIFTY)
+
+
+@pytest.mark.parametrize("offset", [0, 1.5, -1.5])
+def test_the_limit_holds_for_an_offset_inside_it(offset: float) -> None:
+    assert SPEC.check(SINE_INTO_FIFTY, parse_amplitude("2 Vpp"), Volt(offset))
+
+
+@pytest.mark.parametrize("offset", [1.6, -2, 2])
+def test_the_limit_holds_for_the_extreme_the_offset_pushes_out(offset: float) -> None:
+    with pytest.raises(LimitError, match="reaches"):
+        SPEC.check(SINE_INTO_FIFTY, parse_amplitude("2 Vpp"), Volt(offset))

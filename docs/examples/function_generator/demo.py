@@ -18,6 +18,10 @@ from generator import load_spec
 from generator import parse_amplitude
 from generator import parse_load
 
+from kuchka import Volt
+from kuchka import Voltage
+from kuchka import parse
+
 HERE = Path(__file__).parent
 
 
@@ -71,6 +75,18 @@ def main() -> None:
             print(f"  refused  {error}")
         else:
             print(f"  accepted {text}")
+
+    print("\nAn offset moves the whole wave, so it reaches the limit first:\n")
+    for offset in ("1.5 V", "-1.5 V", "2 V"):
+        try:
+            spec.check(told_fifty, parse_amplitude("2 Vpp"), parse(offset, Voltage))
+        except GeneratorError as error:
+            print(f"  refused  {error}")
+        else:
+            print(f"  accepted 2 Vpp at {offset}")
+    scope = told_fifty.signal_into(parse_amplitude("2 Vpp"), HIGH_Z, Volt(1.5))
+    print("\nThe offset is defined into the load too, so a 1.5 V offset told 50 Ω")
+    print(f"reads {scope.offset:.1f} on a High Z oscilloscope input.")
 
     print("\nA level has no meaning into High Z:\n")
     try:

@@ -20,6 +20,9 @@ See the `Stability` section in `README.md` for what versioning means.
   `VoltageLevel` (dBV, dBmV, dBµV, dBu) is the level of an effective voltage against a reference, with 20 decibels per factor of ten.
   `DecibelVolt(20).to_voltage() == Volt(10)`, and the units of one reference differ by exact offsets; the offset of the decibel-unloaded, whose reference is irrational, is held to 100 decimal places.
   `VoltageLevel.to_power_level(into=Ohm(75))` and `VoltageLevel.from_power_level()` convert to and from a power level through the resistance the signal works into, so `DecibelMillivolt(0)` is -48.75 dBm in 75 Ω.
+  `dBv` is not read, since it has meant both `dBV` and `dBu`; the other refused spellings of levels are in `docs/concepts/unit_spellings.md`.
+- **Function generator example:**
+  `docs/examples/function_generator` follows one amplitude setting through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset, and checks it against one limit whichever way it is written.
 
 ### Fixed
 
