@@ -39,7 +39,7 @@ f"{p:.3f}"  # '2.500 ± 0.011 W'
 - The uncertainty is a **standard uncertainty**: one standard deviation, in the sense of the GUM (JCGM 100). A specification limit, such as the accuracy of a multimeter, is a bound and not a standard uncertainty, so it is not the value to pass without converting it.
 - It is a **marginal**: the uncertainty of this value on its own. The documentation promises nothing about how two values are related, so a model with correlations can be added later without changing what `.uncertainty` means.
 - `lower_bound(k=1)` and `upper_bound(k=1)` are the nominal minus and plus `k` standard uncertainties. At `k=1` the interval covers about 68% for a normal distribution, so a pass or fail check chooses its `k`.
-- The uncertainty is a quantity of the delta type of `Q`: `Q` itself for every shape but the affine one, and `TemperatureDelta` for `Temperature`, `Time` for `Instant`. It is never negative, and it can be zero.
+- The uncertainty is a quantity of the difference type of `Q`: `Q` itself for linear, modular, and pure logarithmic quantities; `TemperatureDelta` for `Temperature`; `Time` for `Instant`; and `LogarithmicRatio` for a referenced logarithmic level. It is never negative, and it can be zero.
 
 ### Independence
 
@@ -76,12 +76,17 @@ A magnitude in kuchka is an exact `Fraction`, and the propagation keeps it exact
 An operation is available on `Uncertain[Q]` when it is available on `Q`, and the rule has no exceptions by unit or by family.
 A contract test discovers the quantity types from the class hierarchy, so a type added later is covered without an edit, and a type that cannot be wrapped fails the suite.
 
-| Shape                | Uncertainty is | Operations                                                |
-| -------------------- | -------------- | --------------------------------------------------------- |
-| Linear               | `Q`            | `+`, `-`, `*`, `/`, `**`, scaling, negation, `abs`        |
-| Affine               | delta of `Q`   | point and delta arithmetic only, no scaling               |
-| Modular (`Angle`)    | `Q`            | what `Angle` has: wrap-around `+` and `-`, scaling, `neg` |
-| Logarithmic (levels) | `Q`            | what a level has: `+`, `-`, scaling, `/`, negation, `abs` |
+| Shape                         | Uncertainty is      | Operations                                       |
+| ----------------------------- | ------------------- | ------------------------------------------------ |
+| Linear                        | `Q`                 | `+`, `-`, `*`, `/`, `**`, scaling, negation      |
+| Affine                        | delta of `Q`        | point and delta arithmetic only, no scaling      |
+| Modular (`Angle`)             | `Q`                 | wrap-around `+` and `-`, scaling, negation       |
+| Pure logarithmic (ratio)      | `Q`                 | `+`, `-`, scaling, `/`, negation                 |
+| Referenced logarithmic level  | `LogarithmicRatio`  | point and ratio arithmetic only, no scaling      |
+
+`abs(Uncertain[Q])` is deliberately absent.
+Python's static model cannot expose a special method conditionally on `Q`: mypy accepts `abs(Uncertain[Angle])` whenever the generic class has `__abs__`, even when generated overloads omit `Angle`, while a descriptor that closes that hole makes pyright reject a valid `abs(Uncertain[Voltage])`.
+Supporting it would therefore create a known static/runtime disagreement, against the library's typing policy.
 
 ## Static typing
 
@@ -158,7 +163,10 @@ A value that is read back is an independent source, because a correlation does n
 Vectors, arrays, traces, and phasors are not part of this work, and these choices keep them possible:
 
 - `Uncertain` is the outermost layer: `Uncertain[Vector3[Q]]`, and not `Vector3[Uncertain[Q]]`. An element that is an object per number would make arrays slow and could not hold a relation between components. The uncertainty of a container has the shape of the container.
-- The propagation works through a small internal protocol: the uncertainty type of a value, `abs`, and the root of a sum of squares of values of one type. It does not read the magnitude of a scalar, so a container becomes available by implementing the protocol. Each shape names its uncertainty type with a class attribute and not with a list of classes.
+- The propagation works through a small internal protocol: a canonical magnitude and construction of the same uncertainty type and display unit from a new magnitude.
+  Root-sum-of-squares uses the shared exact `internal.roots.square_root`: a perfect square remains a `Fraction`, and an irrational root uses the active `Decimal` context.
+  The engine does not depend on scalar storage, so a future container can implement the protocol with its own component-wise magnitude and root.
+  Each shape names its uncertainty type with a class method and not with a list of classes.
 - Static typing for a container is limited to `+`, `-`, and scaling. A table of products multiplies by the number of containers, and the containers themselves have no way to declare it.
 - The independence assumption is weakest for containers, because a rotation correlates components and an offset correlates samples. The marginal meaning of `.uncertainty` is what lets a covariance be added later.
 
@@ -180,7 +188,7 @@ The module is not exported from `kuchka` until the last ticket.
 | ------ | --------------------------------------------------------------------------- | ------ | ---------- |
 | U-0    | This proposal                                                               | small  | -          |
 | U-1    | The container: validation, bounds with `k`, equality, hash, pickle          | small  | U-0        |
-| U-2    | Propagation of `+`, `-`, negation, `abs`, and scaling, and exact quadrature | medium | U-1        |
+| U-2    | Propagation of `+`, `-`, negation, and scaling, and exact quadrature        | medium | U-1        |
 | U-3    | Propagation of `*`, `/`, and integer powers, with exact operands            | medium | U-2        |
 | U-4    | The display, rounding to the GUM, and unit conversion                       | medium | U-1        |
 | U-5    | Static typing: the generator, the descriptor, the fixtures, and the budgets | large  | U-3        |
