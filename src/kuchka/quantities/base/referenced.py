@@ -25,6 +25,7 @@ from kuchka.errors import IncompatibleDimensionError
 from kuchka.errors import InvalidConversionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.errors import MeasurementError
+from kuchka.internal.display import render
 from kuchka.internal.logarithm import log10_of
 from kuchka.internal.logarithm import power_of_ten
 from kuchka.internal.typing import override
@@ -159,9 +160,10 @@ class ReferencedLogarithmicQuantity(
     def _to_reference(self) -> LinearQuantity:
         """Return the linear quantity this level describes, in canonical units."""
         reference = self._reference_type
+        level = render(self._magnitude, ".6g")
         magnitude = power_of_ten(
             self._magnitude / self._decibels_per_decade,
-            what=f"a level of {float(self._magnitude)} dB as a {reference.__name__}",
+            what=f"a level of {level} dB as a {reference.__name__}",
         )
         return reference(magnitude, reference._canonical_unit)  # noqa: SLF001 -- the reference's own canonical unit
 
@@ -185,7 +187,8 @@ class ReferencedLogarithmicQuantity(
             )
             raise TypeError(msg)
         value = quantity.magnitude
-        what = f"a {reference.__name__} of {float(value)} {quantity.unit.symbol}"
+        symbol = reference._canonical_unit.symbol  # noqa: SLF001 -- the reference's own canonical unit
+        what = f"a {reference.__name__} of {render(value, '.6g')} {symbol}"
         level = (
             log10_of(value, what=what, kind=reference.__name__)
             * cls._decibels_per_decade

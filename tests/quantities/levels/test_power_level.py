@@ -257,3 +257,17 @@ class _OtherLevel(PowerLevel):
     """A second level type, to exercise the guard against mixing kinds."""
 
     __slots__ = ()
+
+
+def test_conversion_from_power_names_the_power_in_watts() -> None:
+    with pytest.raises(InvalidMeasurementError, match=r"a Power of 0 W"):
+        PowerLevel.from_power(power.Kilowatt(0))
+
+
+def test_a_power_beyond_the_range_of_float_has_a_level() -> None:
+    assert PowerLevel.from_power(power.Watt(10**400)) == power_level.DecibelWatt(4000)
+
+
+def test_a_level_beyond_the_range_of_float_is_refused_as_a_measurement() -> None:
+    with pytest.raises(InvalidMeasurementError, match="outside the range"):
+        power_level.DecibelWatt(10**400).to_power()

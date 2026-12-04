@@ -114,3 +114,14 @@ def test_a_non_positive_ratio_has_no_level(bad):
         LogarithmicRatio.from_power_ratio(bad)
     with pytest.raises(InvalidMeasurementError, match="positive ratio"):
         LogarithmicRatio.from_field_ratio(bad)
+
+
+def test_a_ratio_beyond_the_range_of_float_has_a_level() -> None:
+    assert LogarithmicRatio.from_power_ratio(proportion.Ratio(10**400)) == (
+        logarithmic.Decibel(4000)
+    )
+
+
+def test_a_level_beyond_the_range_of_float_is_refused_as_a_measurement() -> None:
+    with pytest.raises(InvalidMeasurementError, match="outside the range"):
+        logarithmic.Decibel(10**400).to_power_ratio()
