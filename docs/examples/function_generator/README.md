@@ -12,8 +12,8 @@ This example models the amplitude as a value that knows its waveform and its loa
 
 | File                | Purpose                                                                            |
 | ------------------- | ---------------------------------------------------------------------------------- |
-| `generator_spec.toml` | The source impedance of the output, and the peak-to-peak limit for each load.      |
-| `generator.py`      | The waveforms, the load, the amplitude in three notations, and the limit check.    |
+| `generator_spec.toml` | The source impedance of the output, and the voltage limit for each load.           |
+| `generator.py`      | The waveforms, the load, the offset, the three notations, and the limit check.     |
 | `demo.py`           | Follows one setting through three loads, three notations, and three waveforms.     |
 | `test_generator.py` | Checks the conversions are exact where they can be, and the limits hold.           |
 
@@ -59,18 +59,30 @@ gain = oscilloscope / told  # 2: the factor that nothing complained about
 
 An infinite resistance is no `Resistance`, so High Z is a type of its own in `generator.py`, and a level in dBm into it raises, since a load that draws no current takes no power.
 
-## One limit, three notations
+## An offset is defined into the load too
 
-The three notations are read into one signal before the limit is looked at, so a limit on the peak-to-peak voltage holds for all of them:
+A generator can add a constant voltage to the wave, an offset, which moves both extremes and changes how far the output reaches without changing the amplitude.
+The offset is defined into the configured load like the amplitude, so the divider scales it too, and a 1.5 V offset told 50 Ω is 3 V on a High Z oscilloscope input.
+The amplitude notations describe the alternating part, so the level in dBm does not move with the offset, and a true-RMS meter reads the offset in the effective voltage: a 2 Vpp sine at 1 V offset has an effective voltage of 0.707 V and a true-RMS reading of 1.225 V.
+
+## One limit, in every notation and at any offset
+
+The notations and the offset are read into one signal before the limit is looked at, so a limit on the largest voltage the output reaches holds for all of them:
 
 ```text
-Limits into 50 Ω (at most 5 V), in any notation:
+Limits into 50 Ω (at most 2.5 V), in any notation:
 
   accepted 4 Vpp
   accepted 1.5 Vrms
   accepted 12 dBm
-  refused  20 dBm is 6.32 V peak-to-peak into 50 Ω, and the limit is at most 5 V
-  refused  2.5 V RMS is 7.07 V peak-to-peak into 50 Ω, and the limit is at most 5 V
+  refused  20 dBm reaches 3.16 V into 50 Ω, and the limit is at most 2.5 V
+  refused  2.5 V RMS reaches 3.54 V into 50 Ω, and the limit is at most 2.5 V
+
+An offset moves the whole wave, so it reaches the limit first:
+
+  accepted 2 Vpp at 1.5 V
+  accepted 2 Vpp at -1.5 V
+  refused  2 V peak-to-peak with an offset of 2 V reaches 3.00 V into 50 Ω, and the limit is at most 2.5 V
 ```
 
 The limit is a `Bounds` of volts, read from the spec with its unit, and keyed by the load the generator was told about, since that is what the display means.
@@ -84,4 +96,4 @@ python demo.py
 pytest
 ```
 
-The demo prints the readouts of one 2 Vpp sine on each load, the three notations of one signal, the same peak on three waveforms, and the limit checks above.
+The demo prints the readouts of one 2 Vpp sine on each load, the three notations of one signal, the same peak on three waveforms, the limit checks above, and the offset.

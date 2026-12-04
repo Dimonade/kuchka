@@ -98,6 +98,10 @@ Some spellings are common and still refused, because accepting them would mean c
 | `ppm`, `ppb`     | `DENSITY_UNITS`                              | A part per million is a ratio, and `mg/L` is its value only in dilute water.                      |
 | `scfm`, `Nm3/h`  | `VOLUMETRIC_FLOW_RATE_UNITS`                 | A flow at standard or normal conditions is another measurement and not a unit of volume per time. |
 | `KB`, `Kb`       | `DATA_UNITS`                                 | The SI prefix is a lower-case k and the IEC one is `Ki`: `kB` is 1000 bytes, `KiB` is 1024.       |
+| `dBv`            | `VOLTAGE_LEVEL_UNITS`                        | An older spelling of both the decibel-volt and the decibel-unloaded; `dBV` and `dBu` are exact.   |
+
+The tables of levels against a reference read `dBW`, `dBm`, `dBV`, `dBmV`, `dBµV`, and `dBu`, and nothing else that ends in `dB`.
+`dBc`, `dBi`, and `dBd` state a ratio to a carrier or to an antenna that the unit does not model, `dBA` carries a weighting, and `dBFS` depends on the full scale of a converter, so none of them is a unit of any table, and the ratio `dB` is `LOGARITHMIC_RATIO_UNITS`.
 
 A spelling that is refused today can be added to the unit definition when the meaning is settled, and it will be checked against every other spelling of the table.
 
