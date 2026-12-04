@@ -246,6 +246,9 @@ ACCEPTED = [
     ("VELOCITY_UNITS", "mps", "m/s"),
     ("LOGARITHMIC_RATIO_UNITS", "decibels", "dB"),
     ("LOGARITHMIC_RATIO_UNITS", "bel", "B"),
+    ("VOLTAGE_UNITS", "cV", "cV"),
+    ("VOLTAGE_UNITS", "centivolt", "cV"),
+    ("VOLTAGE_UNITS", "centivolts", "cV"),
     # Levels against a reference: the symbol, the bracketed form, and the name.
     ("POWER_LEVEL_UNITS", "dBW", "dBW"),
     ("POWER_LEVEL_UNITS", "dB(W)", "dBW"),

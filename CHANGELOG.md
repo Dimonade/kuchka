@@ -9,6 +9,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Centivolt:**
+  `Centivolt` (`cV`) is a unit of `Voltage`, for devices whose wire protocol counts voltage in centivolts.
+  It is exact (`Centivolt(1250) == Volt(12.5)`), is read by `parse`, and, like the centimetre, is on no `auto_scale` ladder, so a voltage never scales to it by itself.
 - **Power levels:**
   `PowerLevel` (dBW, dBm) is the level of a power against a reference, the first quantity of a new shape, `ReferencedLogarithmicQuantity`.
   A level against a reference is a point on a logarithmic scale: `DecibelMilliwatt(-10) + Decibel(20)` is `10 dBm`, the difference of two levels is a `LogarithmicRatio`, and two levels do not add.

@@ -176,6 +176,7 @@ from kuchka.units import Centimeter
 from kuchka.units import Centimetre
 from kuchka.units import Centipoise
 from kuchka.units import Centistokes
+from kuchka.units import Centivolt
 from kuchka.units import Coulomb
 from kuchka.units import CoulombPerCubicCentimetre
 from kuchka.units import CoulombPerCubicMetre
@@ -967,6 +968,7 @@ __all__ = [
     "Centimetre",
     "Centipoise",
     "Centistokes",
+    "Centivolt",
     "Charge",
     "Conductance",
     "ConvertibleToFrequency",
