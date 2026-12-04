@@ -77,3 +77,12 @@ def test_a_mean_square_gives_the_effective_voltage_of_a_sine() -> None:
 def test_the_root_undoes_the_square(value: Fraction) -> None:
     volts = voltage.Volt(value)
     assert (volts**2).sqrt() == volts
+
+
+def test_a_square_beyond_the_range_of_float_has_a_root() -> None:
+    assert (voltage.Volt(10**400) ** 2).sqrt() == voltage.Volt(10**400)
+
+
+def test_the_error_of_a_negative_square_writes_it() -> None:
+    with pytest.raises(InvalidMeasurementError, match=r"-7 V²"):
+        (voltage.Volt(3) ** 2 - voltage.Volt(4) ** 2).sqrt()

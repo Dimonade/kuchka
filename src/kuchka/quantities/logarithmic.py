@@ -27,6 +27,7 @@ from typing import ClassVar
 from typing import Self
 
 from kuchka.dimensions import DIMENSIONLESS
+from kuchka.internal.display import render
 from kuchka.internal.logarithm import log10_of
 from kuchka.internal.logarithm import power_of_ten
 from kuchka.quantities.base import PureLogarithmicQuantity
@@ -42,7 +43,7 @@ _FIELD_DIVISOR = Fraction(20)
 
 def _linear_ratio(level: Fraction, divisor: Fraction) -> Proportion:
     """Evaluate ``10 ** (level / divisor)`` as a `Proportion`."""
-    what = f"a level of {float(level)} dB as a linear ratio"
+    what = f"a level of {render(level, '.6g')} dB as a linear ratio"
     ratio = power_of_ten(level / divisor, what=what)
     return Proportion(ratio, Proportion._canonical_unit)  # noqa: SLF001 -- Proportion's own canonical unit
 
@@ -56,7 +57,10 @@ def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
         )
         raise TypeError(msg)
     value = ratio.magnitude
-    return log10_of(value, what=f"a ratio of {float(value)}", kind="ratio") * divisor
+    return (
+        log10_of(value, what=f"a ratio of {render(value, '.6g')}", kind="ratio")
+        * divisor
+    )
 
 
 class LogarithmicRatio(PureLogarithmicQuantity):

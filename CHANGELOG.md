@@ -21,6 +21,12 @@ See the `Stability` section in `README.md` for what versioning means.
   `DecibelVolt(20).to_voltage() == Volt(10)`, and the units of one reference differ by exact offsets; the offset of the decibel-unloaded, whose reference is irrational, is held to 100 decimal places.
   `VoltageLevel.to_power_level(into=Ohm(75))` and `VoltageLevel.from_power_level()` convert to and from a power level through the resistance the signal works into, so `DecibelMillivolt(0)` is -48.75 dBm in 75 Ω.
 
+### Fixed
+
+- **Very large values in levels:**
+  A power, a ratio, a resistance, or a level beyond the range of a `float` raised `OverflowError` while an error message was being written, instead of converting or raising `InvalidMeasurementError`.
+  `LogarithmicRatio.from_power_ratio(Ratio(10 ** 400))` is now `4000 dB`.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

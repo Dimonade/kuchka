@@ -35,6 +35,7 @@ from typing import Self
 from typing import cast
 
 from kuchka.dimensions import VOLTAGE
+from kuchka.internal.display import render
 from kuchka.internal.logarithm import log10_of
 from kuchka.quantities.base import ReferencedLogarithmicQuantity
 from kuchka.quantities.base.registry import _register
@@ -68,7 +69,7 @@ def _resistance_decibels(resistance: Resistance) -> Fraction:
             f"not {type(resistance).__name__} ({resistance!r})."
         )
         raise TypeError(msg)
-    what = f"a resistance of {float(resistance.magnitude)} ohm"
+    what = f"a resistance of {render(resistance.magnitude, '.6g')} ohm"
     return log10_of(resistance.magnitude, what=what, kind="resistance") * 10
 
 

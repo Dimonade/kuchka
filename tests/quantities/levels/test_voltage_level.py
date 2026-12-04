@@ -213,3 +213,8 @@ def test_an_ambiguous_or_foreign_spelling_is_refused(text: str) -> None:
 
 def test_the_unit_table_holds_the_four_units() -> None:
     assert set(vl.VOLTAGE_LEVEL_UNITS) == {"dBV", "dBmV", "dBµV", "dBu"}
+
+
+def test_a_resistance_beyond_the_range_of_float_has_a_logarithm() -> None:
+    load = resistance.Ohm(10**400)
+    assert vl.DecibelVolt(0).to_power_level(into=load) == pl.DecibelWatt(-4000)

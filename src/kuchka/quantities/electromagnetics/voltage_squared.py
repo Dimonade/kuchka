@@ -7,6 +7,7 @@ from typing import ClassVar
 from typing import overload
 
 from kuchka.dimensions import VOLTAGE_SQUARED
+from kuchka.internal.display import render
 from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
 from kuchka.quantities.base import LinearQuantity
@@ -68,7 +69,7 @@ class VoltageSquared(LinearQuantity):
         Raises `InvalidMeasurementError` for a negative square, which has no real
         root.
         """
-        what = f"{float(self._magnitude)} V²"
+        what = f"{render(self._magnitude, '.6g')} V²"
         return Voltage(square_root(self._magnitude, what=what), Voltage._canonical_unit)  # noqa: SLF001 -- Voltage's own canonical unit
 
     # BEGIN GENERATED __mul__
