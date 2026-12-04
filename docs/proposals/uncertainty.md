@@ -76,13 +76,13 @@ A magnitude in kuchka is an exact `Fraction`, and the propagation keeps it exact
 An operation is available on `Uncertain[Q]` when it is available on `Q`, and the rule has no exceptions by unit or by family.
 A contract test discovers the quantity types from the class hierarchy, so a type added later is covered without an edit, and a type that cannot be wrapped fails the suite.
 
-| Shape                         | Uncertainty is      | Operations                                       |
-| ----------------------------- | ------------------- | ------------------------------------------------ |
-| Linear                        | `Q`                 | `+`, `-`, `*`, `/`, `**`, scaling, negation      |
-| Affine                        | delta of `Q`        | point and delta arithmetic only, no scaling      |
-| Modular (`Angle`)             | `Q`                 | wrap-around `+` and `-`, scaling, negation       |
-| Pure logarithmic (ratio)      | `Q`                 | `+`, `-`, scaling, `/`, negation                 |
-| Referenced logarithmic level  | `LogarithmicRatio`  | point and ratio arithmetic only, no scaling      |
+| Shape                        | Uncertainty is     | Operations                                  |
+| ---------------------------- | ------------------ | ------------------------------------------- |
+| Linear                       | `Q`                | `+`, `-`, `*`, `/`, `**`, scaling, negation |
+| Affine                       | delta of `Q`       | point and delta arithmetic only, no scaling |
+| Modular (`Angle`)            | `Q`                | wrap-around `+` and `-`, scaling, negation  |
+| Pure logarithmic (ratio)     | `Q`                | `+`, `-`, scaling, `/`, negation            |
+| Referenced logarithmic level | `LogarithmicRatio` | point and ratio arithmetic only, no scaling |
 
 `abs(Uncertain[Q])` is deliberately absent.
 Python's static model cannot expose a special method conditionally on `Q`: mypy accepts `abs(Uncertain[Angle])` whenever the generic class has `__abs__`, even when generated overloads omit `Angle`, while a descriptor that closes that hole makes pyright reject a valid `abs(Uncertain[Voltage])`.

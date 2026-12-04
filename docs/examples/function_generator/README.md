@@ -10,12 +10,12 @@ The three are one signal only for a known waveform and load, so a program that r
 This example models the amplitude as a value that knows its waveform and its load, and checks a setting against the limits of the instrument whichever way it is written.
 `kuchka` supplies the quantities, the power levels, and the arithmetic between them, and the example supplies what is particular to a generator.
 
-| File                | Purpose                                                                            |
-| ------------------- | ---------------------------------------------------------------------------------- |
-| `generator_spec.toml` | The source impedance of the output, and the voltage limit for each load.           |
-| `generator.py`      | The waveforms, the load, the offset, the three notations, and the limit check.     |
-| `demo.py`           | Follows one setting through three loads, three notations, and three waveforms.     |
-| `test_generator.py` | Checks the conversions are exact where they can be, and the limits hold.           |
+| File                  | Purpose                                                                        |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `generator_spec.toml` | The source impedance of the output, and the voltage limit for each load.       |
+| `generator.py`        | The waveforms, the load, the offset, the three notations, and the limit check. |
+| `demo.py`             | Follows one setting through three loads, three notations, and three waveforms. |
+| `test_generator.py`   | Checks the conversions are exact where they can be, and the limits hold.       |
 
 ## A signal is kept as its mean square
 
