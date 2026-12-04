@@ -174,18 +174,20 @@ def _shape_of(quantity_type: _Kind) -> type:
     from kuchka.quantities.base import LinearQuantity  # noqa: PLC0415 -- same cycle
     from kuchka.quantities.base import ModularQuantity  # noqa: PLC0415 -- same cycle
     from kuchka.quantities.base import PureLogarithmicQuantity  # noqa: PLC0415
+    from kuchka.quantities.base import ReferencedLogarithmicQuantity  # noqa: PLC0415
 
     for shape in (
         LinearQuantity,
         AffineQuantity,
         ModularQuantity,
         PureLogarithmicQuantity,
+        ReferencedLogarithmicQuantity,
     ):
         if issubclass(quantity_type, shape):
             return shape
     msg = (
         f"{quantity_type.__name__} is not a linear, affine, modular, or logarithmic "
-        "type."
+        "type, pure or referenced."
     )
     raise TypeError(msg)
 

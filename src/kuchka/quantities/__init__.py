@@ -83,6 +83,7 @@ from kuchka.quantities.electromagnetics.specific_charge import *
 from kuchka.quantities.electromagnetics.specific_current import *
 from kuchka.quantities.electromagnetics.surface_charge_density import *
 from kuchka.quantities.electromagnetics.voltage import *
+from kuchka.quantities.electromagnetics.voltage_level import *
 from kuchka.quantities.electromagnetics.voltage_squared import *
 from kuchka.quantities.electromagnetics.volume_charge_density import *
 from kuchka.quantities.geometry.area import *
@@ -118,6 +119,7 @@ from kuchka.quantities.mechanics.mass_flow_rate import *
 from kuchka.quantities.mechanics.moment_of_inertia import *
 from kuchka.quantities.mechanics.momentum import *
 from kuchka.quantities.mechanics.power import *
+from kuchka.quantities.mechanics.power_level import *
 from kuchka.quantities.mechanics.pressure import *
 from kuchka.quantities.mechanics.specific_energy import *
 from kuchka.quantities.mechanics.specific_power import *

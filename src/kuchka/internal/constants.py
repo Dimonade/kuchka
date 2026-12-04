@@ -19,4 +19,17 @@ So do the units defined through a radian: the square degree, the torque per radi
 lambert, and the parsec, which is 648000/pi astronomical units.
 """
 
-__all__ = ["PI"]
+DBU_IN_DBV = Fraction(
+    Decimal(
+        "-2.21848749616356367491233202020391664031681254347195593859706898567"
+        "66265794191436747010439223419752645"
+    )
+)
+"""The level of 0 dBu in decibel-volts, ``10 * log10(0.6)``, to 100 decimal places.
+
+The reference of the decibel-unloaded is the voltage that dissipates 1 mW in 600 ohms,
+the square root of 0.6 V, so its level in decibel-volts is irrational.
+The error against the true value is below 1E-100, the same bound as `PI`.
+"""
+
+__all__ = ["DBU_IN_DBV", "PI"]

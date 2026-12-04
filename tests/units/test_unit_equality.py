@@ -10,6 +10,7 @@ from kuchka.dimensions import CURRENT
 from kuchka.dimensions import VOLTAGE
 from kuchka.quantities.base import AffineUnitDef
 from kuchka.quantities.base import LogarithmicUnitDef
+from kuchka.quantities.base import ReferencedLogarithmicUnitDef
 from kuchka.quantities.base import UnitDef
 from kuchka.units.electromagnetics import voltage
 from tests.units.helpers import PUBLISHED
@@ -58,6 +59,16 @@ def test_logarithmic_units_compare_by_every_field() -> None:
     assert LogarithmicUnitDef("d", "dB", 1) != LogarithmicUnitDef("d", "dB", 10)
 
 
+def test_referenced_units_compare_by_every_field() -> None:
+    def build(scale: int = 1, offset: int = -30) -> ReferencedLogarithmicUnitDef:
+        return ReferencedLogarithmicUnitDef("m", "dBm", scale, offset)
+
+    assert build() == build()
+    assert hash(build()) == hash(build())
+    assert build() != build(offset=0)
+    assert build() != build(scale=10)
+
+
 SPELLING_CHANGES = [
     pytest.param({"aliases": ("a",)}, id="aliases"),
     pytest.param({"words": ("w",)}, id="words"),
@@ -66,6 +77,9 @@ BUILDERS = [
     pytest.param(lambda **kw: UnitDef("u", "u", 1, VOLTAGE, **kw), id="linear"),
     pytest.param(lambda **kw: AffineUnitDef("u", "u", 1, 0, **kw), id="affine"),
     pytest.param(lambda **kw: LogarithmicUnitDef("u", "u", 1, **kw), id="logarithmic"),
+    pytest.param(
+        lambda **kw: ReferencedLogarithmicUnitDef("u", "u", 1, 0, **kw), id="referenced"
+    ),
 ]
 
 
@@ -82,6 +96,7 @@ def test_every_unit_type_compares_its_spellings(
 def test_units_of_different_types_are_never_equal() -> None:
     assert UnitDef("a", "a", 1, VOLTAGE) != AffineUnitDef("a", "a", 1, 0)
     assert AffineUnitDef("a", "a", 1, 0) != LogarithmicUnitDef("a", "a", 1)
+    assert AffineUnitDef("a", "a", 1, 0) != ReferencedLogarithmicUnitDef("a", "a", 1, 0)
 
 
 @pytest.mark.parametrize("other", [None, 5, "V", object()], ids=repr)

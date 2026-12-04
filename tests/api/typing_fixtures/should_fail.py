@@ -21,6 +21,9 @@ from kuchka import ConvertibleToFrequency
 from kuchka import CubicMetre
 from kuchka import Current
 from kuchka import Decibel
+from kuchka import DecibelMilliwatt
+from kuchka import DecibelVolt
+from kuchka import DecibelWatt
 from kuchka import DegreeDisplacement
 from kuchka import Energy
 from kuchka import EnergyDensity
@@ -40,6 +43,7 @@ from kuchka import Ohm
 from kuchka import Pascal
 from kuchka import Percent
 from kuchka import Power
+from kuchka import PowerLevel
 from kuchka import Pressure
 from kuchka import Proportion
 from kuchka import RadianDisplacement
@@ -205,6 +209,22 @@ steps: Proportion = Decibel(6) / Decibel(3)  # OK: level over level is a proport
 scaled_down: LogarithmicRatio = Decibel(6) / 3  # OK: level over a number is a level.
 linear: Proportion = Decibel(3).to_power_ratio()  # OK: a linear ratio.
 wrong_steps: LogarithmicRatio = Decibel(6) / Decibel(3)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# A level against a reference is a point on a scale: two of them do not add, and
+# neither scales; a gain shifts one and a difference of two is a gain.
+_bad_power_level_add = DecibelMilliwatt(-3) + DecibelMilliwatt(-3)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_power_level_scale = DecibelMilliwatt(-3) * 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_power_level_number = DecibelMilliwatt(-3) + 3  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_gain_minus_level = Decibel(3) - DecibelMilliwatt(-3)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+_bad_voltage_level_add = DecibelVolt(0) + DecibelVolt(0)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+output: PowerLevel = DecibelMilliwatt(20) + Decibel(-3.5)  # OK: a gain shifts a level.
+margin: LogarithmicRatio = DecibelWatt(-60) - DecibelMilliwatt(-90)  # OK: a gain.
+effective: Voltage = (Volt(1) ** 2).sqrt()  # OK: a root of a square is a voltage.
+bridge: PowerLevel = DecibelVolt(0).to_power_level(into=Ohm(50))  # OK
+_bad_bridge_load = DecibelVolt(0).to_power_level(into=Volt(50))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+wrong_margin: PowerLevel = DecibelMilliwatt(3) - DecibelMilliwatt(1)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 
 # With the angle axis counted, torque is energy per angle and angular velocity is angle
 # per time; the overloads tell them apart from energy and from the hertz.

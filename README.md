@@ -728,6 +728,29 @@ LogarithmicRatio.from_power_ratio(Ratio(100)) == Decibel(20)
 
 Levels that are not whole decades convert to the precision of the active `decimal` context.
 
+A level against a fixed reference, such as a power in dBm, is a point on the scale and not a ratio, as a temperature is a point and not a difference.
+A gain shifts it, the difference of two levels is a gain, and two levels do not add:
+
+```python
+from kuchka import Decibel
+from kuchka import DecibelMilliwatt
+from kuchka import Watt
+
+DecibelMilliwatt(-10) + Decibel(20) == DecibelMilliwatt(10)  # through an amplifier.
+DecibelMilliwatt(-72) - DecibelMilliwatt(-90) == Decibel(18)  # a margin, in dB.
+DecibelMilliwatt(30).to_power() == Watt(1)  # whole decades are exact.
+DecibelMilliwatt(-3) + DecibelMilliwatt(-3)  # rejected: levels do not add.
+```
+
+A voltage level converts to a power level through the resistance it works into, which the conversion names, since the same signal has a different power in a different load:
+
+```python
+from kuchka import DecibelMillivolt
+from kuchka import Ohm
+
+DecibelMillivolt(0).to_power_level(into=Ohm(75))  # -48.75 dBm in 75 ohms.
+```
+
 See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics.
 
 ## What's included
@@ -782,6 +805,7 @@ The units of `kuchka.units.electromagnetics`.
 | Quantity                        | Representative units                                                                                                               |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Voltage                         | `Nanovolt` through `Petavolt`                                                                                                      |
+| Voltage level                   | `DecibelVolt`, `DecibelMillivolt`, `DecibelMicrovolt`, `DecibelUnloaded` |
 | Apparent Power                  | `MillivoltAmpere` through `GigavoltAmpere`                                                                                         |
 | Reactive Power                  | `Millivar` through `Gigavar`                                                                                                       |
 | Resistance                      | `Microohm`, through `Gigaohm`                                                                                                      |
@@ -859,6 +883,7 @@ The units of `kuchka.units.mechanics`.
 | Energy               | `Picojoule` through `Petajoule`, `Electronvolt` through `Teraelectronvolt`, `MilliwattHour` through `KilowattHour`                                            |
 | _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `TonneOfTNT` through `MegatonneOfTNT`                                                                                        |
 | Power                | `Picowatt` through `Petawatt`, `Horsepower`, `MetricHorsepower`, `JoulePerMinute`, `JoulePerHour`, `KilojoulePerHour`, `MegajoulePerHour`, `GigajoulePerHour` |
+| Power level          | `DecibelWatt`, `DecibelMilliwatt` |
 | Torque               | `NewtonMetre`, `MillinewtonMetre`, `KilonewtonMetre`, `PoundForceFoot`, `PoundForceInch`, `JoulePerTurn`                                                      |
 | Density              | `KilogramPerCubicMetre`, `GramPerCubicCentimetre`, `KilogramPerLitre`, `GramPerLitre`, `MilligramPerLitre`, `MicrogramPerLitre`                               |
 | Energy density       | `JoulePerCubicMetre`, `KilojoulePerCubicMetre`, `MegajoulePerCubicMetre`, `WattHourPerLitre`                                                                  |
@@ -1242,6 +1267,7 @@ The repository contains longer, task-oriented examples:
 - **[A limits file, read four ways][docs/examples/config_migration/README.md]** - one realistic configuration for an LED test fixture, read with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from; every rung refuses the same mistakes, and the limits are checked against what the hardware can do.
 - **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
 - **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
+- **[A function generator's amplitude][docs/examples/function_generator/README.md]** - one setting followed through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset: a signal kept as its exact mean square, power levels, a load as a voltage divider, and a limit that holds for every notation.
 
 These examples show `kuchka` in application code, with arithmetic serving the larger engineering task.
 
@@ -1270,10 +1296,10 @@ Current gaps include:
 
 - There is no NumPy or Pandas integration, and no array of quantities.
 - There are no complex or phasor quantities, no spatial vectors, and no measurement uncertainty.
-- Referenced logarithmic units such as dBm, dBu, and dBFS are not provided; the pure decibel is.
+- Of the levels against a reference, the power levels dBW and dBm and the voltage levels dBV, dBmV, dBµV, and dBu are provided, beside the pure decibel; dBFS and the sound pressure level are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
-Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, `Uncertain[Q]`, and `ReferenceLogarithmicQuantity`.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.
 
 ## Stability
 
@@ -1357,6 +1383,7 @@ Deeper design material is kept separately:
 [docs/concepts/unit_spellings.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md
 [docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
+[docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
 [docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
 [docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
 [docs/examples/unrepresentable_dimensions/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/unrepresentable_dimensions/README.md
