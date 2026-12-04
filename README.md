@@ -804,7 +804,7 @@ The units of `kuchka.units.electromagnetics`.
 
 | Quantity                        | Representative units                                                                                                               |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Voltage                         | `Nanovolt` through `Petavolt`                                                                                                      |
+| Voltage                         | `Nanovolt` through `Petavolt`, and `Centivolt`                                                                                                      |
 | Voltage level                   | `DecibelVolt`, `DecibelMillivolt`, `DecibelMicrovolt`, `DecibelUnloaded` |
 | Apparent Power                  | `MillivoltAmpere` through `GigavoltAmpere`                                                                                         |
 | Reactive Power                  | `Millivar` through `Gigavar`                                                                                                       |
