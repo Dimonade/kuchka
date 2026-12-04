@@ -46,6 +46,11 @@ FIXTURES: dict[str, tuple[Path, str | None, tuple[str, ...]]] = {
         None,
         ("mypy", "pyright"),
     ),
+    "uncertainty_propagation": (
+        _FIXTURES / "uncertainty_propagation.py",
+        None,
+        ("mypy", "pyright"),
+    ),
     "msgspec_fields": (
         _FIXTURES / "msgspec_fields.py",
         "msgspec",
