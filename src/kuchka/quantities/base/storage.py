@@ -227,6 +227,26 @@ class _ScalarStorage(Generic[_UnitT]):
             )
             raise InvalidConversionError(msg)
 
+    @classmethod
+    def _uncertainty_type(cls) -> type[_ScalarStorage[Any]]:
+        """Return the type of a standard uncertainty of a value of this type.
+
+        The uncertainty of a measurement is an amount of the quantity itself, so this is
+        the type; a shape whose values are points, and whose uncertainty is a
+        difference, overrides it.
+        """
+        return cls
+
+    def _uncertainty_with_magnitude(self, magnitude: Fraction) -> Self:
+        """Return this uncertainty type with `magnitude`, keeping its display unit.
+
+        The uncertainty propagation engine uses this small protocol instead of
+        depending on scalar storage.  It deliberately constructs the value without
+        applying the algebra of its shape: scaling an angular uncertainty must not
+        wrap it around the period as scaling an angular position does.
+        """
+        return type(self)(magnitude, self._display_unit)
+
     def _tolerance_limit(
         self, other: object, tolerance: object, tolerance_type: type
     ) -> Fraction:

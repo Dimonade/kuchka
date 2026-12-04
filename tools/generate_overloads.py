@@ -15,6 +15,12 @@ recomputed from the names the module uses.
 Everything else in a module, including the implementation each list is followed by, is
 hand-written.
 
+`kuchka.uncertainty` has one more region, the constraints of the type variable that
+types an `Uncertain` of every quantity type that is not a point on a scale.
+A constrained type variable is never joined by a checker, so a voltage with an
+uncertainty that is a current is an error where a bound would read it as a
+`LinearQuantity`.
+
     uv run python tools/generate_overloads.py          # rewrite the modules
     uv run python tools/generate_overloads.py --check  # exit 1 if one is out of date
 """
@@ -30,6 +36,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING
+from typing import Any
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -40,6 +47,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from kuchka import quantities
 from kuchka.errors import MeasurementError
 from kuchka.quantities.base import LinearQuantity
+from kuchka.quantities.base.storage import _ScalarStorage
 
 BEGIN = "# BEGIN GENERATED"
 END = "# END GENERATED"
@@ -48,6 +56,14 @@ FALLBACK = "other: LinearQuantity | Numeric) -> LinearQuantity | Fraction"
 OPERATIONS: dict[str, Callable[[LinearQuantity, LinearQuantity], object]] = {
     "__mul__": operator.mul,
     "__truediv__": operator.truediv,
+}
+UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty.py"
+UNCERTAINTY_REGION = f"{BEGIN} uncertainty types"
+UNCERTAINTY_METHODS: dict[str, Callable[[object], object]] = {
+    "__neg__": operator.neg,
+    "__mul__": lambda value: operator.mul(value, 2),
+    "__rmul__": lambda value: operator.mul(2, value),
+    "__truediv__": lambda value: operator.truediv(value, 2),
 }
 RECIPROCAL = "__rtruediv__"
 POWER = "__pow__"
@@ -72,6 +88,84 @@ def linear_types() -> list[type[LinearQuantity]]:
         ):
             found.append(cls)
     return sorted(found, key=lambda cls: cls.__name__)
+
+
+def uncertainty_types() -> list[type[_ScalarStorage[Any]]]:
+    """Return every concrete quantity type that is its own uncertainty type."""
+    found = []
+    for name in quantities.__all__:
+        cls = getattr(quantities, name)
+        if (
+            isinstance(cls, type)
+            and issubclass(cls, _ScalarStorage)
+            and "dimension" in vars(cls)
+            and cls._uncertainty_type() is cls
+        ):
+            found.append(cls)
+    types = sorted(found, key=lambda cls: cls.__name__)
+    for first in types:
+        for second in types:
+            if first is not second and issubclass(first, second):
+                msg = f"{first.__name__} is a subclass of {second.__name__}"
+                raise SystemExit(f"constraints would overlap: {msg}")
+    return types
+
+
+def uncertainty_region(types: list[type[_ScalarStorage[Any]]]) -> list[str]:
+    """Return the lines of the type variable constrained to `types`."""
+    constraints = ", ".join(f'"{cls.__name__}"' for cls in types)
+    return [
+        UNCERTAINTY_REGION,
+        f'_S = TypeVar("_S", {constraints})',
+        '"""A quantity type that is its own uncertainty type: all but the points."""',
+        END,
+    ]
+
+
+def uncertainty_method_region(
+    method: str, types: list[type[_ScalarStorage[Any]]]
+) -> list[str]:
+    """Return precise overloads for one operation on `Uncertain`."""
+    parameter = (
+        ", other: Numeric" if method in {"__mul__", "__rmul__", "__truediv__"} else ""
+    )
+    lines = [f"{INDENT}{BEGIN} uncertainty {method}"]
+    for cls in types:
+        name = cls.__name__
+        lines += [
+            f"{INDENT}@overload",
+            (
+                f"{INDENT}def {method}(self: Uncertain[{name}]{parameter}) "
+                f"-> Uncertain[{name}]: ..."
+            ),
+        ]
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def uncertainty_operation_types(
+    types: list[type[_ScalarStorage[Any]]],
+    operation: Callable[[object], object],
+) -> list[type[_ScalarStorage[Any]]]:
+    """Return the types whose quantity accepts `operation`."""
+    accepted = []
+    for cls in types:
+        value = cls(Fraction(5), cls._canonical_unit)
+        try:
+            result = operation(value)
+        except (MeasurementError, TypeError):
+            continue
+        if type(result) is cls:
+            accepted.append(cls)
+    return accepted
+
+
+def place_region(text: str, header: str, region: list[str]) -> str:
+    """Return `text` with the lines from `header` to `END` replaced by `region`."""
+    lines = text.splitlines()
+    begin = lines.index(header)
+    end = next(i for i in range(begin, len(lines)) if lines[i] == region[-1])
+    return "\n".join([*lines[:begin], *region, *lines[end + 1 :]]) + "\n"
 
 
 def sample(cls: type[LinearQuantity], magnitude: int) -> LinearQuantity:
@@ -236,6 +330,15 @@ def _needed_type_imports(tree: ast.Module, homes: dict[str, str]) -> dict[str, s
         if isinstance(node, ast.ImportFrom):
             bound.update(alias.asname or alias.name for alias in node.names)
     used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    used |= {
+        arg.value
+        for call in ast.walk(tree)
+        if isinstance(call, ast.Call)
+        and isinstance(call.func, ast.Name)
+        and call.func.id == "TypeVar"
+        for arg in call.args[1:]
+        if isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+    }
     return {name: homes[name] for name in sorted(used & homes.keys() - bound)}
 
 
@@ -325,6 +428,15 @@ def generate() -> dict[Path, str]:
         for method, overloads in wanted[cls.__name__].items():
             lines = place(lines, cls.__name__, method, overloads)
         changed[path] = "\n".join(lines) + "\n"
+    text = changed.get(UNCERTAINTY, UNCERTAINTY.read_text(encoding="utf-8"))
+    uncertainty_kinds = uncertainty_types()
+    text = place_region(text, UNCERTAINTY_REGION, uncertainty_region(uncertainty_kinds))
+    for method, operation in UNCERTAINTY_METHODS.items():
+        accepted = uncertainty_operation_types(uncertainty_kinds, operation)
+        header = f"{INDENT}{BEGIN} uncertainty {method}"
+        region = uncertainty_method_region(method, accepted)
+        text = place_region(text, header, region)
+    changed[UNCERTAINTY] = text
     result = {}
     for path, text in changed.items():
         tidied = tidy(fix_imports(text, homes), path)
