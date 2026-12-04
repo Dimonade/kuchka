@@ -1,14 +1,19 @@
 [project]
 name = "kuchka"
-version = "0.1.5"
-description = "A pile of strongly-typed physical quantities and engineering units for Python."
+version = "0.2.0"
+description = "Type-checked physical quantities and units for Python -- dimensional arithmetic, exact conversions, strict parsing, and Pydantic, attrs, and msgspec bridges."
 readme = "README.md"
 keywords = [
   "units",
   "quantities",
+  "units-of-measurement",
   "dimensional-analysis",
   "physical-quantities",
   "typing",
+  "static-typing",
+  "mypy",
+  "pyright",
+  "pydantic",
   "exact-arithmetic",
   "engineering",
 ]

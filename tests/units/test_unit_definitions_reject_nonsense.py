@@ -14,6 +14,7 @@ from kuchka import InvalidMeasurementError
 from kuchka.dimensions import DIMENSIONLESS
 from kuchka.quantities.base.units import AffineUnitDef
 from kuchka.quantities.base.units import LogarithmicUnitDef
+from kuchka.quantities.base.units import ReferencedLogarithmicUnitDef
 from kuchka.quantities.base.units import UnitDef
 
 
@@ -33,6 +34,9 @@ BUILDERS = {
     "UnitDef": lambda name, symbol: UnitDef(name, symbol, 1, DIMENSIONLESS),
     "AffineUnitDef": lambda name, symbol: AffineUnitDef(name, symbol, 1, 0),
     "LogarithmicUnitDef": lambda name, symbol: LogarithmicUnitDef(name, symbol, 1),
+    "ReferencedLogarithmicUnitDef": lambda name, symbol: ReferencedLogarithmicUnitDef(
+        name, symbol, 1, 0
+    ),
 }
 
 

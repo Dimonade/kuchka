@@ -1,15 +1,23 @@
 cff-version: 1.2.0
-message: If you use kuchka in your work, please cite it as below.
 title: kuchka
+message: >-
+  If you use `kuchka` in your work or projects, please cite
+  it as below.
 type: software
-abstract: A pile of strongly-typed physical quantities and engineering units for Python.
 authors:
   - alias: dimonade
-repository-code: "https://github.com/Dimonade/kuchka"
-url: "https://github.com/Dimonade/kuchka"
-license: Apache-2.0
+    name: Dmitry S
+    email: dimonade@protonmail.com
+repository-code: 'https://github.com/Dimonade/kuchka'
+url: 'https://github.com/Dimonade/kuchka'
+abstract: >-
+  Type-checked physical quantities and units for Python --
+  dimensional arithmetic, exact conversions, strict parsing,
+  and Pydantic, attrs, and msgspec bridges.
 keywords:
   - units
   - quantities
   - dimensional analysis
   - exact arithmetic
+  - units-of-measurement
+license: Apache-2.0

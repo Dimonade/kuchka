@@ -25,7 +25,16 @@ from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base import LogarithmicUnitDef
 from kuchka.quantities.base import ModularQuantity
 from kuchka.quantities.base import PureLogarithmicQuantity
+from kuchka.quantities.base import ReferencedLogarithmicQuantity
+from kuchka.quantities.base import ReferencedLogarithmicUnitDef
 from kuchka.quantities.base import UnitDef
+
+_UNIT_DEFINITIONS = (
+    UnitDef,
+    AffineUnitDef,
+    LogarithmicUnitDef,
+    ReferencedLogarithmicUnitDef,
+)
 
 
 def _is_unit_constructor(name: str, value: object) -> bool:
@@ -35,9 +44,7 @@ def _is_unit_constructor(name: str, value: object) -> bool:
 
 def _is_boundary_only(name: str, value: object) -> bool:
     """`*UnitDef` constant or a *_UNITS table: kuchka.units-level, never top-level."""
-    return isinstance(
-        value, (UnitDef, AffineUnitDef, LogarithmicUnitDef)
-    ) or name.endswith("_UNITS")
+    return isinstance(value, _UNIT_DEFINITIONS) or name.endswith("_UNITS")
 
 
 def test_every_unit_constructor_is_reachable_from_top_level() -> None:
@@ -63,15 +70,15 @@ _QUANTITY_BASES = (
     AffineQuantity,
     ModularQuantity,
     PureLogarithmicQuantity,
+    ReferencedLogarithmicQuantity,
 )
 _INTERNAL_MACHINERY = (
     LinearQuantity,
     AffineQuantity,
     ModularQuantity,
     PureLogarithmicQuantity,
-    UnitDef,
-    AffineUnitDef,
-    LogarithmicUnitDef,
+    ReferencedLogarithmicQuantity,
+    *_UNIT_DEFINITIONS,
 )
 
 
@@ -95,7 +102,7 @@ def test_no_unitdef_or_units_table_leaks_to_top_level() -> None:
         if name.startswith("_"):
             continue
         value = getattr(kuchka, name)
-        assert not isinstance(value, (UnitDef, AffineUnitDef, LogarithmicUnitDef)), (
+        assert not isinstance(value, _UNIT_DEFINITIONS), (
             f"{name} is a unit-definition constant; it belongs at kuchka.units only."
         )
         assert not name.endswith("_UNITS"), (

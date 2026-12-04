@@ -10,6 +10,7 @@ import pytest
 from kuchka import InvalidMeasurementError
 from kuchka.quantities.base import AffineUnitDef
 from kuchka.quantities.base import LogarithmicUnitDef
+from kuchka.quantities.base import ReferencedLogarithmicUnitDef
 from kuchka.quantities.base import UnitDef
 from kuchka.units.electromagnetics import voltage
 
@@ -26,6 +27,10 @@ UNIT_DEFINITIONS = [
     pytest.param(lambda scale: AffineUnitDef("test", "t", scale, 0), id="affine"),
     pytest.param(
         lambda scale: LogarithmicUnitDef("test", "t", scale), id="logarithmic"
+    ),
+    pytest.param(
+        lambda scale: ReferencedLogarithmicUnitDef("test", "t", scale, 0),
+        id="referenced",
     ),
 ]
 

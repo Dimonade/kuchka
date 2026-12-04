@@ -33,6 +33,7 @@ from kuchka import MolarFlowRate
 from kuchka import MolarHeatCapacity
 from kuchka import Momentum
 from kuchka import Power
+from kuchka import PowerLevel
 from kuchka import Pressure
 from kuchka import Proportion
 from kuchka import Reactance
@@ -53,6 +54,8 @@ from kuchka import Temperature
 from kuchka import TemperatureDelta
 from kuchka import Time
 from kuchka import VelocitySquared
+from kuchka import Voltage
+from kuchka import VoltageLevel
 from kuchka.dimensions import ANGLE
 from kuchka.dimensions import DIMENSIONLESS
 from kuchka.dimensions import FREQUENCY
@@ -73,6 +76,7 @@ from kuchka.dimensions import SURFACE_CHARGE_DENSITY
 from kuchka.dimensions import SURFACE_TENSION
 from kuchka.dimensions import TEMPERATURE_DELTA
 from kuchka.dimensions import TIME
+from kuchka.dimensions import VOLTAGE
 from kuchka.dimensions import Dimension
 from kuchka.quantities.base import AffineQuantity
 from kuchka.quantities.base import LinearQuantity
@@ -86,7 +90,8 @@ SHARED = {
     TEMPERATURE_DELTA: (TemperatureDelta, Temperature),
     DIMENSIONLESS: (Proportion, LogarithmicRatio),
     PRESSURE: (Pressure, Stress, EnergyDensity),
-    POWER: (Power, ApparentPower, ReactivePower),
+    POWER: (Power, PowerLevel, ApparentPower, ReactivePower),
+    VOLTAGE: (Voltage, VoltageLevel),
     MAGNETIC_FIELD_STRENGTH: (MagneticFieldStrength, Magnetization),
     RESISTANCE: (Resistance, Reactance, Impedance),
     ANGLE: (Angle, AngularDisplacement),
@@ -130,7 +135,15 @@ def test_a_dimensionless_kind_is_catalogued() -> None:
 
 @pytest.mark.parametrize(
     "kind",
-    [Angle, Instant, Temperature, LogarithmicRatio, Proportion],
+    [
+        Angle,
+        Instant,
+        Temperature,
+        LogarithmicRatio,
+        PowerLevel,
+        VoltageLevel,
+        Proportion,
+    ],
     ids=lambda k: k.__name__,
 )
 def test_a_kind_arithmetic_cannot_produce_is_never_principal(kind: type) -> None:
