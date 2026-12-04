@@ -237,6 +237,16 @@ class _ScalarStorage(Generic[_UnitT]):
         """
         return cls
 
+    def _uncertainty_with_magnitude(self, magnitude: Fraction) -> Self:
+        """Return this uncertainty type with `magnitude`, keeping its display unit.
+
+        The uncertainty propagation engine uses this small protocol instead of
+        depending on scalar storage.  It deliberately constructs the value without
+        applying the algebra of its shape: scaling an angular uncertainty must not
+        wrap it around the period as scaling an angular position does.
+        """
+        return type(self)(magnitude, self._display_unit)
+
     def _tolerance_limit(
         self, other: object, tolerance: object, tolerance_type: type
     ) -> Fraction:

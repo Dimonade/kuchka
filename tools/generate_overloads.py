@@ -59,6 +59,12 @@ OPERATIONS: dict[str, Callable[[LinearQuantity, LinearQuantity], object]] = {
 }
 UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty.py"
 UNCERTAINTY_REGION = f"{BEGIN} uncertainty types"
+UNCERTAINTY_METHODS: dict[str, Callable[[object], object]] = {
+    "__neg__": operator.neg,
+    "__mul__": lambda value: operator.mul(value, 2),
+    "__rmul__": lambda value: operator.mul(2, value),
+    "__truediv__": lambda value: operator.truediv(value, 2),
+}
 RECIPROCAL = "__rtruediv__"
 POWER = "__pow__"
 POWERS = (2, 3, 4)
@@ -116,11 +122,49 @@ def uncertainty_region(types: list[type[_ScalarStorage[Any]]]) -> list[str]:
     ]
 
 
+def uncertainty_method_region(
+    method: str, types: list[type[_ScalarStorage[Any]]]
+) -> list[str]:
+    """Return precise overloads for one operation on `Uncertain`."""
+    parameter = (
+        ", other: Numeric" if method in {"__mul__", "__rmul__", "__truediv__"} else ""
+    )
+    lines = [f"{INDENT}{BEGIN} uncertainty {method}"]
+    for cls in types:
+        name = cls.__name__
+        lines += [
+            f"{INDENT}@overload",
+            (
+                f"{INDENT}def {method}(self: Uncertain[{name}]{parameter}) "
+                f"-> Uncertain[{name}]: ..."
+            ),
+        ]
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def uncertainty_operation_types(
+    types: list[type[_ScalarStorage[Any]]],
+    operation: Callable[[object], object],
+) -> list[type[_ScalarStorage[Any]]]:
+    """Return the types whose quantity accepts `operation`."""
+    accepted = []
+    for cls in types:
+        value = cls(Fraction(5), cls._canonical_unit)
+        try:
+            result = operation(value)
+        except (MeasurementError, TypeError):
+            continue
+        if type(result) is cls:
+            accepted.append(cls)
+    return accepted
+
+
 def place_region(text: str, header: str, region: list[str]) -> str:
     """Return `text` with the lines from `header` to `END` replaced by `region`."""
     lines = text.splitlines()
     begin = lines.index(header)
-    end = next(i for i in range(begin, len(lines)) if lines[i] == END)
+    end = next(i for i in range(begin, len(lines)) if lines[i] == region[-1])
     return "\n".join([*lines[:begin], *region, *lines[end + 1 :]]) + "\n"
 
 
@@ -385,9 +429,14 @@ def generate() -> dict[Path, str]:
             lines = place(lines, cls.__name__, method, overloads)
         changed[path] = "\n".join(lines) + "\n"
     text = changed.get(UNCERTAINTY, UNCERTAINTY.read_text(encoding="utf-8"))
-    changed[UNCERTAINTY] = place_region(
-        text, UNCERTAINTY_REGION, uncertainty_region(uncertainty_types())
-    )
+    uncertainty_kinds = uncertainty_types()
+    text = place_region(text, UNCERTAINTY_REGION, uncertainty_region(uncertainty_kinds))
+    for method, operation in UNCERTAINTY_METHODS.items():
+        accepted = uncertainty_operation_types(uncertainty_kinds, operation)
+        header = f"{INDENT}{BEGIN} uncertainty {method}"
+        region = uncertainty_method_region(method, accepted)
+        text = place_region(text, header, region)
+    changed[UNCERTAINTY] = text
     result = {}
     for path, text in changed.items():
         tidied = tidy(fix_imports(text, homes), path)
