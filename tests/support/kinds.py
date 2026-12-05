@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import kuchka.units as published
 from kuchka.internal.unit_table import UnitTable
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import _Unit
 from kuchka.units import thermal
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
 
-def _concrete(base: type = _ScalarStorage) -> Iterator[type]:
+def _concrete(base: type = ScalarQuantity) -> Iterator[type]:
     for subclass in base.__subclasses__():
         if "dimension" in vars(subclass) and subclass.__module__.startswith("kuchka."):
             yield subclass
@@ -44,7 +44,7 @@ PUBLISHED_UNITS: dict[str, _Unit] = {
 """Every published unit constant, by its exported name."""
 
 
-def sample_of(cls: type) -> _ScalarStorage:
+def sample_of(cls: type) -> ScalarQuantity:
     """Build one valid value of a concrete quantity type, in its canonical unit."""
-    unit = getattr(cls, "_canonical_unit", thermal.KELVIN)
+    unit = getattr(cls, "canonical_unit", thermal.KELVIN)
     return cls(Fraction(5), unit)  # type: ignore[no-any-return]

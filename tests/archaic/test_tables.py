@@ -71,7 +71,7 @@ def test_an_archaic_value_converts_to_a_published_unit_and_pickles_there(
 ) -> None:
     table = ARCHAIC_TABLES[table_id]
     value = next(iter(table.values()))(Fraction(1, 3))
-    canonical = type(value)._canonical_unit  # noqa: SLF001
+    canonical = type(value).canonical_unit
     in_canonical = value.to(canonical)
     assert pickle.loads(pickle.dumps(in_canonical)) == in_canonical
     with pytest.raises(pickle.PicklingError):

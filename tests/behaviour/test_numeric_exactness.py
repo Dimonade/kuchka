@@ -204,7 +204,7 @@ def test_wraparound_subtraction_does_not_reproduce_the_decimal_mod_bug():
     class ScratchAngle(ModularQuantity):
         dimension: ClassVar[Dimension] = dim
         _period: ClassVar[Fraction] = Fraction(360)
-        _canonical_unit: ClassVar[UnitDef] = degree
+        canonical_unit: ClassVar[UnitDef] = degree
         __slots__ = ()
 
     ten = ScratchAngle(Fraction(10), degree)

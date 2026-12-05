@@ -36,7 +36,7 @@ def test_meter_and_metre_arithmetic_mixes_freely():
 def test_metre_is_canonical():
     from kuchka.quantities import Length
 
-    assert Length._canonical_unit is length.METRE  # noqa: SLF001 -- verifying the module's own wiring
+    assert Length.canonical_unit is length.METRE
 
 
 def test_metre_and_millimetre_scale_exactly():
