@@ -390,7 +390,7 @@ class Time(LinearQuantity):
         as zero, the same way `Kelvin(0)` is a `Temperature` reading, not a unit of
         its own.
         """
-        return Instant(self._magnitude, Instant._canonical_unit)  # noqa: SLF001 -- Instant's own canonical unit
+        return Instant(self._magnitude, Instant.canonical_unit)
 
     # BEGIN GENERATED __pow__
     @overload
@@ -702,7 +702,7 @@ class SamplingPeriod(LinearQuantity):
         # specifically, so that conversion is spelled out here directly instead.
         if isinstance(other, Numeric):
             magnitude = to_exact(other) / self._magnitude
-            return SampleRate(magnitude, SampleRate._canonical_unit)
+            return SampleRate(magnitude, SampleRate.canonical_unit)
         return NotImplemented
 
     def to_time(self) -> Time:
@@ -781,7 +781,7 @@ class SampleRate(LinearQuantity):
     ) -> LinearQuantity | Fraction:
         if isinstance(other, Numeric):
             magnitude = to_exact(other) / self._magnitude
-            return SamplingPeriod(magnitude, SamplingPeriod._canonical_unit)
+            return SamplingPeriod(magnitude, SamplingPeriod.canonical_unit)
         return NotImplemented
 
     def to_frequency(self) -> Frequency:
@@ -791,7 +791,7 @@ class SampleRate(LinearQuantity):
         `SampleRate`, since a bare frequency carries no information about which
         acquisition system it came from.
         """
-        return Frequency(self._magnitude, Frequency._canonical_unit)  # noqa: SLF001 -- Frequency's own canonical unit
+        return Frequency(self._magnitude, Frequency.canonical_unit)
 
 
 class BaudRate(LinearQuantity):

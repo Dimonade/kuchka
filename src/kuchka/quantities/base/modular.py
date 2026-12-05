@@ -23,7 +23,7 @@ from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
 from kuchka.numeric import exact_quotient
 from kuchka.numeric import to_exact
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import UnitDef
 
 if TYPE_CHECKING:
@@ -32,10 +32,10 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
 
 
-class ModularQuantity(_ScalarStorage[UnitDef]):
+class ModularQuantity(ScalarQuantity[UnitDef]):
     """Base class for quantities that wrap around after a fixed period.
 
-    Composes `_ScalarStorage` directly, no total order for a cyclic quantity.
+    Composes `ScalarQuantity` directly, no total order for a cyclic quantity.
 
     Two operations, kept separate because they answer different questions:
 
@@ -51,12 +51,12 @@ class ModularQuantity(_ScalarStorage[UnitDef]):
 
     A concrete subclass (`Angle`) assigns:
     - `_period`: magnitude of one full cycle, in the canonical unit.
-    - `_canonical_unit`: same role as `LinearQuantity._canonical_unit`.
+    - `canonical_unit`: same role as `LinearQuantity.canonical_unit`.
     """
 
     dimension: ClassVar[Dimension]
     _period: ClassVar[Fraction]
-    _canonical_unit: ClassVar[UnitDef]
+    canonical_unit: ClassVar[UnitDef]
     _unit_type: ClassVar[type] = UnitDef
     __slots__ = ()
 

@@ -26,7 +26,7 @@ from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base import ModularQuantity
 from kuchka.quantities.base.registry import _bridge
 from kuchka.quantities.base.registry import _register
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.length import Length
 
 if TYPE_CHECKING:
@@ -94,7 +94,7 @@ class Angle(ModularQuantity):
 
 def _refuse_a_quantity(operation: str, left: object, right: object) -> None:
     """Raise if either operand of a product or quotient is a quantity, not a number."""
-    if isinstance(left, _ScalarStorage) and isinstance(right, _ScalarStorage):
+    if isinstance(left, ScalarQuantity) and isinstance(right, ScalarQuantity):
         raise IncompatibleDimensionError(
             operation,
             left,

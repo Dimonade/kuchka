@@ -217,7 +217,7 @@ class Entropy(LinearQuantity):
                 "Q / T has no value at absolute zero."
             )
             raise InvalidMeasurementError(msg)
-        return cls(heat._magnitude / kelvin, cls._canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
+        return cls(heat._magnitude / kelvin, cls.canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
 
     def to_heat_capacity(self) -> HeatCapacity:
         """View this entropy as a `HeatCapacity`, in the same joules per kelvin.
