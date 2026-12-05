@@ -29,6 +29,35 @@ repr(q)
 # 0.2777777777777777777777777778 L
 ```
 
+## Reading out at a boundary
+
+A driver, a vendor SDK, `time.sleep`, or a plot takes plain numbers, and `value_in` returns an exact `Fraction`.
+Two methods read a value out for that boundary, and both name the unit, so the number never loses what it is in.
+
+`float_in(unit)` returns the value as the nearest `float`.
+It is the one place the exact value is rounded, and it raises instead of returning a number that is wrong: a value beyond the range of a `float`, or a nonzero value so small that a `float` would hold it as zero, is an `InvalidMeasurementError`, where `float(q.value_in(unit))` would be a bare `OverflowError` or a silent `0.0`.
+
+`int_in(unit)` returns the exact count of a unit, for a protocol field that counts in it, and raises when the value is not whole in that unit, so a command is never a rounded one.
+
+```python
+import time
+
+from kuchka import Millisecond
+from kuchka import Volt
+from kuchka.units import CENTIVOLT
+from kuchka.units import SECOND
+
+settle = Millisecond(250)
+time.sleep(settle.float_in(SECOND))  # sleeps 0.25 s.
+
+setpoint = Volt(12.5)
+f"VSET {setpoint.int_in(CENTIVOLT)}"  # 'VSET 1250'
+Volt(12.505).int_in(CENTIVOLT)  # rejected: `InvalidMeasurementError`, not a whole number of cV.
+```
+
+The names follow `value_in`: `value_in` is the exact number in a unit, `float_in` and `int_in` the same number as a `float` and as an `int`.
+They do not copy or consume the measurement, which is immutable, and there is no `float(q)` or `int(q)`, since a number without a unit would not say what it is in.
+
 ## Angles and pi
 
 `Turn` is the canonical angle unit.
@@ -75,7 +104,7 @@ What this means in practice:
 
 - Angles from configuration or a specification, in degrees, turns, gradians, or arcseconds, compare with `==`.
 - Radians from a sensor or from `math` compare with `is_close`.
-- `float(Degree(180).value_in(RADIAN)) == math.pi`, so an exact angle passes to `math` functions without loss.
+- `Degree(180).float_in(RADIAN) == math.pi`, so an exact angle passes to `math` functions without loss.
 
 ## Comparing with a tolerance
 
