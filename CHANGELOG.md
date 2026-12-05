@@ -9,6 +9,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Reading out as plain numbers:**
+  `float_in(unit)` returns the value in a unit as the nearest `float` and raises `InvalidMeasurementError` for a value a `float` cannot hold, and `int_in(unit)` returns the exact count of a unit and raises when the value is not whole in it, for the boundary of drivers, SDKs, and plots.
 - **Any measurement:**
   `ScalarQuantity`, in `kuchka.quantities`, is the base of every quantity of every shape, so `isinstance(value, ScalarQuantity)` tells a measurement from anything else, and every quantity type has a public `canonical_unit`, the unit in which `value_in` gives the stored number (`Voltage.canonical_unit` is the volt).
 - **Centivolt:**

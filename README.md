@@ -1127,6 +1127,7 @@ q.value_in(LITRE)
 `.magnitude` always reads out in the quantity's canonical unit - `CubicMetre` for `Volume`, here - not the unit it was constructed with.
 The construction is still exact: `5/18` litre becomes `5/18 * 1/1000 = 1/3600` cubic metre with no rounding at any step.
 `.value_in(unit)` is what recovers the value in a specific unit, litres in this case.
+`.float_in(unit)` and `.int_in(unit)` give the same value as a plain `float` or `int` for code that takes plain numbers, such as `time.sleep` or a device protocol, and raise when the value does not fit (see [Exactness](docs/concepts/exactness.md)).
 
 `float` input is parsed through its string representation, so `Volt(4.2)` preserves the digits written by the programmer instead of storing the binary floating-point representation of the float.
 
