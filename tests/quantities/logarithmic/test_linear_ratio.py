@@ -12,6 +12,7 @@ from kuchka import LogarithmicRatio
 from kuchka import Proportion
 from kuchka.units import logarithmic
 from kuchka.units import proportion
+from tests.support.stored import stored
 
 
 @pytest.mark.parametrize(
@@ -43,7 +44,7 @@ def test_conversion_result_is_a_proportion_in_the_ratio_unit():
 def test_three_decibels_is_close_to_a_factor_of_two_but_not_exactly():
     power = logarithmic.Decibel(3).to_power_ratio()
     assert power != proportion.Ratio(2)
-    assert float(power.magnitude) == pytest.approx(1.9952623149688795, rel=1e-15)
+    assert float(stored(power)) == pytest.approx(1.9952623149688795, rel=1e-15)
 
 
 def test_six_decibels_of_voltage_is_the_same_ratio_as_three_of_power():
@@ -101,8 +102,8 @@ def test_from_ratio_returns_a_decibel_display_level():
 def test_a_factor_of_two_is_about_three_decibels_of_power_and_six_of_voltage():
     power = LogarithmicRatio.from_power_ratio(proportion.Ratio(2))
     field = LogarithmicRatio.from_field_ratio(proportion.Ratio(2))
-    assert float(power.magnitude) == pytest.approx(3.010299956639812, rel=1e-15)
-    assert float(field.magnitude) == pytest.approx(6.020599913279624, rel=1e-15)
+    assert float(stored(power)) == pytest.approx(3.010299956639812, rel=1e-15)
+    assert float(stored(field)) == pytest.approx(6.020599913279624, rel=1e-15)
     assert field == power * 2
 
 

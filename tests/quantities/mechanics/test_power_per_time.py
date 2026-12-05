@@ -11,6 +11,7 @@ from kuchka import Power
 from kuchka.units import temporal
 from kuchka.units.mechanics import energy
 from kuchka.units.mechanics import power
+from tests.support.stored import stored
 
 
 @pytest.mark.parametrize(
@@ -27,7 +28,7 @@ from kuchka.units.mechanics import power
 )
 def test_the_energy_per_time_units_have_exact_scales(unit, watts) -> None:
     assert unit(1) == power.Watt(watts)
-    assert unit(1).to(power.WATT).magnitude == watts
+    assert stored(unit(1).to(power.WATT)) == watts
 
 
 def test_a_measured_energy_over_a_time_reads_in_joules_per_hour() -> None:

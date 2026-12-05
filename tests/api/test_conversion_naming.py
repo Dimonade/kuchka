@@ -22,6 +22,7 @@ from kuchka.units import proportion
 from kuchka.units.temporal import frequency
 from kuchka.units.temporal import time
 from tests.support.kinds import QUANTITY_TYPES
+from tests.support.stored import stored
 
 
 def _public_callables(cls: type) -> list[str]:
@@ -50,11 +51,11 @@ def test_a_from_conversion_is_a_classmethod(cls: type) -> None:
 
 
 def test_the_conversions_between_types_exist_under_their_new_names() -> None:
-    assert time.Millisecond(2).to_sampling_period().magnitude == Fraction(1, 500)
+    assert stored(time.Millisecond(2).to_sampling_period()) == Fraction(1, 500)
     assert isinstance(time.Second(1).to_instant(), Instant)
     rate = SampleRate(Fraction(8), SampleRate.canonical_unit)
-    assert rate.to_frequency().magnitude == Fraction(8)
-    assert Frequency.to_frequency(frequency.Hertz(3)).magnitude == Fraction(3)
+    assert stored(rate.to_frequency()) == Fraction(8)
+    assert stored(Frequency.to_frequency(frequency.Hertz(3))) == Fraction(3)
     assert logarithmic.Decibel(30).to_power_ratio() == proportion.Ratio(1000)
     assert logarithmic.Decibel(40).to_field_ratio() == proportion.Ratio(100)
 

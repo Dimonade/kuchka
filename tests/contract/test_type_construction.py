@@ -22,6 +22,7 @@ from tests.support.families import FAMILY_IDS
 from tests.support.kinds import QUANTITY_TYPES
 from tests.support.kinds import TYPE_IDS
 from tests.support.kinds import sample_of
+from tests.support.stored import stored
 
 NOT_A_FRACTION = (
     0.5,
@@ -57,7 +58,7 @@ def test_a_linear_type_accepts_every_unit_of_its_table(family) -> None:
     for unit in family.units.units:
         built = family.quantity(Fraction(7, 3), unit)
         assert built.unit is unit
-        assert built.magnitude == Fraction(7, 3)
+        assert stored(built) == Fraction(7, 3)
 
 
 @pytest.mark.parametrize("family", FAMILIES, ids=FAMILY_IDS)

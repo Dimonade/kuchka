@@ -15,16 +15,17 @@ from kuchka.quantities.base import LogarithmicUnitDef
 from kuchka.quantities.base import PureLogarithmicQuantity
 from kuchka.units import logarithmic
 from kuchka.units import proportion
+from tests.support.stored import stored
 
 
 def test_decibel_is_canonical_and_stored_exactly():
-    assert logarithmic.Decibel(3).magnitude == Fraction(3)
-    assert logarithmic.Decibel(0.1).magnitude == Fraction(1, 10)
+    assert stored(logarithmic.Decibel(3)) == Fraction(3)
+    assert stored(logarithmic.Decibel(0.1)) == Fraction(1, 10)
 
 
 def test_bel_is_ten_decibels():
     assert logarithmic.Bel(1) == logarithmic.Decibel(10)
-    assert logarithmic.Bel(1).magnitude == Fraction(10)
+    assert stored(logarithmic.Bel(1)) == Fraction(10)
     assert logarithmic.Bel(0.35) == logarithmic.Decibel(3.5)
 
 

@@ -280,3 +280,6 @@ wrong_scaled: Voltage = Ampere(0.000045).auto_scale()  # type: ignore[assignment
 # `clock_parts` returns parts of the type it is called on.
 clock: tuple[Time, ...] = Second(90).clock_parts()  # OK
 wrong_clock: tuple[Frequency, ...] = Second(90).clock_parts()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# `magnitude` is gone: a number is read out in a unit that is named.
+_stored_number = Volt(1).magnitude  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]

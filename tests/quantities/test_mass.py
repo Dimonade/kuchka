@@ -15,6 +15,7 @@ from kuchka import InvalidMeasurementError
 from kuchka import Mass
 from kuchka.internal import symbols
 from kuchka.units import mass
+from tests.support.stored import stored
 
 
 def test_tonne_and_megagram_are_the_same_function():
@@ -163,7 +164,7 @@ def test_sagittarius_a_dwarfs_an_ordinary_car():
     yaris = mass.Kilogram(1_000)
     sagittarius_a = mass.SolarMass(4_300_000)
     expected = 8_550_163_000_000_000_000_000_000_000_000_000
-    assert round((sagittarius_a / yaris).magnitude) == expected
+    assert round(stored(sagittarius_a / yaris)) == expected
 
 
 def test_megagram_and_tonne_have_distinct_boundary_symbols():

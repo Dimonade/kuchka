@@ -13,6 +13,7 @@ from kuchka import SamplingPeriod
 from kuchka import Voltage
 from kuchka.units import proportion
 from kuchka.units.electromagnetics import voltage
+from tests.support.stored import stored
 
 SAMPLE_RATE = SampleRate(Fraction(8), SampleRate.canonical_unit)
 
@@ -46,7 +47,7 @@ def test_a_proportion_keeps_the_kind_of_the_other_operand(
 
 
 def test_a_scaled_role_keeps_its_own_unit_and_value() -> None:
-    assert (SAMPLE_RATE * proportion.Percent(50)).magnitude == Fraction(4)
+    assert stored(SAMPLE_RATE * proportion.Percent(50)) == Fraction(4)
     assert str(SAMPLE_RATE * proportion.Percent(50)) == "4 Sa/s"
     assert str(BAUD_RATE * proportion.Percent(50)) == "4800 Bd"
-    assert (SAMPLING_PERIOD / proportion.Percent(50)).magnitude == Fraction(1, 4)
+    assert stored(SAMPLING_PERIOD / proportion.Percent(50)) == Fraction(1, 4)

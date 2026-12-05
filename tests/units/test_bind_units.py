@@ -64,7 +64,7 @@ def test_two_types_may_bind_the_same_unit() -> None:
 
 def test_a_type_that_is_not_yet_bound_checks_only_kind_and_dimension() -> None:
     fresh = _fresh_type()
-    assert fresh(Fraction(1), voltage.VOLT).magnitude == Fraction(1)
+    assert fresh(Fraction(1), voltage.VOLT)._magnitude == Fraction(1)  # noqa: SLF001
 
 
 def test_the_published_voltage_type_is_unchanged_by_the_throwaway_types() -> None:

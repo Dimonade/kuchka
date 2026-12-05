@@ -18,6 +18,7 @@ from kuchka.units.electromagnetics import resistance
 from kuchka.units.electromagnetics import voltage
 from kuchka.units.geometry import volume
 from kuchka.units.temporal import frequency
+from tests.support.stored import stored
 
 
 def test_int_is_exact():
@@ -89,12 +90,12 @@ def test_litre_from_a_non_terminating_fraction_stays_exact():
 
     quantity = volume.Litre(Fraction(5, 18))
     assert quantity.value_in(LITRE) == Fraction(5, 18)
-    assert isinstance(quantity.magnitude, Fraction)
+    assert isinstance(stored(quantity), Fraction)
 
 
 def test_millilitre_from_a_non_terminating_fraction_stays_exact():
     quantity = volume.Millilitre(Fraction(5, 18))
-    assert quantity.magnitude == Fraction(5, 18) * volume.Millilitre(1).magnitude
+    assert stored(quantity) == Fraction(5, 18) * stored(volume.Millilitre(1))
 
 
 def test_exactness_survives_addition():
@@ -121,11 +122,11 @@ def test_exactness_survives_round_trip_through_to():
 
 
 def test_int_construction_still_gives_the_expected_magnitude():
-    assert voltage.Volt(5).magnitude == Decimal(5)
+    assert stored(voltage.Volt(5)) == Decimal(5)
 
 
 def test_decimal_construction_still_gives_the_expected_magnitude():
-    assert voltage.Volt(Decimal("4.2")).magnitude == Decimal("4.2")
+    assert stored(voltage.Volt(Decimal("4.2"))) == Decimal("4.2")
 
 
 def test_repr_of_a_simple_value_is_unaffected():
@@ -141,7 +142,7 @@ def test_repr_of_a_prefix_sum_is_unaffected():
 def test_like_quantity_division_result_is_an_exact_proportion():
     ratio = resistance.Ohm(5) / resistance.Ohm(2)
     assert isinstance(ratio, Proportion)
-    assert isinstance(ratio.magnitude, Fraction)
+    assert isinstance(stored(ratio), Fraction)
 
 
 def test_like_quantity_division_result_compares_equal_to_a_decimal_ratio():
