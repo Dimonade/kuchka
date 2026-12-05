@@ -231,7 +231,7 @@ def _open_schema(source: TypeVar) -> CoreSchema:
             ),
             metadata={_METADATA_KEY: bound},
         )
-    kind = bound if isinstance(bound, type) else _ScalarStorage
+    kind = bound if isinstance(bound, type) else ScalarQuantity
 
     def validate(value: object) -> Any:  # noqa: ANN401 -- an instance of `kind`
         if isinstance(value, kind):
