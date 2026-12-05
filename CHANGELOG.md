@@ -31,6 +31,13 @@ See the `Stability` section in `README.md` for what versioning means.
 - **Function generator example:**
   `docs/examples/function_generator` follows one amplitude setting through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset, and checks it against one limit whichever way it is written.
 
+### Removed
+
+- **`magnitude`:**
+  The property read the number a quantity stores in the canonical unit of its type, which is not the number in the unit it displays in (`Milliampere(10).magnitude` was `1/100`, `Minute(1).magnitude` was `60`), and a `Temperature` had none.
+  `value_in(unit)` names the unit and works on every shape, `Voltage.canonical_unit` is the unit that was read, and a plain number from a same-kind quotient is `ratio.value_in(RATIO)`, so `round((mass / other).magnitude)` is now `round((mass / other).value_in(RATIO))`.
+  The attribute error names the replacement.
+
 ### Fixed
 
 - **Generic Pydantic models:**
