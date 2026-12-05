@@ -52,7 +52,7 @@ time.sleep(settle.float_in(SECOND))  # sleeps 0.25 s.
 
 setpoint = Volt(12.5)
 f"VSET {setpoint.int_in(CENTIVOLT)}"  # 'VSET 1250'
-Volt(12.505).int_in(CENTIVOLT)  # rejected: `InvalidMeasurementError`, not a whole number of cV.
+Volt(12.505).int_in(CENTIVOLT)  # rejected: `InvalidMeasurementError`.
 ```
 
 The names follow `value_in`: `value_in` is the exact number in a unit, `float_in` and `int_in` the same number as a `float` and as an `int`.
