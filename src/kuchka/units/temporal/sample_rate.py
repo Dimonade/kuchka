@@ -43,7 +43,7 @@ MEGASAMPLES_PER_SECOND = UnitDef(
     FREQUENCY,
 )
 
-SampleRate._canonical_unit = SAMPLES_PER_SECOND  # noqa: SLF001 -- this module owns SampleRate's canonical unit
+SampleRate.canonical_unit = SAMPLES_PER_SECOND
 
 
 def SamplesPerSecond(value: Numeric) -> SampleRate:

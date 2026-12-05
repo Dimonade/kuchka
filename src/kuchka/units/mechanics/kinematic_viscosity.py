@@ -122,7 +122,7 @@ STOKES = UnitDef(
 )
 CENTISTOKES = with_prefix(prefixes.CENTI, STOKES)
 
-KinematicViscosity._canonical_unit = SQUARE_METRE_PER_SECOND  # noqa: SLF001 -- this module owns KinematicViscosity's canonical unit
+KinematicViscosity.canonical_unit = SQUARE_METRE_PER_SECOND
 
 
 def SquareMetrePerSecond(value: Numeric) -> KinematicViscosity:

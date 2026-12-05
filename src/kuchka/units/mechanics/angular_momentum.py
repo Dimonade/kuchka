@@ -86,7 +86,7 @@ NEWTON_METRE_SECOND = UnitDef(
 KILOGRAM_SQUARE_METER_PER_SECOND = KILOGRAM_SQUARE_METRE_PER_SECOND
 NEWTON_METER_SECOND = NEWTON_METRE_SECOND
 
-AngularMomentum._canonical_unit = JOULE_SECOND_PER_TURN  # noqa: SLF001 -- this module owns AngularMomentum's canonical unit
+AngularMomentum.canonical_unit = JOULE_SECOND_PER_TURN
 AngularMomentum._result_unit = KILOGRAM_SQUARE_METRE_PER_SECOND  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

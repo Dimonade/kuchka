@@ -114,7 +114,7 @@ class EquivalentDose(LinearQuantity):
         if weighting_factor._magnitude < 0:  # noqa: SLF001 -- same-package read of the canonical magnitude
             msg = f"a radiation weighting factor is not negative: {weighting_factor!r}."
             raise InvalidMeasurementError(msg)
-        return cls(dose._magnitude * weighting_factor._magnitude, cls._canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
+        return cls(dose._magnitude * weighting_factor._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
 
 
 _register(SPECIFIC_ENERGY, EquivalentDose, specialisation_of=SpecificEnergy)

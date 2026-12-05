@@ -153,7 +153,7 @@ GRAM_PER_CUBIC_CENTIMETRE = UnitDef(
 KILOGRAM_PER_CUBIC_METER = KILOGRAM_PER_CUBIC_METRE
 GRAM_PER_CUBIC_CENTIMETER = GRAM_PER_CUBIC_CENTIMETRE
 
-Density._canonical_unit = KILOGRAM_PER_CUBIC_METRE  # noqa: SLF001 -- this module owns Density's canonical unit
+Density.canonical_unit = KILOGRAM_PER_CUBIC_METRE
 
 
 def KilogramPerCubicMetre(value: Numeric) -> Density:

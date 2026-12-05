@@ -123,7 +123,7 @@ CUBIC_FOOT_PER_MINUTE = UnitDef(
     words=("cubic foot per minute", "cubic feet per minute"),
 )
 
-VolumetricFlowRate._canonical_unit = CUBIC_METRE_PER_SECOND  # noqa: SLF001 -- this module owns VolumetricFlowRate's canonical unit
+VolumetricFlowRate.canonical_unit = CUBIC_METRE_PER_SECOND
 
 
 def CubicMetrePerSecond(value: Numeric) -> VolumetricFlowRate:

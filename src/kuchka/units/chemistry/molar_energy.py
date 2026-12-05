@@ -49,7 +49,7 @@ KILOCALORIE_PER_MOLE = UnitDef(
     words=("kilocalorie per mole", "kilocalories per mole"),
 )
 
-MolarEnergy._canonical_unit = JOULE_PER_MOLE  # noqa: SLF001 -- this module owns MolarEnergy's canonical unit
+MolarEnergy.canonical_unit = JOULE_PER_MOLE
 
 
 def JoulePerMole(value: Numeric) -> MolarEnergy:

@@ -84,7 +84,7 @@ MILLIFARAD = prefixed_unit(prefixes.MILLI, FARAD_NAME, FARAD_SYMBOL, CAPACITANCE
 FARAD = prefixed_unit(prefixes.UNIT, FARAD_NAME, FARAD_SYMBOL, CAPACITANCE)
 KILOFARAD = prefixed_unit(prefixes.KILO, FARAD_NAME, FARAD_SYMBOL, CAPACITANCE)
 
-Capacitance._canonical_unit = FARAD  # noqa: SLF001 -- this module owns Capacitance's canonical unit
+Capacitance.canonical_unit = FARAD
 
 
 def Femtofarad(value: Numeric) -> Capacitance:

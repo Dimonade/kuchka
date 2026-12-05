@@ -91,7 +91,7 @@ KILOVOLT_AMPERE = with_prefix(prefixes.KILO, VOLT_AMPERE)
 MEGAVOLT_AMPERE = with_prefix(prefixes.MEGA, VOLT_AMPERE)
 GIGAVOLT_AMPERE = with_prefix(prefixes.GIGA, VOLT_AMPERE)
 
-ApparentPower._canonical_unit = VOLT_AMPERE  # noqa: SLF001 -- this module owns ApparentPower's canonical unit
+ApparentPower.canonical_unit = VOLT_AMPERE
 
 
 def VoltAmpere(value: Numeric) -> ApparentPower:
@@ -259,7 +259,7 @@ KILOVAR = with_prefix(prefixes.KILO, VAR)
 MEGAVAR = with_prefix(prefixes.MEGA, VAR)
 GIGAVAR = with_prefix(prefixes.GIGA, VAR)
 
-ReactivePower._canonical_unit = VAR  # noqa: SLF001 -- this module owns ReactivePower's canonical unit
+ReactivePower.canonical_unit = VAR
 
 
 def Var(value: Numeric) -> ReactivePower:

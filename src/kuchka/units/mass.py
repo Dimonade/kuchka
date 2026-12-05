@@ -186,7 +186,7 @@ MEGAGRAM = prefixed_unit(
     words=("tonne", "metric ton", "metric tonne"),
 )
 
-Mass._canonical_unit = KILOGRAM  # noqa: SLF001 -- this module owns Mass's canonical unit
+Mass.canonical_unit = KILOGRAM
 
 
 def Picogram(value: Numeric) -> Mass:

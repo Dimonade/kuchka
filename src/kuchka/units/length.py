@@ -200,7 +200,7 @@ METER = METRE
 KILOMETER = KILOMETRE
 
 
-Length._canonical_unit = METRE  # noqa: SLF001 -- this module owns Length's canonical unit
+Length.canonical_unit = METRE
 
 
 def Picometre(value: Numeric) -> Length:

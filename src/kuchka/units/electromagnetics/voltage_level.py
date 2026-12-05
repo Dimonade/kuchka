@@ -188,7 +188,7 @@ DECIBEL_UNLOADED = ReferencedLogarithmicUnitDef(
 )
 """Decibel-unloaded: one unit is 1 dB, and 0 dBu is 0.7746 V, 1 mW in 600 ohms."""
 
-VoltageLevel._canonical_unit = DECIBEL_VOLT  # noqa: SLF001 -- this module owns VoltageLevel's canonical unit
+VoltageLevel.canonical_unit = DECIBEL_VOLT
 
 
 def DecibelVolt(value: Numeric) -> VoltageLevel:

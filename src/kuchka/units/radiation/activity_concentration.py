@@ -93,7 +93,7 @@ PICOCURIE_PER_LITRE = UnitDef(
     words=("picocuries per litre", "picocuries per liter"),
 )
 
-ActivityConcentration._canonical_unit = BECQUEREL_PER_CUBIC_METRE  # noqa: SLF001 -- this module owns ActivityConcentration's canonical unit
+ActivityConcentration.canonical_unit = BECQUEREL_PER_CUBIC_METRE
 
 
 def BecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:

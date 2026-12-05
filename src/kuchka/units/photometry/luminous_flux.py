@@ -44,7 +44,7 @@ LUMEN = prefixed_unit(
 )
 KILOLUMEN = prefixed_unit(prefixes.KILO, LUMEN_NAME, LUMEN_SYMBOL, LUMINOUS_FLUX)
 
-LuminousFlux._canonical_unit = LUMEN  # noqa: SLF001 -- this module owns LuminousFlux's canonical unit
+LuminousFlux.canonical_unit = LUMEN
 
 
 def Millilumen(value: Numeric) -> LuminousFlux:

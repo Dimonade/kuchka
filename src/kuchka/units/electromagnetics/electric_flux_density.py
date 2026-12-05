@@ -90,7 +90,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import SurfaceChargeDensity
 
-ElectricFluxDensity._canonical_unit = COULOMB_PER_SQUARE_METRE  # noqa: SLF001 -- reused from SurfaceChargeDensity's own coulomb per square metre
+ElectricFluxDensity.canonical_unit = COULOMB_PER_SQUARE_METRE
 
 
 def _via_surface_charge_density(

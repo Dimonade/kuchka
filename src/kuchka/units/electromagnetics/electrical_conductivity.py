@@ -167,7 +167,7 @@ METRE_PER_OHM_SQUARE_MILLIMETRE = UnitDef(
 MILLISIEMENS_PER_CENTIMETRE = with_prefix(prefixes.MILLI, SIEMENS_PER_CENTIMETRE)
 MICROSIEMENS_PER_CENTIMETRE = with_prefix(prefixes.MICRO, SIEMENS_PER_CENTIMETRE)
 
-ElectricalConductivity._canonical_unit = SIEMENS_PER_METRE  # noqa: SLF001 -- this module owns ElectricalConductivity's canonical unit
+ElectricalConductivity.canonical_unit = SIEMENS_PER_METRE
 
 
 def SiemensPerMetre(value: Numeric) -> ElectricalConductivity:

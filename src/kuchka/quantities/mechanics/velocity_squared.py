@@ -159,14 +159,14 @@ class VelocitySquared(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build a squared velocity from", specific_energy, specific_energy
             )
-        return cls(2 * specific_energy._magnitude, cls._canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls(2 * specific_energy._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_specific_energy(self) -> SpecificEnergy:
         """Return half of this square: the kinetic energy per mass of the velocity.
 
         (MetrePerSecond(4) * MetrePerSecond(4)).to_specific_energy()
         """
-        return SpecificEnergy(self._magnitude / 2, SpecificEnergy._canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return SpecificEnergy(self._magnitude / 2, SpecificEnergy.canonical_unit)
 
 
 _register(VELOCITY_SQUARED, VelocitySquared, contested_with=SpecificEnergy)

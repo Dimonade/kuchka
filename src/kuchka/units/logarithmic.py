@@ -118,7 +118,7 @@ if TYPE_CHECKING:
 DECIBEL = LogarithmicUnitDef("decibel", "dB", 1)
 BEL = LogarithmicUnitDef("bel", "B", 10)
 
-LogarithmicRatio._canonical_unit = DECIBEL  # noqa: SLF001 -- this module owns LogarithmicRatio's canonical unit
+LogarithmicRatio.canonical_unit = DECIBEL
 
 
 def Decibel(value: Numeric) -> LogarithmicRatio:

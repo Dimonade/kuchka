@@ -38,7 +38,7 @@ MOLE_PER_KILOGRAM = UnitDef(
 MILLIMOLE_PER_KILOGRAM = with_prefix(prefixes.MILLI, MOLE_PER_KILOGRAM)
 MICROMOLE_PER_KILOGRAM = with_prefix(prefixes.MICRO, MOLE_PER_KILOGRAM)
 
-Molality._canonical_unit = MOLE_PER_KILOGRAM  # noqa: SLF001 -- this module owns Molality's canonical unit
+Molality.canonical_unit = MOLE_PER_KILOGRAM
 
 
 def MolePerKilogram(value: Numeric) -> Molality:

@@ -171,7 +171,7 @@ SQUARE_MEGAAMPERE = UnitDef(
     words=("square megaampere", "megaampere squared", "megaamperes squared"),
 )
 
-CurrentSquared._canonical_unit = SQUARE_AMPERE  # noqa: SLF001 -- this module owns CurrentSquared's canonical unit
+CurrentSquared.canonical_unit = SQUARE_AMPERE
 
 
 def SquarePicoampere(value: Numeric) -> CurrentSquared:

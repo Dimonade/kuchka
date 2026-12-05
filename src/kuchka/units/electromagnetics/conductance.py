@@ -184,7 +184,7 @@ KILOSIEMENS = prefixed_unit(
 )
 
 
-Conductance._canonical_unit = SIEMENS  # noqa: SLF001 -- this module owns Conductance's canonical unit
+Conductance.canonical_unit = SIEMENS
 
 
 def Nanosiemens(value: Numeric) -> Conductance:

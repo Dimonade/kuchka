@@ -29,10 +29,10 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.quantities.base.linear import LinearQuantity
-    from kuchka.quantities.base.storage import _ScalarStorage
+    from kuchka.quantities.base.storage import ScalarQuantity
     from kuchka.quantities.base.units import UnitDef
 
-    _Kind = type[_ScalarStorage[Any]]
+    _Kind = type[ScalarQuantity[Any]]
 
 _KINDS_BY_DIMENSION: dict[Dimension, tuple[_Kind, ...]] = {}
 """Maps a dimension to every quantity kind registered for it, in registration order.
@@ -382,7 +382,7 @@ def _check_contested(quantity_type: _Kind, target: _Kind) -> None:
 def _result_unit(kind: type[LinearQuantity]) -> UnitDef:
     """Return the unit the results of arithmetic of `kind` display in."""
     own = "_result_unit" in vars(kind)
-    return kind._result_unit if own else kind._canonical_unit  # noqa: SLF001 -- the kind's own units
+    return kind._result_unit if own else kind.canonical_unit  # noqa: SLF001 -- the kind's own units
 
 
 def _rule(

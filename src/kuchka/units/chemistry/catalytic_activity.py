@@ -147,7 +147,7 @@ ENZYME_UNIT = UnitDef(
     words=("enzyme unit",),
 )
 
-CatalyticActivity._canonical_unit = KATAL  # noqa: SLF001 -- this module owns CatalyticActivity's canonical unit
+CatalyticActivity.canonical_unit = KATAL
 
 
 def Nanokatal(value: Numeric) -> CatalyticActivity:

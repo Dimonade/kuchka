@@ -152,7 +152,7 @@ NEWTON = prefixed_unit(prefixes.UNIT, NEWTON_NAME, NEWTON_SYMBOL, FORCE)
 KILONEWTON = prefixed_unit(prefixes.KILO, NEWTON_NAME, NEWTON_SYMBOL, FORCE)
 MEGANEWTON = prefixed_unit(prefixes.MEGA, NEWTON_NAME, NEWTON_SYMBOL, FORCE)
 
-Force._canonical_unit = NEWTON  # noqa: SLF001 -- this module owns Force's canonical unit
+Force.canonical_unit = NEWTON
 
 
 def Micronewton(value: Numeric) -> Force:

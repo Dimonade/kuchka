@@ -90,7 +90,7 @@ except (
 from kuchka.internal.reading import ArchaicPolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.wire_schema import json_schema
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
 from kuchka.wire import load
 
@@ -98,9 +98,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-def _is_quantity_type(target: object) -> TypeGuard[type[_ScalarStorage[Any]]]:
+def _is_quantity_type(target: object) -> TypeGuard[type[ScalarQuantity[Any]]]:
     """Return whether `target` is a quantity type, the only kind these hooks serve."""
-    return isinstance(target, type) and issubclass(target, _ScalarStorage)
+    return isinstance(target, type) and issubclass(target, ScalarQuantity)
 
 
 def make_dec_hook(
@@ -159,7 +159,7 @@ def kuchka_enc_hook(obj: object) -> Any:  # noqa: ANN401 -- msgspec's hook type
         `obj` is no quantity, which lets the hooks of an application take it.
 
     """
-    if isinstance(obj, _ScalarStorage):
+    if isinstance(obj, ScalarQuantity):
         return dump(obj)
     raise NotImplementedError
 

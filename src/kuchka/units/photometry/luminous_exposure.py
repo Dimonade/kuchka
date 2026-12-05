@@ -46,7 +46,7 @@ LUX_HOUR = UnitDef(
 )
 KILOLUX_HOUR = with_prefix(prefixes.KILO, LUX_HOUR)
 
-LuminousExposure._canonical_unit = LUX_SECOND  # noqa: SLF001 -- this module owns LuminousExposure's canonical unit
+LuminousExposure.canonical_unit = LUX_SECOND
 
 
 def LuxSecond(value: Numeric) -> LuminousExposure:

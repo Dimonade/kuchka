@@ -106,7 +106,7 @@ MILLIREM_PER_HOUR = UnitDef(
     words=("millirems per hour",),
 )
 
-EquivalentDoseRate._canonical_unit = SIEVERT_PER_SECOND  # noqa: SLF001 -- this module owns EquivalentDoseRate's canonical unit
+EquivalentDoseRate.canonical_unit = SIEVERT_PER_SECOND
 EquivalentDoseRate._result_unit = SIEVERT_PER_HOUR  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

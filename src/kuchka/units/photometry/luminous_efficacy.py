@@ -33,7 +33,7 @@ LUMEN_PER_WATT = UnitDef(
     aliases=("cd*sr/W",),
 )
 
-LuminousEfficacy._canonical_unit = LUMEN_PER_WATT  # noqa: SLF001 -- this module owns LuminousEfficacy's canonical unit
+LuminousEfficacy.canonical_unit = LUMEN_PER_WATT
 
 
 def LumenPerWatt(value: Numeric) -> LuminousEfficacy:

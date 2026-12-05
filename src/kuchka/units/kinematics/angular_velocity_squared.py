@@ -88,7 +88,7 @@ DEGREE_SQUARED_PER_SECOND_SQUARED = UnitDef(
     words=("degree squared per second squared",),
 )
 
-AngularVelocitySquared._canonical_unit = TURN_SQUARED_PER_SECOND_SQUARED  # noqa: SLF001 -- this module owns AngularVelocitySquared's canonical unit
+AngularVelocitySquared.canonical_unit = TURN_SQUARED_PER_SECOND_SQUARED
 AngularVelocitySquared._result_unit = RADIAN_SQUARED_PER_SECOND_SQUARED  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

@@ -58,7 +58,7 @@ from typing import cast
 
 from kuchka.errors import BoundsError
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
 
 _QuantityT = TypeVar("_QuantityT", bound=_OrderedScalarMixin)
@@ -125,7 +125,7 @@ class Bounds(Generic[_QuantityT]):
                 msg = f"{first} and {second} are both {_side(first)} bounds: give one."
                 raise ValueError(msg)
         for name, bound in given.items():
-            if not isinstance(bound, _ScalarStorage):
+            if not isinstance(bound, ScalarQuantity):
                 msg = f"{name} is {bound!r}, not a measurement."
                 raise TypeError(msg)
         types = {type(bound) for bound in given.values()}
@@ -240,7 +240,7 @@ class Bounds(Generic[_QuantityT]):
 
 def _text(quantity: object) -> str:
     """Write an ordered quantity in the wire form, for a message."""
-    return dump(cast("_ScalarStorage[Any]", quantity))
+    return dump(cast("ScalarQuantity[Any]", quantity))
 
 
 def _side(name: str) -> str:

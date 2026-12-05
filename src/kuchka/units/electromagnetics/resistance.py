@@ -113,7 +113,7 @@ GIGAOHM = prefixed_unit(
 )
 
 
-Resistance._canonical_unit = OHM  # noqa: SLF001 -- this module owns Resistance's canonical unit
+Resistance.canonical_unit = OHM
 
 
 def Microohm(value: Numeric) -> Resistance:

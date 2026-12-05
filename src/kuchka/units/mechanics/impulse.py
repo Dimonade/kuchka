@@ -134,7 +134,7 @@ POUND_FORCE_SECOND = UnitDef(
     words=("pound-force seconds",),
 )
 
-Impulse._canonical_unit = NEWTON_SECOND  # noqa: SLF001 -- this module owns Impulse's canonical unit
+Impulse.canonical_unit = NEWTON_SECOND
 
 
 def MillinewtonSecond(value: Numeric) -> Impulse:

@@ -14,13 +14,13 @@ from kuchka import Voltage
 from kuchka.units import proportion
 from kuchka.units.electromagnetics import voltage
 
-SAMPLE_RATE = SampleRate(Fraction(8), SampleRate._canonical_unit)  # noqa: SLF001
+SAMPLE_RATE = SampleRate(Fraction(8), SampleRate.canonical_unit)
 
 
-SAMPLING_PERIOD = SamplingPeriod(Fraction(1, 8), SamplingPeriod._canonical_unit)  # noqa: SLF001
+SAMPLING_PERIOD = SamplingPeriod(Fraction(1, 8), SamplingPeriod.canonical_unit)
 
 
-BAUD_RATE = BaudRate(Fraction(9600), BaudRate._canonical_unit)  # noqa: SLF001
+BAUD_RATE = BaudRate(Fraction(9600), BaudRate.canonical_unit)
 
 
 @pytest.mark.parametrize(

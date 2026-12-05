@@ -261,7 +261,7 @@ FAHRENHEIT_PER_THOUSAND_FEET = UnitDef(
     words=_spoken(_FAHRENHEIT_WORDS, ("1000 feet", "1000 ft", "thousand feet")),
 )
 
-TemperatureGradient._canonical_unit = KELVIN_PER_METRE  # noqa: SLF001 -- this module owns TemperatureGradient's canonical unit
+TemperatureGradient.canonical_unit = KELVIN_PER_METRE
 
 
 def KelvinPerMillimetre(value: Numeric) -> TemperatureGradient:

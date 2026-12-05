@@ -98,7 +98,7 @@ class Fluence(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build a fluence from", surface_tension, surface_tension
             )
-        return cls(surface_tension._magnitude, cls._canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls(surface_tension._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_surface_tension(self) -> SurfaceTension:
         """View this fluence as a `SurfaceTension`, in newtons per metre.
@@ -108,7 +108,7 @@ class Fluence(LinearQuantity):
         One joule per square metre is one newton per metre, and the value is carried
         over unchanged.
         """
-        return SurfaceTension(self._magnitude, SurfaceTension._canonical_unit)  # noqa: SLF001 -- SurfaceTension's own canonical unit
+        return SurfaceTension(self._magnitude, SurfaceTension.canonical_unit)
 
 
 _register(SURFACE_TENSION, Fluence, specialisation_of=SurfaceTension)

@@ -64,7 +64,7 @@ FOOT_CANDLE = UnitDef(
     words=("foot-candle", "footcandle", "foot candle", "lumen per square foot"),
 )
 
-Illuminance._canonical_unit = LUX  # noqa: SLF001 -- this module owns Illuminance's canonical unit
+Illuminance.canonical_unit = LUX
 
 
 def Millilux(value: Numeric) -> Illuminance:

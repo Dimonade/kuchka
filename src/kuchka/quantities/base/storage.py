@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 
 def _concrete_types(base: type | None = None) -> Iterator[type]:
     """Yield every concrete quantity type: one that names its own `dimension`."""
-    parent: type = base or _ScalarStorage
+    parent: type = base or ScalarQuantity
     subclass: type
     for subclass in parent.__subclasses__():
         if "dimension" in vars(subclass):
@@ -60,8 +60,23 @@ def _owners_of(unit: object) -> str:
     return f" It is a unit of {', '.join(owners)}." if owners else ""
 
 
-class _ScalarStorage(Generic[_UnitT]):
-    """State every scalar quantity needs, independent of algebraic shape.
+class ScalarQuantity(Generic[_UnitT]):
+    """Any scalar quantity of any algebraic shape: the base of every measurement.
+
+    `isinstance(x, ScalarQuantity)` is true for a `Voltage`, a `Temperature`, an
+    `Angle`, a `LogarithmicRatio` and a `PowerLevel` alike, which makes it the type of
+    code that handles a measurement without caring what it measures: a serializer, a
+    report, a log record.
+    It has no operator and no ordering, since what `+` or `<` means depends on the
+    shape; the shapes are `LinearQuantity`, `AffineQuantity`, `ModularQuantity`,
+    `PureLogarithmicQuantity` and `ReferencedLogarithmicQuantity`, and the parameter is
+    the kind of unit definition the shape displays in.
+
+    The class, like the shapes, is for reading and checking types.
+    It is not for subclassing outside kuchka: a quantity type has a dimension in the
+    registry, which closes when `kuchka` has been imported.
+
+    State every scalar quantity needs, independent of algebraic shape.
 
     A `Fraction` magnitude in this quantity's own canonical frame (volts for Voltage,
     kelvin for Temperature, ...), plus the unit it currently displays as.
@@ -80,8 +95,14 @@ class _ScalarStorage(Generic[_UnitT]):
     _magnitude: Fraction
     _display_unit: _UnitT
     dimension: ClassVar[Dimension]
-    _canonical_unit: ClassVar[Any]
-    """The unit the magnitude is stored in; each algebraic shape narrows its type."""
+    canonical_unit: ClassVar[Any]
+    """The unit the magnitude is stored in, on every concrete quantity type.
+
+    `Voltage.canonical_unit` is the volt and `Temperature.canonical_unit` the kelvin:
+    the unit in which `value_in` gives the stored number.
+    Each algebraic shape narrows its type, and the unit module of a type binds it once
+    when it is imported.
+    """
     _unit_type: ClassVar[type]
     """The kind of unit definition this algebraic shape displays in.
 
@@ -239,7 +260,7 @@ class _ScalarStorage(Generic[_UnitT]):
         if type(other) is not type(self):
             raise IncompatibleDimensionError("compare", self, other)
         if type(tolerance) is not tolerance_type or not isinstance(
-            tolerance, _ScalarStorage
+            tolerance, ScalarQuantity
         ):
             msg = (
                 f"the tolerance for comparing {type(self).__name__} values must be a "
@@ -408,7 +429,7 @@ class _ScalarStorage(Generic[_UnitT]):
         A plain `0` added to a quantity is what `sum()` starts from, so that case
         names the `start=` that `sum()` needs.
         """
-        unit_name = self._canonical_unit.name.capitalize()
+        unit_name = self.canonical_unit.name.capitalize()
         msg = (
             f"cannot {operation} a plain number ({other!r}) to a "
             f"{type(self).__name__}; wrap it in a unit constructor first, "
@@ -465,7 +486,7 @@ class _ScalarStorage(Generic[_UnitT]):
         return " ".join(self.format_parts(format_spec))
 
 
-__all__ = ["_ScalarStorage"]
+__all__ = ["ScalarQuantity"]
 
 
 def _published_name(cls: type) -> str | None:
@@ -475,19 +496,19 @@ def _published_name(cls: type) -> str | None:
     return name if name in package.__all__ and getattr(package, name) is cls else None
 
 
-def _new_instance(cls: type[_ScalarStorage[Any]]) -> _ScalarStorage[Any]:
+def _new_instance(cls: type[ScalarQuantity[Any]]) -> ScalarQuantity[Any]:
     """Return a blank instance of `cls`, to be restored from its pickled state."""
     return cls.__new__(cls)
 
 
-def _new_published(name: str) -> _ScalarStorage[Any]:
+def _new_published(name: str) -> ScalarQuantity[Any]:
     """Return a blank instance of the class `kuchka.quantities` publishes as `name`.
 
     Only names of published quantity types are accepted.
     """
     package = importlib.import_module("kuchka.quantities")
     cls = getattr(package, name, None) if name in package.__all__ else None
-    if not (isinstance(cls, type) and issubclass(cls, _ScalarStorage)):
+    if not (isinstance(cls, type) and issubclass(cls, ScalarQuantity)):
         msg = (
             f"cannot restore {name!r}: "
             "kuchka.quantities publishes no such quantity type."

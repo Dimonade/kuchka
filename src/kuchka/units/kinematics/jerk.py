@@ -88,7 +88,7 @@ MILLIMETRE_PER_SECOND_CUBED = UnitDef(
 METER_PER_SECOND_CUBED = METRE_PER_SECOND_CUBED
 MILLIMETER_PER_SECOND_CUBED = MILLIMETRE_PER_SECOND_CUBED
 
-Jerk._canonical_unit = METRE_PER_SECOND_CUBED  # noqa: SLF001 -- this module owns Jerk's canonical unit
+Jerk.canonical_unit = METRE_PER_SECOND_CUBED
 
 
 def MetrePerSecondCubed(value: Numeric) -> Jerk:

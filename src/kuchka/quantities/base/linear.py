@@ -28,14 +28,14 @@ from kuchka.quantities.base.registry import _arithmetic_roots
 from kuchka.quantities.base.registry import _combine
 from kuchka.quantities.base.registry import _promote
 from kuchka.quantities.base.registry import _ratio
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
 
-class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
+class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
     """Base class for physical quantities whose units differ by a pure scale.
 
     Stores its magnitude in the quantity's canonical unit (volts for Voltage,
@@ -50,7 +50,7 @@ class LinearQuantity(_OrderedScalarMixin, _ScalarStorage[UnitDef]):
     """
 
     dimension: ClassVar[Dimension]
-    _canonical_unit: ClassVar[UnitDef]
+    canonical_unit: ClassVar[UnitDef]
     _result_unit: ClassVar[UnitDef]
     _unit_type: ClassVar[type] = UnitDef
     _scales_by_size: ClassVar[bool] = True

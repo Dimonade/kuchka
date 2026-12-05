@@ -133,7 +133,7 @@ KILOPASCAL = prefixed_unit(prefixes.KILO, PASCAL_NAME, PASCAL_SYMBOL, PRESSURE)
 MEGAPASCAL = prefixed_unit(prefixes.MEGA, PASCAL_NAME, PASCAL_SYMBOL, PRESSURE)
 GIGAPASCAL = prefixed_unit(prefixes.GIGA, PASCAL_NAME, PASCAL_SYMBOL, PRESSURE)
 
-Pressure._canonical_unit = PASCAL  # noqa: SLF001 -- this module owns Pressure's canonical unit
+Pressure.canonical_unit = PASCAL
 
 
 def Pascal(value: Numeric) -> Pressure:

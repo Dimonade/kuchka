@@ -81,7 +81,7 @@ AMPERE_HOUR_PER_LITRE = UnitDef(
     words=("ampere-hours per litre", "ampere-hours per liter"),
 )
 
-VolumeChargeDensity._canonical_unit = COULOMB_PER_CUBIC_METRE  # noqa: SLF001 -- this module owns VolumeChargeDensity's canonical unit
+VolumeChargeDensity.canonical_unit = COULOMB_PER_CUBIC_METRE
 
 
 def CoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:

@@ -65,7 +65,7 @@ POUND_PER_HOUR = UnitDef(
     aliases=("lb/hr", "lbs/h", "lbs/hr"),
 )
 
-MassFlowRate._canonical_unit = KILOGRAM_PER_SECOND  # noqa: SLF001 -- this module owns MassFlowRate's canonical unit
+MassFlowRate.canonical_unit = KILOGRAM_PER_SECOND
 
 
 def KilogramPerSecond(value: Numeric) -> MassFlowRate:

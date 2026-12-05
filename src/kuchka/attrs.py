@@ -83,9 +83,9 @@ if TYPE_CHECKING:
     from attrs import Attribute
 
     from kuchka.quantities import Proportion
-    from kuchka.quantities.base.storage import _ScalarStorage
+    from kuchka.quantities.base.storage import ScalarQuantity
 
-_QuantityT = TypeVar("_QuantityT", bound="_ScalarStorage[Any]")
+_QuantityT = TypeVar("_QuantityT", bound="ScalarQuantity[Any]")
 _OrderedT = TypeVar("_OrderedT", bound=_OrderedScalarMixin)
 
 

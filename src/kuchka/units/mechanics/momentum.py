@@ -119,7 +119,7 @@ POUND_FOOT_PER_SECOND = UnitDef(
     words=("pound feet per second", "pound-feet per second"),
 )
 
-Momentum._canonical_unit = KILOGRAM_METRE_PER_SECOND  # noqa: SLF001 -- this module owns Momentum's canonical unit
+Momentum.canonical_unit = KILOGRAM_METRE_PER_SECOND
 
 
 def KilogramMetrePerSecond(value: Numeric) -> Momentum:

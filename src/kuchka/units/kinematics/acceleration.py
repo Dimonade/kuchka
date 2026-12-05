@@ -175,7 +175,7 @@ METRE_PER_SECOND_SQUARED = UnitDef(
 
 METER_PER_SECOND_SQUARED = METRE_PER_SECOND_SQUARED
 
-Acceleration._canonical_unit = METRE_PER_SECOND_SQUARED  # noqa: SLF001 -- this module owns Acceleration's canonical unit
+Acceleration.canonical_unit = METRE_PER_SECOND_SQUARED
 
 
 def MetrePerSecondSquared(value: Numeric) -> Acceleration:

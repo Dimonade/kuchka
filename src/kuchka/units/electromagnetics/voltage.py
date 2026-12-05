@@ -156,7 +156,7 @@ TERAVOLT = prefixed_unit(prefixes.TERA, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 PETAVOLT = prefixed_unit(prefixes.PETA, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 
 
-Voltage._canonical_unit = VOLT  # noqa: SLF001 -- this module owns Voltage's canonical unit
+Voltage.canonical_unit = VOLT
 
 
 def Nanovolt(value: Numeric) -> Voltage:

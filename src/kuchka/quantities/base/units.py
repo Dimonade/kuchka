@@ -5,7 +5,7 @@ internal machinery.
 Application code never constructs any of them directly -- see each class's own
 docstring.
 
-`_DisplayUnit` is the structural shape a `_ScalarStorage` display unit must have
+`_DisplayUnit` is the structural shape a `ScalarQuantity` display unit must have
 (`kuchka.quantities.base.storage`).
 It lives here, next to the concrete types that satisfy it, so this module has no
 dependency on anything else in the `base` package.

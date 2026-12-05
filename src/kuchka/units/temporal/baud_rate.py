@@ -132,7 +132,7 @@ KILOBAUD = UnitDef("kilobaud", "kBd", Decimal(1000), FREQUENCY)
 MEGABAUD = UnitDef("megabaud", "MBd", Decimal(1_000_000), FREQUENCY)
 GIGABAUD = UnitDef("gigabaud", "GBd", Decimal(1_000_000_000), FREQUENCY)
 
-BaudRate._canonical_unit = BAUD  # noqa: SLF001 -- this module owns BaudRate's canonical unit
+BaudRate.canonical_unit = BAUD
 
 
 def Baud(value: Numeric) -> BaudRate:

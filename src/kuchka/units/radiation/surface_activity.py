@@ -93,7 +93,7 @@ CURIE_PER_SQUARE_KILOMETRE = UnitDef(
     words=("curies per square kilometre", "curies per square kilometer"),
 )
 
-SurfaceActivity._canonical_unit = BECQUEREL_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns SurfaceActivity's canonical unit
+SurfaceActivity.canonical_unit = BECQUEREL_PER_SQUARE_METRE
 
 
 def BecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:

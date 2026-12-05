@@ -49,7 +49,7 @@ KILOGRAM_PER_KILOMOLE = UnitDef(
     words=("kilogram per kilomole", "kilograms per kilomole"),
 )
 
-MolarMass._canonical_unit = KILOGRAM_PER_MOLE  # noqa: SLF001 -- this module owns MolarMass's canonical unit
+MolarMass.canonical_unit = KILOGRAM_PER_MOLE
 
 
 def KilogramPerMole(value: Numeric) -> MolarMass:

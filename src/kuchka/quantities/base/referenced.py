@@ -31,7 +31,7 @@ from kuchka.internal.logarithm import power_of_ten
 from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import ReferencedLogarithmicUnitDef
 
 if TYPE_CHECKING:
@@ -54,7 +54,7 @@ def _ratio_type() -> type[LogarithmicRatio]:
 
 
 class ReferencedLogarithmicQuantity(
-    _OrderedScalarMixin, _ScalarStorage[ReferencedLogarithmicUnitDef]
+    _OrderedScalarMixin, ScalarQuantity[ReferencedLogarithmicUnitDef]
 ):
     """Base class for the level of a quantity against a fixed reference.
 
@@ -82,13 +82,13 @@ class ReferencedLogarithmicQuantity(
     - `dimension`: the dimension of the reference quantity, such as that of a power.
     - `_reference_type`: the linear quantity type this is the level of.
     - `_decibels_per_decade`: 10 for a power quantity and 20 for a root-power quantity.
-    - `_canonical_unit`: the unit the magnitude is stored in, set by the unit module.
+    - `canonical_unit`: the unit the magnitude is stored in, set by the unit module.
     """
 
     dimension: ClassVar[Dimension]
     _reference_type: ClassVar[type[LinearQuantity]]
     _decibels_per_decade: ClassVar[int]
-    _canonical_unit: ClassVar[ReferencedLogarithmicUnitDef]
+    canonical_unit: ClassVar[ReferencedLogarithmicUnitDef]
     _unit_type: ClassVar[type] = ReferencedLogarithmicUnitDef
     __slots__ = ()
 
@@ -97,7 +97,7 @@ class ReferencedLogarithmicQuantity(
         if not isinstance(unit, ReferencedLogarithmicUnitDef):
             msg = (
                 f"invalid conversion target {unit!r}: expected a level unit "
-                f"of {type(self).__name__}, such as {self._canonical_unit.symbol}"
+                f"of {type(self).__name__}, such as {self.canonical_unit.symbol}"
             )
             raise InvalidConversionError(msg)
         self._reject_foreign_unit(unit)
@@ -165,7 +165,7 @@ class ReferencedLogarithmicQuantity(
             self._magnitude / self._decibels_per_decade,
             what=f"a level of {level} dB as a {reference.__name__}",
         )
-        return reference(magnitude, reference._canonical_unit)  # noqa: SLF001 -- the reference's own canonical unit
+        return reference(magnitude, reference.canonical_unit)
 
     @classmethod
     def _from_reference(cls, quantity: LinearQuantity) -> Self:
@@ -187,13 +187,13 @@ class ReferencedLogarithmicQuantity(
             )
             raise TypeError(msg)
         value = quantity.magnitude
-        symbol = reference._canonical_unit.symbol  # noqa: SLF001 -- the reference's own canonical unit
+        symbol = reference.canonical_unit.symbol
         what = f"a {reference.__name__} of {render(value, '.6g')} {symbol}"
         level = (
             log10_of(value, what=what, kind=reference.__name__)
             * cls._decibels_per_decade
         )
-        return cls(level, cls._canonical_unit)
+        return cls(level, cls.canonical_unit)
 
     def __add__(self, other: LogarithmicRatio) -> Self:
         # NOTE: `other` is typed as `LogarithmicRatio`, so `DecibelMilliwatt(3) +
@@ -231,7 +231,7 @@ class ReferencedLogarithmicQuantity(
         if isinstance(other, ReferencedLogarithmicQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
-            return ratio(self._magnitude - other._magnitude, ratio._canonical_unit)
+            return ratio(self._magnitude - other._magnitude, ratio.canonical_unit)
         if isinstance(other, ratio):
             return type(self)(self._magnitude - other._magnitude, self._display_unit)
         if isinstance(other, Numeric):

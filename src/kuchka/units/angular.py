@@ -158,9 +158,9 @@ ARCSECOND = UnitDef(
 )
 RADIAN = UnitDef("radian", "rad", 1 / (2 * PI), ANGLE)
 
-Angle._canonical_unit = TURN  # noqa: SLF001 -- this module owns Angle's canonical unit
+Angle.canonical_unit = TURN
 Angle._period = TURN.scale  # noqa: SLF001 -- this module owns Angle's period, one turn in the canonical unit
-AngularDisplacement._canonical_unit = TURN  # noqa: SLF001 -- this module owns AngularDisplacement's canonical unit
+AngularDisplacement.canonical_unit = TURN
 AngularDisplacement._result_unit = RADIAN  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

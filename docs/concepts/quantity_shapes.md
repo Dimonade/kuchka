@@ -3,6 +3,24 @@
 `kuchka` does not treat every physical quantity as an ordinary number.
 Each quantity belongs to an arithmetic shape that defines which operations are meaningful and what those operations return.
 
+## Any measurement
+
+The five shapes below share one base, `ScalarQuantity`, importable from `kuchka.quantities`.
+`isinstance(value, ScalarQuantity)` is true for a `Voltage`, a `Temperature`, an `Angle`, a `LogarithmicRatio` and a `PowerLevel` alike, and false for a number, a string or a unit, which makes it the check for code that handles a measurement without caring what it measures: a serializer, a report, a log record.
+The base has no operator and no ordering, since what `+` or `<` means depends on the shape, and it is not meant to be subclassed outside kuchka.
+
+Every concrete quantity type has a public `canonical_unit`, the unit in which `value_in` gives the stored number: the volt for `Voltage`, the kelvin for `Temperature`, the turn for `Angle`.
+
+```python
+from kuchka import Millivolt
+from kuchka import Voltage
+from kuchka.quantities import ScalarQuantity
+
+reading = Millivolt(5)
+isinstance(reading, ScalarQuantity)  # True
+reading.value_in(Voltage.canonical_unit)  # Fraction(1, 200), volts.
+```
+
 ## Linear
 
 Linear quantities have units related by a scale factor.

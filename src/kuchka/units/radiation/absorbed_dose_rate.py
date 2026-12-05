@@ -179,7 +179,7 @@ MILLIRAD_PER_HOUR = UnitDef(
     words=("millirads per hour",),
 )
 
-AbsorbedDoseRate._canonical_unit = GRAY_PER_SECOND  # noqa: SLF001 -- this module owns AbsorbedDoseRate's canonical unit
+AbsorbedDoseRate.canonical_unit = GRAY_PER_SECOND
 AbsorbedDoseRate._result_unit = GRAY_PER_HOUR  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

@@ -58,7 +58,7 @@ KILOJOULE_PER_CUBIC_METER = KILOJOULE_PER_CUBIC_METRE
 MEGAJOULE_PER_CUBIC_METER = MEGAJOULE_PER_CUBIC_METRE
 WATT_HOUR_PER_LITER = WATT_HOUR_PER_LITRE
 
-EnergyDensity._canonical_unit = JOULE_PER_CUBIC_METRE  # noqa: SLF001 -- this module owns EnergyDensity's canonical unit
+EnergyDensity.canonical_unit = JOULE_PER_CUBIC_METRE
 
 
 def JoulePerCubicMetre(value: Numeric) -> EnergyDensity:

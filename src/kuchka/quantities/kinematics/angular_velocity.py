@@ -136,7 +136,7 @@ class AngularVelocity(LinearQuantity):
 
         One turn per second is one hertz.
         """
-        return Frequency(self._magnitude, Frequency._canonical_unit)  # noqa: SLF001 -- Frequency's own canonical unit
+        return Frequency(self._magnitude, Frequency.canonical_unit)
 
     @classmethod
     def from_tangential(cls, velocity: Velocity, radius: Length) -> Self:

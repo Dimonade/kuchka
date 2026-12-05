@@ -34,10 +34,10 @@ def test_a_type_declares_slots_and_its_instances_have_no_dictionary(cls: type) -
 def test_a_type_binds_a_canonical_unit_that_stores_the_magnitude_unscaled(
     cls: type,
 ) -> None:
-    assert "_canonical_unit" in vars(cls), (
+    assert "canonical_unit" in vars(cls), (
         f"{cls.__name__} has no canonical unit bound by its unit module"
     )
-    unit = cls._canonical_unit
+    unit = cls.canonical_unit
     assert isinstance(unit, cls._unit_type)
     if hasattr(unit, "dimension"):
         assert unit.dimension == cls.dimension

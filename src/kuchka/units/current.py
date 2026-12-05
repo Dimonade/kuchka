@@ -177,7 +177,7 @@ MEGAAMPERE = prefixed_unit(
     prefixes.MEGA, AMPERE_NAME, AMPERE_SYMBOL, CURRENT, base_words=AMPERE_WORDS
 )
 
-Current._canonical_unit = AMPERE  # noqa: SLF001 -- this module owns Current's canonical unit
+Current.canonical_unit = AMPERE
 
 
 def Picoampere(value: Numeric) -> Current:

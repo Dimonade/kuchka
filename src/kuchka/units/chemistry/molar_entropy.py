@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import MolarHeatCapacity
 
-MolarEntropy._canonical_unit = JOULE_PER_MOLE_KELVIN  # noqa: SLF001 -- reused from MolarHeatCapacity's own unit
+MolarEntropy.canonical_unit = JOULE_PER_MOLE_KELVIN
 
 
 def _via_molar_heat_capacity(

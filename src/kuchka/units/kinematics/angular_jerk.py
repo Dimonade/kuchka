@@ -88,7 +88,7 @@ DEGREE_PER_SECOND_CUBED = UnitDef(
     words=("degree per second cubed",),
 )
 
-AngularJerk._canonical_unit = TURN_PER_SECOND_CUBED  # noqa: SLF001 -- this module owns AngularJerk's canonical unit
+AngularJerk.canonical_unit = TURN_PER_SECOND_CUBED
 AngularJerk._result_unit = RADIAN_PER_SECOND_CUBED  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

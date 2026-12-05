@@ -53,7 +53,7 @@ CUBIC_CENTIMETRE_PER_MOLE = UnitDef(
     words=("cubic centimetre per mole", "cubic centimeter per mole"),
 )
 
-MolarVolume._canonical_unit = CUBIC_METRE_PER_MOLE  # noqa: SLF001 -- this module owns MolarVolume's canonical unit
+MolarVolume.canonical_unit = CUBIC_METRE_PER_MOLE
 
 
 def CubicMetrePerMole(value: Numeric) -> MolarVolume:

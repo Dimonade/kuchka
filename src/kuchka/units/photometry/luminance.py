@@ -65,7 +65,7 @@ FOOT_LAMBERT = UnitDef(
     words=("foot-lambert", "footlambert"),
 )
 
-Luminance._canonical_unit = CANDELA_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns Luminance's canonical unit
+Luminance.canonical_unit = CANDELA_PER_SQUARE_METRE
 
 
 def CandelaPerSquareMetre(value: Numeric) -> Luminance:

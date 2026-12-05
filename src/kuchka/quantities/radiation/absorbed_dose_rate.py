@@ -90,7 +90,7 @@ class AbsorbedDoseRate(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build an absorbed dose rate from", specific_power, specific_power
             )
-        return cls(specific_power._magnitude, cls._canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls(specific_power._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_specific_power(self) -> SpecificPower:
         """View this dose rate as a `SpecificPower`, in watts per kilogram.
@@ -98,7 +98,7 @@ class AbsorbedDoseRate(LinearQuantity):
         The gray per second is one watt per kilogram, and the value is carried over
         unchanged.
         """
-        return SpecificPower(self._magnitude, SpecificPower._canonical_unit)  # noqa: SLF001 -- SpecificPower's own canonical unit
+        return SpecificPower(self._magnitude, SpecificPower.canonical_unit)
 
 
 _register(SPECIFIC_POWER, AbsorbedDoseRate, specialisation_of=SpecificPower)

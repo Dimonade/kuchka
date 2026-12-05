@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 
 INSTANT_SECOND = AffineUnitDef("instant_second", "s", Decimal(1), Decimal(0))
 
-Instant._canonical_unit = INSTANT_SECOND  # noqa: SLF001 -- this module owns Instant's canonical unit
+Instant.canonical_unit = INSTANT_SECOND
 
 
 def _via_time(constructor: Callable[[Numeric], Time]) -> Callable[[Numeric], Instant]:

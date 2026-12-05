@@ -52,7 +52,7 @@ def test_a_from_conversion_is_a_classmethod(cls: type) -> None:
 def test_the_conversions_between_types_exist_under_their_new_names() -> None:
     assert time.Millisecond(2).to_sampling_period().magnitude == Fraction(1, 500)
     assert isinstance(time.Second(1).to_instant(), Instant)
-    rate = SampleRate(Fraction(8), SampleRate._canonical_unit)  # noqa: SLF001
+    rate = SampleRate(Fraction(8), SampleRate.canonical_unit)
     assert rate.to_frequency().magnitude == Fraction(8)
     assert Frequency.to_frequency(frequency.Hertz(3)).magnitude == Fraction(3)
     assert logarithmic.Decibel(30).to_power_ratio() == proportion.Ratio(1000)

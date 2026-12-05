@@ -131,7 +131,7 @@ GIBIBYTE_PER_SECOND = with_prefix(prefixes.GIBI, BYTE_PER_SECOND)
 TEBIBYTE_PER_SECOND = with_prefix(prefixes.TEBI, BYTE_PER_SECOND)
 PEBIBYTE_PER_SECOND = with_prefix(prefixes.PEBI, BYTE_PER_SECOND)
 
-DataRate._canonical_unit = BIT_PER_SECOND  # noqa: SLF001 -- this module owns DataRate's canonical unit
+DataRate.canonical_unit = BIT_PER_SECOND
 
 
 def BitPerSecond(value: Numeric) -> DataRate:

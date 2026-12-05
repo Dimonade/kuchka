@@ -67,7 +67,7 @@ KILOJOULE_PER_KELVIN = UnitDef(
     words=("kilojoules per kelvin", "kilojoule per kelvin"),
 )
 
-HeatCapacity._canonical_unit = JOULE_PER_KELVIN  # noqa: SLF001 -- this module owns HeatCapacity's canonical unit
+HeatCapacity.canonical_unit = JOULE_PER_KELVIN
 
 THERMOCHEMICAL_CALORIE_PER_KELVIN = UnitDef(
     "thermochemical_calorie_per_kelvin",

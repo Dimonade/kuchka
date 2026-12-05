@@ -14,7 +14,7 @@ from kuchka.units import proportion
 from kuchka.units.electromagnetics import voltage
 from kuchka.units.temporal import time
 
-SAMPLING_PERIOD = SamplingPeriod(Fraction(1, 8), SamplingPeriod._canonical_unit)  # noqa: SLF001
+SAMPLING_PERIOD = SamplingPeriod(Fraction(1, 8), SamplingPeriod.canonical_unit)
 
 
 def test_a_product_of_two_quantities_takes_the_principal_kind() -> None:

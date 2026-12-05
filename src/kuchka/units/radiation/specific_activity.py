@@ -93,7 +93,7 @@ MILLICURIE_PER_GRAM = with_prefix(prefixes.MILLI, CURIE_PER_GRAM)
 MICROCURIE_PER_GRAM = with_prefix(prefixes.MICRO, CURIE_PER_GRAM)
 NANOCURIE_PER_GRAM = with_prefix(prefixes.NANO, CURIE_PER_GRAM)
 
-SpecificActivity._canonical_unit = BECQUEREL_PER_KILOGRAM  # noqa: SLF001 -- this module owns SpecificActivity's canonical unit
+SpecificActivity.canonical_unit = BECQUEREL_PER_KILOGRAM
 
 
 def BecquerelPerKilogram(value: Numeric) -> SpecificActivity:

@@ -165,7 +165,7 @@ NEWTON_METER = NEWTON_METRE
 MILLINEWTON_METER = MILLINEWTON_METRE
 KILONEWTON_METER = KILONEWTON_METRE
 
-Torque._canonical_unit = JOULE_PER_TURN  # noqa: SLF001 -- this module owns Torque's canonical unit
+Torque.canonical_unit = JOULE_PER_TURN
 Torque._result_unit = NEWTON_METRE  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

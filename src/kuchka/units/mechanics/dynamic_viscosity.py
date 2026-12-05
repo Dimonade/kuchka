@@ -103,7 +103,7 @@ POISE = UnitDef(
 )
 CENTIPOISE = with_prefix(prefixes.CENTI, POISE)
 
-DynamicViscosity._canonical_unit = PASCAL_SECOND  # noqa: SLF001 -- this module owns DynamicViscosity's canonical unit
+DynamicViscosity.canonical_unit = PASCAL_SECOND
 
 
 def PascalSecond(value: Numeric) -> DynamicViscosity:

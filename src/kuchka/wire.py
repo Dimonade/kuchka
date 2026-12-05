@@ -151,7 +151,7 @@ from kuchka.internal.reading import unit_constructor
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
 from kuchka.parsing import parse
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 
 if TYPE_CHECKING:
     from kuchka.internal.unit_table import UnitTable
@@ -159,7 +159,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.base.units import LogarithmicUnitDef
     from kuchka.quantities.base.units import UnitDef
 
-_QuantityT = TypeVar("_QuantityT", bound="_ScalarStorage[Any]")
+_QuantityT = TypeVar("_QuantityT", bound="ScalarQuantity[Any]")
 
 _KEYS = ("value", "unit")
 _NUMBER_TYPES = (int, float, Decimal, Fraction)
@@ -178,12 +178,12 @@ class ValueForm(Enum):
     Float = "float"
 
 
-def dump(quantity: _ScalarStorage[Any]) -> str:
+def dump(quantity: ScalarQuantity[Any]) -> str:
     """Write `quantity` as text: its exact magnitude and its unit's symbol.
 
     Parameters
     ----------
-    quantity : _ScalarStorage
+    quantity : ScalarQuantity
         A measurement of any quantity type and shape.
 
     Returns
@@ -215,7 +215,7 @@ def dump(quantity: _ScalarStorage[Any]) -> str:
     '-40 °C'
 
     """
-    if not isinstance(quantity, _ScalarStorage):
+    if not isinstance(quantity, ScalarQuantity):
         msg = f"dump writes a measurement, not {type(quantity).__name__}."
         raise TypeError(msg)
     unit = quantity.unit
@@ -282,7 +282,7 @@ def load(
 
 
 def to_dict(
-    quantity: _ScalarStorage[Any],
+    quantity: ScalarQuantity[Any],
     *,
     unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = None,
     form: ValueForm = ValueForm.Exact,
@@ -291,7 +291,7 @@ def to_dict(
 
     Parameters
     ----------
-    quantity : _ScalarStorage
+    quantity : ScalarQuantity
         A measurement of any quantity type and shape.
     unit : unit constant or str, optional
         The unit to write it in: a unit constant of the quantity, such as `VOLT`, or a
@@ -332,7 +332,7 @@ def to_dict(
     {'value': 2.8, 'unit': 'V'}
 
     """
-    if not isinstance(quantity, _ScalarStorage):
+    if not isinstance(quantity, ScalarQuantity):
         msg = f"to_dict writes a measurement, not {type(quantity).__name__}."
         raise TypeError(msg)
     if not isinstance(form, ValueForm):
@@ -408,7 +408,7 @@ def from_dict(
 
 
 def _in_unit(
-    quantity: _ScalarStorage[Any],
+    quantity: ScalarQuantity[Any],
     unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str,
 ) -> Any:  # noqa: ANN401 -- same type
     """Return `quantity` displayed in `unit`, which has to be a unit of its type."""
@@ -452,7 +452,7 @@ def _float_value(magnitude: Fraction) -> int | float:
 
 def _load(
     value: object,
-    quantity: type[_ScalarStorage[Any]],
+    quantity: type[ScalarQuantity[Any]],
     table: UnitTable[Any],
     policy: ArchaicPolicy,
 ) -> Any:  # noqa: ANN401 -- an instance of `quantity`, which the caller types
@@ -465,7 +465,7 @@ def _load(
         return _from_mapping(value, quantity, table, policy)
     if isinstance(value, _NUMBER_TYPES) and not isinstance(value, bool):
         return _from_number(value, table)
-    if isinstance(value, _ScalarStorage):
+    if isinstance(value, ScalarQuantity):
         msg = (
             f"a {type(value).__name__} ({value!r}) is no {quantity.__name__}: "
             f"the field holds a {quantity.__name__}."
@@ -492,7 +492,7 @@ def _from_number(value: float | Decimal | Fraction, table: UnitTable[Any]) -> An
 
 def _from_mapping(
     value: Mapping[Any, Any],
-    quantity: type[_ScalarStorage[Any]],
+    quantity: type[ScalarQuantity[Any]],
     table: UnitTable[Any],
     policy: ArchaicPolicy,
 ) -> Any:  # noqa: ANN401 -- an instance of `quantity`, which the caller types

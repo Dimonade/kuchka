@@ -39,7 +39,7 @@ WEBER = prefixed_unit(
 )
 KILOWEBER = prefixed_unit(prefixes.KILO, WEBER_NAME, WEBER_SYMBOL, MAGNETIC_FLUX)
 
-MagneticFlux._canonical_unit = WEBER  # noqa: SLF001 -- this module owns MagneticFlux's canonical unit
+MagneticFlux.canonical_unit = WEBER
 
 
 def Nanoweber(value: Numeric) -> MagneticFlux:

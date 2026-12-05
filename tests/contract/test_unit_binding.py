@@ -54,7 +54,7 @@ def test_a_type_binds_units_of_its_own_kind_and_dimension(cls: type) -> None:
         assert isinstance(unit, unit_type(cls))
         if hasattr(unit, "dimension"):
             assert unit.dimension == cls.dimension
-    canonical = getattr(cls, "_canonical_unit", None)
+    canonical = getattr(cls, "canonical_unit", None)
     if canonical is not None:
         assert canonical in bound
     assert sample_of(cls).unit in bound

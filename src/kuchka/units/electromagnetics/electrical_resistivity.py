@@ -188,7 +188,7 @@ MEGAOHM_CENTIMETRE = with_prefix(
     words=("megohm centimetre", "megohm centimeter", "megohm-cm", "megohm cm"),
 )
 
-ElectricalResistivity._canonical_unit = OHM_METRE  # noqa: SLF001 -- this module owns ElectricalResistivity's canonical unit
+ElectricalResistivity.canonical_unit = OHM_METRE
 
 
 def OhmMetre(value: Numeric) -> ElectricalResistivity:

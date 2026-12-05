@@ -299,7 +299,7 @@ DELTA_MICROCELSIUS = _prefixed_delta(
 )
 """A temperature change of one microdegree Celsius, the size of a microkelvin."""
 
-TemperatureDelta._canonical_unit = DELTA_KELVIN  # noqa: SLF001 -- this module owns TemperatureDelta's canonical unit
+TemperatureDelta.canonical_unit = DELTA_KELVIN
 
 
 def DeltaKelvin(value: Numeric) -> TemperatureDelta:
@@ -646,7 +646,7 @@ MICROCELSIUS = with_prefix(
 """Microdegrees Celsius: one is 1/1000000 K, and 0 µ°C is 273.15 K."""
 
 
-Temperature._canonical_unit = KELVIN  # noqa: SLF001 -- this module owns Temperature's canonical unit
+Temperature.canonical_unit = KELVIN
 
 
 def Kelvin(value: Numeric) -> Temperature:

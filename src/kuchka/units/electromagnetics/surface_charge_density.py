@@ -91,7 +91,7 @@ MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE = UnitDef(
     ),
 )
 
-SurfaceChargeDensity._canonical_unit = COULOMB_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns SurfaceChargeDensity's canonical unit
+SurfaceChargeDensity.canonical_unit = COULOMB_PER_SQUARE_METRE
 
 
 def CoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:

@@ -173,7 +173,7 @@ DYNE_PER_CENTIMETRE = UnitDef(
 )
 """The CGS unit of surface tension, exactly one millinewton per metre."""
 
-SurfaceTension._canonical_unit = NEWTON_PER_METRE  # noqa: SLF001 -- this module owns SurfaceTension's canonical unit
+SurfaceTension.canonical_unit = NEWTON_PER_METRE
 
 
 def NewtonPerMetre(value: Numeric) -> SurfaceTension:

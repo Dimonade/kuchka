@@ -162,7 +162,7 @@ TERAHERTZ = prefixed_unit(prefixes.TERA, HERTZ_NAME, HERTZ_SYMBOL, FREQUENCY)
 PETAHERTZ = prefixed_unit(prefixes.PETA, HERTZ_NAME, HERTZ_SYMBOL, FREQUENCY)
 
 
-Frequency._canonical_unit = HERTZ  # noqa: SLF001 -- this module owns Frequency's canonical unit
+Frequency.canonical_unit = HERTZ
 
 
 def Nanohertz(value: Numeric) -> Frequency:

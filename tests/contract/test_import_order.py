@@ -32,7 +32,7 @@ ENTRY_POINTS = [
 CHECK = """
 import importlib, sys
 importlib.import_module(sys.argv[1])
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 
 def concrete(base):
     for sub in base.__subclasses__():
@@ -40,7 +40,7 @@ def concrete(base):
             yield sub
         yield from concrete(sub)
 
-unbound = (c for c in concrete(_ScalarStorage) if "_canonical_unit" not in vars(c))
+unbound = (c for c in concrete(ScalarQuantity) if "canonical_unit" not in vars(c))
 missing = sorted(c.__name__ for c in unbound)
 print(",".join(missing) or "complete")
 """

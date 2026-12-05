@@ -29,7 +29,7 @@ from kuchka.numeric import exact_quotient
 from kuchka.numeric import to_exact
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.registry import _ratio
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import LogarithmicUnitDef
 
 if TYPE_CHECKING:
@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
 
 
-class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUnitDef]):
+class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUnitDef]):
     """Base class for a ratio expressed as a logarithm, with no reference level.
 
     Stores its magnitude in the canonical unit (decibels) plus the unit most recently
@@ -60,11 +60,11 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
 
     A concrete subclass assigns:
     - `dimension`: the dimension of the ratio's underlying quantity.
-    - `_canonical_unit`: the unit the magnitude is stored in.
+    - `canonical_unit`: the unit the magnitude is stored in.
     """
 
     dimension: ClassVar[Dimension]
-    _canonical_unit: ClassVar[LogarithmicUnitDef]
+    canonical_unit: ClassVar[LogarithmicUnitDef]
     _unit_type: ClassVar[type] = LogarithmicUnitDef
     __slots__ = ()
 

@@ -75,7 +75,7 @@ KILOMOLE_PER_HOUR = UnitDef(
     words=("kilomole per hour", "kilomoles per hour"),
 )
 
-MolarFlowRate._canonical_unit = MOLE_PER_SECOND  # noqa: SLF001 -- this module owns MolarFlowRate's canonical unit
+MolarFlowRate.canonical_unit = MOLE_PER_SECOND
 
 
 def MolePerSecond(value: Numeric) -> MolarFlowRate:
