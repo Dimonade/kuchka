@@ -29,6 +29,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Fixed
 
+- **Generic Pydantic models:**
+  `Annotated[Q, Quantity]` and `Bounds` in a model generic over the quantity type raised `TypeError` when the class was defined.
+  The type is now read when the model is parametrized, so `Range[Voltage](minimum="1 V", maximum="5 V")` reads text as `Voltage`; the unparametrized `Range` holds built quantities and refuses text and numbers.
 - **Very large values in levels:**
   A power, a ratio, a resistance, or a level beyond the range of a `float` raised `OverflowError` while an error message was being written, instead of converting or raising `InvalidMeasurementError`.
   `LogarithmicRatio.from_power_ratio(Ratio(10 ** 400))` is now `4000 dB`.

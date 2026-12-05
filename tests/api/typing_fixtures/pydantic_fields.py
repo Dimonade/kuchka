@@ -6,6 +6,8 @@ constructor takes the annotated type, so a string there is reported by both.
 """
 
 from typing import Annotated
+from typing import Generic
+from typing import TypeVar
 
 from pydantic import BaseModel
 
@@ -40,3 +42,22 @@ wrong_attribute: Current = config.max_voltage  # type: ignore[assignment]  # ty:
 from_instances = PowerSupplyConfig(max_voltage=Volt(3.3), cable=config.cable)  # OK
 _string_constructor = PowerSupplyConfig(max_voltage="2800 mV", cable=config.cable)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _wrong_instance = PowerSupplyConfig(max_voltage=Ampere(1), cable=config.cable)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+_QuantityT = TypeVar("_QuantityT")
+
+
+class Range(BaseModel, Generic[_QuantityT]):
+    """A range of any quantity type, given when the model is parametrized."""
+
+    minimum: Annotated[_QuantityT, Quantity]
+    maximum: Annotated[_QuantityT, Quantity]
+
+
+# A parametrized model holds the exact type it was given.
+voltage_range = Range[Voltage].model_validate(
+    {"minimum": "1 V", "maximum": "5 V"}
+)  # OK
+range_minimum: Voltage = voltage_range.minimum  # OK
+wrong_range_minimum: Current = voltage_range.minimum  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+_range_of_another_type = Range[Voltage](minimum=Ampere(1), maximum=Volt(5))  # type: ignore[arg-type]
