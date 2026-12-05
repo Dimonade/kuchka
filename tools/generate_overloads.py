@@ -76,7 +76,7 @@ def linear_types() -> list[type[LinearQuantity]]:
 
 def sample(cls: type[LinearQuantity], magnitude: int) -> LinearQuantity:
     """Return `magnitude` of the canonical unit of `cls`."""
-    return cls(Fraction(magnitude), cls._canonical_unit)
+    return cls(Fraction(magnitude), cls.canonical_unit)
 
 
 def combined(

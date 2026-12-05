@@ -9,6 +9,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Any measurement:**
+  `ScalarQuantity`, in `kuchka.quantities`, is the base of every quantity of every shape, so `isinstance(value, ScalarQuantity)` tells a measurement from anything else, and every quantity type has a public `canonical_unit`, the unit in which `value_in` gives the stored number (`Voltage.canonical_unit` is the volt).
 - **Centivolt:**
   `Centivolt` (`cV`) is a unit of `Voltage`, for devices whose wire protocol counts voltage in centivolts.
   It is exact (`Centivolt(1250) == Volt(12.5)`), is read by `parse`, and, like the centimetre, is on no `auto_scale` ladder, so a voltage never scales to it by itself.
