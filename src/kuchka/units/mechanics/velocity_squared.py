@@ -56,7 +56,7 @@ SQUARE_KILOMETRE_PER_SECOND_SQUARED = UnitDef(
     ),
 )
 
-VelocitySquared._canonical_unit = SQUARE_METRE_PER_SECOND_SQUARED  # noqa: SLF001 -- this module owns VelocitySquared's canonical unit
+VelocitySquared.canonical_unit = SQUARE_METRE_PER_SECOND_SQUARED
 
 
 def SquareMetrePerSecondSquared(value: Numeric) -> VelocitySquared:

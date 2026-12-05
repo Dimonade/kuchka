@@ -229,7 +229,7 @@ KILOMETRE_PER_HOUR = UnitDef(
 METER_PER_SECOND = METRE_PER_SECOND
 KILOMETER_PER_HOUR = KILOMETRE_PER_HOUR
 
-Velocity._canonical_unit = METRE_PER_SECOND  # noqa: SLF001 -- this module owns Velocity's canonical unit
+Velocity.canonical_unit = METRE_PER_SECOND
 
 
 def MetrePerSecond(value: Numeric) -> Velocity:

@@ -81,7 +81,7 @@ KILOGRAM_METER = KILOGRAM_METRE
 GRAM_CENTIMETER = GRAM_CENTIMETRE
 GRAM_MILLIMETER = GRAM_MILLIMETRE
 
-FirstMomentOfMass._canonical_unit = KILOGRAM_METRE  # noqa: SLF001 -- this module owns FirstMomentOfMass's canonical unit
+FirstMomentOfMass.canonical_unit = KILOGRAM_METRE
 
 
 def KilogramMetre(value: Numeric) -> FirstMomentOfMass:

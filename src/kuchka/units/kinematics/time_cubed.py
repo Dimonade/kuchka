@@ -104,7 +104,7 @@ HOUR_CUBED = UnitDef(
     words=("hour cubed", "hours cubed"),
 )
 
-TimeCubed._canonical_unit = SECOND_CUBED  # noqa: SLF001 -- this module owns TimeCubed's canonical unit
+TimeCubed.canonical_unit = SECOND_CUBED
 
 
 def NanosecondCubed(value: Numeric) -> TimeCubed:

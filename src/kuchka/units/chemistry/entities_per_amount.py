@@ -35,7 +35,7 @@ PER_MOLE = UnitDef(
     words=("per mole", "reciprocal mole"),
 )
 
-EntitiesPerAmount._canonical_unit = PER_MOLE  # noqa: SLF001 -- this module owns EntitiesPerAmount's canonical unit
+EntitiesPerAmount.canonical_unit = PER_MOLE
 
 
 def PerMole(value: Numeric) -> EntitiesPerAmount:

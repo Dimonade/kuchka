@@ -241,7 +241,7 @@ SQUARE_CENTIMETER = SQUARE_CENTIMETRE
 SQUARE_METER = SQUARE_METRE
 SQUARE_KILOMETER = SQUARE_KILOMETRE
 
-Area._canonical_unit = SQUARE_METRE  # noqa: SLF001 -- this module owns Area's canonical unit
+Area.canonical_unit = SQUARE_METRE
 
 
 def SquareMillimetre(value: Numeric) -> Area:

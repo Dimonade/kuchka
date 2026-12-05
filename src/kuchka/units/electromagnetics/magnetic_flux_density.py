@@ -209,7 +209,7 @@ KILOGAUSS = prefixed_unit(
     base_words=GAUSS_BASE_WORDS,
 )
 
-MagneticFluxDensity._canonical_unit = TESLA  # noqa: SLF001 -- this module owns MagneticFluxDensity's canonical unit
+MagneticFluxDensity.canonical_unit = TESLA
 
 
 def Femtotesla(value: Numeric) -> MagneticFluxDensity:

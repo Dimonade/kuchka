@@ -128,7 +128,7 @@ GIBIBYTE = with_prefix(prefixes.GIBI, BYTE)
 TEBIBYTE = with_prefix(prefixes.TEBI, BYTE)
 PEBIBYTE = with_prefix(prefixes.PEBI, BYTE)
 
-Data._canonical_unit = BIT  # noqa: SLF001 -- this module owns Data's canonical unit
+Data.canonical_unit = BIT
 
 
 def Bit(value: Numeric) -> Data:

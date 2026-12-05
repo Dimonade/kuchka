@@ -198,7 +198,7 @@ MICROROENTGEN_PER_HOUR = UnitDef(
     words=("microroentgens per hour",),
 )
 
-ExposureRate._canonical_unit = AMPERE_PER_KILOGRAM  # noqa: SLF001 -- this module owns ExposureRate's canonical unit
+ExposureRate.canonical_unit = AMPERE_PER_KILOGRAM
 ExposureRate._result_unit = ROENTGEN_PER_HOUR  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

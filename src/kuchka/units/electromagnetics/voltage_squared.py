@@ -171,7 +171,7 @@ SQUARE_MEGAVOLT = UnitDef(
     words=("square megavolt", "megavolt squared", "megavolts squared"),
 )
 
-VoltageSquared._canonical_unit = SQUARE_VOLT  # noqa: SLF001 -- this module owns VoltageSquared's canonical unit
+VoltageSquared.canonical_unit = SQUARE_VOLT
 
 
 def SquareNanovolt(value: Numeric) -> VoltageSquared:

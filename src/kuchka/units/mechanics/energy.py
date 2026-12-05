@@ -255,7 +255,7 @@ TERAJOULE = prefixed_unit(prefixes.TERA, JOULE_NAME, JOULE_SYMBOL, ENERGY)
 PETAJOULE = prefixed_unit(prefixes.PETA, JOULE_NAME, JOULE_SYMBOL, ENERGY)
 
 
-Energy._canonical_unit = JOULE  # noqa: SLF001 -- this module owns Energy's canonical unit
+Energy.canonical_unit = JOULE
 
 
 def Picojoule(value: Numeric) -> Energy:

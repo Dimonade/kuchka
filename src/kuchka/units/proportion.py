@@ -101,7 +101,7 @@ PERCENT = UnitDef(
     aliases=("pct",),
     words=("per cent",),
 )
-Proportion._canonical_unit = RATIO  # noqa: SLF001 -- this module owns Proportion's canonical unit
+Proportion.canonical_unit = RATIO
 
 
 def Ratio(value: Numeric) -> Proportion:

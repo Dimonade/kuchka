@@ -215,7 +215,7 @@ AMPERE_PER_SQUARE_MILLIMETRE = UnitDef(
     words=("amperes per square millimetre", "amperes per square millimeter"),
 )
 
-CurrentDensity._canonical_unit = AMPERE_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns CurrentDensity's canonical unit
+CurrentDensity.canonical_unit = AMPERE_PER_SQUARE_METRE
 
 
 def AmperePerSquareMetre(value: Numeric) -> CurrentDensity:

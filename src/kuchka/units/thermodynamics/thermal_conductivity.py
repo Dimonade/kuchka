@@ -86,7 +86,7 @@ WATT_PER_CENTIMETRE_KELVIN = UnitDef(
     words=("watts per centimetre kelvin", "watts per centimeter kelvin"),
 )
 
-ThermalConductivity._canonical_unit = WATT_PER_METRE_KELVIN  # noqa: SLF001 -- this module owns ThermalConductivity's canonical unit
+ThermalConductivity.canonical_unit = WATT_PER_METRE_KELVIN
 
 
 def WattPerMetreKelvin(value: Numeric) -> ThermalConductivity:

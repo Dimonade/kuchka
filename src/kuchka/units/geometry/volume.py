@@ -150,7 +150,7 @@ CUBIC_MILLIMETER = CUBIC_MILLIMETRE
 CUBIC_CENTIMETER = CUBIC_CENTIMETRE
 CUBIC_METER = CUBIC_METRE
 
-Volume._canonical_unit = CUBIC_METRE  # noqa: SLF001 -- this module owns Volume's canonical unit
+Volume.canonical_unit = CUBIC_METRE
 
 
 def CubicMillimetre(value: Numeric) -> Volume:

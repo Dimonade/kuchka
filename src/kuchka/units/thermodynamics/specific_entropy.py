@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import SpecificHeatCapacity
 
-SpecificEntropy._canonical_unit = JOULE_PER_KILOGRAM_KELVIN  # noqa: SLF001 -- reused from SpecificHeatCapacity's own unit
+SpecificEntropy.canonical_unit = JOULE_PER_KILOGRAM_KELVIN
 
 
 def _via_specific_heat_capacity(

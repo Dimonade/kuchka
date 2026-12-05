@@ -132,7 +132,7 @@ VOLT_PER_MILLIMETRE = UnitDef(
 )
 KILOVOLT_PER_MILLIMETRE = with_prefix(prefixes.KILO, VOLT_PER_MILLIMETRE)
 
-ElectricFieldStrength._canonical_unit = VOLT_PER_METRE  # noqa: SLF001 -- this module owns ElectricFieldStrength's canonical unit
+ElectricFieldStrength.canonical_unit = VOLT_PER_METRE
 
 
 def VoltPerMetre(value: Numeric) -> ElectricFieldStrength:

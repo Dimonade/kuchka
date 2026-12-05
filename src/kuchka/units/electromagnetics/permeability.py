@@ -115,7 +115,7 @@ HENRY_PER_METRE = prefixed_unit(
     base_words=HENRY_PER_METRE_WORDS,
 )
 
-Permeability._canonical_unit = HENRY_PER_METRE  # noqa: SLF001 -- this module owns Permeability's canonical unit
+Permeability.canonical_unit = HENRY_PER_METRE
 
 
 def NanohenryPerMetre(value: Numeric) -> Permeability:

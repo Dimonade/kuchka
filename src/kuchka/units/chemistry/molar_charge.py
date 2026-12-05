@@ -40,7 +40,7 @@ KILOCOULOMB_PER_MOLE = UnitDef(
     words=("kilocoulomb per mole", "kilocoulombs per mole"),
 )
 
-MolarCharge._canonical_unit = COULOMB_PER_MOLE  # noqa: SLF001 -- this module owns MolarCharge's canonical unit
+MolarCharge.canonical_unit = COULOMB_PER_MOLE
 
 
 def CoulombPerMole(value: Numeric) -> MolarCharge:

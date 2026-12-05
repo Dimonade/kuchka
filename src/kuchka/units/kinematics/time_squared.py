@@ -110,7 +110,7 @@ HOUR_SQUARED = UnitDef(
     words=("hour squared", "hours squared"),
 )
 
-TimeSquared._canonical_unit = SECOND_SQUARED  # noqa: SLF001 -- this module owns TimeSquared's canonical unit
+TimeSquared.canonical_unit = SECOND_SQUARED
 
 
 def NanosecondSquared(value: Numeric) -> TimeSquared:

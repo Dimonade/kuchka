@@ -52,7 +52,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import Resistance
 
-Impedance._canonical_unit = OHM  # noqa: SLF001 -- reused from Resistance's own OHM
+Impedance.canonical_unit = OHM
 
 
 def _via_resistance(

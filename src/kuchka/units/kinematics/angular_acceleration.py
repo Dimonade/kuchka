@@ -89,7 +89,7 @@ REVOLUTION_PER_MINUTE_PER_SECOND = UnitDef(
     words=("revolution per minute per second",),
 )
 
-AngularAcceleration._canonical_unit = TURN_PER_SECOND_SQUARED  # noqa: SLF001 -- this module owns AngularAcceleration's canonical unit
+AngularAcceleration.canonical_unit = TURN_PER_SECOND_SQUARED
 AngularAcceleration._result_unit = RADIAN_PER_SECOND_SQUARED  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

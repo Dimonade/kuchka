@@ -61,7 +61,7 @@ MICROAMPERE_PER_KILOGRAM = UnitDef(
     words=("microamperes per kilogram",),
 )
 
-SpecificCurrent._canonical_unit = AMPERE_PER_KILOGRAM  # noqa: SLF001 -- this module owns SpecificCurrent's canonical unit
+SpecificCurrent.canonical_unit = AMPERE_PER_KILOGRAM
 
 
 def AmperePerKilogram(value: Numeric) -> SpecificCurrent:

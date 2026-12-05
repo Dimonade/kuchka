@@ -128,7 +128,7 @@ MOLE = prefixed_unit(prefixes.UNIT, MOLE_NAME, MOLE_SYMBOL, AMOUNT_OF_SUBSTANCE)
 KILOMOLE = prefixed_unit(prefixes.KILO, MOLE_NAME, MOLE_SYMBOL, AMOUNT_OF_SUBSTANCE)
 
 
-AmountOfSubstance._canonical_unit = MOLE  # noqa: SLF001 -- this module owns AmountOfSubstance's canonical unit
+AmountOfSubstance.canonical_unit = MOLE
 
 
 def Femtomole(value: Numeric) -> AmountOfSubstance:

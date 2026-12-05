@@ -71,7 +71,7 @@ MILLIAMPERE_HOUR_PER_GRAM = UnitDef(
     words=("milliampere-hours per gram",),
 )
 
-SpecificCharge._canonical_unit = COULOMB_PER_KILOGRAM  # noqa: SLF001 -- this module owns SpecificCharge's canonical unit
+SpecificCharge.canonical_unit = COULOMB_PER_KILOGRAM
 
 
 def CoulombPerKilogram(value: Numeric) -> SpecificCharge:

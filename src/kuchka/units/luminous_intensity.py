@@ -89,7 +89,7 @@ if TYPE_CHECKING:
 CANDELA = UnitDef("candela", "cd", Decimal(1), LUMINOUS_INTENSITY)
 """Definition of the candela unit."""
 
-LuminousIntensity._canonical_unit = CANDELA  # noqa: SLF001 -- this module owns LuminousIntensity's canonical unit
+LuminousIntensity.canonical_unit = CANDELA
 
 
 def Candela(value: Numeric) -> LuminousIntensity:

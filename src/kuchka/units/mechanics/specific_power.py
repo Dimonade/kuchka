@@ -76,7 +76,7 @@ MILLIWATT_PER_GRAM = UnitDef(
     words=("milliwatts per gram",),
 )
 
-SpecificPower._canonical_unit = WATT_PER_KILOGRAM  # noqa: SLF001 -- this module owns SpecificPower's canonical unit
+SpecificPower.canonical_unit = WATT_PER_KILOGRAM
 
 
 def WattPerKilogram(value: Numeric) -> SpecificPower:

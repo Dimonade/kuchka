@@ -115,7 +115,7 @@ KILOGRAM_SQUARE_METER = KILOGRAM_SQUARE_METRE
 KILOGRAM_SQUARE_CENTIMETER = KILOGRAM_SQUARE_CENTIMETRE
 GRAM_SQUARE_CENTIMETER = GRAM_SQUARE_CENTIMETRE
 
-MomentOfInertia._canonical_unit = KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN  # noqa: SLF001 -- this module owns MomentOfInertia's canonical unit
+MomentOfInertia.canonical_unit = KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN
 MomentOfInertia._result_unit = KILOGRAM_SQUARE_METRE  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 

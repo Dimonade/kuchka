@@ -110,7 +110,7 @@ THERMOCHEMICAL_CALORIE_PER_MOLE_KELVIN = UnitDef(
     words=("calories per mole kelvin", "calorie per mole kelvin"),
 )
 
-MolarHeatCapacity._canonical_unit = JOULE_PER_MOLE_KELVIN  # noqa: SLF001 -- this module owns MolarHeatCapacity's canonical unit
+MolarHeatCapacity.canonical_unit = JOULE_PER_MOLE_KELVIN
 
 
 def JoulePerMoleKelvin(value: Numeric) -> MolarHeatCapacity:

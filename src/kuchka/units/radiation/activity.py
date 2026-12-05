@@ -139,7 +139,7 @@ MICROCURIE = with_prefix(prefixes.MICRO, CURIE)
 NANOCURIE = with_prefix(prefixes.NANO, CURIE)
 PICOCURIE = with_prefix(prefixes.PICO, CURIE)
 
-Activity._canonical_unit = BECQUEREL  # noqa: SLF001 -- this module owns Activity's canonical unit
+Activity.canonical_unit = BECQUEREL
 
 
 def Becquerel(value: Numeric) -> Activity:

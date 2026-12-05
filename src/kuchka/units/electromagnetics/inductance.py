@@ -96,7 +96,7 @@ KILOHENRY = prefixed_unit(
     prefixes.KILO, HENRY_NAME, HENRY_SYMBOL, INDUCTANCE, base_words=HENRY_WORDS
 )
 
-Inductance._canonical_unit = HENRY  # noqa: SLF001 -- this module owns Inductance's canonical unit
+Inductance.canonical_unit = HENRY
 
 
 def Picohenry(value: Numeric) -> Inductance:

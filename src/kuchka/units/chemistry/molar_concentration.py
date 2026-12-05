@@ -51,7 +51,7 @@ MILLIMOLE_PER_LITRE = with_prefix(prefixes.MILLI, MOLE_PER_LITRE)
 MICROMOLE_PER_LITRE = with_prefix(prefixes.MICRO, MOLE_PER_LITRE)
 NANOMOLE_PER_LITRE = with_prefix(prefixes.NANO, MOLE_PER_LITRE)
 
-MolarConcentration._canonical_unit = MOLE_PER_CUBIC_METRE  # noqa: SLF001 -- this module owns MolarConcentration's canonical unit
+MolarConcentration.canonical_unit = MOLE_PER_CUBIC_METRE
 
 
 def MolePerCubicMetre(value: Numeric) -> MolarConcentration:

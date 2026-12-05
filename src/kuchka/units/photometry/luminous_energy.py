@@ -43,7 +43,7 @@ LUMEN_HOUR = UnitDef(
     aliases=("lm*h", "lm h"),
 )
 
-LuminousEnergy._canonical_unit = LUMEN_SECOND  # noqa: SLF001 -- this module owns LuminousEnergy's canonical unit
+LuminousEnergy.canonical_unit = LUMEN_SECOND
 
 
 def LumenSecond(value: Numeric) -> LuminousEnergy:

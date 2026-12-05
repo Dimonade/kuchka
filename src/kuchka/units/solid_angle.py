@@ -141,7 +141,7 @@ SQUARE_ARCSECOND = UnitDef(
     words=("sq arcsec", "square arc second"),
 )
 
-SolidAngle._canonical_unit = STERADIAN  # noqa: SLF001 -- this module owns SolidAngle's canonical unit
+SolidAngle.canonical_unit = STERADIAN
 
 
 def Microsteradian(value: Numeric) -> SolidAngle:

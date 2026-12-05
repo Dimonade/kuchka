@@ -169,7 +169,7 @@ DECIBEL_MILLIWATT = ReferencedLogarithmicUnitDef(
 )
 """Decibel-milliwatts: one unit is 1 dB, and 0 dBm is a power of 1 mW, or -30 dBW."""
 
-PowerLevel._canonical_unit = DECIBEL_WATT  # noqa: SLF001 -- this module owns PowerLevel's canonical unit
+PowerLevel.canonical_unit = DECIBEL_WATT
 
 
 def DecibelWatt(value: Numeric) -> PowerLevel:

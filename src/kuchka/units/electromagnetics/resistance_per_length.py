@@ -142,7 +142,7 @@ MICROOHM_PER_METRE = with_prefix(prefixes.MICRO, OHM_PER_METRE)
 MILLIOHM_PER_METRE = with_prefix(prefixes.MILLI, OHM_PER_METRE)
 KILOOHM_PER_METRE = with_prefix(prefixes.KILO, OHM_PER_METRE)
 
-ResistancePerLength._canonical_unit = OHM_PER_METRE  # noqa: SLF001 -- this module owns ResistancePerLength's canonical unit
+ResistancePerLength.canonical_unit = OHM_PER_METRE
 
 
 def OhmPerMetre(value: Numeric) -> ResistancePerLength:

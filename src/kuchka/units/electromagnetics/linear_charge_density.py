@@ -53,7 +53,7 @@ MICROCOULOMB_PER_METRE = with_prefix(prefixes.MICRO, COULOMB_PER_METRE)
 NANOCOULOMB_PER_METRE = with_prefix(prefixes.NANO, COULOMB_PER_METRE)
 PICOCOULOMB_PER_METRE = with_prefix(prefixes.PICO, COULOMB_PER_METRE)
 
-LinearChargeDensity._canonical_unit = COULOMB_PER_METRE  # noqa: SLF001 -- this module owns LinearChargeDensity's canonical unit
+LinearChargeDensity.canonical_unit = COULOMB_PER_METRE
 
 
 def CoulombPerMetre(value: Numeric) -> LinearChargeDensity:

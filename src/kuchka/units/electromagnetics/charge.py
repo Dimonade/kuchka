@@ -87,7 +87,7 @@ COULOMB = prefixed_unit(
     words=("ampere second", "ampere-second"),
 )
 
-Charge._canonical_unit = COULOMB  # noqa: SLF001 -- this module owns Charge's canonical unit
+Charge.canonical_unit = COULOMB
 
 
 def Picocoulomb(value: Numeric) -> Charge:

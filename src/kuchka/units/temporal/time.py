@@ -251,7 +251,7 @@ SECOND = prefixed_unit(
 )
 
 
-Time._canonical_unit = SECOND  # noqa: SLF001 -- this module owns Time's canonical unit
+Time.canonical_unit = SECOND
 
 
 def Femtosecond(value: Numeric) -> Time:

@@ -209,7 +209,7 @@ KILOWATT_HOUR_PER_SQUARE_METRE = UnitDef(
     words=("kilowatt hours per square metre", "kilowatt hours per square meter"),
 )
 
-Fluence._canonical_unit = JOULE_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns Fluence's canonical unit
+Fluence.canonical_unit = JOULE_PER_SQUARE_METRE
 
 
 def JoulePerSquareMetre(value: Numeric) -> Fluence:

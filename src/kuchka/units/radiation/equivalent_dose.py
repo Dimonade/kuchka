@@ -67,7 +67,7 @@ KILOSIEVERT = with_prefix(prefixes.KILO, SIEVERT)
 REM = UnitDef("rem", "rem", Fraction(1, 100), SPECIFIC_ENERGY)
 MILLIREM = with_prefix(prefixes.MILLI, REM)
 
-EquivalentDose._canonical_unit = SIEVERT  # noqa: SLF001 -- this module owns EquivalentDose's canonical unit
+EquivalentDose.canonical_unit = SIEVERT
 
 
 def Sievert(value: Numeric) -> EquivalentDose:

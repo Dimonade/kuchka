@@ -186,7 +186,7 @@ MEGAGRAY = with_prefix(prefixes.MEGA, GRAY)
 RAD = UnitDef("rad", "rad", Fraction(1, 100), SPECIFIC_ENERGY)
 MILLIRAD = with_prefix(prefixes.MILLI, RAD)
 
-AbsorbedDose._canonical_unit = GRAY  # noqa: SLF001 -- this module owns AbsorbedDose's canonical unit
+AbsorbedDose.canonical_unit = GRAY
 
 
 def Gray(value: Numeric) -> AbsorbedDose:

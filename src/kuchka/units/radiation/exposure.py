@@ -54,7 +54,7 @@ ROENTGEN = UnitDef("roentgen", "R", Decimal("0.000258"), SPECIFIC_CHARGE)
 MILLIROENTGEN = with_prefix(prefixes.MILLI, ROENTGEN)
 MICROROENTGEN = with_prefix(prefixes.MICRO, ROENTGEN)
 
-Exposure._canonical_unit = COULOMB_PER_KILOGRAM  # noqa: SLF001 -- reused from SpecificCharge's own unit
+Exposure.canonical_unit = COULOMB_PER_KILOGRAM
 
 
 def _coulomb_per_kilogram(value: Numeric) -> Exposure:

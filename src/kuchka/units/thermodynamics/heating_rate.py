@@ -164,7 +164,7 @@ FAHRENHEIT_PER_MINUTE = UnitDef(
     words=("degrees F per minute", "degrees fahrenheit per minute"),
 )
 
-HeatingRate._canonical_unit = KELVIN_PER_SECOND  # noqa: SLF001 -- this module owns HeatingRate's canonical unit
+HeatingRate.canonical_unit = KELVIN_PER_SECOND
 
 
 def KelvinPerSecond(value: Numeric) -> HeatingRate:

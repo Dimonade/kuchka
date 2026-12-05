@@ -82,7 +82,7 @@ MICROWATT_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MICRO, WATT_PER_SQUARE_CENTIMETRE
 )
 
-HeatFlux._canonical_unit = WATT_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns HeatFlux's canonical unit
+HeatFlux.canonical_unit = WATT_PER_SQUARE_METRE
 
 
 def WattPerSquareMetre(value: Numeric) -> HeatFlux:

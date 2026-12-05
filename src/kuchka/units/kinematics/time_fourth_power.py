@@ -105,7 +105,7 @@ HOUR_FOURTH_POWER = UnitDef(
     words=("hour to the fourth power", "hours to the fourth power"),
 )
 
-TimeFourthPower._canonical_unit = SECOND_FOURTH_POWER  # noqa: SLF001 -- this module owns TimeFourthPower's canonical unit
+TimeFourthPower.canonical_unit = SECOND_FOURTH_POWER
 
 
 def NanosecondFourthPower(value: Numeric) -> TimeFourthPower:

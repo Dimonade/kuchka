@@ -241,7 +241,7 @@ SQUARE_MEGAVOLT_PER_SQUARE_METRE = UnitDef(
     ),
 )
 
-ElectricFieldStrengthSquared._canonical_unit = SQUARE_VOLT_PER_SQUARE_METRE  # noqa: SLF001 -- this module owns ElectricFieldStrengthSquared's canonical unit
+ElectricFieldStrengthSquared.canonical_unit = SQUARE_VOLT_PER_SQUARE_METRE
 
 
 def SquareMicrovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:

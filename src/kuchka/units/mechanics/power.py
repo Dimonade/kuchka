@@ -212,7 +212,7 @@ TERAWATT = prefixed_unit(prefixes.TERA, WATT_NAME, WATT_SYMBOL, POWER)
 PETAWATT = prefixed_unit(prefixes.PETA, WATT_NAME, WATT_SYMBOL, POWER)
 
 
-Power._canonical_unit = WATT  # noqa: SLF001 -- this module owns Power's canonical unit
+Power.canonical_unit = WATT
 
 
 def Picowatt(value: Numeric) -> Power:

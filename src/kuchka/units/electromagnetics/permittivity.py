@@ -131,7 +131,7 @@ FARAD_PER_METRE = prefixed_unit(
     base_words=FARAD_PER_METRE_WORDS,
 )
 
-Permittivity._canonical_unit = FARAD_PER_METRE  # noqa: SLF001 -- this module owns Permittivity's canonical unit
+Permittivity.canonical_unit = FARAD_PER_METRE
 
 
 def PicofaradPerMetre(value: Numeric) -> Permittivity:

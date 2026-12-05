@@ -87,7 +87,7 @@ KILOCALORIE_PER_KILOGRAM = UnitDef(
     words=("kilocalories per kilogram",),
 )
 
-SpecificEnergy._canonical_unit = JOULE_PER_KILOGRAM  # noqa: SLF001 -- this module owns SpecificEnergy's canonical unit
+SpecificEnergy.canonical_unit = JOULE_PER_KILOGRAM
 
 
 def JoulePerKilogram(value: Numeric) -> SpecificEnergy:

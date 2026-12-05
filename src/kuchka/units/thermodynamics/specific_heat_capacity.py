@@ -109,7 +109,7 @@ THERMOCHEMICAL_CALORIE_PER_GRAM_KELVIN = UnitDef(
     words=("calories per gram kelvin", "calorie per gram kelvin"),
 )
 
-SpecificHeatCapacity._canonical_unit = JOULE_PER_KILOGRAM_KELVIN  # noqa: SLF001 -- this module owns SpecificHeatCapacity's canonical unit
+SpecificHeatCapacity.canonical_unit = JOULE_PER_KILOGRAM_KELVIN
 
 
 def JoulePerKilogramKelvin(value: Numeric) -> SpecificHeatCapacity:

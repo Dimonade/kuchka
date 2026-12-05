@@ -122,7 +122,7 @@ MEGAAMPERE_PER_METRE = prefixed_unit(
     base_words=AMPERE_PER_METRE_WORDS,
 )
 
-MagneticFieldStrength._canonical_unit = AMPERE_PER_METRE  # noqa: SLF001 -- this module owns MagneticFieldStrength's canonical unit
+MagneticFieldStrength.canonical_unit = AMPERE_PER_METRE
 
 
 def MicroamperePerMetre(value: Numeric) -> MagneticFieldStrength:

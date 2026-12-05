@@ -203,7 +203,7 @@ REVOLUTION_PER_MINUTE = UnitDef(
     words=("revolution per minute",),
 )
 
-AngularVelocity._canonical_unit = TURN_PER_SECOND  # noqa: SLF001 -- this module owns AngularVelocity's canonical unit
+AngularVelocity.canonical_unit = TURN_PER_SECOND
 AngularVelocity._result_unit = RADIAN_PER_SECOND  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 
