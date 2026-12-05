@@ -56,7 +56,7 @@ def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
             f"not {type(ratio).__name__} ({ratio!r})."
         )
         raise TypeError(msg)
-    value = ratio.magnitude
+    value = ratio._magnitude  # noqa: SLF001 -- the exact value of a Proportion
     return (
         log10_of(value, what=f"a ratio of {render(value, '.6g')}", kind="ratio")
         * divisor

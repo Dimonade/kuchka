@@ -314,6 +314,22 @@ class ScalarQuantity(Generic[_UnitT]):
         magnitude, display_unit = state
         self._store(magnitude, display_unit)
 
+    if not TYPE_CHECKING:
+        # Runtime only, so a type checker still rejects a misspelled attribute.
+
+        def __getattr__(self, name: str) -> NoReturn:
+            """Say what replaced `magnitude`, and otherwise refuse as Python does."""
+            kind = type(self).__name__
+            if name == "magnitude":
+                msg = (
+                    f"{kind} has no `magnitude`: the number it stores is "
+                    f"`value_in({kind}.canonical_unit)`, and `value_in(unit)` gives "
+                    "the value in any unit of it."
+                )
+            else:
+                msg = f"{kind!r} object has no attribute {name!r}"
+            raise AttributeError(msg)
+
     def value_in(self, unit: _UnitT) -> Fraction:
         """Exact magnitude expressed in `unit`, which has to be a unit of this type.
 

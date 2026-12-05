@@ -56,11 +56,6 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
     _scales_by_size: ClassVar[bool] = True
     __slots__ = ()
 
-    @property
-    def magnitude(self) -> Fraction:
-        """Magnitude in this quantity's canonical unit."""
-        return self._magnitude
-
     def _require_unit(self, unit: object) -> None:
         """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
         if not isinstance(unit, UnitDef):

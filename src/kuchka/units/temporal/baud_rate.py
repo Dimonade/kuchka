@@ -52,7 +52,8 @@ A serial instrument is upgraded from 9.6 kBd to 115.2 kBd:
 
 This is a much needed upgrade:
 
->>> int((new_link / old_link).magnitude)
+>>> from kuchka.units import RATIO
+>>> int((new_link / old_link).value_in(RATIO))
 12
 
 A communication system can also express the same configured symbol rate at a different

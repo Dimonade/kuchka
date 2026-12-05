@@ -24,7 +24,7 @@ Three functions, three directions:
 direction.
 `float` is routed through `str()` before parsing: `Volt(4.2)` stores the digits typed
 (`Fraction(str(4.2)) == Fraction(21, 5)`), not float's binary representation of them.
-`Fraction` is stored as-is: `Litre(Fraction(5, 18)).magnitude == Fraction(5, 18)`.
+`Fraction` is stored as-is: `Litre(Fraction(5, 18)).value_in(LITRE) == Fraction(5, 18)`.
 """
 
 from __future__ import annotations
@@ -108,10 +108,10 @@ def to_exact(value: object) -> Fraction:
 
     type_name = type(value).__name__
     hint = ""
-    if hasattr(value, "magnitude") or hasattr(value, "dimension"):
+    if hasattr(value, "value_in") or hasattr(value, "dimension"):
         hint = (
             " It looks like you passed a measurement where a plain number "
-            "was expected -- did you mean to use its .magnitude, or is "
+            "was expected -- did you mean to use its value_in(unit), or is "
             "this a dimension mismatch?"
         )
     raise InvalidMeasurementError(

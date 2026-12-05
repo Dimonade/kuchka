@@ -105,9 +105,10 @@ def JouleSecondPerTurn(value: Numeric) -> AngularMomentum:
 
     Examples
     --------
-    The canonical unit is what `magnitude` reads in:
+    The value reads back exactly in the unit it was built in:
 
-    >>> JouleSecondPerTurn(3).magnitude
+    >>> from kuchka.units import JOULE_SECOND_PER_TURN
+    >>> JouleSecondPerTurn(3).value_in(JOULE_SECOND_PER_TURN)
     Fraction(3, 1)
 
     """

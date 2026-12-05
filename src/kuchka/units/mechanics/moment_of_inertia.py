@@ -134,9 +134,12 @@ def KilogramSquareMetrePerSquareTurn(value: Numeric) -> MomentOfInertia:
 
     Examples
     --------
-    The canonical unit is what `magnitude` reads in:
+    The value reads back exactly in the unit it was built in:
 
-    >>> KilogramSquareMetrePerSquareTurn(3).magnitude
+    >>> from kuchka.units import KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN
+    >>> KilogramSquareMetrePerSquareTurn(3).value_in(
+    ...     KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN
+    ... )
     Fraction(3, 1)
 
     """

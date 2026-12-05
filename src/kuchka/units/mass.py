@@ -28,7 +28,8 @@ You would need roughly six billion of them to reach the mass of a six-tonne elep
 
 >>> fruit_fly = Milligram(1)
 >>> elephant = Tonne(6)
->>> elephant_to_fly_equivalent = round((elephant / fruit_fly).magnitude)
+>>> from kuchka.units import RATIO
+>>> elephant_to_fly_equivalent = round((elephant / fruit_fly).value_in(RATIO))
 >>> elephant_to_fly_equivalent
 6000000000
 
@@ -58,7 +59,7 @@ that black hole with cars would require an utterly unreasonable fleet:
 
 >>> yaris = Kilogram(1_000)
 >>> sagittarius_a = SolarMass(4_300_000)
->>> yaris_per_sagittarius_a = round((sagittarius_a / yaris).magnitude)
+>>> yaris_per_sagittarius_a = round((sagittarius_a / yaris).value_in(RATIO))
 >>> yaris_per_sagittarius_a
 8550163000000000000000000000000000
 
@@ -314,7 +315,8 @@ def Milligram(value: Numeric) -> Mass:
 
     >>> from kuchka import Kilogram
     >>> dog = Kilogram(30)
-    >>> swarm = round((dog / fruit_fly).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> swarm = round((dog / fruit_fly).value_in(RATIO))
     >>> swarm
     30000000
 
@@ -490,14 +492,15 @@ def Dalton(value: Numeric) -> Mass:
     A hemoglobin molecule is roughly 64.5 kDa:
 
     >>> hemoglobin = Dalton(64_500)
-    >>> round((hemoglobin / water).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> round((hemoglobin / water).value_in(RATIO))
     3583
 
     Eighteen grams of water hold about Avogadro's number of molecules, the mass over
     the dalton:
 
     >>> from kuchka import Gram
-    >>> f"{float((Gram(18) / water).magnitude):.4e}"
+    >>> f"{float((Gram(18) / water).value_in(RATIO)):.4e}"
     '6.0221e+23'
 
     """

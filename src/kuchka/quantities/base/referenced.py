@@ -186,7 +186,7 @@ class ReferencedLogarithmicQuantity(
                 f"not {type(quantity).__name__} ({quantity!r})."
             )
             raise TypeError(msg)
-        value = quantity.magnitude
+        value = quantity._magnitude  # noqa: SLF001 -- the exact value, in its unit
         symbol = reference.canonical_unit.symbol
         what = f"a {reference.__name__} of {render(value, '.6g')} {symbol}"
         level = (
