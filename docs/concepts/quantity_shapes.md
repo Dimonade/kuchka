@@ -96,13 +96,14 @@ Modular quantities wrap around after a fixed period.
 
 ```python
 from kuchka import Degree
+from kuchka.units import TURN
 
 commanded = Degree(370)  # construction never wraps.
 commanded == Degree(10)
 # True -- equality already compares wrapped magnitude.
-commanded.magnitude == Degree(10).magnitude
+commanded.value_in(TURN) == Degree(10).value_in(TURN)
 # False -- the raw stored value is still 370 degrees worth.
-commanded.normalize().magnitude == Degree(10).magnitude
+commanded.normalize().value_in(TURN) == Degree(10).value_in(TURN)
 # True.
 ```
 
