@@ -22,6 +22,7 @@ from kuchka.units.mechanics import energy as energy_units
 from kuchka.units.mechanics import energy_density as edens
 from kuchka.units.mechanics import force as force_units
 from kuchka.units.mechanics import pressure as pressure_units
+from tests.support.stored import stored
 
 
 def test_force_area_pressure_round_trip():
@@ -75,7 +76,7 @@ def test_pound_per_square_inch_matches_the_defining_formula():
 
 
 def test_pound_per_square_inch_matches_known_value():
-    assert round(pressure_units.PoundPerSquareInch(1).magnitude, 6) == Decimal(
+    assert round(stored(pressure_units.PoundPerSquareInch(1)), 6) == Decimal(
         "6894.757293"
     )
 

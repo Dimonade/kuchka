@@ -60,11 +60,6 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
     _unit_type: ClassVar[type] = UnitDef
     __slots__ = ()
 
-    @property
-    def magnitude(self) -> Fraction:
-        """Magnitude in this quantity's canonical unit."""
-        return self._magnitude
-
     def _require_unit(self, unit: object) -> None:
         """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
         if not isinstance(unit, UnitDef):
@@ -120,7 +115,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
         defaulted, so what counts as close is always written down by the caller.
         """
         limit = self._tolerance_limit(other, tolerance, type(self))
-        return abs(self.difference(other).magnitude) <= limit
+        return abs(self.difference(other)._magnitude) <= limit  # noqa: SLF001 -- its own type
 
     def _wrap(self, magnitude: Fraction) -> Fraction:
         """Reduce `magnitude` into ``[0, period)``.

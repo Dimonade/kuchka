@@ -55,7 +55,8 @@ The much-quoted "3 dB is a factor of two" is a close approximation:
 
 >>> Decibel(3).to_power_ratio() == Ratio(2)
 False
->>> float(Decibel(3).to_power_ratio().magnitude)
+>>> from kuchka.units import RATIO
+>>> float(Decibel(3).to_power_ratio().value_in(RATIO))
 1.9952623149688795
 
 The reverse direction is a classmethod on `LogarithmicRatio`:
@@ -156,7 +157,8 @@ def Decibel(value: Numeric) -> LogarithmicRatio:
     of the power:
 
     >>> half_power = Decibel(-3).to_power_ratio()
-    >>> f"{float(half_power.magnitude):.3f}"
+    >>> from kuchka.units import RATIO
+    >>> f"{float(half_power.value_in(RATIO)):.3f}"
     '0.501'
 
     """

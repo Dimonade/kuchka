@@ -10,6 +10,7 @@ from hypothesis import strategies as st
 
 from kuchka import LogarithmicRatio
 from kuchka.units import logarithmic
+from tests.support.stored import stored
 
 LEVELS = st.decimals(
     allow_nan=False,
@@ -51,24 +52,22 @@ def test_zero_is_the_identity_and_negation_the_inverse(a):
 
 @given(a=LEVELS, b=LEVELS)
 def test_adding_levels_multiplies_the_power_ratios(a, b):
-    combined = (
-        (logarithmic.Decibel(a) + logarithmic.Decibel(b)).to_power_ratio().magnitude
+    combined = stored(
+        (logarithmic.Decibel(a) + logarithmic.Decibel(b)).to_power_ratio()
     )
-    product = (
-        logarithmic.Decibel(a).to_power_ratio().magnitude
-        * logarithmic.Decibel(b).to_power_ratio().magnitude
+    product = stored(logarithmic.Decibel(a).to_power_ratio()) * stored(
+        logarithmic.Decibel(b).to_power_ratio()
     )
     assert _relatively_close(combined, product)
 
 
 @given(a=LEVELS, b=LEVELS)
 def test_subtracting_levels_divides_the_field_ratios(a, b):
-    combined = (
-        (logarithmic.Decibel(a) - logarithmic.Decibel(b)).to_field_ratio().magnitude
+    combined = stored(
+        (logarithmic.Decibel(a) - logarithmic.Decibel(b)).to_field_ratio()
     )
-    quotient = (
-        logarithmic.Decibel(a).to_field_ratio().magnitude
-        / logarithmic.Decibel(b).to_field_ratio().magnitude
+    quotient = stored(logarithmic.Decibel(a).to_field_ratio()) / stored(
+        logarithmic.Decibel(b).to_field_ratio()
     )
     assert _relatively_close(combined, quotient)
 
@@ -78,8 +77,8 @@ def test_a_level_survives_a_round_trip_through_a_ratio(a):
     level = logarithmic.Decibel(a)
     via_power = LogarithmicRatio.from_power_ratio(level.to_power_ratio())
     via_field = LogarithmicRatio.from_field_ratio(level.to_field_ratio())
-    assert abs(via_power.magnitude - level.magnitude) < Fraction(1, 10**20)
-    assert abs(via_field.magnitude - level.magnitude) < Fraction(1, 10**20)
+    assert abs(stored(via_power) - stored(level)) < Fraction(1, 10**20)
+    assert abs(stored(via_field) - stored(level)) < Fraction(1, 10**20)
 
 
 @given(a=LEVELS, b=LEVELS)

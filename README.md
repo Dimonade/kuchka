@@ -1114,19 +1114,19 @@ or
 ```python
 from fractions import Fraction
 from kuchka import Litre
+from kuchka.units import CUBIC_METRE
 from kuchka.units import LITRE
 
 q = Litre(Fraction(5, 18))
-q.magnitude
+q.value_in(CUBIC_METRE)
 # Fraction(1, 3600)
 
 q.value_in(LITRE)
 # Fraction(5, 18)
 ```
 
-`.magnitude` always reads out in the quantity's canonical unit - `CubicMetre` for `Volume`, here - not the unit it was constructed with.
+`.value_in(unit)` reads the value out in any unit of the type, and always names it: the cubic metre, which is the canonical unit of a `Volume` (`Volume.canonical_unit`), or the litre the value was constructed in.
 The construction is still exact: `5/18` litre becomes `5/18 * 1/1000 = 1/3600` cubic metre with no rounding at any step.
-`.value_in(unit)` is what recovers the value in a specific unit, litres in this case.
 `.float_in(unit)` and `.int_in(unit)` give the same value as a plain `float` or `int` for code that takes plain numbers, such as `time.sleep` or a device protocol, and raise when the value does not fit (see [Exactness](docs/concepts/exactness.md)).
 
 `float` input is parsed through its string representation, so `Volt(4.2)` preserves the digits written by the programmer instead of storing the binary floating-point representation of the float.

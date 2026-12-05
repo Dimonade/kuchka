@@ -291,7 +291,8 @@ def Micrometre(value: Numeric) -> Length:
     A red blood cell is about 7 µm across, so ten of them in a row span a hair:
 
     >>> red_blood_cell = Micrometre(7)
-    >>> round((hair / red_blood_cell).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> round((hair / red_blood_cell).value_in(RATIO))
     10
 
     """

@@ -153,7 +153,7 @@ class AffineQuantity(
             )
             raise MeasurementError(msg)
         if isinstance(other, self._delta_type):
-            return type(self)(self._magnitude + other.magnitude, self._display_unit)
+            return type(self)(self._magnitude + other._magnitude, self._display_unit)
         return NotImplemented
 
     def __radd__(self, other: _DeltaT) -> Self:
@@ -172,7 +172,7 @@ class AffineQuantity(
             delta_magnitude = self._magnitude - other._magnitude
             return self._delta_type(delta_magnitude, self._delta_type.canonical_unit)
         if isinstance(other, self._delta_type):
-            return type(self)(self._magnitude - other.magnitude, self._display_unit)
+            return type(self)(self._magnitude - other._magnitude, self._display_unit)
         return NotImplemented
 
     def is_close(self, other: Self, *, tolerance: _DeltaT) -> bool:

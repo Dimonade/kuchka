@@ -598,7 +598,7 @@ class Frequency(LinearQuantity):
         A rate that arrives as a `Frequency` but counts radians, such as a speed over a
         radius or a natural frequency `sqrt(k / m)`, reads two pi times too fast here:
         `AngularVelocity.from_tangential(velocity, radius)` builds the first, and
-        `RadianPerSecond(rate.magnitude)` the second.
+        `RadianPerSecond(rate.value_in(HERTZ))` the second.
         """
         from kuchka.quantities.kinematics.angular_velocity import AngularVelocity  # noqa: PLC0415
 

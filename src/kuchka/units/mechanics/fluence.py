@@ -238,7 +238,8 @@ def JoulePerSquareMetre(value: Numeric) -> Fluence:
     >>> exposure = JoulePerSquareMetre(250)
     >>> exposure
     250 J/m²
-    >>> float((exposure / JoulePerSquareMetre(100)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> float((exposure / JoulePerSquareMetre(100)).value_in(RATIO))
     2.5
 
     A joule per square metre is the energy that a unit surface takes, so 3 J/m² over

@@ -69,8 +69,9 @@ def _resistance_decibels(resistance: Resistance) -> Fraction:
             f"not {type(resistance).__name__} ({resistance!r})."
         )
         raise TypeError(msg)
-    what = f"a resistance of {render(resistance.magnitude, '.6g')} ohm"
-    return log10_of(resistance.magnitude, what=what, kind="resistance") * 10
+    ohms = resistance._magnitude  # noqa: SLF001 -- the exact value, in ohms
+    what = f"a resistance of {render(ohms, '.6g')} ohm"
+    return log10_of(ohms, what=what, kind="resistance") * 10
 
 
 class VoltageLevel(ReferencedLogarithmicQuantity):

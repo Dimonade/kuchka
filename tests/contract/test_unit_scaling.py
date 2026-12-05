@@ -16,6 +16,7 @@ import pytest
 
 from tests.support.families import UNIT_CASE_IDS
 from tests.support.families import UNIT_CASES
+from tests.support.stored import stored
 from tests.support.values import BINARY_IMPRECISE_TRIPLES
 from tests.support.values import EXTREME_MAGNITUDES
 
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
 def test_the_constructor_builds_its_type_in_its_unit(case: UnitCase) -> None:
     built = case.constructor(1)
     assert type(built) is case.family.quantity
-    assert built.magnitude == case.unit.scale
+    assert stored(built) == case.unit.scale
     # A table derived from another (`SamplingPeriod` from `Time`) builds its values
     # in the canonical unit; a table of its own displays the unit it names.
     assert built.unit in (case.unit, case.family.canonical_unit)
@@ -37,7 +38,7 @@ def test_the_constructor_builds_its_type_in_its_unit(case: UnitCase) -> None:
 def test_the_constructor_applies_the_scale_at_any_magnitude(case: UnitCase) -> None:
     for magnitude in EXTREME_MAGNITUDES:
         built = case.constructor(magnitude)
-        assert built.magnitude == Fraction(magnitude) * case.unit.scale, magnitude
+        assert stored(built) == Fraction(magnitude) * case.unit.scale, magnitude
         assert built.value_in(case.unit) == Fraction(magnitude), magnitude
 
 
@@ -62,7 +63,7 @@ def test_conversion_relabels_the_display_unit_and_nothing_else(
         converted = original.to(case.unit)
         assert converted.unit is case.unit, magnitude
         assert converted == original, magnitude
-        assert converted.magnitude == original.magnitude, magnitude
+        assert stored(converted) == stored(original), magnitude
         back = converted.to(family.canonical_unit)
         assert back == original, magnitude
         assert back.unit is family.canonical_unit, magnitude

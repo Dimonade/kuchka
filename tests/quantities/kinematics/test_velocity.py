@@ -14,6 +14,7 @@ from kuchka import Velocity
 from kuchka.units import length
 from kuchka.units.kinematics import velocity as velocity_units
 from kuchka.units.temporal import time
+from tests.support.stored import stored
 
 
 def test_velocity_length_time_round_trip():
@@ -35,7 +36,7 @@ def test_velocity_acceleration_time_round_trip():
 
 
 def test_kilometre_per_hour_scale_is_exact():
-    assert velocity_units.KilometrePerHour(1).magnitude == Fraction(5, 18)
+    assert stored(velocity_units.KilometrePerHour(1)) == Fraction(5, 18)
 
 
 def test_kilometre_per_hour_converts_exactly():
@@ -58,7 +59,7 @@ def test_kilometer_per_hour_is_an_alias():
 
 def test_mile_per_hour_scale_is_exact():
     """A mile has been exactly 1609.344 m since 1959, so mph converts exactly too."""
-    assert velocity_units.MilePerHour(1).magnitude == Decimal("0.44704")
+    assert stored(velocity_units.MilePerHour(1)) == Decimal("0.44704")
 
 
 def test_mile_per_hour_converts_exactly():

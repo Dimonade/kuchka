@@ -29,13 +29,14 @@ from kuchka.units import KILOWATT_HOUR_PER_SQUARE_METRE
 from kuchka.units import MEGAJOULE_PER_SQUARE_METRE
 from kuchka.units import MINUTE
 from kuchka.units import PETAWATT
+from kuchka.units import RATIO
 from kuchka.units import TERAJOULE
 
 HERE = Path(__file__).parent
 
 
 def _count(count: Proportion, places: int = 1) -> str:
-    return f"{float(count.magnitude):,.{places}f}"
+    return f"{count.float_in(RATIO):,.{places}f}"
 
 
 def main() -> None:

@@ -50,6 +50,7 @@ from kuchka.units.kinematics import velocity
 from kuchka.units.mechanics import energy
 from kuchka.units.temporal import frequency
 from kuchka.units.thermodynamics import heat_capacity
+from tests.support.stored import stored
 
 
 def test_speed_of_light_is_exact_by_definition() -> None:
@@ -84,7 +85,7 @@ def test_proton_electron_mass_ratio_matches_codata() -> None:
     """CODATA 2022: m_p / m_e = 1836.152 673 426(32)."""
     ratio = PROTON_MASS / ELECTRON_MASS
     assert isinstance(ratio, Proportion)
-    assert round(ratio.magnitude, 1) == Fraction("1836.2")
+    assert round(stored(ratio), 1) == Fraction("1836.2")
 
 
 def test_wavelength_from_speed_of_light_and_frequency_is_a_length() -> None:
@@ -93,7 +94,7 @@ def test_wavelength_from_speed_of_light_and_frequency_is_a_length() -> None:
     wavelength = SPEED_OF_LIGHT_IN_VACUUM / wifi_frequency
     assert isinstance(wavelength, Length)
     # c = 299792458 m/s, f = 2.4 GHz -> lambda ~= 0.1249 m
-    assert round(wavelength.magnitude, 4) == Decimal("0.1249")
+    assert round(stored(wavelength), 4) == Decimal("0.1249")
 
 
 def test_frequency_from_speed_of_light_and_wavelength_round_trips() -> None:
@@ -101,7 +102,7 @@ def test_frequency_from_speed_of_light_and_wavelength_round_trips() -> None:
     wavelength = SPEED_OF_LIGHT_IN_VACUUM / wifi_frequency
     recovered_frequency = SPEED_OF_LIGHT_IN_VACUUM / wavelength
     assert isinstance(recovered_frequency, Frequency)
-    assert round(recovered_frequency.magnitude) == round(wifi_frequency.magnitude)
+    assert round(stored(recovered_frequency)) == round(stored(wifi_frequency))
 
 
 def test_planck_units_are_the_right_quantity_types() -> None:
@@ -114,11 +115,11 @@ def test_planck_units_are_the_right_quantity_types() -> None:
 
 
 def test_planck_length_matches_codata() -> None:
-    assert round(PLANCK_LENGTH.magnitude, 41) == Decimal("1.616255E-35")
+    assert round(stored(PLANCK_LENGTH), 41) == Decimal("1.616255E-35")
 
 
 def test_planck_mass_matches_codata() -> None:
-    assert round(PLANCK_MASS.magnitude, 14) == Decimal("0.00000002176434")
+    assert round(stored(PLANCK_MASS), 14) == Decimal("0.00000002176434")
 
 
 def test_planck_temperature_matches_codata() -> None:
@@ -126,7 +127,7 @@ def test_planck_temperature_matches_codata() -> None:
 
 
 def test_planck_time_matches_codata() -> None:
-    assert round(PLANCK_TIME.magnitude, 50) == Decimal("5.391247E-44")
+    assert round(stored(PLANCK_TIME), 50) == Decimal("5.391247E-44")
 
 
 def test_planck_time_is_planck_length_over_speed_of_light() -> None:
@@ -137,8 +138,8 @@ def test_planck_time_is_planck_length_over_speed_of_light() -> None:
     """
     derived = PLANCK_LENGTH / SPEED_OF_LIGHT_IN_VACUUM
     assert isinstance(derived, Time)
-    relative_difference = abs(derived.magnitude - PLANCK_TIME.magnitude) / (
-        PLANCK_TIME.magnitude
+    relative_difference = abs(stored(derived) - stored(PLANCK_TIME)) / (
+        stored(PLANCK_TIME)
     )
     assert relative_difference < Fraction(1, 10**6)
 

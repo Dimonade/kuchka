@@ -41,6 +41,7 @@ from kuchka import Power
 from kuchka import Proportion
 from kuchka import Terajoule
 from kuchka.errors import UnknownUnitError
+from kuchka.units import RATIO
 
 SPEC = Path(__file__).parent / "site_spec.toml"
 SCENARIO = load_scenario(SPEC)
@@ -49,7 +50,7 @@ SUPERCENTERS = 2000
 
 
 def count(proportion: Proportion) -> float:
-    return float(proportion.magnitude)
+    return proportion.float_in(RATIO)
 
 
 def test_a_hiroshima_is_fifteen_kilotonnes_of_tnt() -> None:

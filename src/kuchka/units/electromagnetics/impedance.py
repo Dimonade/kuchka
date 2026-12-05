@@ -14,10 +14,11 @@ reflection coefficient is (Z_load - Z_line) / (Z_load + Z_line). Its magnitude i
 resistive load:
 
 >>> from kuchka import Ohm
+>>> from kuchka.units import OHM
 >>> line = Ohm(50).to_impedance()
 >>> load = Ohm(75).to_impedance()
->>> line_ohms = line.magnitude
->>> load_ohms = load.magnitude
+>>> line_ohms = line.value_in(OHM)
+>>> load_ohms = load.value_in(OHM)
 >>> reflection = (load_ohms - line_ohms) / (load_ohms + line_ohms)
 >>> float(reflection)
 0.2

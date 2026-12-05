@@ -514,7 +514,8 @@ def Gigawatt(value: Numeric) -> Power:
 
     For households that average 500 W, one such unit supplies two million of them:
 
-    >>> round((reactor / Watt(500)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> round((reactor / Watt(500)).value_in(RATIO))
     2000000
 
     """

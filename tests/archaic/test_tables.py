@@ -12,6 +12,7 @@ from kuchka.internal.unit_table import units_of
 from kuchka.quantities import UnitDef
 from tests.archaic.tables import ARCHAIC_TABLES
 from tests.archaic.tables import TABLE_IDS
+from tests.support.stored import stored
 
 TABLES = list(ARCHAIC_TABLES.values())
 UNIT_CASES: list[tuple[str, UnitDef]] = [
@@ -39,7 +40,7 @@ def test_a_constructor_builds_its_unit_with_the_scale_of_its_definition(
     cls = type(value)
     assert value.unit == unit
     assert value.value_in(unit) == SAMPLE_MAGNITUDE
-    assert value.magnitude == SAMPLE_MAGNITUDE * unit.scale
+    assert stored(value) == SAMPLE_MAGNITUDE * unit.scale
     assert value.unit in cls._applicable_units
 
 

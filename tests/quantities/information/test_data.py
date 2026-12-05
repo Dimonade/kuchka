@@ -22,6 +22,7 @@ from kuchka.units.information import data
 from kuchka.units.information import data_rate
 from kuchka.units.temporal import frequency
 from kuchka.units.temporal import time
+from tests.support.stored import stored
 
 
 def test_data_over_time_is_a_data_rate() -> None:
@@ -64,7 +65,7 @@ def test_a_data_rate_over_data_is_a_frequency() -> None:
 def test_data_over_data_is_a_proportion() -> None:
     ratio = data.Megabyte(1) / data.Kibibyte(1)
     assert isinstance(ratio, Proportion)
-    assert ratio.magnitude == Fraction(10**6, 1024)
+    assert stored(ratio) == Fraction(10**6, 1024)
 
 
 def test_a_proportion_scales_data_and_keeps_its_type() -> None:

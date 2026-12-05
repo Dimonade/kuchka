@@ -9,6 +9,7 @@ from kuchka import InvalidMeasurementError
 from kuchka import Voltage
 from kuchka.units import current
 from kuchka.units.electromagnetics import voltage as voltage_units
+from tests.support.stored import stored
 
 
 def test_accepts_int_float_decimal_fraction():
@@ -91,4 +92,4 @@ def test_accepts_zero_negative_and_extreme_magnitudes(magnitude):
     unambiguously a Voltage.
     """
     voltage = voltage_units.Volt(magnitude)
-    assert voltage.magnitude == Decimal(magnitude)
+    assert stored(voltage) == Decimal(magnitude)

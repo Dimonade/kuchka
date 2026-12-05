@@ -45,7 +45,8 @@ the unused payload capacity in the last one:
 >>> from math import ceil
 >>> firmware = Mebibyte(3)
 >>> payload = Byte(1460)
->>> chunks = ceil((firmware / payload).magnitude)
+>>> from kuchka.units import RATIO
+>>> chunks = ceil((firmware / payload).value_in(RATIO))
 >>> chunks
 2155
 >>> (payload * chunks - firmware).to(BYTE)
@@ -461,7 +462,8 @@ def Megabyte(value: Numeric) -> Data:
     --------
     Split a 25 MB upload into five-megabyte transfer jobs:
 
-    >>> int((Megabyte(25) / Megabyte(5)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Megabyte(25) / Megabyte(5)).value_in(RATIO))
     5
 
     """
@@ -510,7 +512,8 @@ def Terabyte(value: Numeric) -> Data:
     --------
     Split a 2 TB backup into 250 GB archive shards:
 
-    >>> int((Terabyte(2) / Gigabyte(250)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Terabyte(2) / Gigabyte(250)).value_in(RATIO))
     8
 
     """
@@ -534,7 +537,8 @@ def Petabyte(value: Numeric) -> Data:
     --------
     A 2 PB data lake partitioned into 250 TB archive tiers needs eight tiers:
 
-    >>> int((Petabyte(2) / Terabyte(250)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Petabyte(2) / Terabyte(250)).value_in(RATIO))
     8
 
     """
@@ -558,7 +562,8 @@ def Kibibyte(value: Numeric) -> Data:
     --------
     A 64 KiB buffer accommodates sixteen 4 KiB flash pages:
 
-    >>> int((Kibibyte(64) / Kibibyte(4)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Kibibyte(64) / Kibibyte(4)).value_in(RATIO))
     16
 
     """
@@ -582,7 +587,8 @@ def Mebibyte(value: Numeric) -> Data:
     --------
     A 128 MiB model bundle split into 8 MiB assets requires sixteen assets:
 
-    >>> int((Mebibyte(128) / Mebibyte(8)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Mebibyte(128) / Mebibyte(8)).value_in(RATIO))
     16
 
     """
@@ -606,7 +612,8 @@ def Gibibyte(value: Numeric) -> Data:
     --------
     A 6 GiB cache divided into 256 MiB slots has room for twenty-four slots:
 
-    >>> int((Gibibyte(6) / Mebibyte(256)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Gibibyte(6) / Mebibyte(256)).value_in(RATIO))
     24
 
     """
@@ -630,7 +637,8 @@ def Tebibyte(value: Numeric) -> Data:
     --------
     One TiB of storage can be split into four 256 GiB volumes:
 
-    >>> int((Tebibyte(1) / Gibibyte(256)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Tebibyte(1) / Gibibyte(256)).value_in(RATIO))
     4
 
     """
@@ -654,7 +662,8 @@ def Pebibyte(value: Numeric) -> Data:
     --------
     Split a 3 PiB archive into 24 TiB shards for independent processing:
 
-    >>> int((Pebibyte(3) / Tebibyte(24)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Pebibyte(3) / Tebibyte(24)).value_in(RATIO))
     128
 
     """

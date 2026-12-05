@@ -17,6 +17,7 @@ from kuchka import Temperature
 from kuchka import TemperatureDelta
 from kuchka.internal import symbols
 from kuchka.units import thermal
+from tests.support.stored import stored
 
 
 def test_celsius_to_kelvin_offset_is_exact():
@@ -284,7 +285,7 @@ def test_delta_fahrenheit_behaves_like_an_ordinary_linear_quantity():
 def test_delta_fahrenheit_is_five_ninths_of_a_delta_kelvin():
     assert thermal.DeltaFahrenheit(9) == thermal.DeltaKelvin(5)
     assert thermal.DELTA_FAHRENHEIT.scale == Fraction(5, 9)
-    assert thermal.DeltaFahrenheit(9).magnitude == Decimal(5)
+    assert stored(thermal.DeltaFahrenheit(9)) == Decimal(5)
 
 
 def test_fahrenheit_unit_property_and_repr():

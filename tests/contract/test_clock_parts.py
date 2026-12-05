@@ -15,6 +15,7 @@ from hypothesis import strategies as st
 from kuchka import Second
 from kuchka import Time
 from kuchka.units import CLOCK_UNITS
+from tests.support.stored import stored
 
 SPANS = st.one_of(
     st.fractions(
@@ -74,7 +75,7 @@ def test_no_part_is_zero_and_each_has_the_sign_of_the_span(seconds: Fraction) ->
         assert parts == (span,)
         return
     sign = 1 if seconds > 0 else -1
-    assert all(part.magnitude * sign > 0 for part in parts)
+    assert all(stored(part) * sign > 0 for part in parts)
 
 
 @EVERY_SPAN

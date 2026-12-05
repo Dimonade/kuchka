@@ -17,6 +17,7 @@ from kuchka.units import length
 from kuchka.units import proportion
 from kuchka.units.kinematics import acceleration as acc
 from kuchka.units.kinematics import velocity
+from tests.support.stored import stored
 
 SAMPLE_RATE = SampleRate(Fraction(8), SampleRate.canonical_unit)
 
@@ -34,7 +35,7 @@ def test_a_rule_names_the_kind_of_a_contested_result() -> None:
     registry._rule(Velocity, "/", Length, SampleRate)  # noqa: SLF001
     result = velocity.MetrePerSecond(10) / length.Metre(2)
     assert type(result) is SampleRate
-    assert result.magnitude == Fraction(5)
+    assert stored(result) == Fraction(5)
 
 
 @pytest.mark.usefixtures("contested_frequency")

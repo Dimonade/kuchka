@@ -201,6 +201,7 @@ from kuchka import Percent
 from kuchka import Ratio
 from kuchka import Second
 from kuchka import Volt
+from kuchka.units import RATIO
 
 Percent(50) * Volt(2) == Volt(1)
 Volt(2) / Percent(50) == Volt(4)
@@ -208,13 +209,13 @@ Ratio(2) / Second(4) == Hertz(0.5)
 ```
 
 A `Proportion` compares with a `Proportion`, and a quantity is not built from one.
-`.magnitude` is the exact `Fraction` when a plain number is what is wanted:
+`.value_in(RATIO)` is the exact `Fraction` when a plain number is what is wanted:
 
 ```python
 gain > Ratio(2)
 gain > 2  # rejected: `IncompatibleDimensionError`.
 Volt(gain)  # rejected: `InvalidMeasurementError`.
-Volt(gain.magnitude) == Volt(2.5)
+Volt(gain.value_in(RATIO)) == Volt(2.5)
 ```
 
 ## Converting between types
