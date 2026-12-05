@@ -97,7 +97,7 @@ The module sets the canonical unit from the principal kind and derives its table
 <!-- doc-test: skip an illustration of a module that does not exist in the library -->
 
 ```python
-Depth._canonical_unit = METRE  # the principal kind's own unit
+Depth.canonical_unit = METRE  # the principal kind's own unit
 
 
 def _via_length(constructor):
