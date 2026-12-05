@@ -108,7 +108,7 @@ from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.wire_schema import json_schema
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
 from kuchka.wire import load
 
@@ -129,7 +129,7 @@ def _to_json(value: object) -> object:
     A default is serialized into the JSON Schema before it is validated, and a text
     is already the written form.
     """
-    if isinstance(value, _ScalarStorage):
+    if isinstance(value, ScalarQuantity):
         return dump(value)
     if isinstance(value, str):
         return value

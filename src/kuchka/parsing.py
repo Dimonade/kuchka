@@ -126,9 +126,9 @@ from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
 
 if TYPE_CHECKING:
-    from kuchka.quantities.base.storage import _ScalarStorage
+    from kuchka.quantities.base.storage import ScalarQuantity
 
-_QuantityT = TypeVar("_QuantityT", bound="_ScalarStorage[Any]")
+_QuantityT = TypeVar("_QuantityT", bound="ScalarQuantity[Any]")
 
 
 def parse(
