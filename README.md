@@ -804,8 +804,8 @@ The units of `kuchka.units.electromagnetics`.
 
 | Quantity                        | Representative units                                                                                                               |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Voltage                         | `Nanovolt` through `Petavolt`, and `Centivolt`                                                                                                      |
-| Voltage level                   | `DecibelVolt`, `DecibelMillivolt`, `DecibelMicrovolt`, `DecibelUnloaded` |
+| Voltage                         | `Nanovolt` through `Petavolt`, and `Centivolt`                                                                                     |
+| Voltage level                   | `DecibelVolt`, `DecibelMillivolt`, `DecibelMicrovolt`, `DecibelUnloaded`                                                           |
 | Apparent Power                  | `MillivoltAmpere` through `GigavoltAmpere`                                                                                         |
 | Reactive Power                  | `Millivar` through `Gigavar`                                                                                                       |
 | Resistance                      | `Microohm`, through `Gigaohm`                                                                                                      |
@@ -883,7 +883,7 @@ The units of `kuchka.units.mechanics`.
 | Energy               | `Picojoule` through `Petajoule`, `Electronvolt` through `Teraelectronvolt`, `MilliwattHour` through `KilowattHour`                                            |
 | _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `TonneOfTNT` through `MegatonneOfTNT`                                                                                        |
 | Power                | `Picowatt` through `Petawatt`, `Horsepower`, `MetricHorsepower`, `JoulePerMinute`, `JoulePerHour`, `KilojoulePerHour`, `MegajoulePerHour`, `GigajoulePerHour` |
-| Power level          | `DecibelWatt`, `DecibelMilliwatt` |
+| Power level          | `DecibelWatt`, `DecibelMilliwatt`                                                                                                                             |
 | Torque               | `NewtonMetre`, `MillinewtonMetre`, `KilonewtonMetre`, `PoundForceFoot`, `PoundForceInch`, `JoulePerTurn`                                                      |
 | Density              | `KilogramPerCubicMetre`, `GramPerCubicCentimetre`, `KilogramPerLitre`, `GramPerLitre`, `MilligramPerLitre`, `MicrogramPerLitre`                               |
 | Energy density       | `JoulePerCubicMetre`, `KilojoulePerCubicMetre`, `MegajoulePerCubicMetre`, `WattHourPerLitre`                                                                  |

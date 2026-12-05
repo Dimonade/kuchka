@@ -23,6 +23,12 @@ Serialization is `kuchka.wire.dump`: `model_dump()` keeps the quantity object, a
 which validation reads back exactly.
 The JSON Schema of a field is a string with a description that names the quantity.
 
+A generic model reads its quantity type from its parameters: `Annotated[Q, Quantity]`
+in a `class Range(BaseModel, Generic[Q])` is a quantity field of `Voltage` in
+`Range[Voltage]`,
+which reads text, and the class itself, with no parameter, holds a quantity of any type
+that is already built, since text does not say which type to read.
+
 The module imports `pydantic`, an extra of the package (`kuchka[pydantic]`); the
 quantity classes themselves carry no Pydantic code, and `import kuchka` loads none.
 
@@ -66,6 +72,17 @@ A value that is no voltage is a validation error:
 ... except ValidationError as error:
 ...     print(error.errors()[0]["msg"])  # doctest: +ELLIPSIS
 Value error, 3.3 has no unit, so it does not say what it measures; ...
+
+A model generic over the quantity type reads text once the parameter is given:
+
+>>> from typing import Generic
+>>> from typing import TypeVar
+>>> Q = TypeVar("Q")
+>>> class Range(BaseModel, Generic[Q]):
+...     minimum: Annotated[Q, Quantity]
+...     maximum: Annotated[Q, Quantity]
+>>> Range[Voltage](minimum="1 V", maximum="5 V").maximum
+5 V
 
 """
 
@@ -162,7 +179,7 @@ class _BoundsWithoutQuantityError(TypeError):
 
 
 def _bounds_written_before(
-    source: type[Any], handler: GetCoreSchemaHandler
+    source: type[Any] | TypeVar, handler: GetCoreSchemaHandler
 ) -> list[Bounds[Any]]:
     """Return the `Bounds` annotations written before `Quantity`, innermost first.
 
@@ -187,6 +204,53 @@ def _checked(bounds: Bounds[Any], inner: CoreSchema) -> CoreSchema:
     )
 
 
+def _is_quantity_type(candidate: object) -> bool:
+    """Return whether `candidate` is a quantity type that has units to read."""
+    try:
+        unit_table_of(candidate)
+    except TypeError:
+        return False
+    return True
+
+
+def _open_schema(source: TypeVar) -> CoreSchema:
+    """Return the schema of a field whose quantity type is a parameter not yet given.
+
+    A parameter bound to a quantity type with units is read as that type.
+    Otherwise the field holds an instance of the bound, or of any quantity type, and
+    text and numbers are refused, since the type they would be read as is not known
+    until the model is parametrized, and guessing it would break the rule that a
+    number says what it measures.
+    """
+    bound = source.__bound__
+    if isinstance(bound, type) and _is_quantity_type(bound):
+        return core_schema.no_info_plain_validator_function(
+            lambda value: load(value, bound),
+            serialization=core_schema.plain_serializer_function_ser_schema(
+                _to_json, when_used="json"
+            ),
+            metadata={_METADATA_KEY: bound},
+        )
+    kind = bound if isinstance(bound, type) else _ScalarStorage
+
+    def validate(value: object) -> Any:  # noqa: ANN401 -- an instance of `kind`
+        if isinstance(value, kind):
+            return value
+        msg = (
+            f"{value!r} is not a quantity: the type {source.__name__} is given when "
+            f"the model is parametrized, as in Model[Voltage], and text is read then."
+        )
+        raise ValueError(msg)
+
+    return core_schema.no_info_plain_validator_function(
+        validate,
+        serialization=core_schema.plain_serializer_function_ser_schema(
+            _to_json, when_used="json"
+        ),
+        metadata={_METADATA_KEY: source},
+    )
+
+
 @dataclass(frozen=True)
 class _Quantity:
     """The `Annotated` marker that makes a field a quantity; see `Quantity`."""
@@ -202,10 +266,16 @@ class _Quantity:
 
     def __get_pydantic_core_schema__(
         self,
-        source: type[Any],
+        source: type[Any] | TypeVar,
         handler: GetCoreSchemaHandler,
     ) -> CoreSchema:
         """Return the schema of a field of the quantity type `source`."""
+        if isinstance(source, TypeVar):
+            archaic_policy_of(self.allow_archaic)
+            open_schema = _open_schema(source)
+            for bounds in _bounds_written_before(source, handler):
+                open_schema = _checked(bounds, open_schema)
+            return open_schema
         quantity = source
         unit_table_of(quantity)
         policy = archaic_policy_of(self.allow_archaic)
@@ -233,7 +303,11 @@ class _Quantity:
         quantity = _metadata_of(schema, _METADATA_KEY)
         if quantity is None:  # pragma: no cover -- a schema that holds no quantity
             return {"type": "string", "description": "A number and a unit."}
-        result = json_schema(quantity)
+        result = (
+            json_schema(quantity)
+            if isinstance(quantity, type)
+            else {"type": "string", "description": "A number and a unit."}
+        )
         for bounds in _all_metadata(schema, _BOUNDS_KEY):
             result["description"] += f" It is {bounds.describe()}."
         return result
@@ -257,10 +331,13 @@ class Bounds(_Bounds[_QuantityT]):
     """
 
     def __get_pydantic_core_schema__(
-        self, source: type[Any], handler: GetCoreSchemaHandler
+        self, source: type[Any] | TypeVar, handler: GetCoreSchemaHandler
     ) -> CoreSchema:
         """Return the schema of the field with the bounds checked after it is read."""
-        if not (isinstance(source, type) and issubclass(source, self.quantity)):
+        # A parameter not yet given is checked when the model is parametrized.
+        if not isinstance(source, TypeVar) and not (
+            isinstance(source, type) and issubclass(source, self.quantity)
+        ):
             msg = (
                 f"bounds of {self.quantity.__name__} on a field of "
                 f"{getattr(source, '__name__', source)}: the bounds are of the type "
