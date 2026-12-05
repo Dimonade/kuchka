@@ -26,6 +26,7 @@ from kuchka.errors import InvalidConversionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.display import render
 from kuchka.internal.typing import override
+from kuchka.numeric import to_float
 from kuchka.quantities.base.units import _DisplayUnit
 
 _UnitT = TypeVar("_UnitT", bound=_DisplayUnit)
@@ -321,6 +322,120 @@ class ScalarQuantity(Generic[_UnitT]):
         unit of its quantity.
         """
         raise NotImplementedError
+
+    def float_in(self, unit: _UnitT) -> float:
+        """Value expressed in `unit` as a `float`, for code that takes plain numbers.
+
+        `value_in` is exact, and a driver, a vendor SDK, `time.sleep`, or a plot wants a
+        `float`.
+        This is the one place the exact value is rounded, to the nearest `float`,
+        and it is explicit at the call that needs it.
+        It raises instead of returning a number that is wrong: a value beyond the range
+        of a `float` would otherwise be an `OverflowError`, and a nonzero value so
+        small that a `float` holds it as zero would silently become zero.
+
+        Parameters
+        ----------
+        unit : UnitDef
+            A unit of this type, as in `value_in`.
+
+        Returns
+        -------
+        float
+            The value in `unit`, correctly rounded.
+
+        Raises
+        ------
+        InvalidConversionError
+            If `unit` is no unit of this type.
+        InvalidMeasurementError
+            If the value is beyond the range of a `float`, or is not zero and so small
+            that a `float` would hold it as zero.
+
+        Examples
+        --------
+        A timeout kept as a duration is handed to `time.sleep` in seconds:
+
+        >>> from kuchka import Millisecond
+        >>> from kuchka.units import SECOND
+        >>> Millisecond(250).float_in(SECOND)
+        0.25
+
+        A reading goes to a plot in the unit of its axis:
+
+        >>> from kuchka import Millivolt
+        >>> from kuchka.units import VOLT
+        >>> Millivolt(3300).float_in(VOLT)
+        3.3
+
+        Temperatures work in any scale, and the exact value is rounded once:
+
+        >>> from kuchka import Celsius
+        >>> from kuchka.units import FAHRENHEIT
+        >>> Celsius(37).float_in(FAHRENHEIT)
+        98.6
+
+        """
+        return to_float(self.value_in(unit))
+
+    def int_in(self, unit: _UnitT) -> int:
+        """Value expressed in `unit` as an `int`, when it is a whole number of them.
+
+        A protocol field that counts in a unit (a setpoint in centivolts, a delay in
+        milliseconds, a retry interval in whole seconds) takes an integer, and a value
+        that is not whole in that unit cannot be sent as it is.
+        This returns the exact count, or raises, and never rounds.
+
+        Parameters
+        ----------
+        unit : UnitDef
+            A unit of this type, as in `value_in`.
+
+        Returns
+        -------
+        int
+            The value in `unit`, which is whole.
+
+        Raises
+        ------
+        InvalidConversionError
+            If `unit` is no unit of this type.
+        InvalidMeasurementError
+            If the value in `unit` is not a whole number.
+
+        Examples
+        --------
+        A power supply that is set in centivolts takes a count of them:
+
+        >>> from kuchka import Volt
+        >>> from kuchka.units import CENTIVOLT
+        >>> Volt(12.5).int_in(CENTIVOLT)
+        1250
+
+        A value that does not fall on the step is refused, so the command is never a
+        rounded one:
+
+        >>> Volt(12.505).int_in(CENTIVOLT)  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+        ...
+        kuchka.errors.InvalidMeasurementError: 12.505 V is 2501/2 cV, which is not ...
+
+        Another kind: a wait written in minutes, sent to a device that counts seconds:
+
+        >>> from kuchka import Minute
+        >>> from kuchka.units import SECOND
+        >>> Minute(2).int_in(SECOND)
+        120
+
+        """
+        value = self.value_in(unit)
+        if value.denominator != 1:
+            msg = (
+                f"{self} is {value} {unit.symbol}, "
+                f"which is not a whole number of {unit.symbol}."
+            )
+            raise InvalidMeasurementError(msg)
+        return value.numerator
 
     def _magnitude_in(self, unit: _UnitT) -> Fraction:
         """Exact magnitude expressed in `unit`, which the caller knows is a unit of it.
