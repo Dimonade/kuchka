@@ -1,6 +1,6 @@
 """Numeric coercion: boundary validation into Fraction, materialization into Decimal.
 
-Two functions, two directions:
+Three functions, three directions:
 
 - `to_exact`: raw input at a construction boundary -> `Fraction`.
     Every unit constructor (`Volt`, `Ampere`, `Celsius`, ...) routes through this.
@@ -13,6 +13,12 @@ Two functions, two directions:
     rounded to the active `Decimal` context precision otherwise.
     Display has its own path, `kuchka.internal.display.render`, which does not read
     the active context.
+
+- `to_float`: an exact magnitude -> `float`, for the boundary of code that takes plain
+    numbers (`time.sleep`, a vendor SDK, a plot).
+    The one lossy step of the library, so it is named and checked: a magnitude outside
+    the range of a `float`, or so small that a `float` would hold it as zero, raises
+    where `float(Fraction)` would raise a bare `OverflowError` or silently give zero.
 
 `int` and `Decimal` convert to `Fraction` exactly, with no rounding, in either
 direction.
@@ -125,6 +131,27 @@ def exact_quotient(
     if not divisor:
         raise DivisionByZeroError(left, right)
     return dividend / divisor
+
+
+def to_float(magnitude: Fraction) -> float:
+    """Return `magnitude` as the nearest `float`, or raise `InvalidMeasurementError`.
+
+    Raises
+    ------
+    InvalidMeasurementError
+        If `magnitude` is beyond the range of a `float`, or is not zero and so small
+        that a `float` would hold it as zero.
+
+    """
+    try:
+        result = float(magnitude)
+    except OverflowError:
+        msg = f"{magnitude} is beyond the range of a float."
+        raise InvalidMeasurementError(msg) from None
+    if result == 0.0 and magnitude != 0:
+        msg = f"{magnitude} is so small that a float would write it as zero."
+        raise InvalidMeasurementError(msg)
+    return result
 
 
 def to_decimal(value: Fraction) -> Decimal:

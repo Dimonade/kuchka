@@ -150,6 +150,7 @@ from kuchka.internal.reading import split_number
 from kuchka.internal.reading import unit_constructor
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
+from kuchka.numeric import to_float
 from kuchka.parsing import parse
 from kuchka.quantities.base.storage import ScalarQuantity
 
@@ -439,15 +440,7 @@ def _float_value(magnitude: Fraction) -> int | float:
     """Write a magnitude as a JSON number: an `int` if whole, else a `float`."""
     if magnitude.denominator == 1:
         return magnitude.numerator
-    try:
-        result = float(magnitude)
-    except OverflowError:
-        msg = f"{magnitude} is beyond the range of a float."
-        raise InvalidMeasurementError(msg) from None
-    if result == 0.0:
-        msg = f"{magnitude} is so small that a float would write it as zero."
-        raise InvalidMeasurementError(msg)
-    return result
+    return to_float(magnitude)
 
 
 def _load(
