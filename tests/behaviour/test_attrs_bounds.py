@@ -28,7 +28,7 @@ class SensorSpec:
         validator=Bounds(gt=voltage.Volt(0), le=voltage.Volt(60)),
     )
     duty: Proportion = attrs.field(
-        converter=parse_field(Proportion),
+        converter=parse_field(Proportion, require_unit=False),
         validator=Bounds(ge=proportion.Ratio(0), le=proportion.Ratio(1)),
         default="50 %",
     )

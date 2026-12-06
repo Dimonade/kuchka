@@ -34,7 +34,9 @@ class PowerSupplyConfig(BaseModel):
 
     max_voltage: Annotated[Voltage, Quantity, SUPPLY]
     duty: Annotated[
-        Proportion, Quantity, Bounds(ge=proportion.Ratio(0), le=proportion.Ratio(1))
+        Proportion,
+        Quantity(require_unit=False),
+        Bounds(ge=proportion.Ratio(0), le=proportion.Ratio(1)),
     ] = Field(default="25 %", validate_default=True)
 
 
@@ -98,7 +100,7 @@ def test_json_input_and_output_are_checked_and_unchanged() -> None:
     config = PowerSupplyConfig.model_validate_json(
         '{"max_voltage": "12 V", "duty": 0.5}'
     )
-    assert config.model_dump_json() == '{"max_voltage":"12 V","duty":"0.5"}'
+    assert config.model_dump_json() == '{"max_voltage":"12 V","duty":"0.5 1"}'
     with pytest.raises(ValidationError, match="is above 60 V"):
         PowerSupplyConfig.model_validate_json('{"max_voltage": "99 V"}')
 

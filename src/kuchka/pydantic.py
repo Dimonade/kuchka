@@ -14,10 +14,11 @@
 A field annotated `Annotated[Voltage, Quantity]` holds a `Voltage` whatever arrived.
 Validation is `kuchka.wire.load` for the field's quantity type: an instance passes
 through, text such as `"2800 mV"` or `"1/3 V"` is read, a mapping of a `"value"` and a
-`"unit"` is read, and a `Proportion` field reads a number as well.
+`"unit"` is read, and a number with no unit is refused: `2.8` does not say whether it
+is volts, and `40` does not say whether it is a ratio or a percent.
 Everything else is a Pydantic `ValidationError`, since the refusals of `load` are
-`ParseError`s, which are `ValueError`s: a bare number for a voltage, a unit the type
-does not have, a measurement of another quantity type.
+`ParseError`s, which are `ValueError`s: a bare number, a unit the type does not have, a
+measurement of another quantity type.
 Serialization is `kuchka.wire.dump`: `model_dump()` keeps the quantity object, and
 `model_dump(mode="json")` and `model_dump_json()` write the text, such as `"2800 mV"`,
 which validation reads back exactly.
@@ -45,6 +46,12 @@ Archaic units
 -------------
 `Quantity(allow_archaic=True)` reads the archaic units that the application imported,
 as `parse` does with the same argument.
+
+Numbers with no unit
+--------------------
+`Quantity(require_unit=False)` reads a number with no unit in the bare unit of a
+`Proportion` field, a ratio, as `parse` does with the same argument; the default is
+`UnitPresencePolicy.Mandatory`, and `True` and `False` stand for it and for `Optional`.
 
 Examples
 --------
@@ -104,7 +111,9 @@ except (
 
 from kuchka.bounds import Bounds as _Bounds
 from kuchka.internal.reading import ArchaicPolicy
+from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
+from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.wire_schema import json_schema
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
@@ -120,6 +129,7 @@ if TYPE_CHECKING:
 
 _METADATA_KEY = "kuchka.quantity"
 _BOUNDS_KEY = "kuchka.bounds"
+_PRESENCE_KEY = "kuchka.unit_presence"
 _QuantityT = TypeVar("_QuantityT", bound=_OrderedScalarMixin)
 
 
@@ -213,7 +223,7 @@ def _is_quantity_type(candidate: object) -> bool:
     return True
 
 
-def _open_schema(source: TypeVar) -> CoreSchema:
+def _open_schema(source: TypeVar, require_unit: UnitPresencePolicy) -> CoreSchema:
     """Return the schema of a field whose quantity type is a parameter not yet given.
 
     A parameter bound to a quantity type with units is read as that type.
@@ -225,11 +235,14 @@ def _open_schema(source: TypeVar) -> CoreSchema:
     bound = source.__bound__
     if isinstance(bound, type) and _is_quantity_type(bound):
         return core_schema.no_info_plain_validator_function(
-            lambda value: load(value, bound),
+            lambda value: load(value, bound, require_unit=require_unit),
             serialization=core_schema.plain_serializer_function_ser_schema(
                 _to_json, when_used="json"
             ),
-            metadata={_METADATA_KEY: bound},
+            metadata={
+                _METADATA_KEY: bound,
+                _PRESENCE_KEY: require_unit,
+            },
         )
     kind = bound if isinstance(bound, type) else ScalarQuantity
 
@@ -256,13 +269,18 @@ class _Quantity:
     """The `Annotated` marker that makes a field a quantity; see `Quantity`."""
 
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny
+    require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory
 
     def __call__(
-        self, *, allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny
+        self,
+        *,
+        allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
+        require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
     ) -> _Quantity:
-        """Return a marker that reads archaic units as `allow_archaic` says."""
+        """Return a marker that reads archaic units and bare numbers as it says."""
         archaic_policy_of(allow_archaic)
-        return _Quantity(allow_archaic)
+        unit_presence_policy_of(require_unit)
+        return _Quantity(allow_archaic, require_unit)
 
     def __get_pydantic_core_schema__(
         self,
@@ -272,23 +290,26 @@ class _Quantity:
         """Return the schema of a field of the quantity type `source`."""
         if isinstance(source, TypeVar):
             archaic_policy_of(self.allow_archaic)
-            open_schema = _open_schema(source)
+            open_schema = _open_schema(
+                source, unit_presence_policy_of(self.require_unit)
+            )
             for bounds in _bounds_written_before(source, handler):
                 open_schema = _checked(bounds, open_schema)
             return open_schema
         quantity = source
         unit_table_of(quantity)
         policy = archaic_policy_of(self.allow_archaic)
+        presence = unit_presence_policy_of(self.require_unit)
 
         def validate(value: object) -> Any:  # noqa: ANN401 -- an instance of `quantity`
-            return load(value, quantity, allow_archaic=policy)
+            return load(value, quantity, allow_archaic=policy, require_unit=presence)
 
         schema: CoreSchema = core_schema.no_info_plain_validator_function(
             validate,
             serialization=core_schema.plain_serializer_function_ser_schema(
                 _to_json, when_used="json"
             ),
-            metadata={_METADATA_KEY: quantity},
+            metadata={_METADATA_KEY: quantity, _PRESENCE_KEY: presence},
         )
         for bounds in _bounds_written_before(source, handler):
             schema = _checked(bounds, schema)
@@ -304,7 +325,10 @@ class _Quantity:
         if quantity is None:  # pragma: no cover -- a schema that holds no quantity
             return {"type": "string", "description": "A number and a unit."}
         result = (
-            json_schema(quantity)
+            json_schema(
+                quantity,
+                _metadata_of(schema, _PRESENCE_KEY) or UnitPresencePolicy.Mandatory,
+            )
             if isinstance(quantity, type)
             else {"type": "string", "description": "A number and a unit."}
         )
@@ -362,6 +386,6 @@ class Bounds(_Bounds[_QuantityT]):
 
 Quantity = _Quantity()
 """The marker for `Annotated[Voltage, Quantity]`; `Quantity(allow_archaic=True)` reads
-archaic units."""
+archaic units and `Quantity(require_unit=False)` a ratio with no unit."""
 
 __all__ = ["Bounds", "Quantity"]

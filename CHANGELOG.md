@@ -31,6 +31,13 @@ See the `Stability` section in `README.md` for what versioning means.
 - **Function generator example:**
   `docs/examples/function_generator` follows one amplitude setting through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset, and checks it against one limit whichever way it is written.
 
+### Changed
+
+- **A number with no unit is refused for a `Proportion` too:**
+  `parse("40", Proportion)` and `wire.load(40, Proportion)` read `40` as a ratio, which is `4000 %`, and a configuration written for percent passed with a forgotten `%`.
+  `parse`, `wire.load`, `Quantity`, `parse_field` and `make_dec_hook` take `require_unit`, a `UnitPresencePolicy` (`Mandatory`, the default, or `Optional`) or a `bool`, and `require_unit=False` reads a number as a ratio as before.
+  `wire.dump` writes the unit of a ratio (`0.25 1`) so that what it writes reads back, the JSON Schema of a `Proportion` field is text unless the field is optional, and the refusal says what to write.
+
 ### Removed
 
 - **`magnitude`:**

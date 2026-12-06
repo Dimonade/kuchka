@@ -33,11 +33,13 @@ Reading
 - a mapping with the keys `"value"` and `"unit"`, such as `{"value": "7/3", "unit":
   "mV"}`, whose value is a number or the text of one and whose unit is a spelling of a
   unit of the type;
-- for a quantity whose table names a bare unit, which is the `Proportion`, a number: a
-  field typed `Proportion` accepts `0.25`, `"0.25"`, and `"25 %"`.
+- for a quantity whose table names a bare unit, which is the `Proportion`, and only when
+  `require_unit` is `UnitPresencePolicy.Optional`, a number: such a field accepts `0.25`
+  and `"0.25"` as a ratio, as well as `"25 %"` and `"0.25 ratio"`.
 
-Everything else is refused, and a bare number is refused for every other quantity,
-since `2.8` does not say whether it is volts.
+Everything else is refused, and a bare number is refused for every quantity by default,
+since `2.8` does not say whether it is volts and `40` does not say whether it is a
+ratio or a percent.
 A `float` is read by the digits it shows, the way the unit constructors read it, so
 `0.1` is exactly one tenth.
 
@@ -63,7 +65,7 @@ A framework that reports a `ValueError` from a validator as a validation error n
 nothing else, and one `except ParseError` around the loading of a file catches every
 bad value in it.
 A `TypeError` is raised only for a mistake in the program: a `quantity` that is no
-quantity type with units, or an `allow_archaic` that is no policy.
+quantity type with units, or an `allow_archaic` or a `require_unit` that is no policy.
 
 Examples
 --------
@@ -104,10 +106,10 @@ A proportion needs no unit, and every other quantity does:
 >>> from kuchka import Proportion
 >>> from kuchka import Ratio
 >>> dump(Ratio(0.25))
-'0.25'
+'0.25 1'
 >>> dump(Percent(25))
 '25 %'
->>> load(0.25, Proportion)
+>>> load("0.25 ratio", Proportion)
 0.25 1
 >>> load(3.3, Voltage)  # doctest: +ELLIPSIS
 Traceback (most recent call last):
@@ -144,10 +146,13 @@ from kuchka.errors import ParseError
 from kuchka.errors import UnknownUnitError
 from kuchka.internal.limits import NUMERIC_LIMITS
 from kuchka.internal.reading import ArchaicPolicy
+from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import example_unit
 from kuchka.internal.reading import split_number
 from kuchka.internal.reading import unit_constructor
+from kuchka.internal.reading import unit_presence_policy_of
+from kuchka.internal.reading import unit_required_message
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
 from kuchka.numeric import to_float
@@ -221,9 +226,6 @@ def dump(quantity: ScalarQuantity[Any]) -> str:
         raise TypeError(msg)
     unit = quantity.unit
     text = _magnitude_text(quantity._magnitude_in(unit))  # noqa: SLF001 -- its own unit
-    bare = unit_table_of(type(quantity)).bare
-    if bare is not None and bare[0] == unit:
-        return text
     return f"{text} {unit.symbol}"
 
 
@@ -232,18 +234,23 @@ def load(
     quantity: type[_QuantityT],
     *,
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
+    require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
 ) -> _QuantityT:
     """Read what a boundary delivered as a measurement of type `quantity`.
 
     Parameters
     ----------
     value : object
-        An instance of `quantity`, text such as ``"2800 mV"`` or ``"1/3 V"``, a mapping
-        with ``"value"`` and ``"unit"``, or, for a `Proportion`, a number.
+        An instance of `quantity`, text such as ``"2800 mV"`` or ``"1/3 V"``, or a
+        mapping with ``"value"`` and ``"unit"``, and, for a `Proportion` when
+        `require_unit` is `Optional`, a number.
     quantity : type
         The quantity type the field holds, such as `Voltage`.
     allow_archaic : ArchaicPolicy or bool, optional
         Whether to read archaic units, as `parse` does.
+    require_unit : UnitPresencePolicy or bool, optional
+        Whether a number with no unit is refused, as `parse` does.
+        `True`, the default, is `UnitPresencePolicy.Mandatory`.
 
     Returns
     -------
@@ -259,8 +266,8 @@ def load(
     UnknownUnitError
         The unit is no unit of `quantity`.
     TypeError
-        `quantity` is not a quantity type with units, or `allow_archaic` is neither
-        an `ArchaicPolicy` nor a `bool`.
+        `quantity` is not a quantity type with units, or `allow_archaic` or
+        `require_unit` is neither its policy nor a `bool`.
 
     Examples
     --------
@@ -272,9 +279,10 @@ def load(
 
     """
     policy = archaic_policy_of(allow_archaic)
+    presence = unit_presence_policy_of(require_unit)
     table = unit_table_of(quantity)
     try:
-        result: _QuantityT = _load(value, quantity, table, policy)
+        result: _QuantityT = _load(value, quantity, table, policy, presence)
     except ParseError:
         raise
     except InvalidMeasurementError as exc:
@@ -448,16 +456,17 @@ def _load(
     quantity: type[ScalarQuantity[Any]],
     table: UnitTable[Any],
     policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
 ) -> Any:  # noqa: ANN401 -- an instance of `quantity`, which the caller types
     """Read `value` as a `quantity`, or raise an `InvalidMeasurementError`."""
     if isinstance(value, quantity):
         return value
     if isinstance(value, str):
-        return parse(value, quantity, policy)
+        return parse(value, quantity, policy, require_unit=presence)
     if isinstance(value, Mapping):
-        return _from_mapping(value, quantity, table, policy)
+        return _from_mapping(value, quantity, table, policy, presence)
     if isinstance(value, _NUMBER_TYPES) and not isinstance(value, bool):
-        return _from_number(value, table)
+        return _from_number(value, quantity, table, presence)
     if isinstance(value, ScalarQuantity):
         msg = (
             f"a {type(value).__name__} ({value!r}) is no {quantity.__name__}: "
@@ -466,20 +475,27 @@ def _load(
         raise ParseError(msg)
     msg = (
         f"cannot read a {quantity.__name__} from {type(value).__name__} "
-        f"({value!r}); expected {_expectation(table)}."
+        f"({value!r}); expected {_expectation(table, presence)}."
     )
     raise ParseError(msg)
 
 
-def _from_number(value: float | Decimal | Fraction, table: UnitTable[Any]) -> Any:  # noqa: ANN401 -- an instance of the quantity, which the caller types
-    """Read a number with no unit, which only a quantity with a bare unit accepts."""
+def _from_number(
+    value: float | Decimal | Fraction,
+    quantity: type[ScalarQuantity[Any]],
+    table: UnitTable[Any],
+    presence: UnitPresencePolicy,
+) -> Any:  # noqa: ANN401 -- an instance of the quantity, which the caller types
+    """Read a number with no unit, which only a quantity with a bare unit may accept."""
     bare = table.bare
     if bare is None:
         msg = (
             f"{value!r} has no unit, so it does not say what it measures; "
-            f"write it with one, as {_expectation(table)}."
+            f"write it with one, as {_expectation(table, presence)}."
         )
         raise ParseError(msg)
+    if presence is UnitPresencePolicy.Mandatory:
+        raise ParseError(unit_required_message(str(value), quantity, table))
     return bare[1](value)
 
 
@@ -488,6 +504,7 @@ def _from_mapping(
     quantity: type[ScalarQuantity[Any]],
     table: UnitTable[Any],
     policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
 ) -> Any:  # noqa: ANN401 -- an instance of `quantity`, which the caller types
     """Read a mapping of a ``"value"`` and a ``"unit"``."""
     extra = [key for key in value if key not in _KEYS]
@@ -511,6 +528,8 @@ def _from_mapping(
                 f"{example_unit(table)!r}."
             )
             raise ParseError(msg)
+        if presence is UnitPresencePolicy.Mandatory:
+            raise ParseError(unit_required_message(str(number), quantity, table))
         return bare[1](number)
     if not isinstance(unit, str):
         msg = f"the 'unit' of {value!r} is text, not {type(unit).__name__}."
@@ -536,10 +555,12 @@ def _number_of(value: object) -> Decimal | Fraction | int | float:
     return number
 
 
-def _expectation(table: UnitTable[Any]) -> str:
+def _expectation(table: UnitTable[Any], presence: UnitPresencePolicy) -> str:
     """Return what a quantity of `table` can be written as, for an error message."""
     if table.bare is not None:
-        return 'a number, or text such as "0.25"'
+        if presence is UnitPresencePolicy.Optional:
+            return 'a number, or text such as "0.25"'
+        return 'text such as "25 %"'
     return f'text such as "5 {example_unit(table)}"'
 
 

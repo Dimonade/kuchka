@@ -9,9 +9,9 @@
 
 Two-tier export policy:
   - kuchka (this package): unit constructors (Volt, Tonne, ...), semantic quantity
-  types (Voltage, Temperature, ...), the errors, `parse` with its `ArchaicPolicy`, the
-  `wire` module, which writes a measurement as text and reads it back, and the `bounds`
-  module, which holds the range a field accepts.
+  types (Voltage, Temperature, ...), the errors, `parse` with its `ArchaicPolicy` and
+  `UnitPresencePolicy`, the `wire` module, which writes a measurement as text and reads
+  it back, and the `bounds` module, which holds the range a field accepts.
   - kuchka.units / kuchka.quantities: the complete surface, including raw `UnitDef`
   constants (VOLT, KILOVOLT, ...) and `*_UNITS` boundary tables.
   _see docs/examples/config_migration for why those exist and who needs them._

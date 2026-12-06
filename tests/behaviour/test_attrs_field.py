@@ -21,6 +21,7 @@ from kuchka import Length
 from kuchka import ParseError
 from kuchka import Proportion
 from kuchka import Temperature
+from kuchka import UnitPresencePolicy
 from kuchka import UnknownUnitError
 from kuchka import Voltage
 from kuchka.attrs import parse_field
@@ -41,7 +42,9 @@ class SensorSpec:
     """A sensor limit and a duty, both converted by their fields."""
 
     threshold: Voltage = attrs.field(converter=parse_field(Voltage))
-    duty: Proportion = attrs.field(converter=parse_field(Proportion))
+    duty: Proportion = attrs.field(
+        converter=parse_field(Proportion, require_unit=UnitPresencePolicy.Optional)
+    )
 
 
 @attrs.define
@@ -76,6 +79,20 @@ def test_a_field_is_the_quantity_whatever_arrived(threshold: object) -> None:
 )
 def test_a_proportion_field_reads_a_number_too(duty: object) -> None:
     assert SensorSpec("1 V", duty).duty == QUARTER  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+@pytest.mark.parametrize("duty", [0.25, "0.25", 40])
+def test_a_proportion_field_refuses_a_number_with_no_unit_by_default(
+    duty: object,
+) -> None:
+    @attrs.define
+    class Strict:
+        duty: Proportion = attrs.field(converter=parse_field(Proportion))
+
+    with pytest.raises(ParseError, match="has no unit"):
+        Strict(duty)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+    assert Strict("25 %").duty == QUARTER
+    assert Strict("0.25 ratio").duty == QUARTER
 
 
 def test_an_instance_passes_through_unchanged() -> None:
@@ -159,6 +176,19 @@ def test_a_field_that_is_no_quantity_type_fails_when_the_class_is_defined(
 def test_a_policy_that_is_no_policy_fails_when_the_class_is_defined() -> None:
     with pytest.raises(TypeError, match="ArchaicPolicy"):
         parse_field(Current, allow_archaic="yes")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+def test_a_unit_presence_policy_that_is_no_policy_fails_when_the_class_is_defined() -> (
+    None
+):
+    with pytest.raises(TypeError, match="UnitPresencePolicy"):
+        parse_field(Proportion, require_unit="no")  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
+
+
+def test_the_two_bools_stand_for_the_unit_presence_policies() -> None:
+    assert parse_field(Proportion, require_unit=False)("0.25") == QUARTER
+    with pytest.raises(ParseError, match="has no unit"):
+        parse_field(Proportion, require_unit=True)("0.25")
 
 
 def test_the_module_needs_nothing_from_attrs() -> None:
