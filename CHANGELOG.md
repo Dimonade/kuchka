@@ -9,6 +9,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Carrying wrapped readings into an accumulated angle:**
+  `Angle.unwrapped(previous)` returns the `AngularDisplacement` that is the reading to within whole turns and nearest the angle accumulated so far, the short way round in either direction, so an encoder, a lock-in amplifier, or an FFT bin gives a phase that keeps counting.
+  A phase is no kind of its own: it is an `Angle` when it wraps and an `AngularDisplacement` when it accumulates, which [Angles and phase](docs/concepts/angles.md) sets out, with a worked example that measures the phase and the group delay of a filter with an FFT.
 - **Reading out as plain numbers:**
   `float_in(unit)` returns the value in a unit as the nearest `float` and raises `InvalidMeasurementError` for a value a `float` cannot hold, and `int_in(unit)` returns the exact count of a unit and raises when the value is not whole in it, for the boundary of drivers, SDKs, and plots.
 - **Any measurement:**
@@ -37,6 +40,11 @@ See the `Stability` section in `README.md` for what versioning means.
   `parse("40", Proportion)` and `wire.load(40, Proportion)` read `40` as a ratio, which is `4000 %`, and a configuration written for percent passed with a forgotten `%`.
   `parse`, `wire.load`, `Quantity`, `parse_field` and `make_dec_hook` take `require_unit`, a `UnitPresencePolicy` (`Mandatory`, the default, or `Optional`) or a `bool`, and `require_unit=False` reads a number as a ratio as before.
   `wire.dump` writes the unit of a ratio (`0.25 1`) so that what it writes reads back, the JSON Schema of a `Proportion` field is text unless the field is optional, and the refusal says what to write.
+
+### Changed
+
+- **Ordering an `Angle` says what to use:**
+  `Degree(350) < Degree(10)` and `Bounds` of an `Angle` raise the `TypeError` as before, and the message now names `AngularDisplacement`, the angle that has an order, and `difference()`; a type checker still rejects the comparison.
 
 ### Removed
 

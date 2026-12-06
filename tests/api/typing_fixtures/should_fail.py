@@ -24,6 +24,7 @@ from kuchka import Decibel
 from kuchka import DecibelMilliwatt
 from kuchka import DecibelVolt
 from kuchka import DecibelWatt
+from kuchka import Degree
 from kuchka import DegreeDisplacement
 from kuchka import Energy
 from kuchka import EnergyDensity
@@ -283,3 +284,6 @@ wrong_clock: tuple[Frequency, ...] = Second(90).clock_parts()  # type: ignore[as
 
 # `magnitude` is gone: a number is read out in a unit that is named.
 _stored_number = Volt(1).magnitude  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+
+# An `Angle` is a position on a circle and has no order, so it is not compared.
+_ordered_angle = Degree(350) < Degree(10)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
