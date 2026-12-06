@@ -58,6 +58,7 @@ from typing import cast
 
 from kuchka.errors import BoundsError
 from kuchka.internal.reading import unit_table_of
+from kuchka.quantities.base.modular import ModularQuantity
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
@@ -140,6 +141,8 @@ class Bounds(Generic[_QuantityT]):
             operator.lt(sample, sample)  # asks whether the type is ordered
         except TypeError:
             msg = f"{quantity.__name__} has no ordering, so it has no bounds."
+            if issubclass(quantity, ModularQuantity):
+                msg = f"{msg} {quantity.ordering_advice()}"
             raise TypeError(msg) from None
         object.__setattr__(self, "quantity", quantity)
         self._require_a_range()

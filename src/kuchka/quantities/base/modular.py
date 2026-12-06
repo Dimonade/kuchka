@@ -5,8 +5,9 @@ Two readings that differ by exactly one full period represent the same physical 
 (``30 degrees == 390 degrees``).
 
 No total order.
-``Angle(350) < Angle(10)`` is a plain ``TypeError`` -- comparison operators are not
-implemented at all, the same mechanism ``AffineQuantity`` uses for "no ``__mul__``".
+``Angle(350) < Angle(10)`` is a ``TypeError`` whose message names the linear quantity
+to use instead, and a type checker reports the comparison before the program runs,
+since the operators are declared only at run time.
 The reasoning is that different domains define these relationships in a different
 way, and ``kuchka`` does not decide it for anyone.
 """
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import ClassVar
+from typing import NoReturn
 from typing import Self
 
 from kuchka.errors import IncompatibleDimensionError
@@ -58,7 +60,48 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
     _period: ClassVar[Fraction]
     canonical_unit: ClassVar[UnitDef]
     _unit_type: ClassVar[type] = UnitDef
+    _linear_counterpart: ClassVar[str] = ""
+    """The linear quantity that has an order, named in what refuses one."""
     __slots__ = ()
+
+    @classmethod
+    def ordering_advice(cls) -> str:
+        """Return what to use where an order is wanted, as a sentence."""
+        if not cls._linear_counterpart:
+            return "Use `difference()` for the short way between two positions."
+        return (
+            "For a signed range, a limit, or a movement, use "
+            f"{cls._linear_counterpart}, and `difference()` for the short way between "
+            "two positions."
+        )
+
+    @classmethod
+    def no_ordering_message(cls) -> str:
+        """Return why this type has no order, and what to use for one."""
+        return (
+            f"{cls.__name__} is a position on a circle and has no order: "
+            "350 degrees is as far before 10 degrees as it is after them. "
+            f"{cls.ordering_advice()}"
+        )
+
+    if not TYPE_CHECKING:
+        # Declared at run time only, so that a type checker rejects `<` on a position
+        # while the error at run time says what to use.
+
+        def _refuse_an_order(self) -> NoReturn:
+            raise TypeError(type(self).no_ordering_message())
+
+        def __lt__(self, _other: object) -> NoReturn:
+            self._refuse_an_order()
+
+        def __le__(self, _other: object) -> NoReturn:
+            self._refuse_an_order()
+
+        def __gt__(self, _other: object) -> NoReturn:
+            self._refuse_an_order()
+
+        def __ge__(self, _other: object) -> NoReturn:
+            self._refuse_an_order()
 
     def _require_unit(self, unit: object) -> None:
         """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
