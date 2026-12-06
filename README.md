@@ -421,7 +421,8 @@ from kuchka import Volt
 parse("0.1 V", Voltage) == Volt(Fraction(1, 10))  # True: the number is read exactly
 parse("1/3 V", Voltage) == Volt(1) / 3  # True: a fraction holds what no decimal can
 parse("-40 °C", Temperature)  # -40 °C
-parse("0.25", Proportion)  # 0.25 1: a proportion is a pure number and needs no unit
+parse("25 %", Proportion)  # 25 %: a proportion needs its unit too, since 25 is a ratio of 25
+parse("0.25", Proportion, require_unit=False)  # 0.25 1: a ratio, where a text is known to be one
 ```
 
 The tables accept the notations that real files use, so these all read as the same temperature:
