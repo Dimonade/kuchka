@@ -39,14 +39,15 @@ The text is also what `parse` reads, so `parse(wire.dump(value), type(value))` i
 | an instance of `quantity`                   | returns it unchanged                   |
 | text, `"2800 mV"`                           | reads it as `parse` does               |
 | a mapping, `{"value": "7/3", "unit": "mV"}` | reads the number and the unit spelling |
-| a number, for a `Proportion`                | reads it as a ratio                    |
+| a number, for a `Proportion` that is optional | reads it as a ratio                  |
 
 ```python
 from kuchka import Proportion
 
 wire.load({"value": "2800", "unit": "millivolts"}, Voltage)  # 2800 mV
-wire.load(0.25, Proportion)  # 0.25 1
 wire.load("25 %", Proportion)  # 25 %
+wire.load("0.25 ratio", Proportion)  # 0.25 1
+wire.load(0.25, Proportion, require_unit=False)  # 0.25 1
 ```
 
 The mapping is read and never written, so a file written by hand in that shape loads, and the one written form stays a single string.
@@ -59,14 +60,17 @@ Everything else is refused, and a number with no unit is refused for every quant
 from kuchka import Ampere
 
 wire.load(2.8, Voltage)  # rejected: `ParseError`.
+wire.load(40, Proportion)  # rejected: `ParseError`.
 wire.load("150 mA", Voltage)  # rejected: `UnknownUnitError`.
 wire.load(Ampere(1), Voltage)  # rejected: `ParseError`.
 wire.load(True, Proportion)  # rejected: `ParseError`.
 ```
 
 A bare `2.8` does not say whether it is volts, and a binary float from a file has already lost digits before the program sees it.
-A proportion is the exception because it has no unit to leave out: its table names the ratio as the bare unit, so a number with no unit is a ratio.
-That makes `25` a ratio of twenty-five, which is `2500 %`, and a percent is written `"25 %"`.
+A proportion is no exception, though its table names the ratio as its bare unit: `40` could be forty percent or a ratio of forty, which is `4000 %`, and a silent hundredfold error in a configuration is worse than a refusal.
+The refusal says what to write, `"40 %"` or `"40 ratio"`, and `require_unit` decides it for `parse`, `load`, and each bridge.
+`UnitPresencePolicy.Mandatory` is the default and `True` stands for it; `UnitPresencePolicy.Optional`, or `False`, reads a number with no unit in the bare unit of a quantity that has one, the ratio of a `Proportion`, and still refuses it for every other quantity.
+Use it for a text that is known to be a ratio, and note that `25` is then a ratio of twenty-five and a percent is written `"25 %"`.
 
 ## As a mapping
 
@@ -85,7 +89,7 @@ wire.from_dict("5 V", Voltage)  # rejected: `ParseError`.
 ```
 
 The value is the text that `dump` writes, a decimal when the magnitude terminates and a fraction when it does not, so no digit is rounded away and the unit is the one the measurement displays in.
-A ratio keeps its symbol, `1`, so the mapping is always explicit, and `from_dict` needs both keys where `load` lets a proportion go without a unit.
+A ratio keeps its symbol, `1`, in the text of `dump` too (`0.25 1`), so what `dump` writes is read back by default, and `from_dict` needs both keys always.
 The text of `dump` remains the canonical form, and `load` reads both.
 
 `unit` writes the measurement in another unit of its quantity, given as a unit constant such as `VOLT` or as a spelling the table of the quantity reads, and the conversion is exact; anything else, a unit of another quantity included, is refused:
@@ -186,7 +190,7 @@ PowerSupplyConfig.model_validate({"max_voltage": 3.3})  # rejected: `ValueError`
 
 The refusals of `load` are `ValueError`s, so Pydantic reports them as its `ValidationError`, which is a `ValueError` too, and the message says what to write.
 `model_dump()` keeps the `Voltage`, and `model_dump(mode="json")` writes the text, which validation reads back exactly, in the unit it was written in.
-The JSON Schema of the field is a string whose description names the quantity (a `Proportion` also allows a number).
+The JSON Schema of the field is a string whose description names the quantity (a `Proportion` also allows a number where `Quantity(require_unit=False)` does).
 A field may be optional, in a list, or in a dict, and `Quantity(allow_archaic=True)` reads archaic units.
 
 Both type checkers type the attribute as `Voltage`.
