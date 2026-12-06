@@ -695,7 +695,9 @@ from kuchka import Degree
 
 Degree(350) + Degree(20) == Degree(10)
 Degree(300).difference(Degree(350)) == Degree(-50)
-Degree(10) < Degree(20)  # rejected: no total order on a circle (`TypeError`).
+Degree(10) < Degree(
+    20
+)  # rejected: no total order on a circle (`TypeError`, naming `AngularDisplacement`).
 ```
 
 `+` and `-` use ordinary wraparound arithmetic.
@@ -754,7 +756,7 @@ from kuchka import Ohm
 DecibelMillivolt(0).to_power_level(into=Ohm(75))  # -48.75 dBm in 75 ohms.
 ```
 
-See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics.
+See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics, and [Angles and phase][docs/concepts/angles.md] for which of the two angle kinds a value is.
 
 ## What's included
 
@@ -1270,6 +1272,7 @@ The repository contains longer, task-oriented examples:
 - **[A heated beaker on a stepper-driven lever][docs/examples/heated_beaker/README.md]** - reads a TOML spec and a CSV run log whose cells mix `V`, `mV`, `°C`, and `°F`, then measures the run with angles that wrap, temperature differences, tolerances, and power into energy.
 - **[A limits file, read four ways][docs/examples/config_migration/README.md]** - one realistic configuration for an LED test fixture, read with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from; every rung refuses the same mistakes, and the limits are checked against what the hardware can do.
 - **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
+- **[The phase of a filter, from an FFT][docs/examples/filter_phase_sweep/README.md]** - records a multisine through four RC sections, reads the wrapped phase of each FFT bin as an `Angle`, carries the readings into the accumulated phase with `Angle.unwrapped`, and takes the group delay as a `Time` and the frequency where the lag passes a limit.
 - **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
 - **[A function generator's amplitude][docs/examples/function_generator/README.md]** - one setting followed through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset: a signal kept as its exact mean square, power levels, a load as a voltage divider, and a limit that holds for every notation.
 
@@ -1362,6 +1365,7 @@ Deeper design material is kept separately:
 
 - **[Quantity shapes and semantics][docs/concepts/quantity_shapes.md]** - Linear, Affine, Modular, and Logarithmic quantities, including temperature, angle, and decibel semantics.
 - **[Dimensional algebra and derived quantities][docs/concepts/dimensional_algebra.md]** - exponent-vector arithmetic, registered results, reciprocal relationships, and the boundary between runtime algebra and static overloads.
+- **[Angles and phase: which kind do I want][docs/concepts/angles.md]** - `Angle` as a position on a circle and `AngularDisplacement` as the angle swept, where phase fits, and `Angle.unwrapped` for carrying wrapped readings into an accumulated phase.
 - **[Where the radian meets a length][docs/concepts/angle_bridges.md]** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
 - **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
 - **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
@@ -1378,6 +1382,7 @@ Deeper design material is kept separately:
 [benchmarks/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/benchmarks/README.md
 [docs/comparison.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md
 [docs/concepts/angle_bridges.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md
+[docs/concepts/angles.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angles.md
 [docs/concepts/auto_scaling.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md
 [docs/concepts/bounds.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md
 [docs/concepts/dimensional_algebra.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md
@@ -1387,6 +1392,7 @@ Deeper design material is kept separately:
 [docs/concepts/unit_spellings.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md
 [docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
+[docs/examples/filter_phase_sweep/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/filter_phase_sweep/README.md
 [docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
 [docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
 [docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
