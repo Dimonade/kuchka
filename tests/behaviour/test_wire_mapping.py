@@ -27,6 +27,7 @@ from kuchka import Percent
 from kuchka import Proportion
 from kuchka import Ratio
 from kuchka import Temperature
+from kuchka import UnitPresencePolicy
 from kuchka import UnknownUnitError
 from kuchka import Volt
 from kuchka import Voltage
@@ -212,7 +213,10 @@ def test_from_dict_refuses_a_value_the_quantity_cannot_hold() -> None:
 
 
 def test_from_dict_needs_a_unit_even_where_load_would_not() -> None:
-    assert wire.load({"value": "0.25"}, Proportion) == Ratio(0.25)
+    optional = UnitPresencePolicy.Optional
+    assert wire.load({"value": "0.25"}, Proportion, require_unit=optional) == Ratio(
+        0.25
+    )
     with pytest.raises(ParseError, match="'unit' missing"):
         wire.from_dict({"value": "0.25"}, Proportion)
     assert wire.from_dict({"value": "0.25", "unit": "1"}, Proportion) == Ratio(0.25)

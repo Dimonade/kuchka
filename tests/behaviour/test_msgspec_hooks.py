@@ -20,6 +20,7 @@ from kuchka import Current
 from kuchka import Length
 from kuchka import Proportion
 from kuchka import Temperature
+from kuchka import UnitPresencePolicy
 from kuchka import Voltage
 from kuchka.units import current
 from kuchka.units import proportion
@@ -73,11 +74,24 @@ def test_a_payload_reads_in_the_unit_that_was_written() -> None:
     assert _decode(b'{"v": "7/3 mV"}').v.unit is voltage.MILLIVOLT
 
 
-def test_a_proportion_reads_a_json_number_too() -> None:
-    assert _decode(b'{"v": "1 V", "duty": 0.25}').duty == proportion.Ratio(
+def test_a_proportion_reads_text_with_its_unit() -> None:
+    assert _decode(b'{"v": "1 V", "duty": "25 %"}').duty == proportion.Percent(25)
+    assert _decode(b'{"v": "1 V", "duty": "0.25 ratio"}').duty == proportion.Ratio(
         Fraction(1, 4)
     )
-    assert _decode(b'{"v": "1 V", "duty": "25 %"}').duty == proportion.Percent(25)
+
+
+def test_a_proportion_refuses_a_json_number_by_default() -> None:
+    with pytest.raises(msgspec.ValidationError, match="has no unit"):
+        _decode(b'{"v": "1 V", "duty": 0.25}')
+
+
+def test_a_proportion_reads_a_json_number_where_the_unit_is_optional() -> None:
+    hook = make_dec_hook(require_unit=UnitPresencePolicy.Optional)
+    decoded = msgspec.json.decode(
+        b'{"v": "1 V", "duty": 0.25}', type=Payload, dec_hook=hook
+    )
+    assert decoded.duty == proportion.Ratio(Fraction(1, 4))
 
 
 @pytest.mark.parametrize(
@@ -208,6 +222,8 @@ def test_an_archaic_unit_is_read_where_the_hook_allows_it() -> None:
 def test_a_policy_that_is_no_policy_fails_when_the_hook_is_made() -> None:
     with pytest.raises(TypeError, match="ArchaicPolicy"):
         make_dec_hook(allow_archaic="yes")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+    with pytest.raises(TypeError, match="UnitPresencePolicy"):
+        make_dec_hook(require_unit="no")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
 
 def test_msgspec_cannot_make_a_schema_without_the_hook_and_can_with_it() -> None:
@@ -219,7 +235,7 @@ def test_msgspec_cannot_make_a_schema_without_the_hook_and_can_with_it() -> None
     assert "Voltage" in properties["v"]["description"]
     assert properties["v"]["examples"] == ["5 V"]
     assert properties["many"]["items"]["type"] == "string"
-    assert {"type": "string"} in properties["duty"]["anyOf"][0]["anyOf"]
+    assert properties["duty"]["anyOf"][0]["examples"] == ["25 %"]
 
 
 @pytest.mark.parametrize("value", [3.3, Decimal("3.3"), 3])
@@ -228,7 +244,10 @@ def test_the_hook_refuses_a_number_for_a_quantity_that_needs_a_unit(
 ) -> None:
     with pytest.raises(ValueError, match="has no unit"):
         kuchka_dec_hook(Voltage, value)
-    assert kuchka_dec_hook(Proportion, value) == proportion.Ratio(Decimal(str(value)))
+    with pytest.raises(ValueError, match="has no unit"):
+        kuchka_dec_hook(Proportion, value)
+    optional = make_dec_hook(require_unit=False)
+    assert optional(Proportion, value) == proportion.Ratio(Decimal(str(value)))
 
 
 def test_an_instance_the_hook_is_given_passes_through() -> None:

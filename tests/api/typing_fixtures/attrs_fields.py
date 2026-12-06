@@ -23,7 +23,9 @@ class SensorSpec:
     """A threshold and a duty, each converted by its field."""
 
     threshold: Voltage = attrs.field(converter=parse_field(Voltage))
-    duty: Proportion = attrs.field(converter=parse_field(Proportion))
+    duty: Proportion = attrs.field(
+        converter=parse_field(Proportion, require_unit=False)
+    )
 
 
 # What the converters read is what `__init__` takes.
@@ -37,7 +39,7 @@ threshold: Voltage = from_text.threshold  # OK
 duty: Proportion = from_text.duty  # OK
 wrong_attribute: Current = from_text.threshold  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 
-# A number needs its unit, and a proportion is the one quantity without one.
+# A number needs its unit; this proportion field reads a number as a ratio.
 _bare_number = SensorSpec(3.3, 0.25)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _wrong_quantity = SensorSpec(Ampere(1), 0.25)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _not_a_quantity_type = parse_field(Volt)  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
