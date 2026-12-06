@@ -112,6 +112,7 @@ commanded.normalize().value_in(TURN) == Degree(10).value_in(TURN)
 Construction does **not** normalize: `Degree(370)` is stored as-is and stays distinct from `Degree(10)` until it's compared (equality normalizes both sides) or explicitly wrapped with `.normalize()`.
 
 There is deliberately no total order for modular quantities: a cyclic value has no universal `greater than` relationship without choosing a direction of travel.
+The `TypeError` of a comparison names `AngularDisplacement`, the linear angle that has an order, and [Angles and phase](angles.md) says which of the two a value is, where phase fits, and how `Angle.unwrapped` carries wrapped readings into one that keeps counting.
 
 `is_close(other, tolerance=...)` asks whether two readings are within a stated tolerance of each other, measured the short way round the circle.
 It exists on every shape; see [Comparing with a tolerance](exactness.md#comparing-with-a-tolerance).
