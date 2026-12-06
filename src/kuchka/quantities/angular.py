@@ -52,9 +52,23 @@ if TYPE_CHECKING:
 
 
 class Angle(ModularQuantity):
-    """A plane angle: a bearing, a phase, a joint rotation."""
+    """A plane angle as a position on a circle: a bearing, a heading, a shaft position.
+
+    An angle wraps, so `Degree(370)` is the position `Degree(10)`, and it has no order,
+    since 350 degrees is as far before 10 degrees as it is after them.
+    A phase read off a signal, as the argument of a complex number or the difference of
+    two signals, is an angle in this sense, and the difference between two angles is
+    `difference()`, the short way round.
+
+    What keeps counting past a turn is an `AngularDisplacement`: a joint travel, a jog,
+    the angle a shaft has turned, a phase accumulated across a filter or a sweep.
+    It adds, orders, and has limits, which an angle does not.
+    `angle.to_angular_displacement()` lifts a position into one, and
+    `angle.unwrapped(previous)` carries an accumulated one forward by a new reading.
+    """
 
     dimension: ClassVar[Dimension] = ANGLE
+    _linear_counterpart: ClassVar[str] = "`AngularDisplacement`"
     __slots__ = ()
 
     @override
@@ -86,10 +100,99 @@ class Angle(ModularQuantity):
             quarter_turn = Degree(90).to_angular_displacement()
 
         A position is within one turn, so `Degree(370)`, the position 10 degrees, gives
-        a displacement of 10 degrees.
+        a displacement of 10 degrees, and `Degree(-20)`, the position 340 degrees, gives
+        340 degrees.
+        To keep a running total from readings, which can go back, use `unwrapped`.
         """
         wrapped = self._wrap(self._magnitude)
         return AngularDisplacement(wrapped, self._display_unit)
+
+    def unwrapped(self, previous: AngularDisplacement) -> AngularDisplacement:
+        """Carry an accumulated angle forward to this new reading.
+
+        Hardware reports a position, and the angle accumulated across readings is what
+        a loop, a sweep, or a count of turns needs.
+        This returns the displacement that is this position, to within whole turns, and
+        nearest `previous`: the step from `previous` is the short way round, in either
+        direction, and a step of exactly half a turn counts as forward, as it does in
+        `difference()`.
+        It displays in the unit of this reading, and the arithmetic is exact, so a long
+        record does not drift.
+
+            previous = DegreeDisplacement(370)  # the reading was 10 degrees
+            Degree(350).unwrapped(previous)  # 350 degrees: it went back 20
+            Degree(30).unwrapped(previous)  # 390 degrees: it went on 20
+
+        The first reading has no previous one, and `unwrapped(RadianDisplacement(0))`
+        starts nearest zero, so a phase that lags is negative and not 340 degrees.
+
+        Parameters
+        ----------
+        previous : AngularDisplacement
+            The angle accumulated up to the previous reading.
+
+        Returns
+        -------
+        AngularDisplacement
+            The accumulated angle at this reading.
+
+        Raises
+        ------
+        IncompatibleDimensionError
+            If `previous` is a quantity of another type, with a hint when it is an
+            `Angle`, which does not accumulate.
+        TypeError
+            If `previous` is no quantity.
+
+        Examples
+        --------
+        A shaft encoder reports a position within one turn, and the turns it has made
+        are what the machine needs:
+
+        >>> from kuchka import Degree
+        >>> from kuchka import RadianDisplacement
+        >>> from kuchka.units import DEGREE
+        >>> readings = [Degree(350), Degree(10), Degree(30), Degree(350)]
+        >>> total = RadianDisplacement(0)
+        >>> for reading in readings:
+        ...     total = reading.unwrapped(total)
+        >>> total.to(DEGREE)
+        -10 °
+
+        A phase measured at rising frequencies wraps as it lags, and the accumulated
+        lag keeps going:
+
+        >>> from kuchka import DegreeDisplacement
+        >>> lag = DegreeDisplacement(-170)  # accumulated up to the last frequency
+        >>> Degree(170).unwrapped(lag)  # the reading wrapped to +170
+        -190 °
+
+        """
+        if not isinstance(previous, AngularDisplacement):
+            if isinstance(previous, ScalarQuantity):
+                raise IncompatibleDimensionError(
+                    "unwrap",
+                    self,
+                    previous,
+                    hint=(
+                        "The previous reading is the angle accumulated so far, an "
+                        "`AngularDisplacement`: start from `RadianDisplacement(0)`, "
+                        "or lift a position with `to_angular_displacement()`."
+                        if isinstance(previous, Angle)
+                        else "The previous reading is an `AngularDisplacement`."
+                    ),
+                )
+            msg = (
+                "unwrapped takes the angle accumulated so far, an "
+                f"AngularDisplacement, not {type(previous).__name__} ({previous!r})."
+            )
+            raise TypeError(msg)
+        half_period = self._period / 2
+        reached = previous._magnitude  # noqa: SLF001 -- the same axis
+        step = self._wrap(self._magnitude - reached)
+        if step > half_period:
+            step -= self._period
+        return AngularDisplacement(reached + step, self._display_unit)
 
 
 def _refuse_a_quantity(operation: str, left: object, right: object) -> None:
