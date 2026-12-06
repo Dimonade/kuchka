@@ -77,6 +77,45 @@ def archaic_policy_of(value: object) -> ArchaicPolicy:
     raise TypeError(msg)
 
 
+class UnitPresencePolicy(Enum):
+    """Whether `parse` and `wire.load` refuse a number that is written with no unit.
+
+    `Mandatory` refuses it, so that every number says what it measures, and it is the
+    default.
+    `Optional` reads a number with no unit in the bare unit of a quantity that has one,
+    which is the ratio of a `Proportion`, and still refuses it for every other
+    quantity, since `2.8` does not say whether it is volts.
+    """
+
+    Mandatory = "mandatory"
+    Optional = "optional"
+
+
+def unit_presence_policy_of(value: object) -> UnitPresencePolicy:
+    """Return the policy `value` names, with `True` and `False` as shorthands."""
+    if isinstance(value, UnitPresencePolicy):
+        return value
+    if isinstance(value, bool):
+        return UnitPresencePolicy.Mandatory if value else UnitPresencePolicy.Optional
+    msg = f"require_unit is a UnitPresencePolicy or a bool, not {type(value).__name__}."
+    raise TypeError(msg)
+
+
+def unit_required_message(shown: str, quantity: type, table: UnitTable[Any]) -> str:
+    """Return the refusal of a number `shown` with no unit, where a bare unit exists."""
+    bare = table.bare
+    spellings = " or ".join(
+        f'"{shown} {unit.name if unit.symbol.isdigit() else unit.symbol}"'
+        for unit in table.units[:2]
+    )
+    unit_name = "unknown" if bare is None else bare[0].name
+    return (
+        f"{shown!r} has no unit, so it does not say what it measures; a "
+        f"{quantity.__name__} needs one: write {spellings}, or pass "
+        f"require_unit=UnitPresencePolicy.Optional to read a number in the {unit_name}."
+    )
+
+
 def unit_table_of(quantity: object) -> UnitTable[Any]:
     """Return the table of the units of `quantity`, a quantity type."""
     table = vars(quantity).get("_unit_table") if isinstance(quantity, type) else None
@@ -215,9 +254,12 @@ def example_unit(table: UnitTable[Any]) -> str:
 
 __all__ = [
     "ArchaicPolicy",
+    "UnitPresencePolicy",
     "archaic_policy_of",
     "example_unit",
     "split_number",
     "unit_constructor",
+    "unit_presence_policy_of",
+    "unit_required_message",
     "unit_table_of",
 ]

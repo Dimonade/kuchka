@@ -14,8 +14,8 @@
 loader hands the class into a `Voltage`, so the attribute is a `Voltage` whatever
 arrived, and a value that is no voltage fails when the instance is made.
 It reads what `kuchka.wire.load` reads: a `Voltage`, text such as `"2800 mV"` or
-`"1/3 V"`, and a mapping of a `"value"` and a `"unit"`; a `Proportion` field reads
-a number as well.
+`"1/3 V"`, and a mapping of a `"value"` and a `"unit"`; a number with no unit is
+refused, and `parse_field(Proportion, require_unit=False)` reads it as a ratio.
 
 The converter is a plain function, so this module imports nothing from `attrs` and
 needs no extra to install.
@@ -44,8 +44,8 @@ Examples
 ... class SensorSpec:
 ...     threshold: Voltage = attrs.field(converter=parse_field(Voltage))
 ...     duty: Proportion = attrs.field(converter=parse_field(Proportion))
->>> SensorSpec("2800 mV", 0.25)
-SensorSpec(threshold=2800 mV, duty=0.25 1)
+>>> SensorSpec("2800 mV", "25 %")
+SensorSpec(threshold=2800 mV, duty=25 %)
 >>> SensorSpec(Volt(3.3), "25 %").threshold
 3.3 V
 
@@ -63,13 +63,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import Any
+from typing import Literal
 from typing import TypeVar
 from typing import overload
 
 from kuchka.bounds import Bounds as _Bounds
 from kuchka.errors import BoundsError
 from kuchka.internal.reading import ArchaicPolicy
+from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
+from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_table_of
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.wire import load
@@ -94,6 +97,7 @@ def parse_field(
     quantity: type[Proportion],
     *,
     allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: Literal[False, UnitPresencePolicy.Optional],
 ) -> Callable[
     [Proportion | str | Mapping[str, object] | float | Decimal | Fraction], Proportion
 ]: ...
@@ -104,6 +108,7 @@ def parse_field(
     quantity: type[_QuantityT],
     *,
     allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
 ) -> Callable[[_QuantityT | str | Mapping[str, object]], _QuantityT]: ...
 
 
@@ -111,6 +116,7 @@ def parse_field(
     quantity: type[Any],
     *,
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
+    require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
 ) -> Callable[[Any], Any]:
     """Return a converter that reads a value as a measurement of type `quantity`.
 
@@ -120,14 +126,17 @@ def parse_field(
         The quantity type of the field, such as `Voltage`.
     allow_archaic : ArchaicPolicy or bool, optional
         Whether the converter reads archaic units, as `parse` does.
+    require_unit : UnitPresencePolicy or bool, optional
+        Whether a number with no unit is refused, as `parse` does; `False` lets a
+        `Proportion` field read a number as a ratio.
 
     Returns
     -------
     Callable
         A function for `attrs.field(converter=...)`.
         It returns an instance of `quantity` unchanged, reads text and a mapping of a
-        `"value"` and a `"unit"`, and for a `Proportion` reads a number, all as
-        `kuchka.wire.load` does.
+        `"value"` and a `"unit"`, and for a `Proportion` with `require_unit=False` reads
+        a number, all as `kuchka.wire.load` does.
         Anything else raises `ParseError`, which is a `ValueError`.
 
     Raises
@@ -146,10 +155,11 @@ def parse_field(
 
     """
     policy = archaic_policy_of(allow_archaic)
+    presence = unit_presence_policy_of(require_unit)
     unit_table_of(quantity)
 
     def convert(value: object) -> Any:  # noqa: ANN401 -- an instance of `quantity`
-        return load(value, quantity, allow_archaic=policy)
+        return load(value, quantity, allow_archaic=policy, require_unit=presence)
 
     convert.__name__ = convert.__qualname__ = f"parse_field({quantity.__name__})"
     return convert

@@ -57,6 +57,7 @@ from typing import TypeVar
 from typing import cast
 
 from kuchka.errors import BoundsError
+from kuchka.internal.reading import unit_table_of
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
@@ -239,8 +240,17 @@ class Bounds(Generic[_QuantityT]):
 
 
 def _text(quantity: object) -> str:
-    """Write an ordered quantity in the wire form, for a message."""
-    return dump(cast("ScalarQuantity[Any]", quantity))
+    """Write an ordered quantity in the wire form, for a message.
+
+    A ratio is written as the number, since a message reads better as `25 is above 1`
+    than as `25 1 is above 1 1`, and the field a message is about says it is a ratio.
+    """
+    measurement = cast("ScalarQuantity[Any]", quantity)
+    text = dump(measurement)
+    bare = unit_table_of(type(measurement)).bare
+    if bare is not None and measurement.unit == bare[0]:
+        return text.removesuffix(f" {bare[0].symbol}")
+    return text
 
 
 def _side(name: str) -> str:

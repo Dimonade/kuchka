@@ -58,13 +58,13 @@ True
 >>> parse("1/4 V", Voltage)
 0.25 V
 
-A proportion reads without a unit, as the ratio it is:
+A proportion needs its unit as well, and a ratio is written `"0.25 ratio"`:
 
 >>> from kuchka import Proportion
->>> parse("0.25", Proportion)
-0.25 1
 >>> parse("25 %", Proportion)
 25 %
+>>> parse("0.25 ratio", Proportion)
+0.25 1
 >>> parse("0.25", Voltage)  # doctest: +ELLIPSIS
 Traceback (most recent call last):
 ...
@@ -109,6 +109,21 @@ ambiguous, and `parse` raises `ParseError` naming the tables.
 `ArchaicPolicy.Deny` reads modern units only, and `ArchaicPolicy.Allow` reads the
 archaic ones as well; `False` and `True` stand for them.
 
+A number with no unit is refused, since it does not say what it measures, and that holds
+for a `Proportion` too: `"40"` could be forty percent or a ratio of forty.
+`UnitPresencePolicy.Optional` reads it as a ratio, which suits a text that is known to
+be one; `False` and `True` stand for `Optional` and `Mandatory`.
+
+>>> from kuchka import Proportion
+>>> parse("40", Proportion)  # doctest: +ELLIPSIS
+Traceback (most recent call last):
+...
+kuchka.errors.ParseError: '40' has no unit, so it does not say what it measures; ...
+>>> parse("40 %", Proportion)
+40 %
+>>> parse("0.25", Proportion, require_unit=UnitPresencePolicy.Optional)
+0.25 1
+
 """
 
 from __future__ import annotations
@@ -119,9 +134,12 @@ from typing import TypeVar
 
 from kuchka.errors import ParseError
 from kuchka.internal.reading import ArchaicPolicy
+from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import split_number
 from kuchka.internal.reading import unit_constructor
+from kuchka.internal.reading import unit_presence_policy_of
+from kuchka.internal.reading import unit_required_message
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
 
@@ -135,6 +153,8 @@ def parse(
     value: str,
     quantity: type[_QuantityT],
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,  # noqa: FBT001 -- a policy, or its two bool shorthands
+    *,
+    require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
 ) -> _QuantityT:
     """Read `value`, a number and a unit, as a measurement of type `quantity`.
 
@@ -150,6 +170,11 @@ def parse(
         Whether to read archaic units as well, from the archaic modules the
         application has imported.
         `True` is `ArchaicPolicy.Allow` and `False` is `ArchaicPolicy.Deny`.
+    require_unit : UnitPresencePolicy or bool, optional
+        Whether a number with no unit is refused.
+        `True`, the default, is `UnitPresencePolicy.Mandatory`; `False` is
+        `UnitPresencePolicy.Optional`, which reads such a number in the bare unit of a
+        quantity that has one, the ratio of a `Proportion`.
 
     Returns
     -------
@@ -159,15 +184,16 @@ def parse(
     Raises
     ------
     ParseError
-        The text has no number, or a number with no unit where the quantity has no
-        bare unit, writes its number in a form that is not read, writes a fraction
-        with a zero denominator, writes a number outside the numeric limits of the
-        library, or names a unit that two tables claim.
+        The text has no number, or a number with no unit (unless `require_unit` is
+        `Optional` and the quantity has a bare unit), writes its number in a form that
+        is not read, writes a fraction with a zero denominator, writes a number
+        outside the numeric limits of the library, or names a unit that two tables
+        claim.
     UnknownUnitError
         The unit is no unit of `quantity`.
     TypeError
-        `value` is not text, `quantity` is not a quantity type, or `allow_archaic`
-        is neither an `ArchaicPolicy` nor a `bool`.
+        `value` is not text, `quantity` is not a quantity type, or `allow_archaic` or
+        `require_unit` is neither its policy nor a `bool`.
 
     Examples
     --------
@@ -177,6 +203,7 @@ def parse(
 
     """
     policy = archaic_policy_of(allow_archaic)
+    presence = unit_presence_policy_of(require_unit)
     table = unit_table_of(quantity)
     if not isinstance(value, str):
         msg = f"parse reads text, not {type(value).__name__}."
@@ -190,9 +217,11 @@ def parse(
         if bare is None:
             msg = f"{value!r} has a number and no unit."
             raise ParseError(msg)
+        if presence is UnitPresencePolicy.Mandatory:
+            raise ParseError(unit_required_message(text, quantity, table))
         constructor = bare[1]
     result: _QuantityT = constructor(number)
     return result
 
 
-__all__ = ["ArchaicPolicy", "parse"]
+__all__ = ["ArchaicPolicy", "UnitPresencePolicy", "parse"]
