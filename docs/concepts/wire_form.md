@@ -34,12 +34,12 @@ The text is also what `parse` reads, so `parse(wire.dump(value), type(value))` i
 
 `load(value, quantity)` takes what the boundary delivered for a field of one quantity type:
 
-| What arrives                                | What `load` does                       |
-| ------------------------------------------- | -------------------------------------- |
-| an instance of `quantity`                   | returns it unchanged                   |
-| text, `"2800 mV"`                           | reads it as `parse` does               |
-| a mapping, `{"value": "7/3", "unit": "mV"}` | reads the number and the unit spelling |
-| a number, for a `Proportion` that is optional | reads it as a ratio                  |
+| What arrives                                  | What `load` does                       |
+| --------------------------------------------- | -------------------------------------- |
+| an instance of `quantity`                     | returns it unchanged                   |
+| text, `"2800 mV"`                             | reads it as `parse` does               |
+| a mapping, `{"value": "7/3", "unit": "mV"}`   | reads the number and the unit spelling |
+| a number, for a `Proportion` that is optional | reads it as a ratio                    |
 
 ```python
 from kuchka import Proportion
