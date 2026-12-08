@@ -218,6 +218,32 @@ Volt(gain)  # rejected: `InvalidMeasurementError`.
 Volt(gain.value_in(RATIO)) == Volt(2.5)
 ```
 
+## Whole steps and what is left
+
+`//`, `%`, and `divmod` between two quantities of one type count whole steps, exactly.
+`a // b` is how many whole `b` fit in `a`, an `int`, and `a % b` is what is left: of the type of `a`, in its unit, with the sign of `b`, as Python has it, so that `a == (a // b) * b + a % b`.
+
+```python
+from kuchka import Metre
+from kuchka import Millisecond
+from kuchka import Millivolt
+from kuchka import Second
+from kuchka import Volt
+
+Second(1.6) // Millisecond(250)  # 6
+Second(1.6) % Millisecond(250)  # 0.1 s
+divmod(Volt(12.505), Millivolt(10))  # (1250, 0.005 V)
+Second(1.5) % Millisecond(250) == Second(
+    0
+)  # True: a whole number of steps leaves exactly zero.
+```
+
+The exact quotient is what makes this the way to ask whether a duration is a whole number of ticks, or how many steps of a supply a setpoint is: a float quotient says `0.3 // 0.1 == 2.0` for what is three steps, and a float remainder says almost zero for what is exactly zero.
+A zero divisor is a `DivisionByZeroError`, as it is for `/`.
+
+Two quantities of one type, and nothing else: a plain number is not a step (`Second(1) // 2` has no reading), a quantity of another type, or of another type with the same dimension, is an `IncompatibleDimensionError`, as it is for `+`, and a temperature on a scale or an angle on a circle has no steps, since a position is not a length to be counted.
+For the number of cycles in a time, `Hertz(50) * Second(1)` is already a count, and the whole of it is `//` of that.
+
 ## Converting between types
 
 `.to(unit)` changes the unit a value is shown in and leaves the type alone.
