@@ -38,6 +38,7 @@ Two methods read a value out for that boundary, and both name the unit, so the n
 It is the one place the exact value is rounded, and it raises instead of returning a number that is wrong: a value beyond the range of a `float`, or a nonzero value so small that a `float` would hold it as zero, is an `InvalidMeasurementError`, where `float(q.value_in(unit))` would be a bare `OverflowError` or a silent `0.0`.
 
 `int_in(unit)` returns the exact count of a unit, for a protocol field that counts in it, and raises when the value is not whole in that unit, so a command is never a rounded one.
+To ask whether a duration is a whole number of ticks, or how many whole steps fit in a span, divide one by the other with `//` and `%` ([Whole steps and what is left](dimensional_algebra.md)), which are exact as well.
 
 ```python
 import time
