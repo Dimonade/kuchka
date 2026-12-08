@@ -641,7 +641,20 @@ Second(2) ** -1
 # 0.5 Hz
 ```
 
-See [dimensional algebra][docs/concepts/dimensional_algebra.md] for the products and powers the registry knows.
+Whole steps are exact as well: `//`, `%`, and `divmod` between two quantities of one type say how many whole `b` fit in `a`, as an `int`, and what is left, where a float quotient says `2.9999999` for three steps:
+
+```python
+from kuchka import Millisecond
+from kuchka import Second
+
+Second(1.6) // Millisecond(250)
+# 6
+
+Second(1.6) % Millisecond(250)
+# 0.1 s
+```
+
+See [dimensional algebra][docs/concepts/dimensional_algebra.md] for the products and powers the registry knows, and for whole steps.
 
 ### Affine quantities
 

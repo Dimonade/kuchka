@@ -9,6 +9,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Whole steps and what is left:**
+  `//`, `%`, and `divmod` between two quantities of one type give how many whole `b` fit in `a` as an exact `int` and what is left as a quantity of the type of `a`, with the sign of `b` as Python has it, so `Second(1.6) // Millisecond(250)` is `6` and `Second(1.6) % Millisecond(250)` is `0.1 s`, where a float quotient says `2.9999999` for three steps; a zero divisor, a plain number, and a quantity of another type are refused.
 - **Building a measurement from a unit you hold:**
   `Voltage.of(5, MILLIVOLT)` builds a measurement of a number in a unit given as a value, for every shape, the inverse of `value_in`, where `Voltage(Fraction(5), MILLIVOLT)` takes the canonical magnitude and shows `5000 mV`.
 - **Carrying wrapped readings into an accumulated angle:**
