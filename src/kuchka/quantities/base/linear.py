@@ -10,6 +10,7 @@ that give multiplication and division a precise static type.
 
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 from typing import TYPE_CHECKING
 from typing import ClassVar
@@ -190,6 +191,144 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
             return type(self)._make(
                 self._magnitude * to_exact(other), self._display_unit
             )
+        return NotImplemented
+
+    def _whole_and_rest(
+        self, other: LinearQuantity, operation: str
+    ) -> tuple[int, Fraction]:
+        """Return how many whole `other` fit in this, and the canonical magnitude left.
+
+        The count is the floor of the exact quotient and the rest has the sign of
+        `other`, as Python's `//` and `%` have it, so `rest == self - count * other`.
+        """
+        if type(self) is not type(other):
+            raise IncompatibleDimensionError(operation, self, other)
+        quotient = exact_quotient(
+            self._magnitude, other._magnitude, left=self, right=other
+        )
+        whole = math.floor(quotient)
+        return whole, self._magnitude - whole * other._magnitude
+
+    def __floordiv__(self, other: Self) -> int:
+        """Return how many whole `other` fit in this one, as an exact `int`.
+
+        The count is the floor of the exact quotient, so it is right where a float
+        quotient is not: a whole number of steps is a whole number, never `2.9999999`.
+        Both are of the same quantity type, in any units.
+        A plain number or a quantity of another type is refused, since `Time // 2` has
+        no reading and a count of lengths in a time is not a count.
+
+        Parameters
+        ----------
+        other : LinearQuantity
+            A quantity of the same type, which is not zero.
+
+        Returns
+        -------
+        int
+            The floor of `self / other`.
+
+        Raises
+        ------
+        DivisionByZeroError
+            If `other` is zero.
+        IncompatibleDimensionError
+            If `other` is a quantity of another type.
+
+        Examples
+        --------
+        How many whole 250 ms dwell steps fit in a 1.6 s hold:
+
+        >>> from kuchka import Millisecond
+        >>> from kuchka import Second
+        >>> Second(1.6) // Millisecond(250)
+        6
+
+        How many whole 30 cm tiles fit along a 2.5 m wall:
+
+        >>> from kuchka import Centimetre
+        >>> from kuchka import Metre
+        >>> Metre(2.5) // Centimetre(30)
+        8
+
+        It floors, as Python does, so a negative quotient goes down:
+
+        >>> Second(-1.6) // Millisecond(250)
+        -7
+
+        """
+        if isinstance(other, LinearQuantity):
+            return self._whole_and_rest(other, "floor-divide")[0]
+        return NotImplemented
+
+    def __mod__(self, other: Self) -> Self:
+        """Return what is left of this one after the whole `other` it holds.
+
+        The result is of this type and displays in this one's unit, and it has the
+        sign of `other`, as Python's `%` has it, so that
+        `a == (a // b) * b + a % b`.
+        It is exact, so a value that is a whole number of steps leaves exactly zero,
+        which a float remainder does not promise.
+
+        Parameters
+        ----------
+        other : LinearQuantity
+            A quantity of the same type, which is not zero.
+
+        Returns
+        -------
+        Self
+            `self - (self // other) * other`.
+
+        Raises
+        ------
+        DivisionByZeroError
+            If `other` is zero.
+        IncompatibleDimensionError
+            If `other` is a quantity of another type.
+
+        Examples
+        --------
+        Whether a 1.6 s hold is a whole number of 100 ms ticks, and what it leaves
+        over when it is not:
+
+        >>> from kuchka import Millisecond
+        >>> from kuchka import Second
+        >>> Second(1.6) % Millisecond(100) == Second(0)
+        True
+        >>> Second(1.6) % Millisecond(250)
+        0.1 s
+
+        A setpoint that is not on the step of a power supply:
+
+        >>> from kuchka import Millivolt
+        >>> from kuchka import Volt
+        >>> Volt(12.505) % Millivolt(10)
+        0.005 V
+
+        """
+        if isinstance(other, LinearQuantity):
+            _, rest = self._whole_and_rest(other, "take the remainder of")
+            return type(self)._make(rest, self._display_unit)
+        return NotImplemented
+
+    def __divmod__(self, other: Self) -> tuple[int, Self]:
+        """Return `(self // other, self % other)`, from one exact division.
+
+        Examples
+        --------
+        The steps and what is left of a setpoint, for a supply that is set in 10 mV
+        steps:
+
+        >>> from kuchka import Millivolt
+        >>> from kuchka import Volt
+        >>> divmod(Volt(12.505), Millivolt(10))
+        (1250, 0.005 V)
+
+        """
+        if isinstance(other, LinearQuantity):
+            whole, rest = self._whole_and_rest(other, "divide with a remainder")
+            return whole, type(self)._make(rest, self._display_unit)
         return NotImplemented
 
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
