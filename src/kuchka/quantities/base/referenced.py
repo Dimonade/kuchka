@@ -134,6 +134,13 @@ class ReferencedLogarithmicQuantity(
     def _magnitude_in(self, unit: ReferencedLogarithmicUnitDef) -> Fraction:
         return (self._magnitude - unit.offset) / unit.scale
 
+    @classmethod
+    @override
+    def _magnitude_of(
+        cls, value: Fraction, unit: ReferencedLogarithmicUnitDef
+    ) -> Fraction:
+        return value * unit.scale + unit.offset
+
     @override
     def _reject_naked_number(self, operation: str, other: object) -> None:
         """Raise `InvalidMeasurementError` for a plain number met in arithmetic.

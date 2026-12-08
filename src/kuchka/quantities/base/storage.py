@@ -26,6 +26,7 @@ from kuchka.errors import InvalidConversionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.display import render
 from kuchka.internal.typing import override
+from kuchka.numeric import to_exact
 from kuchka.numeric import to_float
 from kuchka.quantities.base.units import _DisplayUnit
 
@@ -39,6 +40,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
 
 
 def _concrete_types(base: type | None = None) -> Iterator[type]:
@@ -181,7 +183,8 @@ class ScalarQuantity(Generic[_UnitT]):
                 f"{cls.__name__} takes an exact `Fraction` magnitude in its "
                 f"canonical unit, got {type(magnitude).__name__} ({magnitude!r}). "
                 "To build a measurement from a plain number, use one of the unit "
-                "constructors in `kuchka.units` instead."
+                "constructors in `kuchka.units`, or `of(value, unit)` for a unit you "
+                "hold."
             )
             raise InvalidMeasurementError(msg)
         if not isinstance(display_unit, cls._unit_type):
@@ -336,6 +339,90 @@ class ScalarQuantity(Generic[_UnitT]):
         Overridden per algebraic base: a pure scale (`LinearQuantity`) vs. a
         scale-plus-offset (`AffineQuantity`), each of which refuses a unit that is no
         unit of its quantity.
+        """
+        raise NotImplementedError
+
+    @classmethod
+    def of(cls, value: Numeric, unit: _UnitT) -> Self:
+        """Build a measurement of `value` in `unit`, for a unit held as a value.
+
+        A unit constructor such as `Millivolt(5)` says the unit in its name, and a
+        driver or a configuration holds the unit as data: a table of channels with a
+        unit each, a unit read from a device.
+        `of` is the constructor for that, `Voltage.of(5, MILLIVOLT)`, and it is the
+        inverse of `value_in`: `Voltage.of(q.value_in(unit), unit) == q`.
+
+        The class itself is not the way to build one from a number.
+        `Voltage(Fraction(5), MILLIVOLT)` takes the magnitude in the canonical unit and
+        shows it in millivolts, which is 5 volts and reads `5000 mV`, so a value that is
+        in millivolts is a thousand times out with no error.
+        `of` multiplies by the unit for you, for every shape: it adds the offset of a
+        temperature scale, and takes the reference of a level.
+
+        Parameters
+        ----------
+        value : Numeric
+            The number, in `unit`, as an `int`, a `float`, a `Decimal`, or a `Fraction`,
+            as a unit constructor takes it.
+        unit : UnitDef
+            A unit of this type, as in `value_in`.
+
+        Returns
+        -------
+        Self
+            The measurement, displayed in `unit`.
+
+        Raises
+        ------
+        InvalidMeasurementError
+            If `unit` is no unit of this kind, a unit of another quantity, or `value`
+            is no number (a `bool` included).
+
+        Examples
+        --------
+        A channel table holds a unit per channel, and a reading is in the unit of its
+        channel:
+
+        >>> from kuchka import Voltage
+        >>> from kuchka.units import MILLIVOLT
+        >>> from kuchka.units import VOLT
+        >>> Voltage.of(5, MILLIVOLT)
+        5 mV
+        >>> Voltage.of(5, MILLIVOLT) == Voltage.of(0.005, VOLT)
+        True
+
+        The raw constructor takes the canonical magnitude, and shows what that is:
+
+        >>> from fractions import Fraction
+        >>> Voltage(Fraction(5), MILLIVOLT)
+        5000 mV
+
+        It works for every shape, offset scales included:
+
+        >>> from kuchka import Temperature
+        >>> from kuchka.units import CELSIUS
+        >>> from kuchka.units import FAHRENHEIT
+        >>> Temperature.of(212, FAHRENHEIT).value_in(CELSIUS)
+        Fraction(100, 1)
+
+        """
+        if not cls._is_a_unit_of_this_kind(unit):
+            msg = (
+                f"{cls.__name__} is built in a {cls._unit_type.__name__}, got {unit!r}."
+            )
+            raise InvalidMeasurementError(msg)
+        return cls(cls._magnitude_of(to_exact(value), unit), unit)
+
+    @classmethod
+    def _is_a_unit_of_this_kind(cls, unit: object) -> bool:
+        """Return whether `unit` is the kind of unit definition this type shows."""
+        return isinstance(unit, cls._unit_type)
+
+    @classmethod
+    def _magnitude_of(cls, value: Fraction, unit: _UnitT) -> Fraction:
+        """Return the canonical magnitude of `value` in `unit`, which is checked.
+
+        The inverse of `_magnitude_in`, per shape.
         """
         raise NotImplementedError
 

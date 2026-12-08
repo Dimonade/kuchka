@@ -460,6 +460,23 @@ VOLTAGE_UNITS["mA"]  # rejected: `KeyError`.
 
 The digits stay as they were typed, and `mA` has no constructor in the table of voltages.
 
+**With `of`**, when the unit is held as a unit and not as text: a table of channels with a unit each, a unit a driver reports.
+The type builds a measurement of a number in a unit, the inverse of `value_in`, and it works for every shape, a temperature scale with an offset included:
+
+```python
+from kuchka import Temperature
+from kuchka import Voltage
+from kuchka.units import FAHRENHEIT
+from kuchka.units import MILLIVOLT
+
+Voltage.of(5, MILLIVOLT)  # 5 mV
+Temperature.of(212, FAHRENHEIT)  # 212 °F
+```
+
+The class itself is not for this.
+`Voltage(Fraction(5), MILLIVOLT)` takes the magnitude in the canonical unit and displays it in millivolts, which is 5 volts and reads `5000 mV`, so a number in millivolts goes in a thousand times out with no error.
+`of` multiplies by the unit for you.
+
 **And back out.**
 `kuchka.wire` writes a measurement as one exact string and reads what a boundary delivers, so a value crosses a file, a payload, or a database column and comes back unchanged, a third of a volt included:
 

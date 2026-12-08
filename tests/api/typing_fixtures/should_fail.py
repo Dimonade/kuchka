@@ -68,6 +68,7 @@ from kuchka import Volume
 from kuchka import Watt
 from kuchka import parse
 from kuchka import wire
+from kuchka.units import MILLIVOLT
 
 
 def analyse_voltage(_voltage: Voltage) -> None: ...
@@ -287,3 +288,7 @@ _stored_number = Volt(1).magnitude  # type: ignore[attr-defined]  # ty: ignore[u
 
 # An `Angle` is a position on a circle and has no order, so it is not compared.
 _ordered_angle = Degree(350) < Degree(10)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+# `of` builds the type it is called on, from a unit given as a value.
+from_a_held_unit: Voltage = Voltage.of(5, MILLIVOLT)  # OK
+wrong_from_a_held_unit: Current = Voltage.of(5, MILLIVOLT)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]

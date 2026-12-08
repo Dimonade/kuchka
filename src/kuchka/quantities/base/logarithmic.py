@@ -111,6 +111,11 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUni
     def _magnitude_in(self, unit: LogarithmicUnitDef) -> Fraction:
         return self._magnitude / unit.scale
 
+    @classmethod
+    @override
+    def _magnitude_of(cls, value: Fraction, unit: LogarithmicUnitDef) -> Fraction:
+        return value * unit.scale
+
     def __add__(self, other: Self) -> Self:
         # NOTE: `other` is typed as `Self` so that `Decibel(3) + Ratio(2)` and
         # `Decibel(3) + 3` are both rejected by type checkers, the same way
