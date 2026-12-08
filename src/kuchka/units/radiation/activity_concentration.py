@@ -39,7 +39,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import ACTIVITY_CONCENTRATION
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ActivityConcentration
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.volume import LITRE
@@ -110,9 +109,7 @@ def BecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
         ActivityConcentration represented in becquerels per cubic metre.
 
     """
-    return ActivityConcentration(
-        to_exact(value) * BECQUEREL_PER_CUBIC_METRE.scale, BECQUEREL_PER_CUBIC_METRE
-    )
+    return ActivityConcentration.of(value, BECQUEREL_PER_CUBIC_METRE)
 
 
 def KilobecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
@@ -129,10 +126,7 @@ def KilobecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
         ActivityConcentration represented in kilobecquerels per cubic metre.
 
     """
-    return ActivityConcentration(
-        to_exact(value) * KILOBECQUEREL_PER_CUBIC_METRE.scale,
-        KILOBECQUEREL_PER_CUBIC_METRE,
-    )
+    return ActivityConcentration.of(value, KILOBECQUEREL_PER_CUBIC_METRE)
 
 
 def MillibecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
@@ -149,10 +143,7 @@ def MillibecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
         ActivityConcentration represented in millibecquerels per cubic metre.
 
     """
-    return ActivityConcentration(
-        to_exact(value) * MILLIBECQUEREL_PER_CUBIC_METRE.scale,
-        MILLIBECQUEREL_PER_CUBIC_METRE,
-    )
+    return ActivityConcentration.of(value, MILLIBECQUEREL_PER_CUBIC_METRE)
 
 
 def BecquerelPerLitre(value: Numeric) -> ActivityConcentration:
@@ -169,9 +160,7 @@ def BecquerelPerLitre(value: Numeric) -> ActivityConcentration:
         ActivityConcentration represented in becquerels per litre.
 
     """
-    return ActivityConcentration(
-        to_exact(value) * BECQUEREL_PER_LITRE.scale, BECQUEREL_PER_LITRE
-    )
+    return ActivityConcentration.of(value, BECQUEREL_PER_LITRE)
 
 
 def PicocuriePerLitre(value: Numeric) -> ActivityConcentration:
@@ -188,9 +177,7 @@ def PicocuriePerLitre(value: Numeric) -> ActivityConcentration:
         ActivityConcentration represented in picocuries per litre.
 
     """
-    return ActivityConcentration(
-        to_exact(value) * PICOCURIE_PER_LITRE.scale, PICOCURIE_PER_LITRE
-    )
+    return ActivityConcentration.of(value, PICOCURIE_PER_LITRE)
 
 
 ACTIVITY_CONCENTRATION_UNITS: Mapping[

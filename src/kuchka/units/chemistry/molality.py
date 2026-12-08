@@ -18,7 +18,6 @@ from kuchka.dimensions import MOLALITY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Molality
 from kuchka.quantities import UnitDef
 
@@ -64,7 +63,7 @@ def MolePerKilogram(value: Numeric) -> Molality:
     2 mol/kg
 
     """
-    return Molality(to_exact(value) * MOLE_PER_KILOGRAM.scale, MOLE_PER_KILOGRAM)
+    return Molality.of(value, MOLE_PER_KILOGRAM)
 
 
 def MillimolePerKilogram(value: Numeric) -> Molality:
@@ -81,9 +80,7 @@ def MillimolePerKilogram(value: Numeric) -> Molality:
         Molality represented in millimoles per kilogram.
 
     """
-    return Molality(
-        to_exact(value) * MILLIMOLE_PER_KILOGRAM.scale, MILLIMOLE_PER_KILOGRAM
-    )
+    return Molality.of(value, MILLIMOLE_PER_KILOGRAM)
 
 
 def MicromolePerKilogram(value: Numeric) -> Molality:
@@ -105,9 +102,7 @@ def MicromolePerKilogram(value: Numeric) -> Molality:
     2.5 mmol/kg
 
     """
-    return Molality(
-        to_exact(value) * MICROMOLE_PER_KILOGRAM.scale, MICROMOLE_PER_KILOGRAM
-    )
+    return Molality.of(value, MICROMOLE_PER_KILOGRAM)
 
 
 MOLALITY_UNITS: Mapping[str, Callable[[Numeric], Molality]] = unit_table(

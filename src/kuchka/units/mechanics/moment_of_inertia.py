@@ -48,8 +48,6 @@ from kuchka.internal import symbols
 from kuchka.internal.constants import PI
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import MomentOfInertia
 from kuchka.quantities import UnitDef
 from kuchka.units.length import FOOT
@@ -59,6 +57,8 @@ from kuchka.units.mass import POUND
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _PER_SQUARE_RADIAN = (2 * PI) ** 2
 
@@ -143,10 +143,7 @@ def KilogramSquareMetrePerSquareTurn(value: Numeric) -> MomentOfInertia:
     Fraction(3, 1)
 
     """
-    return MomentOfInertia(
-        to_exact(value) * KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN.scale,
-        KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN,
-    )
+    return MomentOfInertia.of(value, KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN)
 
 
 def KilogramSquareMetre(value: Numeric) -> MomentOfInertia:
@@ -172,9 +169,7 @@ def KilogramSquareMetre(value: Numeric) -> MomentOfInertia:
     2500 J
 
     """
-    return MomentOfInertia(
-        to_exact(value) * KILOGRAM_SQUARE_METRE.scale, KILOGRAM_SQUARE_METRE
-    )
+    return MomentOfInertia.of(value, KILOGRAM_SQUARE_METRE)
 
 
 def KilogramSquareCentimetre(value: Numeric) -> MomentOfInertia:
@@ -196,9 +191,7 @@ def KilogramSquareCentimetre(value: Numeric) -> MomentOfInertia:
     True
 
     """
-    return MomentOfInertia(
-        to_exact(value) * KILOGRAM_SQUARE_CENTIMETRE.scale, KILOGRAM_SQUARE_CENTIMETRE
-    )
+    return MomentOfInertia.of(value, KILOGRAM_SQUARE_CENTIMETRE)
 
 
 def GramSquareCentimetre(value: Numeric) -> MomentOfInertia:
@@ -220,9 +213,7 @@ def GramSquareCentimetre(value: Numeric) -> MomentOfInertia:
     True
 
     """
-    return MomentOfInertia(
-        to_exact(value) * GRAM_SQUARE_CENTIMETRE.scale, GRAM_SQUARE_CENTIMETRE
-    )
+    return MomentOfInertia.of(value, GRAM_SQUARE_CENTIMETRE)
 
 
 def PoundSquareFoot(value: Numeric) -> MomentOfInertia:
@@ -244,7 +235,7 @@ def PoundSquareFoot(value: Numeric) -> MomentOfInertia:
     True
 
     """
-    return MomentOfInertia(to_exact(value) * POUND_SQUARE_FOOT.scale, POUND_SQUARE_FOOT)
+    return MomentOfInertia.of(value, POUND_SQUARE_FOOT)
 
 
 def PoundSquareInch(value: Numeric) -> MomentOfInertia:
@@ -266,7 +257,7 @@ def PoundSquareInch(value: Numeric) -> MomentOfInertia:
     '29.264 kg·cm²'
 
     """
-    return MomentOfInertia(to_exact(value) * POUND_SQUARE_INCH.scale, POUND_SQUARE_INCH)
+    return MomentOfInertia.of(value, POUND_SQUARE_INCH)
 
 
 KilogramSquareMeterPerSquareTurn = KilogramSquareMetrePerSquareTurn

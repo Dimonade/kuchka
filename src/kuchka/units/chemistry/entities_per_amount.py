@@ -16,7 +16,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import ENTITIES_PER_AMOUNT
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import EntitiesPerAmount
 from kuchka.quantities import UnitDef
 
@@ -61,7 +60,7 @@ def PerMole(value: Numeric) -> EntitiesPerAmount:
     602214076000000000
 
     """
-    return EntitiesPerAmount(to_exact(value) * PER_MOLE.scale, PER_MOLE)
+    return EntitiesPerAmount.of(value, PER_MOLE)
 
 
 ENTITIES_PER_AMOUNT_UNITS: Mapping[str, Callable[[Numeric], EntitiesPerAmount]] = (

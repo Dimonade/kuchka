@@ -107,14 +107,13 @@ from kuchka.dimensions import AMOUNT_OF_SUBSTANCE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AmountOfSubstance
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 MOLE_NAME = "mole"
 MOLE_SYMBOL = "mol"
@@ -165,7 +164,7 @@ def Femtomole(value: Numeric) -> AmountOfSubstance:
     Fraction(602214076, 1)
 
     """
-    return AmountOfSubstance(to_exact(value) * FEMTOMOLE.scale, FEMTOMOLE)
+    return AmountOfSubstance.of(value, FEMTOMOLE)
 
 
 def Picomole(value: Numeric) -> AmountOfSubstance:
@@ -204,7 +203,7 @@ def Picomole(value: Numeric) -> AmountOfSubstance:
     5 µmol/L
 
     """
-    return AmountOfSubstance(to_exact(value) * PICOMOLE.scale, PICOMOLE)
+    return AmountOfSubstance.of(value, PICOMOLE)
 
 
 def Nanomole(value: Numeric) -> AmountOfSubstance:
@@ -242,7 +241,7 @@ def Nanomole(value: Numeric) -> AmountOfSubstance:
     720 µg
 
     """
-    return AmountOfSubstance(to_exact(value) * NANOMOLE.scale, NANOMOLE)
+    return AmountOfSubstance.of(value, NANOMOLE)
 
 
 def Micromole(value: Numeric) -> AmountOfSubstance:
@@ -283,7 +282,7 @@ def Micromole(value: Numeric) -> AmountOfSubstance:
     '90.08 mg'
 
     """
-    return AmountOfSubstance(to_exact(value) * MICROMOLE.scale, MICROMOLE)
+    return AmountOfSubstance.of(value, MICROMOLE)
 
 
 def Millimole(value: Numeric) -> AmountOfSubstance:
@@ -322,7 +321,7 @@ def Millimole(value: Numeric) -> AmountOfSubstance:
     5 mmol/L
 
     """
-    return AmountOfSubstance(to_exact(value) * MILLIMOLE.scale, MILLIMOLE)
+    return AmountOfSubstance.of(value, MILLIMOLE)
 
 
 def Mole(value: Numeric) -> AmountOfSubstance:
@@ -362,7 +361,7 @@ def Mole(value: Numeric) -> AmountOfSubstance:
     6.02214076e+23
 
     """
-    return AmountOfSubstance(to_exact(value) * MOLE.scale, MOLE)
+    return AmountOfSubstance.of(value, MOLE)
 
 
 def Kilomole(value: Numeric) -> AmountOfSubstance:
@@ -396,7 +395,7 @@ def Kilomole(value: Numeric) -> AmountOfSubstance:
     '0.89 mol/s'
 
     """
-    return AmountOfSubstance(to_exact(value) * KILOMOLE.scale, KILOMOLE)
+    return AmountOfSubstance.of(value, KILOMOLE)
 
 
 AMOUNT_OF_SUBSTANCE_UNITS: Mapping[str, Callable[[Numeric], AmountOfSubstance]] = (

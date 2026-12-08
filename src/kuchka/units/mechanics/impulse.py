@@ -68,8 +68,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import IMPULSE
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Impulse
 from kuchka.quantities import UnitDef
 from kuchka.units.mechanics.force import POUND_FORCE
@@ -77,6 +75,8 @@ from kuchka.units.mechanics.force import POUND_FORCE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 NEWTON_SECOND = UnitDef(
     "newton_second",
@@ -164,10 +164,7 @@ def MillinewtonSecond(value: Numeric) -> Impulse:
     0.2 m/s
 
     """
-    return Impulse(
-        to_exact(value) * MILLINEWTON_SECOND.scale,
-        MILLINEWTON_SECOND,
-    )
+    return Impulse.of(value, MILLINEWTON_SECOND)
 
 
 def NewtonSecond(value: Numeric) -> Impulse:
@@ -196,7 +193,7 @@ def NewtonSecond(value: Numeric) -> Impulse:
     2 m/s
 
     """
-    return Impulse(to_exact(value) * NEWTON_SECOND.scale, NEWTON_SECOND)
+    return Impulse.of(value, NEWTON_SECOND)
 
 
 def KilonewtonSecond(value: Numeric) -> Impulse:
@@ -226,10 +223,7 @@ def KilonewtonSecond(value: Numeric) -> Impulse:
     3 m/s
 
     """
-    return Impulse(
-        to_exact(value) * KILONEWTON_SECOND.scale,
-        KILONEWTON_SECOND,
-    )
+    return Impulse.of(value, KILONEWTON_SECOND)
 
 
 def DyneSecond(value: Numeric) -> Impulse:
@@ -262,7 +256,7 @@ def DyneSecond(value: Numeric) -> Impulse:
     in the centimetre-gram-second system.
 
     """
-    return Impulse(to_exact(value) * DYNE_SECOND.scale, DYNE_SECOND)
+    return Impulse.of(value, DYNE_SECOND)
 
 
 def PoundForceSecond(value: Numeric) -> Impulse:
@@ -294,10 +288,7 @@ def PoundForceSecond(value: Numeric) -> Impulse:
     external constraints during the launch.
 
     """
-    return Impulse(
-        to_exact(value) * POUND_FORCE_SECOND.scale,
-        POUND_FORCE_SECOND,
-    )
+    return Impulse.of(value, POUND_FORCE_SECOND)
 
 
 IMPULSE_UNITS: Mapping[str, Callable[[Numeric], Impulse]] = unit_table(

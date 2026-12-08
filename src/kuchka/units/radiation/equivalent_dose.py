@@ -49,7 +49,6 @@ from kuchka.dimensions import SPECIFIC_ENERGY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import EquivalentDose
 from kuchka.quantities import UnitDef
 
@@ -84,7 +83,7 @@ def Sievert(value: Numeric) -> EquivalentDose:
         EquivalentDose represented in sieverts.
 
     """
-    return EquivalentDose(to_exact(value) * SIEVERT.scale, SIEVERT)
+    return EquivalentDose.of(value, SIEVERT)
 
 
 def Nanosievert(value: Numeric) -> EquivalentDose:
@@ -101,7 +100,7 @@ def Nanosievert(value: Numeric) -> EquivalentDose:
         EquivalentDose represented in nanosieverts.
 
     """
-    return EquivalentDose(to_exact(value) * NANOSIEVERT.scale, NANOSIEVERT)
+    return EquivalentDose.of(value, NANOSIEVERT)
 
 
 def Microsievert(value: Numeric) -> EquivalentDose:
@@ -118,7 +117,7 @@ def Microsievert(value: Numeric) -> EquivalentDose:
         EquivalentDose represented in microsieverts.
 
     """
-    return EquivalentDose(to_exact(value) * MICROSIEVERT.scale, MICROSIEVERT)
+    return EquivalentDose.of(value, MICROSIEVERT)
 
 
 def Millisievert(value: Numeric) -> EquivalentDose:
@@ -135,7 +134,7 @@ def Millisievert(value: Numeric) -> EquivalentDose:
         EquivalentDose represented in millisieverts.
 
     """
-    return EquivalentDose(to_exact(value) * MILLISIEVERT.scale, MILLISIEVERT)
+    return EquivalentDose.of(value, MILLISIEVERT)
 
 
 def Kilosievert(value: Numeric) -> EquivalentDose:
@@ -152,7 +151,7 @@ def Kilosievert(value: Numeric) -> EquivalentDose:
         EquivalentDose represented in kilosieverts.
 
     """
-    return EquivalentDose(to_exact(value) * KILOSIEVERT.scale, KILOSIEVERT)
+    return EquivalentDose.of(value, KILOSIEVERT)
 
 
 def Rem(value: Numeric) -> EquivalentDose:
@@ -176,7 +175,7 @@ def Rem(value: Numeric) -> EquivalentDose:
     True
 
     """
-    return EquivalentDose(to_exact(value) * REM.scale, REM)
+    return EquivalentDose.of(value, REM)
 
 
 def Millirem(value: Numeric) -> EquivalentDose:
@@ -193,7 +192,7 @@ def Millirem(value: Numeric) -> EquivalentDose:
         EquivalentDose represented in millirems.
 
     """
-    return EquivalentDose(to_exact(value) * MILLIREM.scale, MILLIREM)
+    return EquivalentDose.of(value, MILLIREM)
 
 
 EQUIVALENT_DOSE_UNITS: Mapping[str, Callable[[Numeric], EquivalentDose]] = unit_table(

@@ -90,7 +90,6 @@ from kuchka.internal.constants import PI
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SolidAngle
 from kuchka.quantities import UnitDef
 
@@ -172,7 +171,7 @@ def Microsteradian(value: Numeric) -> SolidAngle:
     '0.2232 °²'
 
     """
-    return SolidAngle(to_exact(value) * MICROSTERADIAN.scale, MICROSTERADIAN)
+    return SolidAngle.of(value, MICROSTERADIAN)
 
 
 def Millisteradian(value: Numeric) -> SolidAngle:
@@ -206,7 +205,7 @@ def Millisteradian(value: Numeric) -> SolidAngle:
     True
 
     """
-    return SolidAngle(to_exact(value) * MILLISTERADIAN.scale, MILLISTERADIAN)
+    return SolidAngle.of(value, MILLISTERADIAN)
 
 
 def Steradian(value: Numeric) -> SolidAngle:
@@ -245,7 +244,7 @@ def Steradian(value: Numeric) -> SolidAngle:
     2.5 sr
 
     """
-    return SolidAngle(to_exact(value) * STERADIAN.scale, STERADIAN)
+    return SolidAngle.of(value, STERADIAN)
 
 
 def SquareDegree(value: Numeric) -> SolidAngle:
@@ -276,7 +275,7 @@ def SquareDegree(value: Numeric) -> SolidAngle:
     90000 arcmin²
 
     """
-    return SolidAngle(to_exact(value) * SQUARE_DEGREE.scale, SQUARE_DEGREE)
+    return SolidAngle.of(value, SQUARE_DEGREE)
 
 
 def SquareArcMinute(value: Numeric) -> SolidAngle:
@@ -313,7 +312,7 @@ def SquareArcMinute(value: Numeric) -> SolidAngle:
     39600 arcsec²
 
     """
-    return SolidAngle(to_exact(value) * SQUARE_ARCMINUTE.scale, SQUARE_ARCMINUTE)
+    return SolidAngle.of(value, SQUARE_ARCMINUTE)
 
 
 def SquareArcSecond(value: Numeric) -> SolidAngle:
@@ -345,7 +344,7 @@ def SquareArcSecond(value: Numeric) -> SolidAngle:
     '186.4 arcmin²'
 
     """
-    return SolidAngle(to_exact(value) * SQUARE_ARCSECOND.scale, SQUARE_ARCSECOND)
+    return SolidAngle.of(value, SQUARE_ARCSECOND)
 
 
 SOLID_ANGLE_UNITS: Mapping[str, Callable[[Numeric], SolidAngle]] = unit_table(

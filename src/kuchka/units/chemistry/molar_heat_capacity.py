@@ -43,7 +43,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MOLAR_HEAT_CAPACITY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarHeatCapacity
 from kuchka.quantities import UnitDef
 from kuchka.units.amount import MOLE
@@ -127,9 +126,7 @@ def JoulePerMoleKelvin(value: Numeric) -> MolarHeatCapacity:
         MolarHeatCapacity represented in joules per mole kelvin.
 
     """
-    return MolarHeatCapacity(
-        to_exact(value) * JOULE_PER_MOLE_KELVIN.scale, JOULE_PER_MOLE_KELVIN
-    )
+    return MolarHeatCapacity.of(value, JOULE_PER_MOLE_KELVIN)
 
 
 def KilojoulePerMoleKelvin(value: Numeric) -> MolarHeatCapacity:
@@ -146,9 +143,7 @@ def KilojoulePerMoleKelvin(value: Numeric) -> MolarHeatCapacity:
         MolarHeatCapacity represented in kilojoules per mole kelvin.
 
     """
-    return MolarHeatCapacity(
-        to_exact(value) * KILOJOULE_PER_MOLE_KELVIN.scale, KILOJOULE_PER_MOLE_KELVIN
-    )
+    return MolarHeatCapacity.of(value, KILOJOULE_PER_MOLE_KELVIN)
 
 
 def ThermochemicalCaloriePerMoleKelvin(value: Numeric) -> MolarHeatCapacity:
@@ -165,10 +160,7 @@ def ThermochemicalCaloriePerMoleKelvin(value: Numeric) -> MolarHeatCapacity:
         MolarHeatCapacity represented in thermochemical calories per mole kelvin.
 
     """
-    return MolarHeatCapacity(
-        to_exact(value) * THERMOCHEMICAL_CALORIE_PER_MOLE_KELVIN.scale,
-        THERMOCHEMICAL_CALORIE_PER_MOLE_KELVIN,
-    )
+    return MolarHeatCapacity.of(value, THERMOCHEMICAL_CALORIE_PER_MOLE_KELVIN)
 
 
 MOLAR_HEAT_CAPACITY_UNITS: UnitTable[MolarHeatCapacity] = unit_table(

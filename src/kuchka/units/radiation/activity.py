@@ -117,7 +117,6 @@ from kuchka.dimensions import FREQUENCY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Activity
 from kuchka.quantities import UnitDef
 
@@ -165,7 +164,7 @@ def Becquerel(value: Numeric) -> Activity:
     4 kBq
 
     """
-    return Activity(to_exact(value) * BECQUEREL.scale, BECQUEREL)
+    return Activity.of(value, BECQUEREL)
 
 
 def Millibecquerel(value: Numeric) -> Activity:
@@ -192,7 +191,7 @@ def Millibecquerel(value: Numeric) -> Activity:
     0.025 Bq
 
     """
-    return Activity(to_exact(value) * MILLIBECQUEREL.scale, MILLIBECQUEREL)
+    return Activity.of(value, MILLIBECQUEREL)
 
 
 def Kilobecquerel(value: Numeric) -> Activity:
@@ -219,7 +218,7 @@ def Kilobecquerel(value: Numeric) -> Activity:
     20 kBq
 
     """
-    return Activity(to_exact(value) * KILOBECQUEREL.scale, KILOBECQUEREL)
+    return Activity.of(value, KILOBECQUEREL)
 
 
 def Megabecquerel(value: Numeric) -> Activity:
@@ -247,7 +246,7 @@ def Megabecquerel(value: Numeric) -> Activity:
     0.65 GBq
 
     """
-    return Activity(to_exact(value) * MEGABECQUEREL.scale, MEGABECQUEREL)
+    return Activity.of(value, MEGABECQUEREL)
 
 
 def Gigabecquerel(value: Numeric) -> Activity:
@@ -274,7 +273,7 @@ def Gigabecquerel(value: Numeric) -> Activity:
     15 Ci
 
     """
-    return Activity(to_exact(value) * GIGABECQUEREL.scale, GIGABECQUEREL)
+    return Activity.of(value, GIGABECQUEREL)
 
 
 def Terabecquerel(value: Numeric) -> Activity:
@@ -302,7 +301,7 @@ def Terabecquerel(value: Numeric) -> Activity:
     2400 GBq
 
     """
-    return Activity(to_exact(value) * TERABECQUEREL.scale, TERABECQUEREL)
+    return Activity.of(value, TERABECQUEREL)
 
 
 def Curie(value: Numeric) -> Activity:
@@ -329,7 +328,7 @@ def Curie(value: Numeric) -> Activity:
     88800 TBq
 
     """
-    return Activity(to_exact(value) * CURIE.scale, CURIE)
+    return Activity.of(value, CURIE)
 
 
 def Millicurie(value: Numeric) -> Activity:
@@ -355,7 +354,7 @@ def Millicurie(value: Numeric) -> Activity:
     37 MBq
 
     """
-    return Activity(to_exact(value) * MILLICURIE.scale, MILLICURIE)
+    return Activity.of(value, MILLICURIE)
 
 
 def Microcurie(value: Numeric) -> Activity:
@@ -382,7 +381,7 @@ def Microcurie(value: Numeric) -> Activity:
     '0.108 µCi'
 
     """
-    return Activity(to_exact(value) * MICROCURIE.scale, MICROCURIE)
+    return Activity.of(value, MICROCURIE)
 
 
 def Nanocurie(value: Numeric) -> Activity:
@@ -418,7 +417,7 @@ def Nanocurie(value: Numeric) -> Activity:
     True
 
     """
-    return Activity(to_exact(value) * NANOCURIE.scale, NANOCURIE)
+    return Activity.of(value, NANOCURIE)
 
 
 def Picocurie(value: Numeric) -> Activity:
@@ -448,7 +447,7 @@ def Picocurie(value: Numeric) -> Activity:
     denominator in pCi/L.
 
     """
-    return Activity(to_exact(value) * PICOCURIE.scale, PICOCURIE)
+    return Activity.of(value, PICOCURIE)
 
 
 ACTIVITY_UNITS: Mapping[str, Callable[[Numeric], Activity]] = unit_table(

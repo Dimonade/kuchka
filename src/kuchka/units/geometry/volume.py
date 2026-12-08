@@ -105,8 +105,6 @@ from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import Volume
 from kuchka.units.length import FOOT
@@ -114,6 +112,8 @@ from kuchka.units.length import FOOT
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 CUBIC_METRE_NAME = "cubic_metre"
 CUBIC_METRE_SYMBOL = f"m{symbols.SUPERSCRIPT_THREE}"
@@ -182,7 +182,7 @@ def CubicMillimetre(value: Numeric) -> Volume:
     True
 
     """
-    return Volume(to_exact(value) * CUBIC_MILLIMETRE.scale, CUBIC_MILLIMETRE)
+    return Volume.of(value, CUBIC_MILLIMETRE)
 
 
 def CubicCentimetre(value: Numeric) -> Volume:
@@ -217,7 +217,7 @@ def CubicCentimetre(value: Numeric) -> Volume:
     True
 
     """
-    return Volume(to_exact(value) * CUBIC_CENTIMETRE.scale, CUBIC_CENTIMETRE)
+    return Volume.of(value, CUBIC_CENTIMETRE)
 
 
 def CubicMetre(value: Numeric) -> Volume:
@@ -256,7 +256,7 @@ def CubicMetre(value: Numeric) -> Volume:
     500000 kg
 
     """
-    return Volume(to_exact(value) * CUBIC_METRE.scale, CUBIC_METRE)
+    return Volume.of(value, CUBIC_METRE)
 
 
 CubicMillimeter = CubicMillimetre
@@ -370,7 +370,7 @@ def CubicFoot(value: Numeric) -> Volume:
     '7.4805 US gal'
 
     """
-    return Volume(to_exact(value) * CUBIC_FOOT.scale, CUBIC_FOOT)
+    return Volume.of(value, CUBIC_FOOT)
 
 
 def UsGallon(value: Numeric) -> Volume:
@@ -407,7 +407,7 @@ def UsGallon(value: Numeric) -> Volume:
     3.785411784 L
 
     """
-    return Volume(to_exact(value) * US_GALLON.scale, US_GALLON)
+    return Volume.of(value, US_GALLON)
 
 
 def Microlitre(value: Numeric) -> Volume:
@@ -438,7 +438,7 @@ def Microlitre(value: Numeric) -> Volume:
     1.92 mL
 
     """
-    return Volume(to_exact(value) * MICROLITRE.scale, MICROLITRE)
+    return Volume.of(value, MICROLITRE)
 
 
 def Millilitre(value: Numeric) -> Volume:
@@ -475,7 +475,7 @@ def Millilitre(value: Numeric) -> Volume:
     True
 
     """
-    return Volume(to_exact(value) * MILLILITRE.scale, MILLILITRE)
+    return Volume.of(value, MILLILITRE)
 
 
 def Litre(value: Numeric) -> Volume:
@@ -516,7 +516,7 @@ def Litre(value: Numeric) -> Volume:
     2.5 L
 
     """
-    return Volume(to_exact(value) * LITRE.scale, LITRE)
+    return Volume.of(value, LITRE)
 
 
 def Kilolitre(value: Numeric) -> Volume:
@@ -550,7 +550,7 @@ def Kilolitre(value: Numeric) -> Volume:
     2.25 kL
 
     """
-    return Volume(to_exact(value) * KILOLITRE.scale, KILOLITRE)
+    return Volume.of(value, KILOLITRE)
 
 
 Microliter = Microlitre

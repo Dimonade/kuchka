@@ -147,7 +147,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_CURRENT
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ExposureRate
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.specific_current import AMPERE_PER_KILOGRAM
@@ -233,9 +232,7 @@ def RoentgenPerSecond(value: Numeric) -> ExposureRate:
     5 mR
 
     """
-    return ExposureRate(
-        to_exact(value) * ROENTGEN_PER_SECOND.scale, ROENTGEN_PER_SECOND
-    )
+    return ExposureRate.of(value, ROENTGEN_PER_SECOND)
 
 
 def RoentgenPerMinute(value: Numeric) -> ExposureRate:
@@ -261,9 +258,7 @@ def RoentgenPerMinute(value: Numeric) -> ExposureRate:
     3 R/h
 
     """
-    return ExposureRate(
-        to_exact(value) * ROENTGEN_PER_MINUTE.scale, ROENTGEN_PER_MINUTE
-    )
+    return ExposureRate.of(value, ROENTGEN_PER_MINUTE)
 
 
 def RoentgenPerHour(value: Numeric) -> ExposureRate:
@@ -289,7 +284,7 @@ def RoentgenPerHour(value: Numeric) -> ExposureRate:
     100 mR/h
 
     """
-    return ExposureRate(to_exact(value) * ROENTGEN_PER_HOUR.scale, ROENTGEN_PER_HOUR)
+    return ExposureRate.of(value, ROENTGEN_PER_HOUR)
 
 
 def MilliroentgenPerHour(value: Numeric) -> ExposureRate:
@@ -323,9 +318,7 @@ def MilliroentgenPerHour(value: Numeric) -> ExposureRate:
     5 mR
 
     """
-    return ExposureRate(
-        to_exact(value) * MILLIROENTGEN_PER_HOUR.scale, MILLIROENTGEN_PER_HOUR
-    )
+    return ExposureRate.of(value, MILLIROENTGEN_PER_HOUR)
 
 
 def MicroroentgenPerHour(value: Numeric) -> ExposureRate:
@@ -351,9 +344,7 @@ def MicroroentgenPerHour(value: Numeric) -> ExposureRate:
     0.85 mR/h
 
     """
-    return ExposureRate(
-        to_exact(value) * MICROROENTGEN_PER_HOUR.scale, MICROROENTGEN_PER_HOUR
-    )
+    return ExposureRate.of(value, MICROROENTGEN_PER_HOUR)
 
 
 EXPOSURE_RATE_UNITS: Mapping[str, Callable[[Numeric], ExposureRate]] = unit_table(

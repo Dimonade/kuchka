@@ -62,14 +62,14 @@ from kuchka.dimensions import CHARGE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Charge
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 COULOMB_NAME = "coulomb"
 COULOMB_SYMBOL = "C"
@@ -119,7 +119,7 @@ def Picocoulomb(value: Numeric) -> Charge:
     on the detector and amplifier configuration.
 
     """
-    return Charge(to_exact(value) * PICOCOULOMB.scale, PICOCOULOMB)
+    return Charge.of(value, PICOCOULOMB)
 
 
 def Nanocoulomb(value: Numeric) -> Charge:
@@ -149,7 +149,7 @@ def Nanocoulomb(value: Numeric) -> Charge:
     1.5 µA
 
     """
-    return Charge(to_exact(value) * NANOCOULOMB.scale, NANOCOULOMB)
+    return Charge.of(value, NANOCOULOMB)
 
 
 def Microcoulomb(value: Numeric) -> Charge:
@@ -182,7 +182,7 @@ def Microcoulomb(value: Numeric) -> Charge:
     the mechanics of a real piezoelectric sensor determine how much charge is produced.
 
     """
-    return Charge(to_exact(value) * MICROCOULOMB.scale, MICROCOULOMB)
+    return Charge.of(value, MICROCOULOMB)
 
 
 def Millicoulomb(value: Numeric) -> Charge:
@@ -214,7 +214,7 @@ def Millicoulomb(value: Numeric) -> Charge:
     a different peak current.
 
     """
-    return Charge(to_exact(value) * MILLICOULOMB.scale, MILLICOULOMB)
+    return Charge.of(value, MILLICOULOMB)
 
 
 def Coulomb(value: Numeric) -> Charge:
@@ -246,7 +246,7 @@ def Coulomb(value: Numeric) -> Charge:
     load during a discharge.
 
     """
-    return Charge(to_exact(value) * COULOMB.scale, COULOMB)
+    return Charge.of(value, COULOMB)
 
 
 # Ampere multiplied by time is charge.
@@ -292,7 +292,7 @@ def MilliampereSecond(value: Numeric) -> Charge:
     depends on tube voltage, filtration, geometry, and other factors.
 
     """
-    return Charge(to_exact(value) * MILLIAMPERE_SECOND.scale, MILLIAMPERE_SECOND)
+    return Charge.of(value, MILLIAMPERE_SECOND)
 
 
 def MilliampereHour(value: Numeric) -> Charge:
@@ -326,7 +326,7 @@ def MilliampereHour(value: Numeric) -> Charge:
     cutoff voltage.
 
     """
-    return Charge(to_exact(value) * MILLIAMPERE_HOUR.scale, MILLIAMPERE_HOUR)
+    return Charge.of(value, MILLIAMPERE_HOUR)
 
 
 def AmpereHour(value: Numeric) -> Charge:
@@ -360,7 +360,7 @@ def AmpereHour(value: Numeric) -> Charge:
     multiplying rated ampere-hours by nominal voltage is an estimate.
 
     """
-    return Charge(to_exact(value) * AMPERE_HOUR.scale, AMPERE_HOUR)
+    return Charge.of(value, AMPERE_HOUR)
 
 
 CHARGE_UNITS: Mapping[str, Callable[[Numeric], Charge]] = unit_table(

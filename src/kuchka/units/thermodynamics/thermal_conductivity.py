@@ -37,7 +37,6 @@ from kuchka.dimensions import THERMAL_CONDUCTIVITY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ThermalConductivity
 from kuchka.quantities import UnitDef
 from kuchka.units.length import CENTIMETRE
@@ -103,9 +102,7 @@ def WattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
         ThermalConductivity represented in watts per metre kelvin.
 
     """
-    return ThermalConductivity(
-        to_exact(value) * WATT_PER_METRE_KELVIN.scale, WATT_PER_METRE_KELVIN
-    )
+    return ThermalConductivity.of(value, WATT_PER_METRE_KELVIN)
 
 
 def MilliwattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
@@ -122,9 +119,7 @@ def MilliwattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
         ThermalConductivity represented in milliwatts per metre kelvin.
 
     """
-    return ThermalConductivity(
-        to_exact(value) * MILLIWATT_PER_METRE_KELVIN.scale, MILLIWATT_PER_METRE_KELVIN
-    )
+    return ThermalConductivity.of(value, MILLIWATT_PER_METRE_KELVIN)
 
 
 def KilowattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
@@ -141,9 +136,7 @@ def KilowattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
         ThermalConductivity represented in kilowatts per metre kelvin.
 
     """
-    return ThermalConductivity(
-        to_exact(value) * KILOWATT_PER_METRE_KELVIN.scale, KILOWATT_PER_METRE_KELVIN
-    )
+    return ThermalConductivity.of(value, KILOWATT_PER_METRE_KELVIN)
 
 
 def WattPerCentimetreKelvin(value: Numeric) -> ThermalConductivity:
@@ -160,9 +153,7 @@ def WattPerCentimetreKelvin(value: Numeric) -> ThermalConductivity:
         ThermalConductivity represented in watts per centimetre kelvin.
 
     """
-    return ThermalConductivity(
-        to_exact(value) * WATT_PER_CENTIMETRE_KELVIN.scale, WATT_PER_CENTIMETRE_KELVIN
-    )
+    return ThermalConductivity.of(value, WATT_PER_CENTIMETRE_KELVIN)
 
 
 THERMAL_CONDUCTIVITY_UNITS: Mapping[str, Callable[[Numeric], ThermalConductivity]] = (

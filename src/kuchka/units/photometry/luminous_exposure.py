@@ -19,7 +19,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import LuminousExposure
 from kuchka.quantities import UnitDef
 from kuchka.units.temporal.time import HOUR
@@ -72,7 +71,7 @@ def LuxSecond(value: Numeric) -> LuminousExposure:
     5000 lx·s
 
     """
-    return LuminousExposure(to_exact(value) * LUX_SECOND.scale, LUX_SECOND)
+    return LuminousExposure.of(value, LUX_SECOND)
 
 
 def LuxHour(value: Numeric) -> LuminousExposure:
@@ -98,7 +97,7 @@ def LuxHour(value: Numeric) -> LuminousExposure:
     400 lx·h
 
     """
-    return LuminousExposure(to_exact(value) * LUX_HOUR.scale, LUX_HOUR)
+    return LuminousExposure.of(value, LUX_HOUR)
 
 
 def KiloluxHour(value: Numeric) -> LuminousExposure:
@@ -124,7 +123,7 @@ def KiloluxHour(value: Numeric) -> LuminousExposure:
     200 klx·h
 
     """
-    return LuminousExposure(to_exact(value) * KILOLUX_HOUR.scale, KILOLUX_HOUR)
+    return LuminousExposure.of(value, KILOLUX_HOUR)
 
 
 LUMINOUS_EXPOSURE_UNITS: Mapping[str, Callable[[Numeric], LuminousExposure]] = (

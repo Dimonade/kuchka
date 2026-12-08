@@ -73,14 +73,14 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import MOMENTUM
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Momentum
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 KILOGRAM_METRE_PER_SECOND = UnitDef(
     "kilogram_metre_per_second",
@@ -149,10 +149,7 @@ def KilogramMetrePerSecond(value: Numeric) -> Momentum:
     8 m/s
 
     """
-    return Momentum(
-        to_exact(value) * KILOGRAM_METRE_PER_SECOND.scale,
-        KILOGRAM_METRE_PER_SECOND,
-    )
+    return Momentum.of(value, KILOGRAM_METRE_PER_SECOND)
 
 
 def GramCentimetrePerSecond(value: Numeric) -> Momentum:
@@ -184,10 +181,7 @@ def GramCentimetrePerSecond(value: Numeric) -> Momentum:
     resolves the resulting velocity in its own appropriate unit.
 
     """
-    return Momentum(
-        to_exact(value) * GRAM_CENTIMETRE_PER_SECOND.scale,
-        GRAM_CENTIMETRE_PER_SECOND,
-    )
+    return Momentum.of(value, GRAM_CENTIMETRE_PER_SECOND)
 
 
 def PoundFootPerSecond(value: Numeric) -> Momentum:
@@ -219,10 +213,7 @@ def PoundFootPerSecond(value: Numeric) -> Momentum:
     calculations with SI mass and velocity quantities.
 
     """
-    return Momentum(
-        to_exact(value) * POUND_FOOT_PER_SECOND.scale,
-        POUND_FOOT_PER_SECOND,
-    )
+    return Momentum.of(value, POUND_FOOT_PER_SECOND)
 
 
 MOMENTUM_UNITS: Mapping[str, Callable[[Numeric], Momentum]] = unit_table(

@@ -31,7 +31,6 @@ from kuchka.dimensions import LINEAR_CHARGE_DENSITY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import LinearChargeDensity
 from kuchka.quantities import UnitDef
 
@@ -70,9 +69,7 @@ def CoulombPerMetre(value: Numeric) -> LinearChargeDensity:
         LinearChargeDensity represented in coulombs per metre.
 
     """
-    return LinearChargeDensity(
-        to_exact(value) * COULOMB_PER_METRE.scale, COULOMB_PER_METRE
-    )
+    return LinearChargeDensity.of(value, COULOMB_PER_METRE)
 
 
 def MillicoulombPerMetre(value: Numeric) -> LinearChargeDensity:
@@ -89,9 +86,7 @@ def MillicoulombPerMetre(value: Numeric) -> LinearChargeDensity:
         LinearChargeDensity represented in millicoulombs per metre.
 
     """
-    return LinearChargeDensity(
-        to_exact(value) * MILLICOULOMB_PER_METRE.scale, MILLICOULOMB_PER_METRE
-    )
+    return LinearChargeDensity.of(value, MILLICOULOMB_PER_METRE)
 
 
 def MicrocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
@@ -108,9 +103,7 @@ def MicrocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
         LinearChargeDensity represented in microcoulombs per metre.
 
     """
-    return LinearChargeDensity(
-        to_exact(value) * MICROCOULOMB_PER_METRE.scale, MICROCOULOMB_PER_METRE
-    )
+    return LinearChargeDensity.of(value, MICROCOULOMB_PER_METRE)
 
 
 def NanocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
@@ -127,9 +120,7 @@ def NanocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
         LinearChargeDensity represented in nanocoulombs per metre.
 
     """
-    return LinearChargeDensity(
-        to_exact(value) * NANOCOULOMB_PER_METRE.scale, NANOCOULOMB_PER_METRE
-    )
+    return LinearChargeDensity.of(value, NANOCOULOMB_PER_METRE)
 
 
 def PicocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
@@ -146,9 +137,7 @@ def PicocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
         LinearChargeDensity represented in picocoulombs per metre.
 
     """
-    return LinearChargeDensity(
-        to_exact(value) * PICOCOULOMB_PER_METRE.scale, PICOCOULOMB_PER_METRE
-    )
+    return LinearChargeDensity.of(value, PICOCOULOMB_PER_METRE)
 
 
 LINEAR_CHARGE_DENSITY_UNITS: Mapping[str, Callable[[Numeric], LinearChargeDensity]] = (

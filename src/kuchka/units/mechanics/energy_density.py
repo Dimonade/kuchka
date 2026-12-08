@@ -24,8 +24,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import ENERGY_DENSITY
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import EnergyDensity
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.volume import LITRE
@@ -34,6 +32,8 @@ from kuchka.units.mechanics.energy import WATT_HOUR
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _PER_CUBIC_METRE = f"J/m{symbols.SUPERSCRIPT_THREE}"
 
@@ -63,30 +63,22 @@ EnergyDensity.canonical_unit = JOULE_PER_CUBIC_METRE
 
 def JoulePerCubicMetre(value: Numeric) -> EnergyDensity:
     """Construct an EnergyDensity from a magnitude in joules per cubic metre."""
-    return EnergyDensity(
-        to_exact(value) * JOULE_PER_CUBIC_METRE.scale, JOULE_PER_CUBIC_METRE
-    )
+    return EnergyDensity.of(value, JOULE_PER_CUBIC_METRE)
 
 
 def KilojoulePerCubicMetre(value: Numeric) -> EnergyDensity:
     """Construct an EnergyDensity from a magnitude in kilojoules per cubic metre."""
-    return EnergyDensity(
-        to_exact(value) * KILOJOULE_PER_CUBIC_METRE.scale, KILOJOULE_PER_CUBIC_METRE
-    )
+    return EnergyDensity.of(value, KILOJOULE_PER_CUBIC_METRE)
 
 
 def MegajoulePerCubicMetre(value: Numeric) -> EnergyDensity:
     """Construct an EnergyDensity from a magnitude in megajoules per cubic metre."""
-    return EnergyDensity(
-        to_exact(value) * MEGAJOULE_PER_CUBIC_METRE.scale, MEGAJOULE_PER_CUBIC_METRE
-    )
+    return EnergyDensity.of(value, MEGAJOULE_PER_CUBIC_METRE)
 
 
 def WattHourPerLitre(value: Numeric) -> EnergyDensity:
     """Construct an EnergyDensity from a magnitude expressed in watt-hours per litre."""
-    return EnergyDensity(
-        to_exact(value) * WATT_HOUR_PER_LITRE.scale, WATT_HOUR_PER_LITRE
-    )
+    return EnergyDensity.of(value, WATT_HOUR_PER_LITRE)
 
 
 JoulePerCubicMeter = JoulePerCubicMetre

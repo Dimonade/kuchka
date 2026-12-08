@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MOLAR_MASS
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarMass
 from kuchka.quantities import UnitDef
 
@@ -66,7 +65,7 @@ def KilogramPerMole(value: Numeric) -> MolarMass:
         Molar mass represented in kilograms per mole.
 
     """
-    return MolarMass(to_exact(value) * KILOGRAM_PER_MOLE.scale, KILOGRAM_PER_MOLE)
+    return MolarMass.of(value, KILOGRAM_PER_MOLE)
 
 
 def GramPerMole(value: Numeric) -> MolarMass:
@@ -91,7 +90,7 @@ def GramPerMole(value: Numeric) -> MolarMass:
     5 mol
 
     """
-    return MolarMass(to_exact(value) * GRAM_PER_MOLE.scale, GRAM_PER_MOLE)
+    return MolarMass.of(value, GRAM_PER_MOLE)
 
 
 def KilogramPerKilomole(value: Numeric) -> MolarMass:
@@ -113,9 +112,7 @@ def KilogramPerKilomole(value: Numeric) -> MolarMass:
     44 g/mol
 
     """
-    return MolarMass(
-        to_exact(value) * KILOGRAM_PER_KILOMOLE.scale, KILOGRAM_PER_KILOMOLE
-    )
+    return MolarMass.of(value, KILOGRAM_PER_KILOMOLE)
 
 
 MOLAR_MASS_UNITS: Mapping[str, Callable[[Numeric], MolarMass]] = unit_table(

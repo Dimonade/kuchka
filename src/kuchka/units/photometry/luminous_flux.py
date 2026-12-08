@@ -21,7 +21,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import LuminousFlux
 
 if TYPE_CHECKING:
@@ -66,7 +65,7 @@ def Millilumen(value: Numeric) -> LuminousFlux:
     1.5 lm
 
     """
-    return LuminousFlux(to_exact(value) * MILLILUMEN.scale, MILLILUMEN)
+    return LuminousFlux.of(value, MILLILUMEN)
 
 
 def Lumen(value: Numeric) -> LuminousFlux:
@@ -94,7 +93,7 @@ def Lumen(value: Numeric) -> LuminousFlux:
     120 cd
 
     """
-    return LuminousFlux(to_exact(value) * LUMEN.scale, LUMEN)
+    return LuminousFlux.of(value, LUMEN)
 
 
 def Kilolumen(value: Numeric) -> LuminousFlux:
@@ -116,7 +115,7 @@ def Kilolumen(value: Numeric) -> LuminousFlux:
     2500 lm
 
     """
-    return LuminousFlux(to_exact(value) * KILOLUMEN.scale, KILOLUMEN)
+    return LuminousFlux.of(value, KILOLUMEN)
 
 
 LUMINOUS_FLUX_UNITS: Mapping[str, Callable[[Numeric], LuminousFlux]] = unit_table(

@@ -139,14 +139,13 @@ from kuchka.dimensions import CURRENT
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Current
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 
 
@@ -208,7 +207,7 @@ def Picoampere(value: Numeric) -> Current:
     True
 
     """
-    return Current(to_exact(value) * PICOAMPERE.scale, PICOAMPERE)
+    return Current.of(value, PICOAMPERE)
 
 
 def Nanoampere(value: Numeric) -> Current:
@@ -239,7 +238,7 @@ def Nanoampere(value: Numeric) -> Current:
     True
 
     """
-    return Current(to_exact(value) * NANOAMPERE.scale, NANOAMPERE)
+    return Current.of(value, NANOAMPERE)
 
 
 def Microampere(value: Numeric) -> Current:
@@ -270,7 +269,7 @@ def Microampere(value: Numeric) -> Current:
     True
 
     """
-    return Current(to_exact(value) * MICROAMPERE.scale, MICROAMPERE)
+    return Current.of(value, MICROAMPERE)
 
 
 def Milliampere(value: Numeric) -> Current:
@@ -301,7 +300,7 @@ def Milliampere(value: Numeric) -> Current:
     True
 
     """
-    return Current(to_exact(value) * MILLIAMPERE.scale, MILLIAMPERE)
+    return Current.of(value, MILLIAMPERE)
 
 
 def Ampere(value: Numeric) -> Current:
@@ -334,7 +333,7 @@ def Ampere(value: Numeric) -> Current:
     -2 A
 
     """
-    return Current(to_exact(value) * AMPERE.scale, AMPERE)
+    return Current.of(value, AMPERE)
 
 
 def Kiloampere(value: Numeric) -> Current:
@@ -365,7 +364,7 @@ def Kiloampere(value: Numeric) -> Current:
     True
 
     """
-    return Current(to_exact(value) * KILOAMPERE.scale, KILOAMPERE)
+    return Current.of(value, KILOAMPERE)
 
 
 def Megaampere(value: Numeric) -> Current:
@@ -396,7 +395,7 @@ def Megaampere(value: Numeric) -> Current:
     True
 
     """
-    return Current(to_exact(value) * MEGAAMPERE.scale, MEGAAMPERE)
+    return Current.of(value, MEGAAMPERE)
 
 
 CURRENT_UNITS: Mapping[str, Callable[[Numeric], Current]] = unit_table(

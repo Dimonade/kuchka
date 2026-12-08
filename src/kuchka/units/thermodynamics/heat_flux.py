@@ -44,7 +44,6 @@ from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import HeatFlux
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.area import SQUARE_CENTIMETRE
@@ -99,9 +98,7 @@ def WattPerSquareMetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in watts per square metre.
 
     """
-    return HeatFlux(
-        to_exact(value) * WATT_PER_SQUARE_METRE.scale, WATT_PER_SQUARE_METRE
-    )
+    return HeatFlux.of(value, WATT_PER_SQUARE_METRE)
 
 
 def MilliwattPerSquareMetre(value: Numeric) -> HeatFlux:
@@ -118,9 +115,7 @@ def MilliwattPerSquareMetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in milliwatts per square metre.
 
     """
-    return HeatFlux(
-        to_exact(value) * MILLIWATT_PER_SQUARE_METRE.scale, MILLIWATT_PER_SQUARE_METRE
-    )
+    return HeatFlux.of(value, MILLIWATT_PER_SQUARE_METRE)
 
 
 def KilowattPerSquareMetre(value: Numeric) -> HeatFlux:
@@ -137,9 +132,7 @@ def KilowattPerSquareMetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in kilowatts per square metre.
 
     """
-    return HeatFlux(
-        to_exact(value) * KILOWATT_PER_SQUARE_METRE.scale, KILOWATT_PER_SQUARE_METRE
-    )
+    return HeatFlux.of(value, KILOWATT_PER_SQUARE_METRE)
 
 
 def MegawattPerSquareMetre(value: Numeric) -> HeatFlux:
@@ -156,9 +149,7 @@ def MegawattPerSquareMetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in megawatts per square metre.
 
     """
-    return HeatFlux(
-        to_exact(value) * MEGAWATT_PER_SQUARE_METRE.scale, MEGAWATT_PER_SQUARE_METRE
-    )
+    return HeatFlux.of(value, MEGAWATT_PER_SQUARE_METRE)
 
 
 def WattPerSquareCentimetre(value: Numeric) -> HeatFlux:
@@ -175,9 +166,7 @@ def WattPerSquareCentimetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in watts per square centimetre.
 
     """
-    return HeatFlux(
-        to_exact(value) * WATT_PER_SQUARE_CENTIMETRE.scale, WATT_PER_SQUARE_CENTIMETRE
-    )
+    return HeatFlux.of(value, WATT_PER_SQUARE_CENTIMETRE)
 
 
 def MilliwattPerSquareCentimetre(value: Numeric) -> HeatFlux:
@@ -194,10 +183,7 @@ def MilliwattPerSquareCentimetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in milliwatts per square centimetre.
 
     """
-    return HeatFlux(
-        to_exact(value) * MILLIWATT_PER_SQUARE_CENTIMETRE.scale,
-        MILLIWATT_PER_SQUARE_CENTIMETRE,
-    )
+    return HeatFlux.of(value, MILLIWATT_PER_SQUARE_CENTIMETRE)
 
 
 def MicrowattPerSquareCentimetre(value: Numeric) -> HeatFlux:
@@ -214,10 +200,7 @@ def MicrowattPerSquareCentimetre(value: Numeric) -> HeatFlux:
         HeatFlux represented in microwatts per square centimetre.
 
     """
-    return HeatFlux(
-        to_exact(value) * MICROWATT_PER_SQUARE_CENTIMETRE.scale,
-        MICROWATT_PER_SQUARE_CENTIMETRE,
-    )
+    return HeatFlux.of(value, MICROWATT_PER_SQUARE_CENTIMETRE)
 
 
 HEAT_FLUX_UNITS: Mapping[str, Callable[[Numeric], HeatFlux]] = unit_table(

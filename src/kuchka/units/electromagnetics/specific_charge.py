@@ -32,7 +32,6 @@ from kuchka.dimensions import SPECIFIC_CHARGE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SpecificCharge
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.charge import AMPERE_HOUR
@@ -88,9 +87,7 @@ def CoulombPerKilogram(value: Numeric) -> SpecificCharge:
         SpecificCharge represented in coulombs per kilogram.
 
     """
-    return SpecificCharge(
-        to_exact(value) * COULOMB_PER_KILOGRAM.scale, COULOMB_PER_KILOGRAM
-    )
+    return SpecificCharge.of(value, COULOMB_PER_KILOGRAM)
 
 
 def MillicoulombPerKilogram(value: Numeric) -> SpecificCharge:
@@ -107,9 +104,7 @@ def MillicoulombPerKilogram(value: Numeric) -> SpecificCharge:
         SpecificCharge represented in millicoulombs per kilogram.
 
     """
-    return SpecificCharge(
-        to_exact(value) * MILLICOULOMB_PER_KILOGRAM.scale, MILLICOULOMB_PER_KILOGRAM
-    )
+    return SpecificCharge.of(value, MILLICOULOMB_PER_KILOGRAM)
 
 
 def MicrocoulombPerKilogram(value: Numeric) -> SpecificCharge:
@@ -126,9 +121,7 @@ def MicrocoulombPerKilogram(value: Numeric) -> SpecificCharge:
         SpecificCharge represented in microcoulombs per kilogram.
 
     """
-    return SpecificCharge(
-        to_exact(value) * MICROCOULOMB_PER_KILOGRAM.scale, MICROCOULOMB_PER_KILOGRAM
-    )
+    return SpecificCharge.of(value, MICROCOULOMB_PER_KILOGRAM)
 
 
 def AmpereHourPerKilogram(value: Numeric) -> SpecificCharge:
@@ -145,9 +138,7 @@ def AmpereHourPerKilogram(value: Numeric) -> SpecificCharge:
         SpecificCharge represented in ampere-hours per kilogram.
 
     """
-    return SpecificCharge(
-        to_exact(value) * AMPERE_HOUR_PER_KILOGRAM.scale, AMPERE_HOUR_PER_KILOGRAM
-    )
+    return SpecificCharge.of(value, AMPERE_HOUR_PER_KILOGRAM)
 
 
 def MilliampereHourPerGram(value: Numeric) -> SpecificCharge:
@@ -164,9 +155,7 @@ def MilliampereHourPerGram(value: Numeric) -> SpecificCharge:
         SpecificCharge represented in milliampere-hours per gram.
 
     """
-    return SpecificCharge(
-        to_exact(value) * MILLIAMPERE_HOUR_PER_GRAM.scale, MILLIAMPERE_HOUR_PER_GRAM
-    )
+    return SpecificCharge.of(value, MILLIAMPERE_HOUR_PER_GRAM)
 
 
 SPECIFIC_CHARGE_UNITS: Mapping[str, Callable[[Numeric], SpecificCharge]] = unit_table(

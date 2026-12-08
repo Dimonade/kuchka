@@ -131,14 +131,13 @@ from kuchka.dimensions import VOLTAGE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Voltage
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 
 VOLT_NAME = "volt"
@@ -188,7 +187,7 @@ def Nanovolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * NANOVOLT.scale, NANOVOLT)
+    return Voltage.of(value, NANOVOLT)
 
 
 def Microvolt(value: Numeric) -> Voltage:
@@ -219,7 +218,7 @@ def Microvolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * MICROVOLT.scale, MICROVOLT)
+    return Voltage.of(value, MICROVOLT)
 
 
 def Millivolt(value: Numeric) -> Voltage:
@@ -256,7 +255,7 @@ def Millivolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * MILLIVOLT.scale, MILLIVOLT)
+    return Voltage.of(value, MILLIVOLT)
 
 
 def Centivolt(value: Numeric) -> Voltage:
@@ -297,7 +296,7 @@ def Centivolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * CENTIVOLT.scale, CENTIVOLT)
+    return Voltage.of(value, CENTIVOLT)
 
 
 def Volt(value: Numeric) -> Voltage:
@@ -335,7 +334,7 @@ def Volt(value: Numeric) -> Voltage:
     -5 V
 
     """
-    return Voltage(to_exact(value) * VOLT.scale, VOLT)
+    return Voltage.of(value, VOLT)
 
 
 def Kilovolt(value: Numeric) -> Voltage:
@@ -373,7 +372,7 @@ def Kilovolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * KILOVOLT.scale, KILOVOLT)
+    return Voltage.of(value, KILOVOLT)
 
 
 def Megavolt(value: Numeric) -> Voltage:
@@ -404,7 +403,7 @@ def Megavolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * MEGAVOLT.scale, MEGAVOLT)
+    return Voltage.of(value, MEGAVOLT)
 
 
 def Gigavolt(value: Numeric) -> Voltage:
@@ -440,7 +439,7 @@ def Gigavolt(value: Numeric) -> Voltage:
     1 GeV
 
     """
-    return Voltage(to_exact(value) * GIGAVOLT.scale, GIGAVOLT)
+    return Voltage.of(value, GIGAVOLT)
 
 
 def Teravolt(value: Numeric) -> Voltage:
@@ -476,7 +475,7 @@ def Teravolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * TERAVOLT.scale, TERAVOLT)
+    return Voltage.of(value, TERAVOLT)
 
 
 def Petavolt(value: Numeric) -> Voltage:
@@ -503,7 +502,7 @@ def Petavolt(value: Numeric) -> Voltage:
     7 PV
 
     """
-    return Voltage(to_exact(value) * PETAVOLT.scale, PETAVOLT)
+    return Voltage.of(value, PETAVOLT)
 
 
 VOLTAGE_UNITS: Mapping[str, Callable[[Numeric], Voltage]] = unit_table(

@@ -22,8 +22,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_ENERGY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import SpecificEnergy
 from kuchka.quantities import UnitDef
 from kuchka.units.mechanics.energy import KILOCALORIE
@@ -33,6 +31,8 @@ from kuchka.units.mechanics.energy import WATT_HOUR
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 JOULE_PER_KILOGRAM = UnitDef(
     "joule_per_kilogram",
@@ -92,49 +92,37 @@ SpecificEnergy.canonical_unit = JOULE_PER_KILOGRAM
 
 def JoulePerKilogram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in joules per kilogram."""
-    return SpecificEnergy(
-        to_exact(value) * JOULE_PER_KILOGRAM.scale, JOULE_PER_KILOGRAM
-    )
+    return SpecificEnergy.of(value, JOULE_PER_KILOGRAM)
 
 
 def KilojoulePerKilogram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in kilojoules per kilogram."""
-    return SpecificEnergy(
-        to_exact(value) * KILOJOULE_PER_KILOGRAM.scale, KILOJOULE_PER_KILOGRAM
-    )
+    return SpecificEnergy.of(value, KILOJOULE_PER_KILOGRAM)
 
 
 def MegajoulePerKilogram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in megajoules per kilogram."""
-    return SpecificEnergy(
-        to_exact(value) * MEGAJOULE_PER_KILOGRAM.scale, MEGAJOULE_PER_KILOGRAM
-    )
+    return SpecificEnergy.of(value, MEGAJOULE_PER_KILOGRAM)
 
 
 def JoulePerGram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in joules per gram."""
-    return SpecificEnergy(to_exact(value) * JOULE_PER_GRAM.scale, JOULE_PER_GRAM)
+    return SpecificEnergy.of(value, JOULE_PER_GRAM)
 
 
 def WattHourPerKilogram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in watt-hours per kilogram."""
-    return SpecificEnergy(
-        to_exact(value) * WATT_HOUR_PER_KILOGRAM.scale, WATT_HOUR_PER_KILOGRAM
-    )
+    return SpecificEnergy.of(value, WATT_HOUR_PER_KILOGRAM)
 
 
 def KilowattHourPerKilogram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in kilowatt-hours per kilogram."""
-    return SpecificEnergy(
-        to_exact(value) * KILOWATT_HOUR_PER_KILOGRAM.scale, KILOWATT_HOUR_PER_KILOGRAM
-    )
+    return SpecificEnergy.of(value, KILOWATT_HOUR_PER_KILOGRAM)
 
 
 def KilocaloriePerKilogram(value: Numeric) -> SpecificEnergy:
     """Construct a SpecificEnergy from a magnitude in kilocalories per kilogram."""
-    return SpecificEnergy(
-        to_exact(value) * KILOCALORIE_PER_KILOGRAM.scale, KILOCALORIE_PER_KILOGRAM
-    )
+    return SpecificEnergy.of(value, KILOCALORIE_PER_KILOGRAM)
 
 
 SPECIFIC_ENERGY_UNITS: Mapping[str, Callable[[Numeric], SpecificEnergy]] = unit_table(

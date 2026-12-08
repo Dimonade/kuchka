@@ -114,8 +114,6 @@ from kuchka.dimensions import PRESSURE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Pressure
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.area import SQUARE_INCH
@@ -123,6 +121,7 @@ from kuchka.units.mechanics.force import POUND_FORCE
 
 if TYPE_CHECKING:
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
 
 PASCAL_NAME = "pascal"
 PASCAL_SYMBOL = "Pa"
@@ -178,7 +177,7 @@ def Pascal(value: Numeric) -> Pressure:
     True
 
     """
-    return Pressure(to_exact(value) * PASCAL.scale, PASCAL)
+    return Pressure.of(value, PASCAL)
 
 
 def Hectopascal(value: Numeric) -> Pressure:
@@ -209,7 +208,7 @@ def Hectopascal(value: Numeric) -> Pressure:
     True
 
     """
-    return Pressure(to_exact(value) * HECTOPASCAL.scale, HECTOPASCAL)
+    return Pressure.of(value, HECTOPASCAL)
 
 
 def Kilopascal(value: Numeric) -> Pressure:
@@ -241,7 +240,7 @@ def Kilopascal(value: Numeric) -> Pressure:
     200 J
 
     """
-    return Pressure(to_exact(value) * KILOPASCAL.scale, KILOPASCAL)
+    return Pressure.of(value, KILOPASCAL)
 
 
 def Megapascal(value: Numeric) -> Pressure:
@@ -279,7 +278,7 @@ def Megapascal(value: Numeric) -> Pressure:
     200 bar
 
     """
-    return Pressure(to_exact(value) * MEGAPASCAL.scale, MEGAPASCAL)
+    return Pressure.of(value, MEGAPASCAL)
 
 
 def Gigapascal(value: Numeric) -> Pressure:
@@ -310,7 +309,7 @@ def Gigapascal(value: Numeric) -> Pressure:
     '3.553e+6 atm'
 
     """
-    return Pressure(to_exact(value) * GIGAPASCAL.scale, GIGAPASCAL)
+    return Pressure.of(value, GIGAPASCAL)
 
 
 # Non-SI units.
@@ -366,7 +365,7 @@ def Bar(value: Numeric) -> Pressure:
     True
 
     """
-    return Pressure(to_exact(value) * BAR.scale, BAR)
+    return Pressure.of(value, BAR)
 
 
 def Millibar(value: Numeric) -> Pressure:
@@ -405,7 +404,7 @@ def Millibar(value: Numeric) -> Pressure:
     True
 
     """
-    return Pressure(to_exact(value) * MILLIBAR.scale, MILLIBAR)
+    return Pressure.of(value, MILLIBAR)
 
 
 def Atmosphere(value: Numeric) -> Pressure:
@@ -445,7 +444,7 @@ def Atmosphere(value: Numeric) -> Pressure:
     '14.70 psi'
 
     """
-    return Pressure(to_exact(value) * ATMOSPHERE.scale, ATMOSPHERE)
+    return Pressure.of(value, ATMOSPHERE)
 
 
 def PoundPerSquareInch(value: Numeric) -> Pressure:
@@ -487,10 +486,7 @@ def PoundPerSquareInch(value: Numeric) -> Pressure:
     14.7 psi
 
     """
-    return Pressure(
-        to_exact(value) * POUND_PER_SQUARE_INCH.scale,
-        POUND_PER_SQUARE_INCH,
-    )
+    return Pressure.of(value, POUND_PER_SQUARE_INCH)
 
 
 def KilopoundPerSquareInch(value: Numeric) -> Pressure:
@@ -533,10 +529,7 @@ def KilopoundPerSquareInch(value: Numeric) -> Pressure:
     True
 
     """
-    return Pressure(
-        to_exact(value) * KILOPOUND_PER_SQUARE_INCH.scale,
-        KILOPOUND_PER_SQUARE_INCH,
-    )
+    return Pressure.of(value, KILOPOUND_PER_SQUARE_INCH)
 
 
 PRESSURE_UNITS: UnitTable[Pressure] = unit_table(

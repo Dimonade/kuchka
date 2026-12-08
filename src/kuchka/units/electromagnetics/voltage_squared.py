@@ -105,8 +105,6 @@ from kuchka.dimensions import VOLTAGE_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import VoltageSquared
 from kuchka.units.electromagnetics.voltage import KILOVOLT
@@ -119,6 +117,8 @@ from kuchka.units.electromagnetics.voltage import VOLT
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _TWO = symbols.SUPERSCRIPT_TWO
 
@@ -202,7 +202,7 @@ def SquareNanovolt(value: Numeric) -> VoltageSquared:
     0.000009 µV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_NANOVOLT.scale, SQUARE_NANOVOLT)
+    return VoltageSquared.of(value, SQUARE_NANOVOLT)
 
 
 def SquareMicrovolt(value: Numeric) -> VoltageSquared:
@@ -234,7 +234,7 @@ def SquareMicrovolt(value: Numeric) -> VoltageSquared:
     0.0004 mV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_MICROVOLT.scale, SQUARE_MICROVOLT)
+    return VoltageSquared.of(value, SQUARE_MICROVOLT)
 
 
 def SquareMillivolt(value: Numeric) -> VoltageSquared:
@@ -266,7 +266,7 @@ def SquareMillivolt(value: Numeric) -> VoltageSquared:
     80 nW
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_MILLIVOLT.scale, SQUARE_MILLIVOLT)
+    return VoltageSquared.of(value, SQUARE_MILLIVOLT)
 
 
 def SquareVolt(value: Numeric) -> VoltageSquared:
@@ -313,7 +313,7 @@ def SquareVolt(value: Numeric) -> VoltageSquared:
     0.000001 kV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_VOLT.scale, SQUARE_VOLT)
+    return VoltageSquared.of(value, SQUARE_VOLT)
 
 
 def SquareKilovolt(value: Numeric) -> VoltageSquared:
@@ -346,7 +346,7 @@ def SquareKilovolt(value: Numeric) -> VoltageSquared:
     0.484 Ω
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_KILOVOLT.scale, SQUARE_KILOVOLT)
+    return VoltageSquared.of(value, SQUARE_KILOVOLT)
 
 
 def SquareMegavolt(value: Numeric) -> VoltageSquared:
@@ -379,7 +379,7 @@ def SquareMegavolt(value: Numeric) -> VoltageSquared:
     1000000 kV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_MEGAVOLT.scale, SQUARE_MEGAVOLT)
+    return VoltageSquared.of(value, SQUARE_MEGAVOLT)
 
 
 VOLTAGE_SQUARED_UNITS: Mapping[str, Callable[[Numeric], VoltageSquared]] = unit_table(

@@ -49,14 +49,14 @@ from kuchka.dimensions import JERK
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Jerk
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _THREE = symbols.SUPERSCRIPT_THREE
 
@@ -113,7 +113,7 @@ def MetrePerSecondCubed(value: Numeric) -> Jerk:
     8 m/s²
 
     """
-    return Jerk(to_exact(value) * METRE_PER_SECOND_CUBED.scale, METRE_PER_SECOND_CUBED)
+    return Jerk.of(value, METRE_PER_SECOND_CUBED)
 
 
 MeterPerSecondCubed = MetrePerSecondCubed
@@ -141,10 +141,7 @@ def MillimetrePerSecondCubed(value: Numeric) -> Jerk:
     True
 
     """
-    return Jerk(
-        to_exact(value) * MILLIMETRE_PER_SECOND_CUBED.scale,
-        MILLIMETRE_PER_SECOND_CUBED,
-    )
+    return Jerk.of(value, MILLIMETRE_PER_SECOND_CUBED)
 
 
 MillimeterPerSecondCubed = MillimetrePerSecondCubed

@@ -39,7 +39,6 @@ from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import VolumeChargeDensity
 from kuchka.units.electromagnetics.charge import AMPERE_HOUR
@@ -98,9 +97,7 @@ def CoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
         VolumeChargeDensity represented in coulombs per cubic metre.
 
     """
-    return VolumeChargeDensity(
-        to_exact(value) * COULOMB_PER_CUBIC_METRE.scale, COULOMB_PER_CUBIC_METRE
-    )
+    return VolumeChargeDensity.of(value, COULOMB_PER_CUBIC_METRE)
 
 
 def MillicoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
@@ -117,10 +114,7 @@ def MillicoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
         VolumeChargeDensity represented in millicoulombs per cubic metre.
 
     """
-    return VolumeChargeDensity(
-        to_exact(value) * MILLICOULOMB_PER_CUBIC_METRE.scale,
-        MILLICOULOMB_PER_CUBIC_METRE,
-    )
+    return VolumeChargeDensity.of(value, MILLICOULOMB_PER_CUBIC_METRE)
 
 
 def MicrocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
@@ -137,10 +131,7 @@ def MicrocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
         VolumeChargeDensity represented in microcoulombs per cubic metre.
 
     """
-    return VolumeChargeDensity(
-        to_exact(value) * MICROCOULOMB_PER_CUBIC_METRE.scale,
-        MICROCOULOMB_PER_CUBIC_METRE,
-    )
+    return VolumeChargeDensity.of(value, MICROCOULOMB_PER_CUBIC_METRE)
 
 
 def NanocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
@@ -157,9 +148,7 @@ def NanocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
         VolumeChargeDensity represented in nanocoulombs per cubic metre.
 
     """
-    return VolumeChargeDensity(
-        to_exact(value) * NANOCOULOMB_PER_CUBIC_METRE.scale, NANOCOULOMB_PER_CUBIC_METRE
-    )
+    return VolumeChargeDensity.of(value, NANOCOULOMB_PER_CUBIC_METRE)
 
 
 def CoulombPerCubicCentimetre(value: Numeric) -> VolumeChargeDensity:
@@ -176,10 +165,7 @@ def CoulombPerCubicCentimetre(value: Numeric) -> VolumeChargeDensity:
         VolumeChargeDensity represented in coulombs per cubic centimetre.
 
     """
-    return VolumeChargeDensity(
-        to_exact(value) * COULOMB_PER_CUBIC_CENTIMETRE.scale,
-        COULOMB_PER_CUBIC_CENTIMETRE,
-    )
+    return VolumeChargeDensity.of(value, COULOMB_PER_CUBIC_CENTIMETRE)
 
 
 def AmpereHourPerLitre(value: Numeric) -> VolumeChargeDensity:
@@ -196,9 +182,7 @@ def AmpereHourPerLitre(value: Numeric) -> VolumeChargeDensity:
         VolumeChargeDensity represented in ampere-hours per litre.
 
     """
-    return VolumeChargeDensity(
-        to_exact(value) * AMPERE_HOUR_PER_LITRE.scale, AMPERE_HOUR_PER_LITRE
-    )
+    return VolumeChargeDensity.of(value, AMPERE_HOUR_PER_LITRE)
 
 
 VOLUME_CHARGE_DENSITY_UNITS: Mapping[str, Callable[[Numeric], VolumeChargeDensity]] = (

@@ -14,7 +14,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MASS_FLOW_RATE
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MassFlowRate
 from kuchka.quantities import UnitDef
 from kuchka.units.mass import GRAM
@@ -91,9 +90,7 @@ def KilogramPerSecond(value: Numeric) -> MassFlowRate:
     28.8 kg/s
 
     """
-    return MassFlowRate(
-        to_exact(value) * KILOGRAM_PER_SECOND.scale, KILOGRAM_PER_SECOND
-    )
+    return MassFlowRate.of(value, KILOGRAM_PER_SECOND)
 
 
 def GramPerSecond(value: Numeric) -> MassFlowRate:
@@ -110,7 +107,7 @@ def GramPerSecond(value: Numeric) -> MassFlowRate:
         Mass flow rate represented in grams per second.
 
     """
-    return MassFlowRate(to_exact(value) * GRAM_PER_SECOND.scale, GRAM_PER_SECOND)
+    return MassFlowRate.of(value, GRAM_PER_SECOND)
 
 
 def KilogramPerHour(value: Numeric) -> MassFlowRate:
@@ -134,7 +131,7 @@ def KilogramPerHour(value: Numeric) -> MassFlowRate:
     2 g/s
 
     """
-    return MassFlowRate(to_exact(value) * KILOGRAM_PER_HOUR.scale, KILOGRAM_PER_HOUR)
+    return MassFlowRate.of(value, KILOGRAM_PER_HOUR)
 
 
 def TonnePerHour(value: Numeric) -> MassFlowRate:
@@ -158,7 +155,7 @@ def TonnePerHour(value: Numeric) -> MassFlowRate:
     50 kg/s
 
     """
-    return MassFlowRate(to_exact(value) * TONNE_PER_HOUR.scale, TONNE_PER_HOUR)
+    return MassFlowRate.of(value, TONNE_PER_HOUR)
 
 
 def PoundPerHour(value: Numeric) -> MassFlowRate:
@@ -175,7 +172,7 @@ def PoundPerHour(value: Numeric) -> MassFlowRate:
         Mass flow rate represented in pounds per hour.
 
     """
-    return MassFlowRate(to_exact(value) * POUND_PER_HOUR.scale, POUND_PER_HOUR)
+    return MassFlowRate.of(value, POUND_PER_HOUR)
 
 
 MASS_FLOW_RATE_UNITS: Mapping[str, Callable[[Numeric], MassFlowRate]] = unit_table(

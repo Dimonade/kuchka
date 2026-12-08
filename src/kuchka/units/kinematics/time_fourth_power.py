@@ -39,8 +39,6 @@ from kuchka.dimensions import TIME_FOURTH_POWER
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import TimeFourthPower
 from kuchka.quantities import UnitDef
 from kuchka.units.temporal.time import HOUR
@@ -53,6 +51,8 @@ from kuchka.units.temporal.time import SECOND
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _FOUR = symbols.SUPERSCRIPT_FOUR
 
@@ -130,9 +130,7 @@ def NanosecondFourthPower(value: Numeric) -> TimeFourthPower:
     True
 
     """
-    return TimeFourthPower(
-        to_exact(value) * NANOSECOND_FOURTH_POWER.scale, NANOSECOND_FOURTH_POWER
-    )
+    return TimeFourthPower.of(value, NANOSECOND_FOURTH_POWER)
 
 
 def MicrosecondFourthPower(value: Numeric) -> TimeFourthPower:
@@ -157,9 +155,7 @@ def MicrosecondFourthPower(value: Numeric) -> TimeFourthPower:
     True
 
     """
-    return TimeFourthPower(
-        to_exact(value) * MICROSECOND_FOURTH_POWER.scale, MICROSECOND_FOURTH_POWER
-    )
+    return TimeFourthPower.of(value, MICROSECOND_FOURTH_POWER)
 
 
 def MillisecondFourthPower(value: Numeric) -> TimeFourthPower:
@@ -185,9 +181,7 @@ def MillisecondFourthPower(value: Numeric) -> TimeFourthPower:
     True
 
     """
-    return TimeFourthPower(
-        to_exact(value) * MILLISECOND_FOURTH_POWER.scale, MILLISECOND_FOURTH_POWER
-    )
+    return TimeFourthPower.of(value, MILLISECOND_FOURTH_POWER)
 
 
 def SecondFourthPower(value: Numeric) -> TimeFourthPower:
@@ -214,9 +208,7 @@ def SecondFourthPower(value: Numeric) -> TimeFourthPower:
     2 s⁴
 
     """
-    return TimeFourthPower(
-        to_exact(value) * SECOND_FOURTH_POWER.scale, SECOND_FOURTH_POWER
-    )
+    return TimeFourthPower.of(value, SECOND_FOURTH_POWER)
 
 
 def MinuteFourthPower(value: Numeric) -> TimeFourthPower:
@@ -240,9 +232,7 @@ def MinuteFourthPower(value: Numeric) -> TimeFourthPower:
     True
 
     """
-    return TimeFourthPower(
-        to_exact(value) * MINUTE_FOURTH_POWER.scale, MINUTE_FOURTH_POWER
-    )
+    return TimeFourthPower.of(value, MINUTE_FOURTH_POWER)
 
 
 def HourFourthPower(value: Numeric) -> TimeFourthPower:
@@ -266,7 +256,7 @@ def HourFourthPower(value: Numeric) -> TimeFourthPower:
     True
 
     """
-    return TimeFourthPower(to_exact(value) * HOUR_FOURTH_POWER.scale, HOUR_FOURTH_POWER)
+    return TimeFourthPower.of(value, HOUR_FOURTH_POWER)
 
 
 TIME_FOURTH_POWER_UNITS: Mapping[str, Callable[[Numeric], TimeFourthPower]] = (

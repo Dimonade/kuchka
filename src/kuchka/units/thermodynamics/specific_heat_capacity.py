@@ -41,7 +41,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_HEAT_CAPACITY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SpecificHeatCapacity
 from kuchka.quantities import UnitDef
 from kuchka.units.mass import GRAM
@@ -126,9 +125,7 @@ def JoulePerKilogramKelvin(value: Numeric) -> SpecificHeatCapacity:
         SpecificHeatCapacity represented in joules per kilogram kelvin.
 
     """
-    return SpecificHeatCapacity(
-        to_exact(value) * JOULE_PER_KILOGRAM_KELVIN.scale, JOULE_PER_KILOGRAM_KELVIN
-    )
+    return SpecificHeatCapacity.of(value, JOULE_PER_KILOGRAM_KELVIN)
 
 
 def KilojoulePerKilogramKelvin(value: Numeric) -> SpecificHeatCapacity:
@@ -145,10 +142,7 @@ def KilojoulePerKilogramKelvin(value: Numeric) -> SpecificHeatCapacity:
         SpecificHeatCapacity represented in kilojoules per kilogram kelvin.
 
     """
-    return SpecificHeatCapacity(
-        to_exact(value) * KILOJOULE_PER_KILOGRAM_KELVIN.scale,
-        KILOJOULE_PER_KILOGRAM_KELVIN,
-    )
+    return SpecificHeatCapacity.of(value, KILOJOULE_PER_KILOGRAM_KELVIN)
 
 
 def ThermochemicalCaloriePerGramKelvin(value: Numeric) -> SpecificHeatCapacity:
@@ -165,10 +159,7 @@ def ThermochemicalCaloriePerGramKelvin(value: Numeric) -> SpecificHeatCapacity:
         SpecificHeatCapacity represented in thermochemical calories per gram kelvin.
 
     """
-    return SpecificHeatCapacity(
-        to_exact(value) * THERMOCHEMICAL_CALORIE_PER_GRAM_KELVIN.scale,
-        THERMOCHEMICAL_CALORIE_PER_GRAM_KELVIN,
-    )
+    return SpecificHeatCapacity.of(value, THERMOCHEMICAL_CALORIE_PER_GRAM_KELVIN)
 
 
 SPECIFIC_HEAT_CAPACITY_UNITS: UnitTable[SpecificHeatCapacity] = unit_table(

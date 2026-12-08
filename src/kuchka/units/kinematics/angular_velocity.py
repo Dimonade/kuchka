@@ -163,8 +163,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import ANGULAR_VELOCITY
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AngularVelocity
 from kuchka.quantities import UnitDef
 from kuchka.units.angular import DEGREE
@@ -175,6 +173,8 @@ from kuchka.units.temporal.time import MINUTE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 TURN_PER_SECOND = UnitDef(
     "turn_per_second",
@@ -235,7 +235,7 @@ def TurnPerSecond(value: Numeric) -> AngularVelocity:
     3600 rpm
 
     """
-    return AngularVelocity(to_exact(value) * TURN_PER_SECOND.scale, TURN_PER_SECOND)
+    return AngularVelocity.of(value, TURN_PER_SECOND)
 
 
 def RadianPerSecond(value: Numeric) -> AngularVelocity:
@@ -269,7 +269,7 @@ def RadianPerSecond(value: Numeric) -> AngularVelocity:
     3 m/s
 
     """
-    return AngularVelocity(to_exact(value) * RADIAN_PER_SECOND.scale, RADIAN_PER_SECOND)
+    return AngularVelocity.of(value, RADIAN_PER_SECOND)
 
 
 def DegreePerSecond(value: Numeric) -> AngularVelocity:
@@ -299,7 +299,7 @@ def DegreePerSecond(value: Numeric) -> AngularVelocity:
     0.5 tr/s
 
     """
-    return AngularVelocity(to_exact(value) * DEGREE_PER_SECOND.scale, DEGREE_PER_SECOND)
+    return AngularVelocity.of(value, DEGREE_PER_SECOND)
 
 
 def RevolutionPerMinute(value: Numeric) -> AngularVelocity:
@@ -330,9 +330,7 @@ def RevolutionPerMinute(value: Numeric) -> AngularVelocity:
     50 Hz
 
     """
-    return AngularVelocity(
-        to_exact(value) * REVOLUTION_PER_MINUTE.scale, REVOLUTION_PER_MINUTE
-    )
+    return AngularVelocity.of(value, REVOLUTION_PER_MINUTE)
 
 
 ANGULAR_VELOCITY_UNITS: Mapping[str, Callable[[Numeric], AngularVelocity]] = unit_table(

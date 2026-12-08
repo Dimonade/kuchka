@@ -49,7 +49,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import KinematicViscosity
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.area import SQUARE_CENTIMETRE
@@ -139,9 +138,7 @@ def SquareMetrePerSecond(value: Numeric) -> KinematicViscosity:
         KinematicViscosity represented in square metres per second.
 
     """
-    return KinematicViscosity(
-        to_exact(value) * SQUARE_METRE_PER_SECOND.scale, SQUARE_METRE_PER_SECOND
-    )
+    return KinematicViscosity.of(value, SQUARE_METRE_PER_SECOND)
 
 
 def SquareCentimetrePerSecond(value: Numeric) -> KinematicViscosity:
@@ -158,10 +155,7 @@ def SquareCentimetrePerSecond(value: Numeric) -> KinematicViscosity:
         KinematicViscosity represented in square centimetres per second.
 
     """
-    return KinematicViscosity(
-        to_exact(value) * SQUARE_CENTIMETRE_PER_SECOND.scale,
-        SQUARE_CENTIMETRE_PER_SECOND,
-    )
+    return KinematicViscosity.of(value, SQUARE_CENTIMETRE_PER_SECOND)
 
 
 def SquareMillimetrePerSecond(value: Numeric) -> KinematicViscosity:
@@ -178,10 +172,7 @@ def SquareMillimetrePerSecond(value: Numeric) -> KinematicViscosity:
         KinematicViscosity represented in square millimetres per second.
 
     """
-    return KinematicViscosity(
-        to_exact(value) * SQUARE_MILLIMETRE_PER_SECOND.scale,
-        SQUARE_MILLIMETRE_PER_SECOND,
-    )
+    return KinematicViscosity.of(value, SQUARE_MILLIMETRE_PER_SECOND)
 
 
 def SquareMicrometrePerSecond(value: Numeric) -> KinematicViscosity:
@@ -198,10 +189,7 @@ def SquareMicrometrePerSecond(value: Numeric) -> KinematicViscosity:
         KinematicViscosity represented in square micrometres per second.
 
     """
-    return KinematicViscosity(
-        to_exact(value) * SQUARE_MICROMETRE_PER_SECOND.scale,
-        SQUARE_MICROMETRE_PER_SECOND,
-    )
+    return KinematicViscosity.of(value, SQUARE_MICROMETRE_PER_SECOND)
 
 
 def Stokes(value: Numeric) -> KinematicViscosity:
@@ -218,7 +206,7 @@ def Stokes(value: Numeric) -> KinematicViscosity:
         KinematicViscosity represented in stokes.
 
     """
-    return KinematicViscosity(to_exact(value) * STOKES.scale, STOKES)
+    return KinematicViscosity.of(value, STOKES)
 
 
 def Centistokes(value: Numeric) -> KinematicViscosity:
@@ -235,7 +223,7 @@ def Centistokes(value: Numeric) -> KinematicViscosity:
         KinematicViscosity represented in centistokes.
 
     """
-    return KinematicViscosity(to_exact(value) * CENTISTOKES.scale, CENTISTOKES)
+    return KinematicViscosity.of(value, CENTISTOKES)
 
 
 KINEMATIC_VISCOSITY_UNITS: Mapping[str, Callable[[Numeric], KinematicViscosity]] = (

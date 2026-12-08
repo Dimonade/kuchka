@@ -41,7 +41,6 @@ from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SurfaceChargeDensity
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.charge import COULOMB
@@ -108,9 +107,7 @@ def CoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in coulombs per square metre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * COULOMB_PER_SQUARE_METRE.scale, COULOMB_PER_SQUARE_METRE
-    )
+    return SurfaceChargeDensity.of(value, COULOMB_PER_SQUARE_METRE)
 
 
 def MillicoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
@@ -127,10 +124,7 @@ def MillicoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in millicoulombs per square metre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * MILLICOULOMB_PER_SQUARE_METRE.scale,
-        MILLICOULOMB_PER_SQUARE_METRE,
-    )
+    return SurfaceChargeDensity.of(value, MILLICOULOMB_PER_SQUARE_METRE)
 
 
 def MicrocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
@@ -147,10 +141,7 @@ def MicrocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in microcoulombs per square metre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * MICROCOULOMB_PER_SQUARE_METRE.scale,
-        MICROCOULOMB_PER_SQUARE_METRE,
-    )
+    return SurfaceChargeDensity.of(value, MICROCOULOMB_PER_SQUARE_METRE)
 
 
 def NanocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
@@ -167,10 +158,7 @@ def NanocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in nanocoulombs per square metre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * NANOCOULOMB_PER_SQUARE_METRE.scale,
-        NANOCOULOMB_PER_SQUARE_METRE,
-    )
+    return SurfaceChargeDensity.of(value, NANOCOULOMB_PER_SQUARE_METRE)
 
 
 def CoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
@@ -187,10 +175,7 @@ def CoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in coulombs per square centimetre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * COULOMB_PER_SQUARE_CENTIMETRE.scale,
-        COULOMB_PER_SQUARE_CENTIMETRE,
-    )
+    return SurfaceChargeDensity.of(value, COULOMB_PER_SQUARE_CENTIMETRE)
 
 
 def MillicoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
@@ -229,10 +214,7 @@ def MillicoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
     4 ms
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * MILLICOULOMB_PER_SQUARE_CENTIMETRE.scale,
-        MILLICOULOMB_PER_SQUARE_CENTIMETRE,
-    )
+    return SurfaceChargeDensity.of(value, MILLICOULOMB_PER_SQUARE_CENTIMETRE)
 
 
 def MicrocoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
@@ -249,10 +231,7 @@ def MicrocoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in microcoulombs per square centimetre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * MICROCOULOMB_PER_SQUARE_CENTIMETRE.scale,
-        MICROCOULOMB_PER_SQUARE_CENTIMETRE,
-    )
+    return SurfaceChargeDensity.of(value, MICROCOULOMB_PER_SQUARE_CENTIMETRE)
 
 
 def MilliampereHourPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
@@ -269,10 +248,7 @@ def MilliampereHourPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
         SurfaceChargeDensity represented in milliampere-hours per square centimetre.
 
     """
-    return SurfaceChargeDensity(
-        to_exact(value) * MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE.scale,
-        MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE,
-    )
+    return SurfaceChargeDensity.of(value, MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE)
 
 
 SURFACE_CHARGE_DENSITY_UNITS: Mapping[

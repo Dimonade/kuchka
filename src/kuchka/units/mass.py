@@ -122,14 +122,14 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Mass
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 GRAM_NAME = "gram"
 GRAM_SYMBOL = "g"
@@ -219,7 +219,7 @@ def Picogram(value: Numeric) -> Mass:
     135 mg
 
     """
-    return Mass(to_exact(value) * PICOGRAM.scale, PICOGRAM)
+    return Mass.of(value, PICOGRAM)
 
 
 def Nanogram(value: Numeric) -> Mass:
@@ -255,7 +255,7 @@ def Nanogram(value: Numeric) -> Mass:
     85 ng
 
     """
-    return Mass(to_exact(value) * NANOGRAM.scale, NANOGRAM)
+    return Mass.of(value, NANOGRAM)
 
 
 def Microgram(value: Numeric) -> Mass:
@@ -287,7 +287,7 @@ def Microgram(value: Numeric) -> Mass:
     True
 
     """
-    return Mass(to_exact(value) * MICROGRAM.scale, MICROGRAM)
+    return Mass.of(value, MICROGRAM)
 
 
 def Milligram(value: Numeric) -> Mass:
@@ -321,7 +321,7 @@ def Milligram(value: Numeric) -> Mass:
     30000000
 
     """
-    return Mass(to_exact(value) * MILLIGRAM.scale, MILLIGRAM)
+    return Mass.of(value, MILLIGRAM)
 
 
 def Gram(value: Numeric) -> Mass:
@@ -354,7 +354,7 @@ def Gram(value: Numeric) -> Mass:
     1000 kg/m³
 
     """
-    return Mass(to_exact(value) * GRAM.scale, GRAM)
+    return Mass.of(value, GRAM)
 
 
 def Kilogram(value: Numeric) -> Mass:
@@ -393,7 +393,7 @@ def Kilogram(value: Numeric) -> Mass:
     '71.2 N'
 
     """
-    return Mass(to_exact(value) * KILOGRAM.scale, KILOGRAM)
+    return Mass.of(value, KILOGRAM)
 
 
 def Megagram(value: Numeric) -> Mass:
@@ -430,7 +430,7 @@ def Megagram(value: Numeric) -> Mass:
     True
 
     """
-    return Mass(to_exact(value) * MEGAGRAM.scale, MEGAGRAM)
+    return Mass.of(value, MEGAGRAM)
 
 
 Tonne = Megagram
@@ -504,7 +504,7 @@ def Dalton(value: Numeric) -> Mass:
     '6.0221e+23'
 
     """
-    return Mass(to_exact(value) * DALTON.scale, DALTON)
+    return Mass.of(value, DALTON)
 
 
 GRAIN = UnitDef("grain", "gr", Decimal("0.00006479891"), MASS)
@@ -542,7 +542,7 @@ def Grain(value: Numeric) -> Mass:
     '9.53 g'
 
     """
-    return Mass(to_exact(value) * GRAIN.scale, GRAIN)
+    return Mass.of(value, GRAIN)
 
 
 POUND = UnitDef("pound", "lb", Decimal("0.45359237"), MASS, aliases=("lbs",))
@@ -587,7 +587,7 @@ def Pound(value: Numeric) -> Mass:
     0.45359237 kg
 
     """
-    return Mass(to_exact(value) * POUND.scale, POUND)
+    return Mass.of(value, POUND)
 
 
 OUNCE = UnitDef("ounce", "oz", Decimal("0.028349523125"), MASS)
@@ -627,7 +627,7 @@ def Ounce(value: Numeric) -> Mass:
     True
 
     """
-    return Mass(to_exact(value) * OUNCE.scale, OUNCE)
+    return Mass.of(value, OUNCE)
 
 
 SOLAR_MASS = UnitDef(
@@ -681,7 +681,7 @@ def SolarMass(value: Numeric) -> Mass:
     '1.988410e+30 kg'
 
     """
-    return Mass(to_exact(value) * SOLAR_MASS.scale, SOLAR_MASS)
+    return Mass.of(value, SOLAR_MASS)
 
 
 EARTH_MASS = UnitDef(
@@ -729,7 +729,7 @@ def EarthMass(value: Numeric) -> Mass:
     '9.551e-4 1'
 
     """
-    return Mass(to_exact(value) * EARTH_MASS.scale, EARTH_MASS)
+    return Mass.of(value, EARTH_MASS)
 
 
 MASS_UNITS: Mapping[str, Callable[[Numeric], Mass]] = unit_table(

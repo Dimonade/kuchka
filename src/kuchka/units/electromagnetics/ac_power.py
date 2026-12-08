@@ -68,7 +68,6 @@ from kuchka.dimensions import POWER
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ApparentPower
 from kuchka.quantities import ReactivePower
 from kuchka.quantities import UnitDef
@@ -118,7 +117,7 @@ def VoltAmpere(value: Numeric) -> ApparentPower:
     90 VA
 
     """
-    return ApparentPower(to_exact(value) * VOLT_AMPERE.scale, VOLT_AMPERE)
+    return ApparentPower.of(value, VOLT_AMPERE)
 
 
 def MillivoltAmpere(value: Numeric) -> ApparentPower:
@@ -146,7 +145,7 @@ def MillivoltAmpere(value: Numeric) -> ApparentPower:
     4.5 mVA
 
     """
-    return ApparentPower(to_exact(value) * MILLIVOLT_AMPERE.scale, MILLIVOLT_AMPERE)
+    return ApparentPower.of(value, MILLIVOLT_AMPERE)
 
 
 def KilovoltAmpere(value: Numeric) -> ApparentPower:
@@ -175,7 +174,7 @@ def KilovoltAmpere(value: Numeric) -> ApparentPower:
     7.6 kVA
 
     """
-    return ApparentPower(to_exact(value) * KILOVOLT_AMPERE.scale, KILOVOLT_AMPERE)
+    return ApparentPower.of(value, KILOVOLT_AMPERE)
 
 
 def MegavoltAmpere(value: Numeric) -> ApparentPower:
@@ -204,7 +203,7 @@ def MegavoltAmpere(value: Numeric) -> ApparentPower:
     15 MVA
 
     """
-    return ApparentPower(to_exact(value) * MEGAVOLT_AMPERE.scale, MEGAVOLT_AMPERE)
+    return ApparentPower.of(value, MEGAVOLT_AMPERE)
 
 
 def GigavoltAmpere(value: Numeric) -> ApparentPower:
@@ -232,7 +231,7 @@ def GigavoltAmpere(value: Numeric) -> ApparentPower:
     675 MVA
 
     """
-    return ApparentPower(to_exact(value) * GIGAVOLT_AMPERE.scale, GIGAVOLT_AMPERE)
+    return ApparentPower.of(value, GIGAVOLT_AMPERE)
 
 
 APPARENT_POWER_UNITS: Mapping[str, Callable[[Numeric], ApparentPower]] = unit_table(
@@ -286,7 +285,7 @@ def Var(value: Numeric) -> ReactivePower:
     850 var
 
     """
-    return ReactivePower(to_exact(value) * VAR.scale, VAR)
+    return ReactivePower.of(value, VAR)
 
 
 def Millivar(value: Numeric) -> ReactivePower:
@@ -315,7 +314,7 @@ def Millivar(value: Numeric) -> ReactivePower:
     270 mvar
 
     """
-    return ReactivePower(to_exact(value) * MILLIVAR.scale, MILLIVAR)
+    return ReactivePower.of(value, MILLIVAR)
 
 
 def Kilovar(value: Numeric) -> ReactivePower:
@@ -342,7 +341,7 @@ def Kilovar(value: Numeric) -> ReactivePower:
     9 kvar
 
     """
-    return ReactivePower(to_exact(value) * KILOVAR.scale, KILOVAR)
+    return ReactivePower.of(value, KILOVAR)
 
 
 def Megavar(value: Numeric) -> ReactivePower:
@@ -369,7 +368,7 @@ def Megavar(value: Numeric) -> ReactivePower:
     23 Mvar
 
     """
-    return ReactivePower(to_exact(value) * MEGAVAR.scale, MEGAVAR)
+    return ReactivePower.of(value, MEGAVAR)
 
 
 def Gigavar(value: Numeric) -> ReactivePower:
@@ -397,7 +396,7 @@ def Gigavar(value: Numeric) -> ReactivePower:
     2.5 Gvar
 
     """
-    return ReactivePower(to_exact(value) * GIGAVAR.scale, GIGAVAR)
+    return ReactivePower.of(value, GIGAVAR)
 
 
 REACTIVE_POWER_UNITS: Mapping[str, Callable[[Numeric], ReactivePower]] = unit_table(

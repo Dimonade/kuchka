@@ -114,8 +114,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import TEMPERATURE_GRADIENT
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import TemperatureGradient
 from kuchka.quantities import UnitDef
 from kuchka.units.length import CENTIMETRE
@@ -128,6 +126,8 @@ from kuchka.units.length import MILLIMETRE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _DEGREE_C = f"{symbols.DEGREE}C"
 _DEGREE_F = f"{symbols.DEGREE}F"
@@ -293,9 +293,7 @@ def KelvinPerMillimetre(value: Numeric) -> TemperatureGradient:
     60 ΔK
 
     """
-    return TemperatureGradient(
-        to_exact(value) * KELVIN_PER_MILLIMETRE.scale, KELVIN_PER_MILLIMETRE
-    )
+    return TemperatureGradient.of(value, KELVIN_PER_MILLIMETRE)
 
 
 def KelvinPerCentimetre(value: Numeric) -> TemperatureGradient:
@@ -333,9 +331,7 @@ def KelvinPerCentimetre(value: Numeric) -> TemperatureGradient:
     3000 K/m
 
     """
-    return TemperatureGradient(
-        to_exact(value) * KELVIN_PER_CENTIMETRE.scale, KELVIN_PER_CENTIMETRE
-    )
+    return TemperatureGradient.of(value, KELVIN_PER_CENTIMETRE)
 
 
 def KelvinPerMetre(value: Numeric) -> TemperatureGradient:
@@ -375,9 +371,7 @@ def KelvinPerMetre(value: Numeric) -> TemperatureGradient:
     10 ΔK
 
     """
-    return TemperatureGradient(
-        to_exact(value) * KELVIN_PER_METRE.scale, KELVIN_PER_METRE
-    )
+    return TemperatureGradient.of(value, KELVIN_PER_METRE)
 
 
 def KelvinPerKilometre(value: Numeric) -> TemperatureGradient:
@@ -410,9 +404,7 @@ def KelvinPerKilometre(value: Numeric) -> TemperatureGradient:
     -4.5 °C
 
     """
-    return TemperatureGradient(
-        to_exact(value) * KELVIN_PER_KILOMETRE.scale, KELVIN_PER_KILOMETRE
-    )
+    return TemperatureGradient.of(value, KELVIN_PER_KILOMETRE)
 
 
 def CelsiusPerMillimetre(value: Numeric) -> TemperatureGradient:
@@ -448,9 +440,7 @@ def CelsiusPerMillimetre(value: Numeric) -> TemperatureGradient:
     900 kW/m²
 
     """
-    return TemperatureGradient(
-        to_exact(value) * CELSIUS_PER_MILLIMETRE.scale, CELSIUS_PER_MILLIMETRE
-    )
+    return TemperatureGradient.of(value, CELSIUS_PER_MILLIMETRE)
 
 
 def CelsiusPerCentimetre(value: Numeric) -> TemperatureGradient:
@@ -488,9 +478,7 @@ def CelsiusPerCentimetre(value: Numeric) -> TemperatureGradient:
     200 °C/m
 
     """
-    return TemperatureGradient(
-        to_exact(value) * CELSIUS_PER_CENTIMETRE.scale, CELSIUS_PER_CENTIMETRE
-    )
+    return TemperatureGradient.of(value, CELSIUS_PER_CENTIMETRE)
 
 
 def CelsiusPerMetre(value: Numeric) -> TemperatureGradient:
@@ -531,9 +519,7 @@ def CelsiusPerMetre(value: Numeric) -> TemperatureGradient:
     True
 
     """
-    return TemperatureGradient(
-        to_exact(value) * CELSIUS_PER_METRE.scale, CELSIUS_PER_METRE
-    )
+    return TemperatureGradient.of(value, CELSIUS_PER_METRE)
 
 
 def CelsiusPerKilometre(value: Numeric) -> TemperatureGradient:
@@ -574,9 +560,7 @@ def CelsiusPerKilometre(value: Numeric) -> TemperatureGradient:
     True
 
     """
-    return TemperatureGradient(
-        to_exact(value) * CELSIUS_PER_KILOMETRE.scale, CELSIUS_PER_KILOMETRE
-    )
+    return TemperatureGradient.of(value, CELSIUS_PER_KILOMETRE)
 
 
 def FahrenheitPerInch(value: Numeric) -> TemperatureGradient:
@@ -614,9 +598,7 @@ def FahrenheitPerInch(value: Numeric) -> TemperatureGradient:
     True
 
     """
-    return TemperatureGradient(
-        to_exact(value) * FAHRENHEIT_PER_INCH.scale, FAHRENHEIT_PER_INCH
-    )
+    return TemperatureGradient.of(value, FAHRENHEIT_PER_INCH)
 
 
 def FahrenheitPerFoot(value: Numeric) -> TemperatureGradient:
@@ -649,9 +631,7 @@ def FahrenheitPerFoot(value: Numeric) -> TemperatureGradient:
     '82.0 K/m'
 
     """
-    return TemperatureGradient(
-        to_exact(value) * FAHRENHEIT_PER_FOOT.scale, FAHRENHEIT_PER_FOOT
-    )
+    return TemperatureGradient.of(value, FAHRENHEIT_PER_FOOT)
 
 
 def FahrenheitPerHundredFeet(value: Numeric) -> TemperatureGradient:
@@ -685,10 +665,7 @@ def FahrenheitPerHundredFeet(value: Numeric) -> TemperatureGradient:
     '27.3 K/km'
 
     """
-    return TemperatureGradient(
-        to_exact(value) * FAHRENHEIT_PER_HUNDRED_FEET.scale,
-        FAHRENHEIT_PER_HUNDRED_FEET,
-    )
+    return TemperatureGradient.of(value, FAHRENHEIT_PER_HUNDRED_FEET)
 
 
 def FahrenheitPerThousandFeet(value: Numeric) -> TemperatureGradient:
@@ -722,10 +699,7 @@ def FahrenheitPerThousandFeet(value: Numeric) -> TemperatureGradient:
     '3.57 °F/1000ft'
 
     """
-    return TemperatureGradient(
-        to_exact(value) * FAHRENHEIT_PER_THOUSAND_FEET.scale,
-        FAHRENHEIT_PER_THOUSAND_FEET,
-    )
+    return TemperatureGradient.of(value, FAHRENHEIT_PER_THOUSAND_FEET)
 
 
 TEMPERATURE_GRADIENT_UNITS: Mapping[str, Callable[[Numeric], TemperatureGradient]] = (

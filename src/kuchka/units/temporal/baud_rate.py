@@ -119,14 +119,14 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import FREQUENCY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import BaudRate
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 BAUD = UnitDef("baud", "Bd", Decimal(1), FREQUENCY)
 KILOBAUD = UnitDef("kilobaud", "kBd", Decimal(1000), FREQUENCY)
@@ -159,7 +159,7 @@ def Baud(value: Numeric) -> BaudRate:
     115200 Bd
 
     """
-    return BaudRate(to_exact(value) * BAUD.scale, BAUD)
+    return BaudRate.of(value, BAUD)
 
 
 def Kilobaud(value: Numeric) -> BaudRate:
@@ -191,7 +191,7 @@ def Kilobaud(value: Numeric) -> BaudRate:
     1.6 1
 
     """
-    return BaudRate(to_exact(value) * KILOBAUD.scale, KILOBAUD)
+    return BaudRate.of(value, KILOBAUD)
 
 
 def Megabaud(value: Numeric) -> BaudRate:
@@ -216,7 +216,7 @@ def Megabaud(value: Numeric) -> BaudRate:
     2500 kBd
 
     """
-    return BaudRate(to_exact(value) * MEGABAUD.scale, MEGABAUD)
+    return BaudRate.of(value, MEGABAUD)
 
 
 def Gigabaud(value: Numeric) -> BaudRate:
@@ -243,7 +243,7 @@ def Gigabaud(value: Numeric) -> BaudRate:
     15 GBd
 
     """
-    return BaudRate(to_exact(value) * GIGABAUD.scale, GIGABAUD)
+    return BaudRate.of(value, GIGABAUD)
 
 
 BAUD_RATE_UNITS: Mapping[str, Callable[[Numeric], BaudRate]] = unit_table(

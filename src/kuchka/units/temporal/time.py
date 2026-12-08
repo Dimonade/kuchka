@@ -218,13 +218,12 @@ from kuchka.dimensions import TIME
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Time
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
 
 SECOND_NAME = "second"
 SECOND_SYMBOL = "s"
@@ -281,7 +280,7 @@ def Femtosecond(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * FEMTOSECOND.scale, FEMTOSECOND)
+    return Time.of(value, FEMTOSECOND)
 
 
 def Picosecond(value: Numeric) -> Time:
@@ -311,7 +310,7 @@ def Picosecond(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * PICOSECOND.scale, PICOSECOND)
+    return Time.of(value, PICOSECOND)
 
 
 def Nanosecond(value: Numeric) -> Time:
@@ -341,7 +340,7 @@ def Nanosecond(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * NANOSECOND.scale, NANOSECOND)
+    return Time.of(value, NANOSECOND)
 
 
 def Microsecond(value: Numeric) -> Time:
@@ -371,7 +370,7 @@ def Microsecond(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * MICROSECOND.scale, MICROSECOND)
+    return Time.of(value, MICROSECOND)
 
 
 def Millisecond(value: Numeric) -> Time:
@@ -401,7 +400,7 @@ def Millisecond(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * MILLISECOND.scale, MILLISECOND)
+    return Time.of(value, MILLISECOND)
 
 
 def Second(value: Numeric) -> Time:
@@ -432,7 +431,7 @@ def Second(value: Numeric) -> Time:
     90 s
 
     """
-    return Time(to_exact(value) * SECOND.scale, SECOND)
+    return Time.of(value, SECOND)
 
 
 # Non-SI but omnipresent - Minutes, Hours.
@@ -474,7 +473,7 @@ def Minute(value: Numeric) -> Time:
     1.5 min
 
     """
-    return Time(to_exact(value) * MINUTE.scale, MINUTE)
+    return Time.of(value, MINUTE)
 
 
 def Hour(value: Numeric) -> Time:
@@ -499,7 +498,7 @@ def Hour(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * HOUR.scale, HOUR)
+    return Time.of(value, HOUR)
 
 
 def Day(value: Numeric) -> Time:
@@ -528,7 +527,7 @@ def Day(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * DAY.scale, DAY)
+    return Time.of(value, DAY)
 
 
 def Week(value: Numeric) -> Time:
@@ -556,7 +555,7 @@ def Week(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * WEEK.scale, WEEK)
+    return Time.of(value, WEEK)
 
 
 def Fortnight(value: Numeric) -> Time:
@@ -584,7 +583,7 @@ def Fortnight(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * FORTNIGHT.scale, FORTNIGHT)
+    return Time.of(value, FORTNIGHT)
 
 
 def JulianYear(value: Numeric) -> Time:
@@ -619,7 +618,7 @@ def JulianYear(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * JULIAN_YEAR.scale, JULIAN_YEAR)
+    return Time.of(value, JULIAN_YEAR)
 
 
 # Curiosities.
@@ -669,7 +668,7 @@ def Jiffy(value: Numeric) -> Time:
     True
 
     """
-    return Time(to_exact(value) * JIFFY.scale, JIFFY)
+    return Time.of(value, JIFFY)
 
 
 TIME_UNITS: UnitTable[Time] = unit_table(

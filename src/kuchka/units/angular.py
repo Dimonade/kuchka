@@ -123,7 +123,6 @@ from kuchka.dimensions import ANGLE
 from kuchka.internal import symbols
 from kuchka.internal.constants import PI
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Angle
 from kuchka.quantities import AngularDisplacement
 from kuchka.quantities import UnitDef
@@ -198,7 +197,7 @@ def Radian(value: Numeric) -> Angle:
     True
 
     """
-    return Angle(to_exact(value) * RADIAN.scale, RADIAN)
+    return Angle.of(value, RADIAN)
 
 
 def Degree(value: Numeric) -> Angle:
@@ -231,7 +230,7 @@ def Degree(value: Numeric) -> Angle:
     True
 
     """
-    return Angle(to_exact(value) * DEGREE.scale, DEGREE)
+    return Angle.of(value, DEGREE)
 
 
 def Turn(value: Numeric) -> Angle:
@@ -267,7 +266,7 @@ def Turn(value: Numeric) -> Angle:
     1.5 tr
 
     """
-    return Angle(to_exact(value), TURN)
+    return Angle.of(value, TURN)
 
 
 def Gradian(value: Numeric) -> Angle:
@@ -299,7 +298,7 @@ def Gradian(value: Numeric) -> Angle:
     True
 
     """
-    return Angle(to_exact(value) * GRADIAN.scale, GRADIAN)
+    return Angle.of(value, GRADIAN)
 
 
 def ArcMinute(value: Numeric) -> Angle:
@@ -337,7 +336,7 @@ def ArcMinute(value: Numeric) -> Angle:
     '0.999 ′'
 
     """  # noqa: RUF002 -- using "prime" symbol.
-    return Angle(to_exact(value) * ARCMINUTE.scale, ARCMINUTE)
+    return Angle.of(value, ARCMINUTE)
 
 
 def ArcSecond(value: Numeric) -> Angle:
@@ -372,7 +371,7 @@ def ArcSecond(value: Numeric) -> Angle:
     True
 
     """
-    return Angle(to_exact(value) * ARCSECOND.scale, ARCSECOND)
+    return Angle.of(value, ARCSECOND)
 
 
 def TurnDisplacement(value: Numeric) -> AngularDisplacement:
@@ -405,7 +404,7 @@ def TurnDisplacement(value: Numeric) -> AngularDisplacement:
     '18.85 rad/s'
 
     """
-    return AngularDisplacement(to_exact(value), TURN)
+    return AngularDisplacement.of(value, TURN)
 
 
 def DegreeDisplacement(value: Numeric) -> AngularDisplacement:
@@ -439,7 +438,7 @@ def DegreeDisplacement(value: Numeric) -> AngularDisplacement:
     False
 
     """
-    return AngularDisplacement(to_exact(value) * DEGREE.scale, DEGREE)
+    return AngularDisplacement.of(value, DEGREE)
 
 
 def RadianDisplacement(value: Numeric) -> AngularDisplacement:
@@ -471,7 +470,7 @@ def RadianDisplacement(value: Numeric) -> AngularDisplacement:
     0.5 rad
 
     """
-    return AngularDisplacement(to_exact(value) * RADIAN.scale, RADIAN)
+    return AngularDisplacement.of(value, RADIAN)
 
 
 def GradianDisplacement(value: Numeric) -> AngularDisplacement:
@@ -505,7 +504,7 @@ def GradianDisplacement(value: Numeric) -> AngularDisplacement:
     True
 
     """
-    return AngularDisplacement(to_exact(value) * GRADIAN.scale, GRADIAN)
+    return AngularDisplacement.of(value, GRADIAN)
 
 
 def ArcMinuteDisplacement(value: Numeric) -> AngularDisplacement:
@@ -539,7 +538,7 @@ def ArcMinuteDisplacement(value: Numeric) -> AngularDisplacement:
     '7.27e-5 rad/s'
 
     """
-    return AngularDisplacement(to_exact(value) * ARCMINUTE.scale, ARCMINUTE)
+    return AngularDisplacement.of(value, ARCMINUTE)
 
 
 def ArcSecondDisplacement(value: Numeric) -> AngularDisplacement:
@@ -570,7 +569,7 @@ def ArcSecondDisplacement(value: Numeric) -> AngularDisplacement:
     '0.033 ′'
 
     """  # noqa: RUF002 -- using "prime" symbol.
-    return AngularDisplacement(to_exact(value) * ARCSECOND.scale, ARCSECOND)
+    return AngularDisplacement.of(value, ARCSECOND)
 
 
 ANGLE_UNITS: Mapping[str, Callable[[Numeric], Angle]] = unit_table(

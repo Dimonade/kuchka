@@ -122,7 +122,6 @@ from kuchka.dimensions import MOLAR_FLOW_RATE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import CatalyticActivity
 from kuchka.quantities import UnitDef
 
@@ -172,7 +171,7 @@ def Nanokatal(value: Numeric) -> CatalyticActivity:
     0.00000012 mol/s
 
     """
-    return CatalyticActivity(to_exact(value) * NANOKATAL.scale, NANOKATAL)
+    return CatalyticActivity.of(value, NANOKATAL)
 
 
 def Microkatal(value: Numeric) -> CatalyticActivity:
@@ -198,7 +197,7 @@ def Microkatal(value: Numeric) -> CatalyticActivity:
     0.0000005 mol/s
 
     """
-    return CatalyticActivity(to_exact(value) * MICROKATAL.scale, MICROKATAL)
+    return CatalyticActivity.of(value, MICROKATAL)
 
 
 def Millikatal(value: Numeric) -> CatalyticActivity:
@@ -224,7 +223,7 @@ def Millikatal(value: Numeric) -> CatalyticActivity:
     0.0025 mol/s
 
     """
-    return CatalyticActivity(to_exact(value) * MILLIKATAL.scale, MILLIKATAL)
+    return CatalyticActivity.of(value, MILLIKATAL)
 
 
 def Katal(value: Numeric) -> CatalyticActivity:
@@ -250,7 +249,7 @@ def Katal(value: Numeric) -> CatalyticActivity:
     1 mol/s
 
     """
-    return CatalyticActivity(to_exact(value) * KATAL.scale, KATAL)
+    return CatalyticActivity.of(value, KATAL)
 
 
 def EnzymeUnit(value: Numeric) -> CatalyticActivity:
@@ -285,7 +284,7 @@ def EnzymeUnit(value: Numeric) -> CatalyticActivity:
     0.000001 mol/s
 
     """
-    return CatalyticActivity(to_exact(value) * ENZYME_UNIT.scale, ENZYME_UNIT)
+    return CatalyticActivity.of(value, ENZYME_UNIT)
 
 
 CATALYTIC_ACTIVITY_UNITS: Mapping[str, Callable[[Numeric], CatalyticActivity]] = (

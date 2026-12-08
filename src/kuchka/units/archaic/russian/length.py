@@ -124,8 +124,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LENGTH
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Length
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -134,6 +132,8 @@ from kuchka.units.length import INCH
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 TOCHKA = UnitDef("tochka", "tochka", INCH.scale / 100, LENGTH)
 LINIYA = UnitDef("liniya", "liniya", INCH.scale / 10, LENGTH)
@@ -181,7 +181,7 @@ def Tochka(value: Numeric) -> Length:
     6.096 mm
 
     """
-    return Length(to_exact(value) * TOCHKA.scale, TOCHKA)
+    return Length.of(value, TOCHKA)
 
 
 def Liniya(value: Numeric) -> Length:
@@ -212,7 +212,7 @@ def Liniya(value: Numeric) -> Length:
     15.24 mm
 
     """
-    return Length(to_exact(value) * LINIYA.scale, LINIYA)
+    return Length.of(value, LINIYA)
 
 
 def Dyuym(value: Numeric) -> Length:
@@ -243,7 +243,7 @@ def Dyuym(value: Numeric) -> Length:
     7.62 cm
 
     """
-    return Length(to_exact(value) * DYUYM.scale, DYUYM)
+    return Length.of(value, DYUYM)
 
 
 def Vershok(value: Numeric) -> Length:
@@ -275,7 +275,7 @@ def Vershok(value: Numeric) -> Length:
     164.465 cm
 
     """
-    return Length(to_exact(value) * VERSHOK.scale, VERSHOK)
+    return Length.of(value, VERSHOK)
 
 
 def Ladon(value: Numeric) -> Length:
@@ -306,7 +306,7 @@ def Ladon(value: Numeric) -> Length:
     15.24 cm
 
     """
-    return Length(to_exact(value) * LADON.scale, LADON)
+    return Length.of(value, LADON)
 
 
 def Pyad(value: Numeric) -> Length:
@@ -337,7 +337,7 @@ def Pyad(value: Numeric) -> Length:
     53.34 cm
 
     """
-    return Length(to_exact(value) * PYAD.scale, PYAD)
+    return Length.of(value, PYAD)
 
 
 def Fut(value: Numeric) -> Length:
@@ -368,7 +368,7 @@ def Fut(value: Numeric) -> Length:
     2.7432 m
 
     """
-    return Length(to_exact(value) * FUT.scale, FUT)
+    return Length.of(value, FUT)
 
 
 def Lokot(value: Numeric) -> Length:
@@ -399,7 +399,7 @@ def Lokot(value: Numeric) -> Length:
     137.16 cm
 
     """
-    return Length(to_exact(value) * LOKOT.scale, LOKOT)
+    return Length.of(value, LOKOT)
 
 
 def Shag(value: Numeric) -> Length:
@@ -434,7 +434,7 @@ def Shag(value: Numeric) -> Length:
     5.6896 m
 
     """
-    return Length(to_exact(value) * SHAG.scale, SHAG)
+    return Length.of(value, SHAG)
 
 
 def Arshin(value: Numeric) -> Length:
@@ -468,7 +468,7 @@ def Arshin(value: Numeric) -> Length:
     30.3483264 m²
 
     """
-    return Length(to_exact(value) * ARSHIN.scale, ARSHIN)
+    return Length.of(value, ARSHIN)
 
 
 def Sazhen(value: Numeric) -> Length:
@@ -500,7 +500,7 @@ def Sazhen(value: Numeric) -> Length:
     8.5344 m
 
     """
-    return Length(to_exact(value) * SAZHEN.scale, SAZHEN)
+    return Length.of(value, SAZHEN)
 
 
 def Versta(value: Numeric) -> Length:
@@ -533,7 +533,7 @@ def Versta(value: Numeric) -> Length:
     20.2692 km
 
     """
-    return Length(to_exact(value) * VERSTA.scale, VERSTA)
+    return Length.of(value, VERSTA)
 
 
 Perst = Dyuym
@@ -596,7 +596,7 @@ def MakhovayaSazhen(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * MAKHOVAYA_SAZHEN.scale, MAKHOVAYA_SAZHEN)
+    return Length.of(value, MAKHOVAYA_SAZHEN)
 
 
 def KosayaSazhen(value: Numeric) -> Length:
@@ -632,7 +632,7 @@ def KosayaSazhen(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * KOSAYA_SAZHEN.scale, KOSAYA_SAZHEN)
+    return Length.of(value, KOSAYA_SAZHEN)
 
 
 def MezhevayaVersta(value: Numeric) -> Length:
@@ -674,7 +674,7 @@ def MezhevayaVersta(value: Numeric) -> Length:
     163.88096256 ha
 
     """
-    return Length(to_exact(value) * MEZHEVAYA_VERSTA.scale, MEZHEVAYA_VERSTA)
+    return Length.of(value, MEZHEVAYA_VERSTA)
 
 
 RUSSIAN_LENGTH_UNITS: Mapping[str, Callable[[Numeric], Length]] = unit_table(

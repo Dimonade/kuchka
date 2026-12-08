@@ -111,8 +111,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import VOLUME
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import Volume
 from kuchka.quantities.base.units import extend_units
@@ -120,6 +118,8 @@ from kuchka.quantities.base.units import extend_units
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 SHO = UnitDef(
@@ -194,7 +194,7 @@ def Sai(value: Numeric) -> Volume:
     9.5 go
 
     """
-    return Volume(to_exact(value) * SAI.scale, SAI)
+    return Volume.of(value, SAI)
 
 
 def Shaku(value: Numeric) -> Volume:
@@ -226,7 +226,7 @@ def Shaku(value: Numeric) -> Volume:
     5 go
 
     """
-    return Volume(to_exact(value) * SHAKU.scale, SHAKU)
+    return Volume.of(value, SHAKU)
 
 
 def Go(value: Numeric) -> Volume:
@@ -258,7 +258,7 @@ def Go(value: Numeric) -> Volume:
     48 go
 
     """
-    return Volume(to_exact(value) * GO.scale, GO)
+    return Volume.of(value, GO)
 
 
 def Sho(value: Numeric) -> Volume:
@@ -292,7 +292,7 @@ def Sho(value: Numeric) -> Volume:
     2 sho
 
     """
-    return Volume(to_exact(value) * SHO.scale, SHO)
+    return Volume.of(value, SHO)
 
 
 def To(value: Numeric) -> Volume:
@@ -324,7 +324,7 @@ def To(value: Numeric) -> Volume:
     5 sho
 
     """
-    return Volume(to_exact(value) * TO.scale, TO)
+    return Volume.of(value, TO)
 
 
 def Koku(value: Numeric) -> Volume:
@@ -360,7 +360,7 @@ def Koku(value: Numeric) -> Volume:
     2 koku
 
     """
-    return Volume(to_exact(value) * KOKU.scale, KOKU)
+    return Volume.of(value, KOKU)
 
 
 JAPANESE_VOLUME_UNITS: Mapping[str, Callable[[Numeric], Volume]] = unit_table(

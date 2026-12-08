@@ -104,7 +104,6 @@ from kuchka.dimensions import RESISTANCE_PER_LENGTH
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ResistancePerLength
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.resistance import OHM
@@ -181,7 +180,7 @@ def OhmPerMetre(value: Numeric) -> ResistancePerLength:
     2200 Ω/km
 
     """
-    return ResistancePerLength(to_exact(value) * OHM_PER_METRE.scale, OHM_PER_METRE)
+    return ResistancePerLength.of(value, OHM_PER_METRE)
 
 
 def OhmPerKilometre(value: Numeric) -> ResistancePerLength:
@@ -218,9 +217,7 @@ def OhmPerKilometre(value: Numeric) -> ResistancePerLength:
     7.4 mΩ/m
 
     """
-    return ResistancePerLength(
-        to_exact(value) * OHM_PER_KILOMETRE.scale, OHM_PER_KILOMETRE
-    )
+    return ResistancePerLength.of(value, OHM_PER_KILOMETRE)
 
 
 def MicroohmPerMetre(value: Numeric) -> ResistancePerLength:
@@ -252,9 +249,7 @@ def MicroohmPerMetre(value: Numeric) -> ResistancePerLength:
     16.8 mV/m
 
     """
-    return ResistancePerLength(
-        to_exact(value) * MICROOHM_PER_METRE.scale, MICROOHM_PER_METRE
-    )
+    return ResistancePerLength.of(value, MICROOHM_PER_METRE)
 
 
 def MilliohmPerMetre(value: Numeric) -> ResistancePerLength:
@@ -289,9 +284,7 @@ def MilliohmPerMetre(value: Numeric) -> ResistancePerLength:
     True
 
     """
-    return ResistancePerLength(
-        to_exact(value) * MILLIOHM_PER_METRE.scale, MILLIOHM_PER_METRE
-    )
+    return ResistancePerLength.of(value, MILLIOHM_PER_METRE)
 
 
 def KiloohmPerMetre(value: Numeric) -> ResistancePerLength:
@@ -326,9 +319,7 @@ def KiloohmPerMetre(value: Numeric) -> ResistancePerLength:
     2 V/m
 
     """
-    return ResistancePerLength(
-        to_exact(value) * KILOOHM_PER_METRE.scale, KILOOHM_PER_METRE
-    )
+    return ResistancePerLength.of(value, KILOOHM_PER_METRE)
 
 
 RESISTANCE_PER_LENGTH_UNITS: Mapping[str, Callable[[Numeric], ResistancePerLength]] = (

@@ -28,7 +28,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_CURRENT
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SpecificCurrent
 from kuchka.quantities import UnitDef
 
@@ -78,9 +77,7 @@ def AmperePerKilogram(value: Numeric) -> SpecificCurrent:
         SpecificCurrent represented in amperes per kilogram.
 
     """
-    return SpecificCurrent(
-        to_exact(value) * AMPERE_PER_KILOGRAM.scale, AMPERE_PER_KILOGRAM
-    )
+    return SpecificCurrent.of(value, AMPERE_PER_KILOGRAM)
 
 
 def MilliamperePerKilogram(value: Numeric) -> SpecificCurrent:
@@ -97,9 +94,7 @@ def MilliamperePerKilogram(value: Numeric) -> SpecificCurrent:
         SpecificCurrent represented in milliamperes per kilogram.
 
     """
-    return SpecificCurrent(
-        to_exact(value) * MILLIAMPERE_PER_KILOGRAM.scale, MILLIAMPERE_PER_KILOGRAM
-    )
+    return SpecificCurrent.of(value, MILLIAMPERE_PER_KILOGRAM)
 
 
 def MicroamperePerKilogram(value: Numeric) -> SpecificCurrent:
@@ -116,9 +111,7 @@ def MicroamperePerKilogram(value: Numeric) -> SpecificCurrent:
         SpecificCurrent represented in microamperes per kilogram.
 
     """
-    return SpecificCurrent(
-        to_exact(value) * MICROAMPERE_PER_KILOGRAM.scale, MICROAMPERE_PER_KILOGRAM
-    )
+    return SpecificCurrent.of(value, MICROAMPERE_PER_KILOGRAM)
 
 
 SPECIFIC_CURRENT_UNITS: Mapping[str, Callable[[Numeric], SpecificCurrent]] = unit_table(

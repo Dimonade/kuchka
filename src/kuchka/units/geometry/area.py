@@ -185,14 +185,14 @@ from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Area
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 SQUARE_METRE_NAME = "square_metre"
 SQUARE_METRE_SYMBOL = f"m{symbols.SUPERSCRIPT_TWO}"
@@ -271,7 +271,7 @@ def SquareMillimetre(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * SQUARE_MILLIMETRE.scale, SQUARE_MILLIMETRE)
+    return Area.of(value, SQUARE_MILLIMETRE)
 
 
 def SquareCentimetre(value: Numeric) -> Area:
@@ -301,7 +301,7 @@ def SquareCentimetre(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * SQUARE_CENTIMETRE.scale, SQUARE_CENTIMETRE)
+    return Area.of(value, SQUARE_CENTIMETRE)
 
 
 def SquareMetre(value: Numeric) -> Area:
@@ -331,7 +331,7 @@ def SquareMetre(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * SQUARE_METRE.scale, SQUARE_METRE)
+    return Area.of(value, SQUARE_METRE)
 
 
 def SquareKilometre(value: Numeric) -> Area:
@@ -359,7 +359,7 @@ def SquareKilometre(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * SQUARE_KILOMETRE.scale, SQUARE_KILOMETRE)
+    return Area.of(value, SQUARE_KILOMETRE)
 
 
 SquareMillimeter = SquareMillimetre
@@ -407,7 +407,7 @@ def Hectare(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * HECTARE.scale, HECTARE)
+    return Area.of(value, HECTARE)
 
 
 def Acre(value: Numeric) -> Area:
@@ -443,7 +443,7 @@ def Acre(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * ACRE.scale, ACRE)
+    return Area.of(value, ACRE)
 
 
 def SquareInch(value: Numeric) -> Area:
@@ -478,7 +478,7 @@ def SquareInch(value: Numeric) -> Area:
     True
 
     """
-    return Area(to_exact(value) * SQUARE_INCH.scale, SQUARE_INCH)
+    return Area.of(value, SQUARE_INCH)
 
 
 AREA_UNITS: Mapping[str, Callable[[Numeric], Area]] = unit_table(

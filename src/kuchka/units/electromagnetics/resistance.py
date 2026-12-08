@@ -80,12 +80,11 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Resistance
 
 if TYPE_CHECKING:
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 OHM_NAME = "ohm"
 OHM_SYMBOL = symbols.OMEGA
@@ -147,7 +146,7 @@ def Microohm(value: Numeric) -> Resistance:
     surrounding assembly.
 
     """
-    return Resistance(to_exact(value) * MICROOHM.scale, MICROOHM)
+    return Resistance.of(value, MICROOHM)
 
 
 def Milliohm(value: Numeric) -> Resistance:
@@ -179,7 +178,7 @@ def Milliohm(value: Numeric) -> Resistance:
     0.5 W
 
     """
-    return Resistance(to_exact(value) * MILLIOHM.scale, MILLIOHM)
+    return Resistance.of(value, MILLIOHM)
 
 
 def Ohm(value: Numeric) -> Resistance:
@@ -221,7 +220,7 @@ def Ohm(value: Numeric) -> Resistance:
     Such a value does not describe an ordinary passive resistor.
 
     """
-    return Resistance(to_exact(value) * OHM.scale, OHM)
+    return Resistance.of(value, OHM)
 
 
 def Kiloohm(value: Numeric) -> Resistance:
@@ -255,7 +254,7 @@ def Kiloohm(value: Numeric) -> Resistance:
     99% of a step response takes about five time constants.
 
     """
-    return Resistance(to_exact(value) * KILOOHM.scale, KILOOHM)
+    return Resistance.of(value, KILOOHM)
 
 
 def Megaohm(value: Numeric) -> Resistance:
@@ -286,7 +285,7 @@ def Megaohm(value: Numeric) -> Resistance:
     in electrometers and other high-impedance measurement circuits.
 
     """
-    return Resistance(to_exact(value) * MEGAOHM.scale, MEGAOHM)
+    return Resistance.of(value, MEGAOHM)
 
 
 def Gigaohm(value: Numeric) -> Resistance:
@@ -322,7 +321,7 @@ def Gigaohm(value: Numeric) -> Resistance:
     safety requirements.
 
     """
-    return Resistance(to_exact(value) * GIGAOHM.scale, GIGAOHM)
+    return Resistance.of(value, GIGAOHM)
 
 
 RESISTANCE_UNITS: UnitTable[Resistance] = unit_table(

@@ -81,14 +81,13 @@ from kuchka.dimensions import PERMITTIVITY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Permittivity
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 FARAD_PER_METRE_NAME = "farad_per_metre"
 FARAD_PER_METRE_SYMBOL = "F/m"
@@ -171,9 +170,7 @@ def PicofaradPerMetre(value: Numeric) -> Permittivity:
     '88.5 pF'
 
     """
-    return Permittivity(
-        to_exact(value) * PICOFARAD_PER_METRE.scale, PICOFARAD_PER_METRE
-    )
+    return Permittivity.of(value, PICOFARAD_PER_METRE)
 
 
 def NanofaradPerMetre(value: Numeric) -> Permittivity:
@@ -222,9 +219,7 @@ def NanofaradPerMetre(value: Numeric) -> Permittivity:
     '0.00000461 J'
 
     """
-    return Permittivity(
-        to_exact(value) * NANOFARAD_PER_METRE.scale, NANOFARAD_PER_METRE
-    )
+    return Permittivity.of(value, NANOFARAD_PER_METRE)
 
 
 def MicrofaradPerMetre(value: Numeric) -> Permittivity:
@@ -271,9 +266,7 @@ def MicrofaradPerMetre(value: Numeric) -> Permittivity:
     5000 J
 
     """
-    return Permittivity(
-        to_exact(value) * MICROFARAD_PER_METRE.scale, MICROFARAD_PER_METRE
-    )
+    return Permittivity.of(value, MICROFARAD_PER_METRE)
 
 
 def MillifaradPerMetre(value: Numeric) -> Permittivity:
@@ -315,9 +308,7 @@ def MillifaradPerMetre(value: Numeric) -> Permittivity:
     0.6 s
 
     """
-    return Permittivity(
-        to_exact(value) * MILLIFARAD_PER_METRE.scale, MILLIFARAD_PER_METRE
-    )
+    return Permittivity.of(value, MILLIFARAD_PER_METRE)
 
 
 def FaradPerMetre(value: Numeric) -> Permittivity:
@@ -362,7 +353,7 @@ def FaradPerMetre(value: Numeric) -> Permittivity:
     8640 J
 
     """
-    return Permittivity(to_exact(value) * FARAD_PER_METRE.scale, FARAD_PER_METRE)
+    return Permittivity.of(value, FARAD_PER_METRE)
 
 
 PERMITTIVITY_UNITS: Mapping[str, Callable[[Numeric], Permittivity]] = unit_table(

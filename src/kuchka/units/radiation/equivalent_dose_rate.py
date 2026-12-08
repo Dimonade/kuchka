@@ -40,7 +40,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_POWER
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import EquivalentDoseRate
 from kuchka.quantities import UnitDef
 
@@ -124,9 +123,7 @@ def SievertPerSecond(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in sieverts per second.
 
     """
-    return EquivalentDoseRate(
-        to_exact(value) * SIEVERT_PER_SECOND.scale, SIEVERT_PER_SECOND
-    )
+    return EquivalentDoseRate.of(value, SIEVERT_PER_SECOND)
 
 
 def SievertPerHour(value: Numeric) -> EquivalentDoseRate:
@@ -143,9 +140,7 @@ def SievertPerHour(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in sieverts per hour.
 
     """
-    return EquivalentDoseRate(
-        to_exact(value) * SIEVERT_PER_HOUR.scale, SIEVERT_PER_HOUR
-    )
+    return EquivalentDoseRate.of(value, SIEVERT_PER_HOUR)
 
 
 def MillisievertPerHour(value: Numeric) -> EquivalentDoseRate:
@@ -162,9 +157,7 @@ def MillisievertPerHour(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in millisieverts per hour.
 
     """
-    return EquivalentDoseRate(
-        to_exact(value) * MILLISIEVERT_PER_HOUR.scale, MILLISIEVERT_PER_HOUR
-    )
+    return EquivalentDoseRate.of(value, MILLISIEVERT_PER_HOUR)
 
 
 def MicrosievertPerHour(value: Numeric) -> EquivalentDoseRate:
@@ -181,9 +174,7 @@ def MicrosievertPerHour(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in microsieverts per hour.
 
     """
-    return EquivalentDoseRate(
-        to_exact(value) * MICROSIEVERT_PER_HOUR.scale, MICROSIEVERT_PER_HOUR
-    )
+    return EquivalentDoseRate.of(value, MICROSIEVERT_PER_HOUR)
 
 
 def NanosievertPerHour(value: Numeric) -> EquivalentDoseRate:
@@ -200,9 +191,7 @@ def NanosievertPerHour(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in nanosieverts per hour.
 
     """
-    return EquivalentDoseRate(
-        to_exact(value) * NANOSIEVERT_PER_HOUR.scale, NANOSIEVERT_PER_HOUR
-    )
+    return EquivalentDoseRate.of(value, NANOSIEVERT_PER_HOUR)
 
 
 def RemPerHour(value: Numeric) -> EquivalentDoseRate:
@@ -219,7 +208,7 @@ def RemPerHour(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in rems per hour.
 
     """
-    return EquivalentDoseRate(to_exact(value) * REM_PER_HOUR.scale, REM_PER_HOUR)
+    return EquivalentDoseRate.of(value, REM_PER_HOUR)
 
 
 def MilliremPerHour(value: Numeric) -> EquivalentDoseRate:
@@ -236,9 +225,7 @@ def MilliremPerHour(value: Numeric) -> EquivalentDoseRate:
         EquivalentDoseRate represented in millirems per hour.
 
     """
-    return EquivalentDoseRate(
-        to_exact(value) * MILLIREM_PER_HOUR.scale, MILLIREM_PER_HOUR
-    )
+    return EquivalentDoseRate.of(value, MILLIREM_PER_HOUR)
 
 
 EQUIVALENT_DOSE_RATE_UNITS: Mapping[str, Callable[[Numeric], EquivalentDoseRate]] = (

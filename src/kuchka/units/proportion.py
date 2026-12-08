@@ -83,14 +83,14 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import DIMENSIONLESS
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Proportion
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 RATIO = UnitDef("ratio", "1", Decimal(1), DIMENSIONLESS)
 PERCENT = UnitDef(
@@ -141,7 +141,7 @@ def Ratio(value: Numeric) -> Proportion:
     True
 
     """
-    return Proportion(to_exact(value) * RATIO.scale, RATIO)
+    return Proportion.of(value, RATIO)
 
 
 def Percent(value: Numeric) -> Proportion:
@@ -180,7 +180,7 @@ def Percent(value: Numeric) -> Proportion:
     True
 
     """
-    return Proportion(to_exact(value) * PERCENT.scale, PERCENT)
+    return Proportion.of(value, PERCENT)
 
 
 PROPORTION_UNITS: Mapping[str, Callable[[Numeric], Proportion]] = unit_table(
