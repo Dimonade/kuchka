@@ -9,6 +9,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Building a measurement from a unit you hold:**
+  `Voltage.of(5, MILLIVOLT)` builds a measurement of a number in a unit given as a value, for every shape, the inverse of `value_in`, where `Voltage(Fraction(5), MILLIVOLT)` takes the canonical magnitude and shows `5000 mV`.
 - **Carrying wrapped readings into an accumulated angle:**
   `Angle.unwrapped(previous)` returns the `AngularDisplacement` that is the reading to within whole turns and nearest the angle accumulated so far, the short way round in either direction, so an encoder, a lock-in amplifier, or an FFT bin gives a phase that keeps counting.
   A phase is no kind of its own: it is an `Angle` when it wraps and an `AngularDisplacement` when it accumulates, which [Angles and phase](docs/concepts/angles.md) sets out, with a worked example that measures the phase and the group delay of a filter with an FFT.
