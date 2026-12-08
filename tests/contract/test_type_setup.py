@@ -43,6 +43,6 @@ def test_a_type_binds_a_canonical_unit_that_stores_the_magnitude_unscaled(
         assert unit.dimension == cls.dimension
     assert unit.scale == Fraction(1)
     assert getattr(unit, "offset", Fraction(0)) == Fraction(0)
-    value = cls(Fraction(7, 3), unit)
+    value = cls._make(Fraction(7, 3), unit)
     assert value.value_in(unit) == Fraction(7, 3)
     assert value.unit is unit

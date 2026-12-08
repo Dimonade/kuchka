@@ -208,6 +208,6 @@ def test_wraparound_subtraction_does_not_reproduce_the_decimal_mod_bug():
         canonical_unit: ClassVar[UnitDef] = degree
         __slots__ = ()
 
-    ten = ScratchAngle(Fraction(10), degree)
-    twenty = ScratchAngle(Fraction(20), degree)
+    ten = ScratchAngle._make(Fraction(10), degree)
+    twenty = ScratchAngle._make(Fraction(20), degree)
     assert (ten - twenty)._magnitude == Fraction(350)  # noqa: SLF001

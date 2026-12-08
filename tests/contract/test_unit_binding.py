@@ -82,7 +82,7 @@ def test_a_unit_only_the_other_type_displays_in_is_refused(
     ]
     for unit in only_second:
         with pytest.raises(InvalidMeasurementError, match="is not a unit of"):
-            first(Fraction(1), unit)
+            first._make(Fraction(1), unit)
 
 
 def test_the_types_sharing_a_dimension_are_found() -> None:

@@ -292,3 +292,7 @@ _ordered_angle = Degree(350) < Degree(10)  # type: ignore[operator]  # ty: ignor
 # `of` builds the type it is called on, from a unit given as a value.
 from_a_held_unit: Voltage = Voltage.of(5, MILLIVOLT)  # OK
 wrong_from_a_held_unit: Current = Voltage.of(5, MILLIVOLT)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# A class is not called to build a measurement: a magnitude and a unit read as a number
+# in that unit would be a thousand times out for millivolts.
+_called_class = Voltage(5, MILLIVOLT)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

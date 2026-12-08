@@ -47,4 +47,4 @@ PUBLISHED_UNITS: dict[str, _Unit] = {
 def sample_of(cls: type) -> ScalarQuantity:
     """Build one valid value of a concrete quantity type, in its canonical unit."""
     unit = getattr(cls, "canonical_unit", thermal.KELVIN)
-    return cls(Fraction(5), unit)  # type: ignore[no-any-return]
+    return cls._make(Fraction(5), unit)  # type: ignore[no-any-return]

@@ -30,16 +30,16 @@ def test_a_torque_unit_is_not_an_energy_unit() -> None:
     with pytest.raises(InvalidConversionError):
         energy.Joule(1).to(torque.NEWTON_METRE)
     with pytest.raises(InvalidMeasurementError):
-        Energy(Fraction(1), torque.NEWTON_METRE)
+        Energy._make(Fraction(1), torque.NEWTON_METRE)
     with pytest.raises(InvalidMeasurementError):
-        Torque(Fraction(1), energy.JOULE)
+        Torque._make(Fraction(1), energy.JOULE)
 
 
 def test_hertz_is_not_an_angular_velocity_unit() -> None:
     with pytest.raises(InvalidConversionError):
         angvel.TurnPerSecond(1).to(frequency.HERTZ)
     with pytest.raises(InvalidMeasurementError):
-        AngularVelocity(Fraction(1), frequency.HERTZ)
+        AngularVelocity._make(Fraction(1), frequency.HERTZ)
 
 
 def test_angle_and_displacement_share_their_units() -> None:

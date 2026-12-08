@@ -36,13 +36,13 @@ def test_attributes_cannot_be_rebound_or_deleted(cls: type) -> None:
 
 
 @pytest.mark.parametrize("cls", QUANTITY_TYPES, ids=TYPE_IDS)
-def test_the_state_cannot_be_replaced_by_initialising_or_restoring_again(
+def test_the_state_cannot_be_replaced_by_storing_or_restoring_again(
     cls: type,
 ) -> None:
     value = sample_of(cls)
     before = state_of(value)
     with pytest.raises(AttributeError, match="immutable"):
-        value.__init__(Fraction(9), value.unit)
+        value._store(Fraction(9), value.unit)  # noqa: SLF001 -- the state is private
     with pytest.raises(AttributeError, match="immutable"):
         value.__setstate__((Fraction(9), value.unit))
     assert state_of(value) == before

@@ -61,7 +61,7 @@ def measurements(draw: st.DrawFn) -> tuple[type, object, Fraction]:
 def build(cls: type, unit: object, size: Fraction):
     """Return `size` of `unit` as a `cls`, or skip a size the type cannot hold."""
     try:
-        return cls(size * unit.scale + getattr(unit, "offset", 0), unit)
+        return cls._make(size * unit.scale + getattr(unit, "offset", 0), unit)
     except InvalidMeasurementError:
         assume(False)
         raise

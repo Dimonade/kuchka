@@ -94,7 +94,7 @@ def test_ordering_between_kilometre_per_hour_and_mile_per_hour():
 
 
 def test_knot_converts_exactly_to_metres_per_second() -> None:
-    assert velocity_units.Knot(1).to(velocity_units.METRE_PER_SECOND) == Velocity(
+    assert velocity_units.Knot(1).to(velocity_units.METRE_PER_SECOND) == Velocity._make(
         Fraction(463, 900),
         velocity_units.METRE_PER_SECOND,
     )

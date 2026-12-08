@@ -43,27 +43,27 @@ def test_a_magnitude_that_is_not_a_fraction_is_rejected(cls: type) -> None:
     unit = sample_of(cls).unit
     for bad in NOT_A_FRACTION:
         with pytest.raises(InvalidMeasurementError, match="unit constructors"):
-            cls(bad, unit)
+            cls._make(bad, unit)
 
 
 @pytest.mark.parametrize("cls", QUANTITY_TYPES, ids=TYPE_IDS)
 def test_a_display_unit_that_is_not_a_unit_is_rejected(cls: type) -> None:
     for bad in NOT_A_UNIT:
         with pytest.raises(InvalidMeasurementError, match="display unit"):
-            cls(Fraction(1), bad)
+            cls._make(Fraction(1), bad)
 
 
 @pytest.mark.parametrize("family", FAMILIES, ids=FAMILY_IDS)
 def test_a_linear_type_accepts_every_unit_of_its_table(family) -> None:
     for unit in family.units.units:
-        built = family.quantity(Fraction(7, 3), unit)
+        built = family.quantity._make(Fraction(7, 3), unit)
         assert built.unit is unit
         assert stored(built) == Fraction(7, 3)
 
 
 @pytest.mark.parametrize("family", FAMILIES, ids=FAMILY_IDS)
 def test_a_linear_type_built_directly_equals_the_unit_constructor(family) -> None:
-    built = family.quantity(Fraction(7), family.canonical_unit)
+    built = family.quantity._make(Fraction(7), family.canonical_unit)
     assert built == family.canonical(7)
 
 
@@ -78,13 +78,13 @@ def test_a_linear_type_rejects_units_that_are_not_its_own_kind(family) -> None:
     from kuchka.units import thermal
 
     with pytest.raises(InvalidMeasurementError, match="display unit"):
-        family.quantity(Fraction(1), thermal.KELVIN)
+        family.quantity._make(Fraction(1), thermal.KELVIN)
     with pytest.raises(InvalidMeasurementError, match="incompatible dimensions"):
-        family.quantity(Fraction(1), foreign)
+        family.quantity._make(Fraction(1), foreign)
 
 
 def test_the_rejection_names_what_was_given() -> None:
     with pytest.raises(InvalidMeasurementError, match="got float"):
-        Voltage(0.5, voltage.VOLT)
+        Voltage._make(0.5, voltage.VOLT)
     with pytest.raises(InvalidMeasurementError, match="incompatible dimensions"):
-        Voltage(Fraction(1), current.AMPERE)
+        Voltage._make(Fraction(1), current.AMPERE)
