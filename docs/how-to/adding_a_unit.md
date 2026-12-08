@@ -181,7 +181,7 @@ def Shell(value: Numeric) -> Length:
     --------
     ...
     """
-    return Length(to_exact(value) * SHELL.scale, SHELL)
+    return Length.of(value, SHELL)
 
 
 KRAKEN_LENGTH_UNITS = unit_table(
