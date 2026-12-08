@@ -77,7 +77,7 @@ class CatalyticActivity(LinearQuantity):
         The katal and the mole per second are the same unit, and the value is carried
         over unchanged.
         """
-        return MolarFlowRate(self._magnitude, MolarFlowRate.canonical_unit)
+        return MolarFlowRate._make(self._magnitude, MolarFlowRate.canonical_unit)
 
 
 _register(MOLAR_FLOW_RATE, CatalyticActivity, specialisation_of=MolarFlowRate)

@@ -110,7 +110,7 @@ class Torque(LinearQuantity):
         if not isinstance(force, Force) or not isinstance(lever_arm, Length):
             raise IncompatibleDimensionError("build a torque from", force, lever_arm)
         joules_per_radian = force._magnitude * lever_arm._magnitude  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
-        return cls(joules_per_radian * 2 * PI, cls._result_unit)
+        return cls._make(joules_per_radian * 2 * PI, cls._result_unit)
 
 
 _register(TORQUE, Torque)

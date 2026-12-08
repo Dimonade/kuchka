@@ -94,7 +94,7 @@ class Activity(LinearQuantity):
         The becquerel and the hertz are both one per second, and the value is carried
         over unchanged.
         """
-        return Frequency(self._magnitude, Frequency.canonical_unit)
+        return Frequency._make(self._magnitude, Frequency.canonical_unit)
 
 
 _register(FREQUENCY, Activity, specialisation_of=Frequency)

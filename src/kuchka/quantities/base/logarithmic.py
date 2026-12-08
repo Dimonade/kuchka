@@ -92,7 +92,7 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUni
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: LogarithmicUnitDef) -> Fraction:
@@ -125,7 +125,9 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUni
         if isinstance(other, PureLogarithmicQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("add", self, other)
-            return type(self)(self._magnitude + other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude + other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("add", other)
         return NotImplemented
@@ -137,7 +139,9 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUni
         if isinstance(other, PureLogarithmicQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
-            return type(self)(self._magnitude - other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude - other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("subtract", other)
         return NotImplemented
@@ -153,7 +157,9 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUni
 
     def __mul__(self, other: Numeric) -> Self:
         if isinstance(other, Numeric):
-            return type(self)(self._magnitude * to_exact(other), self._display_unit)
+            return type(self)._make(
+                self._magnitude * to_exact(other), self._display_unit
+            )
         return NotImplemented
 
     def __rmul__(self, other: Numeric) -> Self:
@@ -176,14 +182,14 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUni
             magnitude = exact_quotient(
                 self._magnitude, to_exact(other), left=self, right=other
             )
-            return type(self)(magnitude, self._display_unit)
+            return type(self)._make(magnitude, self._display_unit)
         return NotImplemented
 
     def __neg__(self) -> Self:
-        return type(self)(-self._magnitude, self._display_unit)
+        return type(self)._make(-self._magnitude, self._display_unit)
 
     def __abs__(self) -> Self:
-        return type(self)(abs(self._magnitude), self._display_unit)
+        return type(self)._make(abs(self._magnitude), self._display_unit)
 
 
 __all__ = ["PureLogarithmicQuantity"]

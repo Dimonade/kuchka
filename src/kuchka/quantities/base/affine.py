@@ -114,7 +114,7 @@ class AffineQuantity(
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: AffineUnitDef) -> Fraction:
@@ -158,7 +158,9 @@ class AffineQuantity(
             )
             raise MeasurementError(msg)
         if isinstance(other, self._delta_type):
-            return type(self)(self._magnitude + other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude + other._magnitude, self._display_unit
+            )
         return NotImplemented
 
     def __radd__(self, other: _DeltaT) -> Self:
@@ -175,9 +177,13 @@ class AffineQuantity(
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
             delta_magnitude = self._magnitude - other._magnitude
-            return self._delta_type(delta_magnitude, self._delta_type.canonical_unit)
+            return self._delta_type._make(
+                delta_magnitude, self._delta_type.canonical_unit
+            )
         if isinstance(other, self._delta_type):
-            return type(self)(self._magnitude - other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude - other._magnitude, self._display_unit
+            )
         return NotImplemented
 
     def is_close(self, other: Self, *, tolerance: _DeltaT) -> bool:

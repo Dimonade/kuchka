@@ -159,7 +159,7 @@ class Resistance(LinearQuantity):
         The unit it displays in carries over, and `Reactance.to_resistance()` takes the
         value back.
         """
-        return Reactance(self._magnitude, self._display_unit)
+        return Reactance._make(self._magnitude, self._display_unit)
 
     def to_impedance(self) -> Impedance:
         """View this resistance as an `Impedance`.
@@ -167,7 +167,7 @@ class Resistance(LinearQuantity):
         The unit it displays in carries over, and `Impedance.to_resistance()` takes the
         value back.
         """
-        return Impedance(self._magnitude, self._display_unit)
+        return Impedance._make(self._magnitude, self._display_unit)
 
 
 class Reactance(LinearQuantity):
@@ -187,7 +187,7 @@ class Reactance(LinearQuantity):
         The unit it displays in carries over, and `Resistance.to_reactance()` takes the
         value back.
         """
-        return Resistance(self._magnitude, self._display_unit)
+        return Resistance._make(self._magnitude, self._display_unit)
 
     # BEGIN GENERATED __mul__
     @overload
@@ -238,7 +238,7 @@ class Impedance(LinearQuantity):
         The unit it displays in carries over, and `Resistance.to_impedance()` takes the
         value back.
         """
-        return Resistance(self._magnitude, self._display_unit)
+        return Resistance._make(self._magnitude, self._display_unit)
 
     # BEGIN GENERATED __mul__
     @overload

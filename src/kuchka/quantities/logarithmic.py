@@ -45,7 +45,7 @@ def _linear_ratio(level: Fraction, divisor: Fraction) -> Proportion:
     """Evaluate ``10 ** (level / divisor)`` as a `Proportion`."""
     what = f"a level of {render(level, '.6g')} dB as a linear ratio"
     ratio = power_of_ten(level / divisor, what=what)
-    return Proportion(ratio, Proportion.canonical_unit)
+    return Proportion._make(ratio, Proportion.canonical_unit)
 
 
 def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
@@ -95,7 +95,7 @@ class LogarithmicRatio(PureLogarithmicQuantity):
         Raises `InvalidMeasurementError` unless the ratio is positive, and `TypeError`
         unless it is a `Proportion`.
         """
-        return cls(_level_of(ratio, _POWER_DIVISOR), cls.canonical_unit)
+        return cls._make(_level_of(ratio, _POWER_DIVISOR), cls.canonical_unit)
 
     @classmethod
     def from_field_ratio(cls, ratio: Proportion) -> Self:
@@ -105,7 +105,7 @@ class LogarithmicRatio(PureLogarithmicQuantity):
         Raises `InvalidMeasurementError` unless the ratio is positive, and `TypeError`
         unless it is a `Proportion`.
         """
-        return cls(_level_of(ratio, _FIELD_DIVISOR), cls.canonical_unit)
+        return cls._make(_level_of(ratio, _FIELD_DIVISOR), cls.canonical_unit)
 
 
 _register(DIMENSIONLESS, LogarithmicRatio)

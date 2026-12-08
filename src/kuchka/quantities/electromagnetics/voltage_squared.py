@@ -70,7 +70,9 @@ class VoltageSquared(LinearQuantity):
         root.
         """
         what = f"{render(self._magnitude, '.6g')} V²"
-        return Voltage(square_root(self._magnitude, what=what), Voltage.canonical_unit)
+        return Voltage._make(
+            square_root(self._magnitude, what=what), Voltage.canonical_unit
+        )
 
     # BEGIN GENERATED __mul__
     @overload

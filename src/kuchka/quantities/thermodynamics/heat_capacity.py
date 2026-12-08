@@ -117,7 +117,7 @@ class HeatCapacity(LinearQuantity):
         Entropy and heat capacity share a unit and are different quantities, so the
         conversion is a statement of meaning, and the display unit carries through.
         """
-        return Entropy(self._magnitude, self._display_unit)
+        return Entropy._make(self._magnitude, self._display_unit)
 
 
 class Entropy(LinearQuantity):
@@ -217,7 +217,7 @@ class Entropy(LinearQuantity):
                 "Q / T has no value at absolute zero."
             )
             raise InvalidMeasurementError(msg)
-        return cls(heat._magnitude / kelvin, cls.canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
+        return cls._make(heat._magnitude / kelvin, cls.canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
 
     def to_heat_capacity(self) -> HeatCapacity:
         """View this entropy as a `HeatCapacity`, in the same joules per kelvin.
@@ -228,7 +228,7 @@ class Entropy(LinearQuantity):
         not to read a change of entropy as a heat.
         The display unit carries through.
         """
-        return HeatCapacity(self._magnitude, self._display_unit)
+        return HeatCapacity._make(self._magnitude, self._display_unit)
 
 
 _register(HEAT_CAPACITY, HeatCapacity)

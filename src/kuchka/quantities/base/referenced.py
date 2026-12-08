@@ -115,7 +115,7 @@ class ReferencedLogarithmicQuantity(
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: ReferencedLogarithmicUnitDef) -> Fraction:
@@ -172,7 +172,7 @@ class ReferencedLogarithmicQuantity(
             self._magnitude / self._decibels_per_decade,
             what=f"a level of {level} dB as a {reference.__name__}",
         )
-        return reference(magnitude, reference.canonical_unit)
+        return reference._make(magnitude, reference.canonical_unit)
 
     @classmethod
     def _from_reference(cls, quantity: LinearQuantity) -> Self:
@@ -200,7 +200,7 @@ class ReferencedLogarithmicQuantity(
             log10_of(value, what=what, kind=reference.__name__)
             * cls._decibels_per_decade
         )
-        return cls(level, cls.canonical_unit)
+        return cls._make(level, cls.canonical_unit)
 
     def __add__(self, other: LogarithmicRatio) -> Self:
         # NOTE: `other` is typed as `LogarithmicRatio`, so `DecibelMilliwatt(3) +
@@ -219,7 +219,9 @@ class ReferencedLogarithmicQuantity(
             )
             raise MeasurementError(msg)
         if isinstance(other, _ratio_type()):
-            return type(self)(self._magnitude + other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude + other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("add", other)
         return NotImplemented
@@ -238,9 +240,11 @@ class ReferencedLogarithmicQuantity(
         if isinstance(other, ReferencedLogarithmicQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
-            return ratio(self._magnitude - other._magnitude, ratio.canonical_unit)
+            return ratio._make(self._magnitude - other._magnitude, ratio.canonical_unit)
         if isinstance(other, ratio):
-            return type(self)(self._magnitude - other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude - other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("subtract", other)
         return NotImplemented

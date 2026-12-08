@@ -662,7 +662,7 @@ def _register_ratio(quantity_type: _Kind) -> None:
 def _ratio(magnitude: Fraction) -> LinearQuantity:
     """Return `magnitude` as the ratio kind, displayed in its coherent unit."""
     ratio_type = cast("type[LinearQuantity]", _RATIO_KIND[DIMENSIONLESS])
-    return ratio_type(magnitude, _result_unit(ratio_type))
+    return ratio_type._make(magnitude, _result_unit(ratio_type))
 
 
 def _is_ratio(
@@ -710,7 +710,7 @@ def _combine(
     if operation == "/" and left.dimension == DIMENSIONLESS:
         reciprocal = _reciprocal_role(left, right)
         if reciprocal is not None:
-            return reciprocal(magnitude, _result_unit(reciprocal))
+            return reciprocal._make(magnitude, _result_unit(reciprocal))
     dimension = (
         left.dimension * right.dimension
         if operation == "*"
@@ -725,12 +725,12 @@ def _combine(
     if bridged is not None:
         bridge_kind, factor = bridged
         result_type = cast("type[LinearQuantity]", bridge_kind)
-        return result_type(magnitude * factor, _result_unit(result_type))
+        return result_type._make(magnitude * factor, _result_unit(result_type))
     kind = _result_kind(operation, type(left), type(right))
     if kind is None:
         return _promote(dimension, magnitude)
     result_kind = cast("type[LinearQuantity]", kind)
-    return result_kind(magnitude, _result_unit(result_kind))
+    return result_kind._make(magnitude, _result_unit(result_kind))
 
 
 def _concrete_kinds() -> list[_Kind]:
@@ -782,7 +782,7 @@ def _promote(dimension: Dimension, magnitude: Fraction) -> LinearQuantity | Frac
         if planned_name is not None:
             raise PlannedDimensionError(dimension, planned_name) from None
         raise UnrepresentableDimensionError(dimension) from None
-    return quantity_type(magnitude, _result_unit(quantity_type))
+    return quantity_type._make(magnitude, _result_unit(quantity_type))
 
 
 __all__: list[str] = []

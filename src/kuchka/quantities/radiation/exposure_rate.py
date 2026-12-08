@@ -90,14 +90,14 @@ class ExposureRate(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build an exposure rate from", specific_current, specific_current
             )
-        return cls(specific_current._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls._make(specific_current._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_specific_current(self) -> SpecificCurrent:
         """View this exposure rate as a `SpecificCurrent`, in amperes per kilogram.
 
         The value is carried over unchanged.
         """
-        return SpecificCurrent(self._magnitude, SpecificCurrent.canonical_unit)
+        return SpecificCurrent._make(self._magnitude, SpecificCurrent.canonical_unit)
 
 
 _register(SPECIFIC_CURRENT, ExposureRate, specialisation_of=SpecificCurrent)

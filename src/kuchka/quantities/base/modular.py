@@ -130,7 +130,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: UnitDef) -> Fraction:
@@ -176,7 +176,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
 
     def normalize(self) -> Self:
         """Return an equal reading whose magnitude lies in ``[0, period)``."""
-        return type(self)(self._wrap(self._magnitude), self._display_unit)
+        return type(self)._make(self._wrap(self._magnitude), self._display_unit)
 
     def difference(self, other: Self) -> Self:
         """Return the shortest signed path from `other` to `self`.
@@ -194,7 +194,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
         raw = self._wrap(self._magnitude - other._magnitude)
         if raw > half_period:
             raw -= self._period
-        return type(self)(raw, self._display_unit)
+        return type(self)._make(raw, self._display_unit)
 
     @override
     def __eq__(self, other: object) -> bool:
@@ -212,7 +212,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("add", self, other)
             magnitude = self._wrap(self._magnitude + other._magnitude)
-            return type(self)(magnitude, self._display_unit)
+            return type(self)._make(magnitude, self._display_unit)
         if isinstance(other, Numeric):
             self._reject_naked_number("add", other)
         return NotImplemented
@@ -229,7 +229,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
             magnitude = self._wrap(self._magnitude - other._magnitude)
-            return type(self)(magnitude, self._display_unit)
+            return type(self)._make(magnitude, self._display_unit)
         if isinstance(other, Numeric):
             self._reject_naked_number("subtract", other)
         return NotImplemented
@@ -237,7 +237,7 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
     def __mul__(self, other: Numeric) -> Self:
         if isinstance(other, Numeric):
             magnitude = self._wrap(self._magnitude * to_exact(other))
-            return type(self)(magnitude, self._display_unit)
+            return type(self)._make(magnitude, self._display_unit)
         return NotImplemented
 
     def __rmul__(self, other: Numeric) -> Self:
@@ -248,12 +248,12 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
             quotient = exact_quotient(
                 self._magnitude, to_exact(other), left=self, right=other
             )
-            return type(self)(self._wrap(quotient), self._display_unit)
+            return type(self)._make(self._wrap(quotient), self._display_unit)
         return NotImplemented
 
     def __neg__(self) -> Self:
         """Reverse direction: ``-Angle(30) == Angle(330)``."""
-        return type(self)(self._wrap(-self._magnitude), self._display_unit)
+        return type(self)._make(self._wrap(-self._magnitude), self._display_unit)
 
     # NOTE: No __abs__: no meaningful absolute value for a cyclic reading -- 30 degrees
     # and 330 degrees are opposite directions, not a sign-and-magnitude pair.

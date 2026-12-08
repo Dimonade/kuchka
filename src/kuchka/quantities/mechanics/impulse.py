@@ -139,14 +139,14 @@ class Impulse(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build an impulse from", momentum, momentum
             )
-        return cls(momentum._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls._make(momentum._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_momentum(self) -> Momentum:
         """Return the momentum this impulse gives a body that starts at rest.
 
         NewtonSecond(6).to_momentum() == KilogramMetrePerSecond(6)
         """
-        return Momentum(self._magnitude, Momentum.canonical_unit)
+        return Momentum._make(self._magnitude, Momentum.canonical_unit)
 
 
 _register(IMPULSE, Impulse, contested_with=Momentum)

@@ -119,7 +119,7 @@ class VoltageLevel(ReferencedLogarithmicQuantity):
         `TypeError` unless it is a `Resistance`.
         """
         decibels = _resistance_decibels(into)
-        return PowerLevel(self._magnitude - decibels, PowerLevel.canonical_unit)
+        return PowerLevel._make(self._magnitude - decibels, PowerLevel.canonical_unit)
 
     @classmethod
     def from_power_level(cls, power_level: PowerLevel, into: Resistance) -> Self:
@@ -136,7 +136,7 @@ class VoltageLevel(ReferencedLogarithmicQuantity):
             )
             raise TypeError(msg)
         decibels = _resistance_decibels(into)
-        return cls(power_level._magnitude + decibels, cls.canonical_unit)  # noqa: SLF001 -- same class family, same storage
+        return cls._make(power_level._magnitude + decibels, cls.canonical_unit)  # noqa: SLF001 -- same class family, same storage
 
 
 _register(VOLTAGE, VoltageLevel)

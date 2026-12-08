@@ -109,7 +109,7 @@ class EquivalentDoseRate(LinearQuantity):
             msg = f"a radiation weighting factor is not negative: {weighting_factor!r}."
             raise InvalidMeasurementError(msg)
         magnitude = dose_rate._magnitude * weighting_factor._magnitude  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
-        return cls(magnitude, cls.canonical_unit)
+        return cls._make(magnitude, cls.canonical_unit)
 
 
 _register(SPECIFIC_POWER, EquivalentDoseRate, specialisation_of=SpecificPower)

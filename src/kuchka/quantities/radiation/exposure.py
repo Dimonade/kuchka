@@ -89,7 +89,7 @@ class Exposure(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build an exposure from", specific_charge, specific_charge
             )
-        return cls(specific_charge._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls._make(specific_charge._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_specific_charge(self) -> SpecificCharge:
         """View this exposure as a `SpecificCharge`, in coulombs per kilogram.
@@ -98,7 +98,7 @@ class Exposure(LinearQuantity):
 
         The value is carried over unchanged.
         """
-        return SpecificCharge(self._magnitude, SpecificCharge.canonical_unit)
+        return SpecificCharge._make(self._magnitude, SpecificCharge.canonical_unit)
 
 
 _register(SPECIFIC_CHARGE, Exposure, specialisation_of=SpecificCharge)
