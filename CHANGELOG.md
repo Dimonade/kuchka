@@ -50,6 +50,11 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Removed
 
+- **Building a measurement by calling the class:**
+  `Voltage(Fraction(5), MILLIVOLT)` took the magnitude in the canonical unit and showed it in the unit given, so a number that reads as 5 mV was 5 volts and printed `5000 mV`, a thousand times out for millivolts and a million for microvolts, with no error.
+  A quantity class is not called any more and a call is a `TypeError` that says what to use, which is a unit constructor such as `Millivolt(5)`, or `Voltage.of(5, MILLIVOLT)` for a unit that is held as a value; a type checker rejects the call as well.
+  The library builds its results through a private constructor, and the unit constructors are `of` underneath.
+
 - **`magnitude`:**
   The property read the number a quantity stores in the canonical unit of its type, which is not the number in the unit it displays in (`Milliampere(10).magnitude` was `1/100`, `Minute(1).magnitude` was `60`), and a `Temperature` had none.
   `value_in(unit)` names the unit and works on every shape, `Voltage.canonical_unit` is the unit that was read, and a plain number from a same-kind quotient is `ratio.value_in(RATIO)`, so `round((mass / other).magnitude)` is now `round((mass / other).value_in(RATIO))`.
