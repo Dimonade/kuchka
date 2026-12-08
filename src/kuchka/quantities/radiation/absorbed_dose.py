@@ -91,7 +91,7 @@ class AbsorbedDose(LinearQuantity):
             raise IncompatibleDimensionError(
                 "build an absorbed dose from", specific_energy, specific_energy
             )
-        return cls(specific_energy._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
+        return cls._make(specific_energy._magnitude, cls.canonical_unit)  # noqa: SLF001 -- same-package retag of canonical magnitudes
 
     def to_specific_energy(self) -> SpecificEnergy:
         """View this dose as a `SpecificEnergy`, in joules per kilogram.
@@ -100,7 +100,7 @@ class AbsorbedDose(LinearQuantity):
 
         The gray is one joule per kilogram, and the value is carried over unchanged.
         """
-        return SpecificEnergy(self._magnitude, SpecificEnergy.canonical_unit)
+        return SpecificEnergy._make(self._magnitude, SpecificEnergy.canonical_unit)
 
 
 _register(SPECIFIC_ENERGY, AbsorbedDose, specialisation_of=SpecificEnergy)

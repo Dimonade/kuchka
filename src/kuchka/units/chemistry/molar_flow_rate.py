@@ -18,7 +18,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MOLAR_FLOW_RATE
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarFlowRate
 from kuchka.quantities import UnitDef
 from kuchka.units.temporal.time import HOUR
@@ -100,7 +99,7 @@ def MolePerSecond(value: Numeric) -> MolarFlowRate:
     30 mol
 
     """
-    return MolarFlowRate(to_exact(value) * MOLE_PER_SECOND.scale, MOLE_PER_SECOND)
+    return MolarFlowRate.of(value, MOLE_PER_SECOND)
 
 
 def KilomolePerSecond(value: Numeric) -> MolarFlowRate:
@@ -117,9 +116,7 @@ def KilomolePerSecond(value: Numeric) -> MolarFlowRate:
         Molar flow rate represented in kilomoles per second.
 
     """
-    return MolarFlowRate(
-        to_exact(value) * KILOMOLE_PER_SECOND.scale, KILOMOLE_PER_SECOND
-    )
+    return MolarFlowRate.of(value, KILOMOLE_PER_SECOND)
 
 
 def MillimolePerMinute(value: Numeric) -> MolarFlowRate:
@@ -136,9 +133,7 @@ def MillimolePerMinute(value: Numeric) -> MolarFlowRate:
         Molar flow rate represented in millimoles per minute.
 
     """
-    return MolarFlowRate(
-        to_exact(value) * MILLIMOLE_PER_MINUTE.scale, MILLIMOLE_PER_MINUTE
-    )
+    return MolarFlowRate.of(value, MILLIMOLE_PER_MINUTE)
 
 
 def MolePerMinute(value: Numeric) -> MolarFlowRate:
@@ -155,7 +150,7 @@ def MolePerMinute(value: Numeric) -> MolarFlowRate:
         Molar flow rate represented in moles per minute.
 
     """
-    return MolarFlowRate(to_exact(value) * MOLE_PER_MINUTE.scale, MOLE_PER_MINUTE)
+    return MolarFlowRate.of(value, MOLE_PER_MINUTE)
 
 
 def MolePerHour(value: Numeric) -> MolarFlowRate:
@@ -172,7 +167,7 @@ def MolePerHour(value: Numeric) -> MolarFlowRate:
         Molar flow rate represented in moles per hour.
 
     """
-    return MolarFlowRate(to_exact(value) * MOLE_PER_HOUR.scale, MOLE_PER_HOUR)
+    return MolarFlowRate.of(value, MOLE_PER_HOUR)
 
 
 def KilomolePerHour(value: Numeric) -> MolarFlowRate:
@@ -198,7 +193,7 @@ def KilomolePerHour(value: Numeric) -> MolarFlowRate:
     0.4607 kg/s
 
     """
-    return MolarFlowRate(to_exact(value) * KILOMOLE_PER_HOUR.scale, KILOMOLE_PER_HOUR)
+    return MolarFlowRate.of(value, KILOMOLE_PER_HOUR)
 
 
 MOLAR_FLOW_RATE_UNITS: Mapping[str, Callable[[Numeric], MolarFlowRate]] = unit_table(

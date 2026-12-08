@@ -377,7 +377,7 @@ class Time(LinearQuantity):
         `SamplingPeriod` shares `Time`'s own coordinate units.
         Display unit carries through.
         """
-        return SamplingPeriod(self._magnitude, self._display_unit)
+        return SamplingPeriod._make(self._magnitude, self._display_unit)
 
     def to_instant(self) -> Instant:
         """View this span as an `Instant` that many seconds from wherever zero is.
@@ -390,7 +390,7 @@ class Time(LinearQuantity):
         as zero, the same way `Kelvin(0)` is a `Temperature` reading, not a unit of
         its own.
         """
-        return Instant(self._magnitude, Instant.canonical_unit)
+        return Instant._make(self._magnitude, Instant.canonical_unit)
 
     # BEGIN GENERATED __pow__
     @overload
@@ -602,7 +602,7 @@ class Frequency(LinearQuantity):
         """
         from kuchka.quantities.kinematics.angular_velocity import AngularVelocity  # noqa: PLC0415
 
-        return AngularVelocity(self._magnitude, AngularVelocity._result_unit)  # noqa: SLF001 -- AngularVelocity's own units
+        return AngularVelocity._make(self._magnitude, AngularVelocity._result_unit)  # noqa: SLF001 -- AngularVelocity's own units
 
 
 @runtime_checkable
@@ -702,7 +702,7 @@ class SamplingPeriod(LinearQuantity):
         # specifically, so that conversion is spelled out here directly instead.
         if isinstance(other, Numeric):
             magnitude = to_exact(other) / self._magnitude
-            return SampleRate(magnitude, SampleRate.canonical_unit)
+            return SampleRate._make(magnitude, SampleRate.canonical_unit)
         return NotImplemented
 
     def to_time(self) -> Time:
@@ -713,7 +713,7 @@ class SamplingPeriod(LinearQuantity):
         The unit it displays in carries over, and `Time.to_sampling_period()` takes
         the value back.
         """
-        return Time(self._magnitude, self._display_unit)
+        return Time._make(self._magnitude, self._display_unit)
 
 
 class SampleRate(LinearQuantity):
@@ -781,7 +781,7 @@ class SampleRate(LinearQuantity):
     ) -> LinearQuantity | Fraction:
         if isinstance(other, Numeric):
             magnitude = to_exact(other) / self._magnitude
-            return SamplingPeriod(magnitude, SamplingPeriod.canonical_unit)
+            return SamplingPeriod._make(magnitude, SamplingPeriod.canonical_unit)
         return NotImplemented
 
     def to_frequency(self) -> Frequency:
@@ -791,7 +791,7 @@ class SampleRate(LinearQuantity):
         `SampleRate`, since a bare frequency carries no information about which
         acquisition system it came from.
         """
-        return Frequency(self._magnitude, Frequency.canonical_unit)
+        return Frequency._make(self._magnitude, Frequency.canonical_unit)
 
 
 class BaudRate(LinearQuantity):

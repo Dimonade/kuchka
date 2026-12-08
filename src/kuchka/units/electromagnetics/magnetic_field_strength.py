@@ -74,12 +74,11 @@ from kuchka.dimensions import MAGNETIC_FIELD_STRENGTH
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import MagneticFieldStrength
 
 if TYPE_CHECKING:
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 AMPERE_PER_METRE_NAME = "ampere_per_metre"
 AMPERE_PER_METRE_SYMBOL = "A/m"
@@ -152,9 +151,7 @@ def MicroamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     '0.398 µA/m'
 
     """
-    return MagneticFieldStrength(
-        to_exact(value) * MICROAMPERE_PER_METRE.scale, MICROAMPERE_PER_METRE
-    )
+    return MagneticFieldStrength.of(value, MICROAMPERE_PER_METRE)
 
 
 def MilliamperePerMetre(value: Numeric) -> MagneticFieldStrength:
@@ -186,9 +183,7 @@ def MilliamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     1 mA/m
 
     """
-    return MagneticFieldStrength(
-        to_exact(value) * MILLIAMPERE_PER_METRE.scale, MILLIAMPERE_PER_METRE
-    )
+    return MagneticFieldStrength.of(value, MILLIAMPERE_PER_METRE)
 
 
 def AmperePerMetre(value: Numeric) -> MagneticFieldStrength:
@@ -225,9 +220,7 @@ def AmperePerMetre(value: Numeric) -> MagneticFieldStrength:
     It calculates H, independently of the permeability of the surrounding material.
 
     """
-    return MagneticFieldStrength(
-        to_exact(value) * AMPERE_PER_METRE.scale, AMPERE_PER_METRE
-    )
+    return MagneticFieldStrength.of(value, AMPERE_PER_METRE)
 
 
 def KiloamperePerMetre(value: Numeric) -> MagneticFieldStrength:
@@ -264,9 +257,7 @@ def KiloamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     determine the field in the working gap.
 
     """
-    return MagneticFieldStrength(
-        to_exact(value) * KILOAMPERE_PER_METRE.scale, KILOAMPERE_PER_METRE
-    )
+    return MagneticFieldStrength.of(value, KILOAMPERE_PER_METRE)
 
 
 def MegaamperePerMetre(value: Numeric) -> MagneticFieldStrength:
@@ -310,9 +301,7 @@ def MegaamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     1.25663706127 T
 
     """
-    return MagneticFieldStrength(
-        to_exact(value) * MEGAAMPERE_PER_METRE.scale, MEGAAMPERE_PER_METRE
-    )
+    return MagneticFieldStrength.of(value, MEGAAMPERE_PER_METRE)
 
 
 MAGNETIC_FIELD_STRENGTH_UNITS: UnitTable[MagneticFieldStrength] = unit_table(

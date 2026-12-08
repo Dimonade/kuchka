@@ -49,8 +49,6 @@ from kuchka.dimensions import ANGULAR_JERK
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AngularJerk
 from kuchka.quantities import UnitDef
 from kuchka.units.angular import DEGREE
@@ -60,6 +58,8 @@ from kuchka.units.angular import TURN
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _THREE = symbols.SUPERSCRIPT_THREE
 
@@ -113,9 +113,7 @@ def TurnPerSecondCubed(value: Numeric) -> AngularJerk:
     0.5 tr/s³
 
     """
-    return AngularJerk(
-        to_exact(value) * TURN_PER_SECOND_CUBED.scale, TURN_PER_SECOND_CUBED
-    )
+    return AngularJerk.of(value, TURN_PER_SECOND_CUBED)
 
 
 def RadianPerSecondCubed(value: Numeric) -> AngularJerk:
@@ -140,9 +138,7 @@ def RadianPerSecondCubed(value: Numeric) -> AngularJerk:
     80 rad/s²
 
     """
-    return AngularJerk(
-        to_exact(value) * RADIAN_PER_SECOND_CUBED.scale, RADIAN_PER_SECOND_CUBED
-    )
+    return AngularJerk.of(value, RADIAN_PER_SECOND_CUBED)
 
 
 def DegreePerSecondCubed(value: Numeric) -> AngularJerk:
@@ -166,9 +162,7 @@ def DegreePerSecondCubed(value: Numeric) -> AngularJerk:
     True
 
     """
-    return AngularJerk(
-        to_exact(value) * DEGREE_PER_SECOND_CUBED.scale, DEGREE_PER_SECOND_CUBED
-    )
+    return AngularJerk.of(value, DEGREE_PER_SECOND_CUBED)
 
 
 ANGULAR_JERK_UNITS: Mapping[str, Callable[[Numeric], AngularJerk]] = unit_table(

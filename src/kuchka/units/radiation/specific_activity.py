@@ -40,7 +40,6 @@ from kuchka.dimensions import SPECIFIC_ACTIVITY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SpecificActivity
 from kuchka.quantities import UnitDef
 from kuchka.units.mass import GRAM
@@ -110,9 +109,7 @@ def BecquerelPerKilogram(value: Numeric) -> SpecificActivity:
         SpecificActivity represented in becquerels per kilogram.
 
     """
-    return SpecificActivity(
-        to_exact(value) * BECQUEREL_PER_KILOGRAM.scale, BECQUEREL_PER_KILOGRAM
-    )
+    return SpecificActivity.of(value, BECQUEREL_PER_KILOGRAM)
 
 
 def KilobecquerelPerKilogram(value: Numeric) -> SpecificActivity:
@@ -129,9 +126,7 @@ def KilobecquerelPerKilogram(value: Numeric) -> SpecificActivity:
         SpecificActivity represented in kilobecquerels per kilogram.
 
     """
-    return SpecificActivity(
-        to_exact(value) * KILOBECQUEREL_PER_KILOGRAM.scale, KILOBECQUEREL_PER_KILOGRAM
-    )
+    return SpecificActivity.of(value, KILOBECQUEREL_PER_KILOGRAM)
 
 
 def BecquerelPerGram(value: Numeric) -> SpecificActivity:
@@ -148,9 +143,7 @@ def BecquerelPerGram(value: Numeric) -> SpecificActivity:
         SpecificActivity represented in becquerels per gram.
 
     """
-    return SpecificActivity(
-        to_exact(value) * BECQUEREL_PER_GRAM.scale, BECQUEREL_PER_GRAM
-    )
+    return SpecificActivity.of(value, BECQUEREL_PER_GRAM)
 
 
 def PicocuriePerGram(value: Numeric) -> SpecificActivity:
@@ -167,9 +160,7 @@ def PicocuriePerGram(value: Numeric) -> SpecificActivity:
         SpecificActivity represented in picocuries per gram.
 
     """
-    return SpecificActivity(
-        to_exact(value) * PICOCURIE_PER_GRAM.scale, PICOCURIE_PER_GRAM
-    )
+    return SpecificActivity.of(value, PICOCURIE_PER_GRAM)
 
 
 def CuriePerGram(value: Numeric) -> SpecificActivity:
@@ -186,7 +177,7 @@ def CuriePerGram(value: Numeric) -> SpecificActivity:
         SpecificActivity represented in curies per gram.
 
     """
-    return SpecificActivity(to_exact(value) * CURIE_PER_GRAM.scale, CURIE_PER_GRAM)
+    return SpecificActivity.of(value, CURIE_PER_GRAM)
 
 
 def MillicuriePerGram(value: Numeric) -> SpecificActivity:
@@ -221,9 +212,7 @@ def MillicuriePerGram(value: Numeric) -> SpecificActivity:
     9.89 mCi
 
     """
-    return SpecificActivity(
-        to_exact(value) * MILLICURIE_PER_GRAM.scale, MILLICURIE_PER_GRAM
-    )
+    return SpecificActivity.of(value, MILLICURIE_PER_GRAM)
 
 
 def MicrocuriePerGram(value: Numeric) -> SpecificActivity:
@@ -255,9 +244,7 @@ def MicrocuriePerGram(value: Numeric) -> SpecificActivity:
     33.6 µCi
 
     """
-    return SpecificActivity(
-        to_exact(value) * MICROCURIE_PER_GRAM.scale, MICROCURIE_PER_GRAM
-    )
+    return SpecificActivity.of(value, MICROCURIE_PER_GRAM)
 
 
 def NanocuriePerGram(value: Numeric) -> SpecificActivity:
@@ -291,9 +278,7 @@ def NanocuriePerGram(value: Numeric) -> SpecificActivity:
     '4 kBq'
 
     """
-    return SpecificActivity(
-        to_exact(value) * NANOCURIE_PER_GRAM.scale, NANOCURIE_PER_GRAM
-    )
+    return SpecificActivity.of(value, NANOCURIE_PER_GRAM)
 
 
 SPECIFIC_ACTIVITY_UNITS: Mapping[str, Callable[[Numeric], SpecificActivity]] = (

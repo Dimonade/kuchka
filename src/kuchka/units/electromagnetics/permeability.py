@@ -72,14 +72,13 @@ from kuchka.dimensions import PERMEABILITY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Permeability
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 HENRY_PER_METRE_NAME = "henry_per_metre"
 HENRY_PER_METRE_SYMBOL = "H/m"
@@ -157,9 +156,7 @@ def NanohenryPerMetre(value: Numeric) -> Permeability:
     '1.01 µH'
 
     """
-    return Permeability(
-        to_exact(value) * NANOHENRY_PER_METRE.scale, NANOHENRY_PER_METRE
-    )
+    return Permeability.of(value, NANOHENRY_PER_METRE)
 
 
 def MicrohenryPerMetre(value: Numeric) -> Permeability:
@@ -191,9 +188,7 @@ def MicrohenryPerMetre(value: Numeric) -> Permeability:
     '1.25 µH/m'
 
     """
-    return Permeability(
-        to_exact(value) * MICROHENRY_PER_METRE.scale, MICROHENRY_PER_METRE
-    )
+    return Permeability.of(value, MICROHENRY_PER_METRE)
 
 
 def MillihenryPerMetre(value: Numeric) -> Permeability:
@@ -235,9 +230,7 @@ def MillihenryPerMetre(value: Numeric) -> Permeability:
     '6.43 mH'
 
     """
-    return Permeability(
-        to_exact(value) * MILLIHENRY_PER_METRE.scale, MILLIHENRY_PER_METRE
-    )
+    return Permeability.of(value, MILLIHENRY_PER_METRE)
 
 
 def HenryPerMetre(value: Numeric) -> Permeability:
@@ -280,7 +273,7 @@ def HenryPerMetre(value: Numeric) -> Permeability:
     '6.28 Wb'
 
     """
-    return Permeability(to_exact(value) * HENRY_PER_METRE.scale, HENRY_PER_METRE)
+    return Permeability.of(value, HENRY_PER_METRE)
 
 
 PERMEABILITY_UNITS: Mapping[str, Callable[[Numeric], Permeability]] = unit_table(

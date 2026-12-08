@@ -46,7 +46,7 @@ def test_extending_twice_with_the_same_units_changes_nothing() -> None:
 def test_a_type_displays_in_an_added_unit() -> None:
     fresh = _bound_type()
     extend_units(fresh, [voltage.MILLIVOLT])
-    assert fresh(Fraction(1), voltage.MILLIVOLT).unit == voltage.MILLIVOLT
+    assert fresh._make(Fraction(1), voltage.MILLIVOLT).unit == voltage.MILLIVOLT
 
 
 def test_extending_a_type_without_bound_units_is_refused() -> None:

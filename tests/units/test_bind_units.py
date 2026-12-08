@@ -64,7 +64,7 @@ def test_two_types_may_bind_the_same_unit() -> None:
 
 def test_a_type_that_is_not_yet_bound_checks_only_kind_and_dimension() -> None:
     fresh = _fresh_type()
-    assert fresh(Fraction(1), voltage.VOLT)._magnitude == Fraction(1)  # noqa: SLF001
+    assert fresh._make(Fraction(1), voltage.VOLT)._magnitude == Fraction(1)  # noqa: SLF001
 
 
 def test_the_published_voltage_type_is_unchanged_by_the_throwaway_types() -> None:
@@ -78,7 +78,7 @@ def test_units_of_refuses_a_table_that_is_not_built_by_unit_table() -> None:
 
 
 def test_sample_rate_and_frequency_do_not_exchange_units_through_to() -> None:
-    rate = SampleRate(Fraction(44100), sample_rate.SAMPLES_PER_SECOND)
+    rate = SampleRate._make(Fraction(44100), sample_rate.SAMPLES_PER_SECOND)
     with pytest.raises(InvalidConversionError):
         rate.to(frequency.HERTZ)
 

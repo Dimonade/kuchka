@@ -131,7 +131,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ElectricalResistivity
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.resistance import OHM
@@ -226,7 +225,7 @@ def OhmMetre(value: Numeric) -> ElectricalResistivity:
     10000 Ω·cm
 
     """
-    return ElectricalResistivity(to_exact(value) * OHM_METRE.scale, OHM_METRE)
+    return ElectricalResistivity.of(value, OHM_METRE)
 
 
 def OhmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -266,7 +265,7 @@ def OhmCentimetre(value: Numeric) -> ElectricalResistivity:
     True
 
     """
-    return ElectricalResistivity(to_exact(value) * OHM_CENTIMETRE.scale, OHM_CENTIMETRE)
+    return ElectricalResistivity.of(value, OHM_CENTIMETRE)
 
 
 def OhmSquareMillimetrePerMetre(value: Numeric) -> ElectricalResistivity:
@@ -307,10 +306,7 @@ def OhmSquareMillimetrePerMetre(value: Numeric) -> ElectricalResistivity:
     49 µΩ·cm
 
     """
-    return ElectricalResistivity(
-        to_exact(value) * OHM_SQUARE_MILLIMETRE_PER_METRE.scale,
-        OHM_SQUARE_MILLIMETRE_PER_METRE,
-    )
+    return ElectricalResistivity.of(value, OHM_SQUARE_MILLIMETRE_PER_METRE)
 
 
 def MicroohmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -349,9 +345,7 @@ def MicroohmCentimetre(value: Numeric) -> ElectricalResistivity:
     0.0000000168 Ω·m
 
     """
-    return ElectricalResistivity(
-        to_exact(value) * MICROOHM_CENTIMETRE.scale, MICROOHM_CENTIMETRE
-    )
+    return ElectricalResistivity.of(value, MICROOHM_CENTIMETRE)
 
 
 def MilliohmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -385,9 +379,7 @@ def MilliohmCentimetre(value: Numeric) -> ElectricalResistivity:
     10 Ω
 
     """
-    return ElectricalResistivity(
-        to_exact(value) * MILLIOHM_CENTIMETRE.scale, MILLIOHM_CENTIMETRE
-    )
+    return ElectricalResistivity.of(value, MILLIOHM_CENTIMETRE)
 
 
 def KiloohmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -419,9 +411,7 @@ def KiloohmCentimetre(value: Numeric) -> ElectricalResistivity:
     200 µS/cm
 
     """
-    return ElectricalResistivity(
-        to_exact(value) * KILOOHM_CENTIMETRE.scale, KILOOHM_CENTIMETRE
-    )
+    return ElectricalResistivity.of(value, KILOOHM_CENTIMETRE)
 
 
 def MegaohmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -455,9 +445,7 @@ def MegaohmCentimetre(value: Numeric) -> ElectricalResistivity:
     17.9 MΩ·cm
 
     """
-    return ElectricalResistivity(
-        to_exact(value) * MEGAOHM_CENTIMETRE.scale, MEGAOHM_CENTIMETRE
-    )
+    return ElectricalResistivity.of(value, MEGAOHM_CENTIMETRE)
 
 
 ELECTRICAL_RESISTIVITY_UNITS: Mapping[

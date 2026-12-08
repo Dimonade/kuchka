@@ -101,14 +101,13 @@ from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import MagneticFluxDensity
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 TESLA_NAME = "tesla"
 TESLA_SYMBOL = "T"
@@ -238,7 +237,7 @@ def Femtotesla(value: Numeric) -> MagneticFluxDensity:
     170 fT
 
     """
-    return MagneticFluxDensity(to_exact(value) * FEMTOTESLA.scale, FEMTOTESLA)
+    return MagneticFluxDensity.of(value, FEMTOTESLA)
 
 
 def Picotesla(value: Numeric) -> MagneticFluxDensity:
@@ -257,7 +256,7 @@ def Picotesla(value: Numeric) -> MagneticFluxDensity:
     2.05 nT
 
     """
-    return MagneticFluxDensity(to_exact(value) * PICOTESLA.scale, PICOTESLA)
+    return MagneticFluxDensity.of(value, PICOTESLA)
 
 
 def Nanotesla(value: Numeric) -> MagneticFluxDensity:
@@ -289,7 +288,7 @@ def Nanotesla(value: Numeric) -> MagneticFluxDensity:
     3 µWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * NANOTESLA.scale, NANOTESLA)
+    return MagneticFluxDensity.of(value, NANOTESLA)
 
 
 def Microtesla(value: Numeric) -> MagneticFluxDensity:
@@ -321,7 +320,7 @@ def Microtesla(value: Numeric) -> MagneticFluxDensity:
     1.075 µWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * MICROTESLA.scale, MICROTESLA)
+    return MagneticFluxDensity.of(value, MICROTESLA)
 
 
 def Millitesla(value: Numeric) -> MagneticFluxDensity:
@@ -356,7 +355,7 @@ def Millitesla(value: Numeric) -> MagneticFluxDensity:
     0.15 V
 
     """
-    return MagneticFluxDensity(to_exact(value) * MILLITESLA.scale, MILLITESLA)
+    return MagneticFluxDensity.of(value, MILLITESLA)
 
 
 def Tesla(value: Numeric) -> MagneticFluxDensity:
@@ -388,7 +387,7 @@ def Tesla(value: Numeric) -> MagneticFluxDensity:
     30 mWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * TESLA.scale, TESLA)
+    return MagneticFluxDensity.of(value, TESLA)
 
 
 def Kilotesla(value: Numeric) -> MagneticFluxDensity:
@@ -426,7 +425,7 @@ def Kilotesla(value: Numeric) -> MagneticFluxDensity:
     0.985 mWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * KILOTESLA.scale, KILOTESLA)
+    return MagneticFluxDensity.of(value, KILOTESLA)
 
 
 def Femtogauss(value: Numeric) -> MagneticFluxDensity:
@@ -454,7 +453,7 @@ def Femtogauss(value: Numeric) -> MagneticFluxDensity:
     80 fT
 
     """
-    return MagneticFluxDensity(to_exact(value) * FEMTOGAUSS.scale, FEMTOGAUSS)
+    return MagneticFluxDensity.of(value, FEMTOGAUSS)
 
 
 def Picogauss(value: Numeric) -> MagneticFluxDensity:
@@ -484,7 +483,7 @@ def Picogauss(value: Numeric) -> MagneticFluxDensity:
     5.25 µG
 
     """
-    return MagneticFluxDensity(to_exact(value) * PICOGAUSS.scale, PICOGAUSS)
+    return MagneticFluxDensity.of(value, PICOGAUSS)
 
 
 def Nanogauss(value: Numeric) -> MagneticFluxDensity:
@@ -512,7 +511,7 @@ def Nanogauss(value: Numeric) -> MagneticFluxDensity:
     500 fT
 
     """
-    return MagneticFluxDensity(to_exact(value) * NANOGAUSS.scale, NANOGAUSS)
+    return MagneticFluxDensity.of(value, NANOGAUSS)
 
 
 def Microgauss(value: Numeric) -> MagneticFluxDensity:
@@ -544,7 +543,7 @@ def Microgauss(value: Numeric) -> MagneticFluxDensity:
     0.5 mWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * MICROGAUSS.scale, MICROGAUSS)
+    return MagneticFluxDensity.of(value, MICROGAUSS)
 
 
 def Milligauss(value: Numeric) -> MagneticFluxDensity:
@@ -579,7 +578,7 @@ def Milligauss(value: Numeric) -> MagneticFluxDensity:
     0.6 mV
 
     """
-    return MagneticFluxDensity(to_exact(value) * MILLIGAUSS.scale, MILLIGAUSS)
+    return MagneticFluxDensity.of(value, MILLIGAUSS)
 
 
 def Gauss(value: Numeric) -> MagneticFluxDensity:
@@ -611,7 +610,7 @@ def Gauss(value: Numeric) -> MagneticFluxDensity:
     0.5 µWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * GAUSS.scale, GAUSS)
+    return MagneticFluxDensity.of(value, GAUSS)
 
 
 def Kilogauss(value: Numeric) -> MagneticFluxDensity:
@@ -644,7 +643,7 @@ def Kilogauss(value: Numeric) -> MagneticFluxDensity:
     0.13 mWb
 
     """
-    return MagneticFluxDensity(to_exact(value) * KILOGAUSS.scale, KILOGAUSS)
+    return MagneticFluxDensity.of(value, KILOGAUSS)
 
 
 MAGNETIC_FLUX_DENSITY_UNITS: Mapping[str, Callable[[Numeric], MagneticFluxDensity]] = (

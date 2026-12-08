@@ -91,7 +91,6 @@ from kuchka.dimensions import ELECTRIC_FIELD_STRENGTH
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ElectricFieldStrength
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.voltage import VOLT
@@ -164,7 +163,7 @@ def VoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     234 V
 
     """
-    return ElectricFieldStrength(to_exact(value) * VOLT_PER_METRE.scale, VOLT_PER_METRE)
+    return ElectricFieldStrength.of(value, VOLT_PER_METRE)
 
 
 def MicrovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
@@ -195,9 +194,7 @@ def MicrovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     0.05 mV/m
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * MICROVOLT_PER_METRE.scale, MICROVOLT_PER_METRE
-    )
+    return ElectricFieldStrength.of(value, MICROVOLT_PER_METRE)
 
 
 def MillivoltPerMetre(value: Numeric) -> ElectricFieldStrength:
@@ -229,9 +226,7 @@ def MillivoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     True
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * MILLIVOLT_PER_METRE.scale, MILLIVOLT_PER_METRE
-    )
+    return ElectricFieldStrength.of(value, MILLIVOLT_PER_METRE)
 
 
 def KilovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
@@ -264,9 +259,7 @@ def KilovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     10 mN
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * KILOVOLT_PER_METRE.scale, KILOVOLT_PER_METRE
-    )
+    return ElectricFieldStrength.of(value, KILOVOLT_PER_METRE)
 
 
 def MegavoltPerMetre(value: Numeric) -> ElectricFieldStrength:
@@ -299,9 +292,7 @@ def MegavoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     30 kV
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * MEGAVOLT_PER_METRE.scale, MEGAVOLT_PER_METRE
-    )
+    return ElectricFieldStrength.of(value, MEGAVOLT_PER_METRE)
 
 
 def VoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
@@ -332,9 +323,7 @@ def VoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
     75 V
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * VOLT_PER_CENTIMETRE.scale, VOLT_PER_CENTIMETRE
-    )
+    return ElectricFieldStrength.of(value, VOLT_PER_CENTIMETRE)
 
 
 def KilovoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
@@ -365,9 +354,7 @@ def KilovoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
     1250 V
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * KILOVOLT_PER_CENTIMETRE.scale, KILOVOLT_PER_CENTIMETRE
-    )
+    return ElectricFieldStrength.of(value, KILOVOLT_PER_CENTIMETRE)
 
 
 def VoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
@@ -406,9 +393,7 @@ def VoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
     True
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * VOLT_PER_MILLIMETRE.scale, VOLT_PER_MILLIMETRE
-    )
+    return ElectricFieldStrength.of(value, VOLT_PER_MILLIMETRE)
 
 
 def KilovoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
@@ -446,9 +431,7 @@ def KilovoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
     True
 
     """
-    return ElectricFieldStrength(
-        to_exact(value) * KILOVOLT_PER_MILLIMETRE.scale, KILOVOLT_PER_MILLIMETRE
-    )
+    return ElectricFieldStrength.of(value, KILOVOLT_PER_MILLIMETRE)
 
 
 ELECTRIC_FIELD_STRENGTH_UNITS: Mapping[

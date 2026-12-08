@@ -140,7 +140,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import PowerLevel
 from kuchka.quantities import ReferencedLogarithmicUnitDef
 
@@ -205,9 +204,7 @@ def DecibelWatt(value: Numeric) -> PowerLevel:
     67 dBm
 
     """
-    return PowerLevel(
-        to_exact(value) * DECIBEL_WATT.scale + DECIBEL_WATT.offset, DECIBEL_WATT
-    )
+    return PowerLevel.of(value, DECIBEL_WATT)
 
 
 def DecibelMilliwatt(value: Numeric) -> PowerLevel:
@@ -248,10 +245,7 @@ def DecibelMilliwatt(value: Numeric) -> PowerLevel:
     True
 
     """
-    return PowerLevel(
-        to_exact(value) * DECIBEL_MILLIWATT.scale + DECIBEL_MILLIWATT.offset,
-        DECIBEL_MILLIWATT,
-    )
+    return PowerLevel.of(value, DECIBEL_MILLIWATT)
 
 
 POWER_LEVEL_UNITS: Mapping[str, Callable[[Numeric], PowerLevel]] = unit_table(

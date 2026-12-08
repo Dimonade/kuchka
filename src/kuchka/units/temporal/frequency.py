@@ -138,14 +138,13 @@ from kuchka.dimensions import FREQUENCY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Frequency
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 
 HERTZ_NAME = "hertz"
@@ -194,7 +193,7 @@ def Nanohertz(value: Numeric) -> Frequency:
     50000000 s
 
     """
-    return Frequency(to_exact(value) * NANOHERTZ.scale, NANOHERTZ)
+    return Frequency.of(value, NANOHERTZ)
 
 
 def Microhertz(value: Numeric) -> Frequency:
@@ -221,7 +220,7 @@ def Microhertz(value: Numeric) -> Frequency:
 
 
     """
-    return Frequency(to_exact(value) * MICROHERTZ.scale, MICROHERTZ)
+    return Frequency.of(value, MICROHERTZ)
 
 
 def Millihertz(value: Numeric) -> Frequency:
@@ -246,7 +245,7 @@ def Millihertz(value: Numeric) -> Frequency:
     0.3 Hz
 
     """
-    return Frequency(to_exact(value) * MILLIHERTZ.scale, MILLIHERTZ)
+    return Frequency.of(value, MILLIHERTZ)
 
 
 def Hertz(value: Numeric) -> Frequency:
@@ -276,7 +275,7 @@ def Hertz(value: Numeric) -> Frequency:
     0.8333333333333333333333333333 s
 
     """
-    return Frequency(to_exact(value) * HERTZ.scale, HERTZ)
+    return Frequency.of(value, HERTZ)
 
 
 def Kilohertz(value: Numeric) -> Frequency:
@@ -303,7 +302,7 @@ def Kilohertz(value: Numeric) -> Frequency:
     300 kHz
 
     """
-    return Frequency(to_exact(value) * KILOHERTZ.scale, KILOHERTZ)
+    return Frequency.of(value, KILOHERTZ)
 
 
 def Megahertz(value: Numeric) -> Frequency:
@@ -331,7 +330,7 @@ def Megahertz(value: Numeric) -> Frequency:
 
 
     """
-    return Frequency(to_exact(value) * MEGAHERTZ.scale, MEGAHERTZ)
+    return Frequency.of(value, MEGAHERTZ)
 
 
 def Gigahertz(value: Numeric) -> Frequency:
@@ -358,7 +357,7 @@ def Gigahertz(value: Numeric) -> Frequency:
     1.485 GHz
 
     """
-    return Frequency(to_exact(value) * GIGAHERTZ.scale, GIGAHERTZ)
+    return Frequency.of(value, GIGAHERTZ)
 
 
 def Terahertz(value: Numeric) -> Frequency:
@@ -384,7 +383,7 @@ def Terahertz(value: Numeric) -> Frequency:
     0.4 THz
 
     """
-    return Frequency(to_exact(value) * TERAHERTZ.scale, TERAHERTZ)
+    return Frequency.of(value, TERAHERTZ)
 
 
 def Petahertz(value: Numeric) -> Frequency:
@@ -410,7 +409,7 @@ def Petahertz(value: Numeric) -> Frequency:
     5 PHz
 
     """
-    return Frequency(to_exact(value) * PETAHERTZ.scale, PETAHERTZ)
+    return Frequency.of(value, PETAHERTZ)
 
 
 FREQUENCY_UNITS: Mapping[str, Callable[[Numeric], Frequency]] = unit_table(

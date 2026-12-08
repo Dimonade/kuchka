@@ -76,7 +76,7 @@ def linear_types() -> list[type[LinearQuantity]]:
 
 def sample(cls: type[LinearQuantity], magnitude: int) -> LinearQuantity:
     """Return `magnitude` of the canonical unit of `cls`."""
-    return cls(Fraction(magnitude), cls.canonical_unit)
+    return cls._make(Fraction(magnitude), cls.canonical_unit)
 
 
 def combined(
@@ -85,8 +85,12 @@ def combined(
     right: type[LinearQuantity],
 ) -> str | None:
     """Return the type `left <operation> right` is, or `None` if the runtime refuses."""
+    twelve, three = (
+        sample(left, 12),
+        sample(right, 3),
+    )  # outside the try: they must build
     try:
-        result = operation(sample(left, 12), sample(right, 3))
+        result = operation(twelve, three)
     except (MeasurementError, TypeError):
         return None
     return type(result).__name__
@@ -94,8 +98,9 @@ def combined(
 
 def reciprocal_of(cls: type[LinearQuantity]) -> str | None:
     """Return the type a plain number divided by `cls` is, or `None` if it refuses."""
+    three = sample(cls, 3)  # outside the try: it must build
     try:
-        result = Fraction(12) / sample(cls, 3)
+        result = Fraction(12) / three
     except (MeasurementError, TypeError):
         return None
     return type(result).__name__

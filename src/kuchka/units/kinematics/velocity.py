@@ -199,14 +199,14 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import VELOCITY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import Velocity
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 METRE_PER_SECOND = UnitDef(
@@ -254,7 +254,7 @@ def MetrePerSecond(value: Numeric) -> Velocity:
     27576 km/h
 
     """
-    return Velocity(to_exact(value) * METRE_PER_SECOND.scale, METRE_PER_SECOND)
+    return Velocity.of(value, METRE_PER_SECOND)
 
 
 def KilometrePerHour(value: Numeric) -> Velocity:
@@ -284,7 +284,7 @@ def KilometrePerHour(value: Numeric) -> Velocity:
     3 km
 
     """
-    return Velocity(to_exact(value) * KILOMETRE_PER_HOUR.scale, KILOMETRE_PER_HOUR)
+    return Velocity.of(value, KILOMETRE_PER_HOUR)
 
 
 MeterPerSecond = MetrePerSecond
@@ -328,7 +328,7 @@ def MilePerHour(value: Numeric) -> Velocity:
     96.56064 km/h
 
     """
-    return Velocity(to_exact(value) * MILE_PER_HOUR.scale, MILE_PER_HOUR)
+    return Velocity.of(value, MILE_PER_HOUR)
 
 
 # Misc. units.
@@ -371,7 +371,7 @@ def Knot(value: Numeric) -> Velocity:
     11.112 km/h
 
     """
-    return Velocity(to_exact(value) * KNOT.scale, KNOT)
+    return Velocity.of(value, KNOT)
 
 
 VELOCITY_UNITS: Mapping[str, Callable[[Numeric], Velocity]] = unit_table(

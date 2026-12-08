@@ -168,7 +168,6 @@ from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import CurrentDensity
 from kuchka.quantities import UnitDef
 from kuchka.units.current import AMPERE
@@ -245,9 +244,7 @@ def AmperePerSquareMetre(value: Numeric) -> CurrentDensity:
     1.2 kA/m²
 
     """
-    return CurrentDensity(
-        to_exact(value) * AMPERE_PER_SQUARE_METRE.scale, AMPERE_PER_SQUARE_METRE
-    )
+    return CurrentDensity.of(value, AMPERE_PER_SQUARE_METRE)
 
 
 def MilliamperePerSquareMetre(value: Numeric) -> CurrentDensity:
@@ -280,10 +277,7 @@ def MilliamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     True
 
     """
-    return CurrentDensity(
-        to_exact(value) * MILLIAMPERE_PER_SQUARE_METRE.scale,
-        MILLIAMPERE_PER_SQUARE_METRE,
-    )
+    return CurrentDensity.of(value, MILLIAMPERE_PER_SQUARE_METRE)
 
 
 def KiloamperePerSquareMetre(value: Numeric) -> CurrentDensity:
@@ -314,9 +308,7 @@ def KiloamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     0.3 A/cm²
 
     """
-    return CurrentDensity(
-        to_exact(value) * KILOAMPERE_PER_SQUARE_METRE.scale, KILOAMPERE_PER_SQUARE_METRE
-    )
+    return CurrentDensity.of(value, KILOAMPERE_PER_SQUARE_METRE)
 
 
 def MegaamperePerSquareMetre(value: Numeric) -> CurrentDensity:
@@ -346,9 +338,7 @@ def MegaamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     1.5 A/mm²
 
     """
-    return CurrentDensity(
-        to_exact(value) * MEGAAMPERE_PER_SQUARE_METRE.scale, MEGAAMPERE_PER_SQUARE_METRE
-    )
+    return CurrentDensity.of(value, MEGAAMPERE_PER_SQUARE_METRE)
 
 
 def AmperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
@@ -380,10 +370,7 @@ def AmperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     40 A
 
     """
-    return CurrentDensity(
-        to_exact(value) * AMPERE_PER_SQUARE_CENTIMETRE.scale,
-        AMPERE_PER_SQUARE_CENTIMETRE,
-    )
+    return CurrentDensity.of(value, AMPERE_PER_SQUARE_CENTIMETRE)
 
 
 def MilliamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
@@ -415,10 +402,7 @@ def MilliamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     0.16 A
 
     """  # noqa: E501 -- long unit name.
-    return CurrentDensity(
-        to_exact(value) * MILLIAMPERE_PER_SQUARE_CENTIMETRE.scale,
-        MILLIAMPERE_PER_SQUARE_CENTIMETRE,
-    )
+    return CurrentDensity.of(value, MILLIAMPERE_PER_SQUARE_CENTIMETRE)
 
 
 def MicroamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
@@ -449,10 +433,7 @@ def MicroamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     42 mA/m²
 
     """  # noqa: E501 -- long unit name.
-    return CurrentDensity(
-        to_exact(value) * MICROAMPERE_PER_SQUARE_CENTIMETRE.scale,
-        MICROAMPERE_PER_SQUARE_CENTIMETRE,
-    )
+    return CurrentDensity.of(value, MICROAMPERE_PER_SQUARE_CENTIMETRE)
 
 
 def AmperePerSquareMillimetre(value: Numeric) -> CurrentDensity:
@@ -485,10 +466,7 @@ def AmperePerSquareMillimetre(value: Numeric) -> CurrentDensity:
     10 A
 
     """
-    return CurrentDensity(
-        to_exact(value) * AMPERE_PER_SQUARE_MILLIMETRE.scale,
-        AMPERE_PER_SQUARE_MILLIMETRE,
-    )
+    return CurrentDensity.of(value, AMPERE_PER_SQUARE_MILLIMETRE)
 
 
 CURRENT_DENSITY_UNITS: Mapping[str, Callable[[Numeric], CurrentDensity]] = unit_table(

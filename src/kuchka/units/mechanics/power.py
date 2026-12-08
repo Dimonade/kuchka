@@ -182,8 +182,6 @@ from kuchka.dimensions import POWER
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Power
 from kuchka.quantities import UnitDef
 from kuchka.units.mechanics.energy import GIGAJOULE
@@ -196,6 +194,8 @@ from kuchka.units.temporal.time import MINUTE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 WATT_NAME = "watt"
 WATT_SYMBOL = "W"
@@ -245,7 +245,7 @@ def Picowatt(value: Numeric) -> Power:
     1 nJ
 
     """
-    return Power(to_exact(value) * PICOWATT.scale, PICOWATT)
+    return Power.of(value, PICOWATT)
 
 
 def Nanowatt(value: Numeric) -> Power:
@@ -284,7 +284,7 @@ def Nanowatt(value: Numeric) -> Power:
     33.696 mJ
 
     """
-    return Power(to_exact(value) * NANOWATT.scale, NANOWATT)
+    return Power.of(value, NANOWATT)
 
 
 def Microwatt(value: Numeric) -> Power:
@@ -319,7 +319,7 @@ def Microwatt(value: Numeric) -> Power:
     10 s
 
     """
-    return Power(to_exact(value) * MICROWATT.scale, MICROWATT)
+    return Power.of(value, MICROWATT)
 
 
 def Milliwatt(value: Numeric) -> Power:
@@ -350,7 +350,7 @@ def Milliwatt(value: Numeric) -> Power:
     3 J
 
     """
-    return Power(to_exact(value) * MILLIWATT.scale, MILLIWATT)
+    return Power.of(value, MILLIWATT)
 
 
 def Watt(value: Numeric) -> Power:
@@ -403,7 +403,7 @@ def Watt(value: Numeric) -> Power:
     kuchka.errors.IncompatibleDimensionError: ...
 
     """
-    return Power(to_exact(value) * WATT.scale, WATT)
+    return Power.of(value, WATT)
 
 
 def Kilowatt(value: Numeric) -> Power:
@@ -443,7 +443,7 @@ def Kilowatt(value: Numeric) -> Power:
     5 h
 
     """
-    return Power(to_exact(value) * KILOWATT.scale, KILOWATT)
+    return Power.of(value, KILOWATT)
 
 
 def Megawatt(value: Numeric) -> Power:
@@ -481,7 +481,7 @@ def Megawatt(value: Numeric) -> Power:
     25200 kWh
 
     """
-    return Power(to_exact(value) * MEGAWATT.scale, MEGAWATT)
+    return Power.of(value, MEGAWATT)
 
 
 def Gigawatt(value: Numeric) -> Power:
@@ -519,7 +519,7 @@ def Gigawatt(value: Numeric) -> Power:
     2000000
 
     """
-    return Power(to_exact(value) * GIGAWATT.scale, GIGAWATT)
+    return Power.of(value, GIGAWATT)
 
 
 def Terawatt(value: Numeric) -> Power:
@@ -551,7 +551,7 @@ def Terawatt(value: Numeric) -> Power:
     2.375 kW
 
     """
-    return Power(to_exact(value) * TERAWATT.scale, TERAWATT)
+    return Power.of(value, TERAWATT)
 
 
 def Petawatt(value: Numeric) -> Power:
@@ -582,7 +582,7 @@ def Petawatt(value: Numeric) -> Power:
     30 J
 
     """
-    return Power(to_exact(value) * PETAWATT.scale, PETAWATT)
+    return Power.of(value, PETAWATT)
 
 
 # Horses.
@@ -656,7 +656,7 @@ def Horsepower(value: Numeric) -> Power:
     300 hp
 
     """
-    return Power(to_exact(value) * HORSEPOWER.scale, HORSEPOWER)
+    return Power.of(value, HORSEPOWER)
 
 
 def MetricHorsepower(value: Numeric) -> Power:
@@ -707,10 +707,7 @@ def MetricHorsepower(value: Numeric) -> Power:
     110 PS
 
     """
-    return Power(
-        to_exact(value) * METRIC_HORSEPOWER.scale,
-        METRIC_HORSEPOWER,
-    )
+    return Power.of(value, METRIC_HORSEPOWER)
 
 
 # Energy per time.
@@ -799,7 +796,7 @@ def JoulePerMinute(value: Numeric) -> Power:
     9 kJ
 
     """
-    return Power(to_exact(value) * JOULE_PER_MINUTE.scale, JOULE_PER_MINUTE)
+    return Power.of(value, JOULE_PER_MINUTE)
 
 
 def JoulePerHour(value: Numeric) -> Power:
@@ -842,7 +839,7 @@ def JoulePerHour(value: Numeric) -> Power:
     3600 J/h
 
     """
-    return Power(to_exact(value) * JOULE_PER_HOUR.scale, JOULE_PER_HOUR)
+    return Power.of(value, JOULE_PER_HOUR)
 
 
 def KilojoulePerMinute(value: Numeric) -> Power:
@@ -883,7 +880,7 @@ def KilojoulePerMinute(value: Numeric) -> Power:
     1080 kJ
 
     """
-    return Power(to_exact(value) * KILOJOULE_PER_MINUTE.scale, KILOJOULE_PER_MINUTE)
+    return Power.of(value, KILOJOULE_PER_MINUTE)
 
 
 def KilojoulePerHour(value: Numeric) -> Power:
@@ -923,7 +920,7 @@ def KilojoulePerHour(value: Numeric) -> Power:
     True
 
     """
-    return Power(to_exact(value) * KILOJOULE_PER_HOUR.scale, KILOJOULE_PER_HOUR)
+    return Power.of(value, KILOJOULE_PER_HOUR)
 
 
 def MegajoulePerHour(value: Numeric) -> Power:
@@ -964,7 +961,7 @@ def MegajoulePerHour(value: Numeric) -> Power:
     21.6 MJ
 
     """
-    return Power(to_exact(value) * MEGAJOULE_PER_HOUR.scale, MEGAJOULE_PER_HOUR)
+    return Power.of(value, MEGAJOULE_PER_HOUR)
 
 
 def GigajoulePerHour(value: Numeric) -> Power:
@@ -1005,7 +1002,7 @@ def GigajoulePerHour(value: Numeric) -> Power:
     True
 
     """
-    return Power(to_exact(value) * GIGAJOULE_PER_HOUR.scale, GIGAJOULE_PER_HOUR)
+    return Power.of(value, GIGAJOULE_PER_HOUR)
 
 
 POWER_UNITS: Mapping[str, Callable[[Numeric], Power]] = unit_table(

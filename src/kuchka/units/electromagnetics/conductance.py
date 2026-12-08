@@ -153,14 +153,13 @@ from kuchka.dimensions import CONDUCTANCE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Conductance
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 SIEMENS_NAME = "siemens"
 SIEMENS_SYMBOL = "S"
@@ -216,7 +215,7 @@ def Nanosiemens(value: Numeric) -> Conductance:
     True
 
     """
-    return Conductance(to_exact(value) * NANOSIEMENS.scale, NANOSIEMENS)
+    return Conductance.of(value, NANOSIEMENS)
 
 
 def Microsiemens(value: Numeric) -> Conductance:
@@ -252,7 +251,7 @@ def Microsiemens(value: Numeric) -> Conductance:
     True
 
     """
-    return Conductance(to_exact(value) * MICROSIEMENS.scale, MICROSIEMENS)
+    return Conductance.of(value, MICROSIEMENS)
 
 
 def Millisiemens(value: Numeric) -> Conductance:
@@ -286,7 +285,7 @@ def Millisiemens(value: Numeric) -> Conductance:
     3 mS
 
     """
-    return Conductance(to_exact(value) * MILLISIEMENS.scale, MILLISIEMENS)
+    return Conductance.of(value, MILLISIEMENS)
 
 
 def Siemens(value: Numeric) -> Conductance:
@@ -318,7 +317,7 @@ def Siemens(value: Numeric) -> Conductance:
     True
 
     """
-    return Conductance(to_exact(value) * SIEMENS.scale, SIEMENS)
+    return Conductance.of(value, SIEMENS)
 
 
 def Kilosiemens(value: Numeric) -> Conductance:
@@ -349,7 +348,7 @@ def Kilosiemens(value: Numeric) -> Conductance:
     True
 
     """
-    return Conductance(to_exact(value) * KILOSIEMENS.scale, KILOSIEMENS)
+    return Conductance.of(value, KILOSIEMENS)
 
 
 CONDUCTANCE_UNITS: Mapping[str, Callable[[Numeric], Conductance]] = unit_table(

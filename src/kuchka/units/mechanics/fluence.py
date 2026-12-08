@@ -154,7 +154,6 @@ from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Fluence
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.area import SQUARE_CENTIMETRE
@@ -250,9 +249,7 @@ def JoulePerSquareMetre(value: Numeric) -> Fluence:
     12 J
 
     """
-    return Fluence(
-        to_exact(value) * JOULE_PER_SQUARE_METRE.scale, JOULE_PER_SQUARE_METRE
-    )
+    return Fluence.of(value, JOULE_PER_SQUARE_METRE)
 
 
 def KilojoulePerSquareMetre(value: Numeric) -> Fluence:
@@ -284,9 +281,7 @@ def KilojoulePerSquareMetre(value: Numeric) -> Fluence:
     100 mJ/cm²
 
     """
-    return Fluence(
-        to_exact(value) * KILOJOULE_PER_SQUARE_METRE.scale, KILOJOULE_PER_SQUARE_METRE
-    )
+    return Fluence.of(value, KILOJOULE_PER_SQUARE_METRE)
 
 
 def MegajoulePerSquareMetre(value: Numeric) -> Fluence:
@@ -318,9 +313,7 @@ def MegajoulePerSquareMetre(value: Numeric) -> Fluence:
     5 kWh/m²
 
     """
-    return Fluence(
-        to_exact(value) * MEGAJOULE_PER_SQUARE_METRE.scale, MEGAJOULE_PER_SQUARE_METRE
-    )
+    return Fluence.of(value, MEGAJOULE_PER_SQUARE_METRE)
 
 
 def JoulePerSquareCentimetre(value: Numeric) -> Fluence:
@@ -356,9 +349,7 @@ def JoulePerSquareCentimetre(value: Numeric) -> Fluence:
     200000 J/m²
 
     """
-    return Fluence(
-        to_exact(value) * JOULE_PER_SQUARE_CENTIMETRE.scale, JOULE_PER_SQUARE_CENTIMETRE
-    )
+    return Fluence.of(value, JOULE_PER_SQUARE_CENTIMETRE)
 
 
 def MillijoulePerSquareCentimetre(value: Numeric) -> Fluence:
@@ -392,10 +383,7 @@ def MillijoulePerSquareCentimetre(value: Numeric) -> Fluence:
     1.6 s
 
     """
-    return Fluence(
-        to_exact(value) * MILLIJOULE_PER_SQUARE_CENTIMETRE.scale,
-        MILLIJOULE_PER_SQUARE_CENTIMETRE,
-    )
+    return Fluence.of(value, MILLIJOULE_PER_SQUARE_CENTIMETRE)
 
 
 def MicrojoulePerSquareCentimetre(value: Numeric) -> Fluence:
@@ -428,10 +416,7 @@ def MicrojoulePerSquareCentimetre(value: Numeric) -> Fluence:
     60 µJ
 
     """
-    return Fluence(
-        to_exact(value) * MICROJOULE_PER_SQUARE_CENTIMETRE.scale,
-        MICROJOULE_PER_SQUARE_CENTIMETRE,
-    )
+    return Fluence.of(value, MICROJOULE_PER_SQUARE_CENTIMETRE)
 
 
 def WattHourPerSquareMetre(value: Numeric) -> Fluence:
@@ -467,9 +452,7 @@ def WattHourPerSquareMetre(value: Numeric) -> Fluence:
     4.8 kWh/m²
 
     """
-    return Fluence(
-        to_exact(value) * WATT_HOUR_PER_SQUARE_METRE.scale, WATT_HOUR_PER_SQUARE_METRE
-    )
+    return Fluence.of(value, WATT_HOUR_PER_SQUARE_METRE)
 
 
 def KilowattHourPerSquareMetre(value: Numeric) -> Fluence:
@@ -508,10 +491,7 @@ def KilowattHourPerSquareMetre(value: Numeric) -> Fluence:
     4400 kWh
 
     """
-    return Fluence(
-        to_exact(value) * KILOWATT_HOUR_PER_SQUARE_METRE.scale,
-        KILOWATT_HOUR_PER_SQUARE_METRE,
-    )
+    return Fluence.of(value, KILOWATT_HOUR_PER_SQUARE_METRE)
 
 
 FLUENCE_UNITS: Mapping[str, Callable[[Numeric], Fluence]] = unit_table(

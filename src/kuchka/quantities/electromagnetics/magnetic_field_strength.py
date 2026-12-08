@@ -79,7 +79,7 @@ class MagneticFieldStrength(LinearQuantity):
         The unit it displays in carries over, and
         `Magnetization.to_magnetic_field_strength()` takes the value back.
         """
-        return Magnetization(self._magnitude, self._display_unit)
+        return Magnetization._make(self._magnitude, self._display_unit)
 
     # BEGIN GENERATED __mul__
     @overload
@@ -176,7 +176,7 @@ class Magnetization(LinearQuantity):
         The unit it displays in carries over, and
         `MagneticFieldStrength.to_magnetization()` takes the value back.
         """
-        return MagneticFieldStrength(self._magnitude, self._display_unit)
+        return MagneticFieldStrength._make(self._magnitude, self._display_unit)
 
     # BEGIN GENERATED __mul__
     @overload

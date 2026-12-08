@@ -137,7 +137,6 @@ from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SurfaceTension
 from kuchka.quantities import UnitDef
 from kuchka.units.length import CENTIMETRE
@@ -216,7 +215,7 @@ def NewtonPerMetre(value: Numeric) -> SurfaceTension:
     3 J
 
     """
-    return SurfaceTension(to_exact(value) * NEWTON_PER_METRE.scale, NEWTON_PER_METRE)
+    return SurfaceTension.of(value, NEWTON_PER_METRE)
 
 
 def MillinewtonPerMetre(value: Numeric) -> SurfaceTension:
@@ -248,9 +247,7 @@ def MillinewtonPerMetre(value: Numeric) -> SurfaceTension:
     42 mN/m
 
     """
-    return SurfaceTension(
-        to_exact(value) * MILLINEWTON_PER_METRE.scale, MILLINEWTON_PER_METRE
-    )
+    return SurfaceTension.of(value, MILLINEWTON_PER_METRE)
 
 
 def KilonewtonPerMetre(value: Numeric) -> SurfaceTension:
@@ -282,9 +279,7 @@ def KilonewtonPerMetre(value: Numeric) -> SurfaceTension:
     60 kN
 
     """
-    return SurfaceTension(
-        to_exact(value) * KILONEWTON_PER_METRE.scale, KILONEWTON_PER_METRE
-    )
+    return SurfaceTension.of(value, KILONEWTON_PER_METRE)
 
 
 def DynePerCentimetre(value: Numeric) -> SurfaceTension:
@@ -327,9 +322,7 @@ def DynePerCentimetre(value: Numeric) -> SurfaceTension:
     True
 
     """
-    return SurfaceTension(
-        to_exact(value) * DYNE_PER_CENTIMETRE.scale, DYNE_PER_CENTIMETRE
-    )
+    return SurfaceTension.of(value, DYNE_PER_CENTIMETRE)
 
 
 SURFACE_TENSION_UNITS: Mapping[str, Callable[[Numeric], SurfaceTension]] = unit_table(

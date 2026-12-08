@@ -170,7 +170,7 @@ def _made_up_type() -> tuple[type[LinearQuantity], UnitDef]:
     bind_units(Fresh, [modern])
     bind_table(
         Fresh,
-        unit_table("FRESH_UNITS", {modern: lambda v: Fresh(to_exact(v), modern)}),
+        unit_table("FRESH_UNITS", {modern: lambda v: Fresh._make(to_exact(v), modern)}),
     )
     return Fresh, modern
 
@@ -188,7 +188,7 @@ def test_a_text_that_a_modern_and_an_archaic_unit_claim_is_ambiguous() -> None:
     extend_units(fresh, _table_claiming(fresh, "OLD_UNITS", "x"))
     with pytest.raises(ParseError, match="FRESH_UNITS, OLD_UNITS"):
         parse("1 x", fresh, allow_archaic=True)
-    assert parse("1 x", fresh) == fresh(to_exact(1), modern)
+    assert parse("1 x", fresh) == fresh._make(to_exact(1), modern)
 
 
 def test_a_text_that_two_archaic_units_claim_is_ambiguous() -> None:

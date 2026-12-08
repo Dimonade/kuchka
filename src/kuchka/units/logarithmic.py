@@ -107,14 +107,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import LogarithmicRatio
 from kuchka.quantities import LogarithmicUnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 DECIBEL = LogarithmicUnitDef("decibel", "dB", 1)
 BEL = LogarithmicUnitDef("bel", "B", 10)
@@ -162,7 +162,7 @@ def Decibel(value: Numeric) -> LogarithmicRatio:
     '0.501'
 
     """
-    return LogarithmicRatio(to_exact(value) * DECIBEL.scale, DECIBEL)
+    return LogarithmicRatio.of(value, DECIBEL)
 
 
 def Bel(value: Numeric) -> LogarithmicRatio:
@@ -203,7 +203,7 @@ def Bel(value: Numeric) -> LogarithmicRatio:
     3.5 B
 
     """
-    return LogarithmicRatio(to_exact(value) * BEL.scale, BEL)
+    return LogarithmicRatio.of(value, BEL)
 
 
 LOGARITHMIC_RATIO_UNITS: Mapping[str, Callable[[Numeric], LogarithmicRatio]] = (

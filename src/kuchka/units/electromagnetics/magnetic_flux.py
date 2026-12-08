@@ -14,14 +14,13 @@ from kuchka.dimensions import MAGNETIC_FLUX
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import MagneticFlux
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 WEBER_NAME = "weber"
 WEBER_SYMBOL = "Wb"
@@ -44,27 +43,27 @@ MagneticFlux.canonical_unit = WEBER
 
 def Nanoweber(value: Numeric) -> MagneticFlux:
     """Construct a MagneticFlux from a magnitude expressed in nanowebers."""
-    return MagneticFlux(to_exact(value) * NANOWEBER.scale, NANOWEBER)
+    return MagneticFlux.of(value, NANOWEBER)
 
 
 def Microweber(value: Numeric) -> MagneticFlux:
     """Construct a MagneticFlux from a magnitude expressed in microwebers."""
-    return MagneticFlux(to_exact(value) * MICROWEBER.scale, MICROWEBER)
+    return MagneticFlux.of(value, MICROWEBER)
 
 
 def Milliweber(value: Numeric) -> MagneticFlux:
     """Construct a MagneticFlux from a magnitude expressed in milliwebers."""
-    return MagneticFlux(to_exact(value) * MILLIWEBER.scale, MILLIWEBER)
+    return MagneticFlux.of(value, MILLIWEBER)
 
 
 def Weber(value: Numeric) -> MagneticFlux:
     """Construct a MagneticFlux from a magnitude expressed in webers."""
-    return MagneticFlux(to_exact(value) * WEBER.scale, WEBER)
+    return MagneticFlux.of(value, WEBER)
 
 
 def Kiloweber(value: Numeric) -> MagneticFlux:
     """Construct a MagneticFlux from a magnitude expressed in kilowebers."""
-    return MagneticFlux(to_exact(value) * KILOWEBER.scale, KILOWEBER)
+    return MagneticFlux.of(value, KILOWEBER)
 
 
 MAGNETIC_FLUX_UNITS: Mapping[str, Callable[[Numeric], MagneticFlux]] = unit_table(

@@ -88,14 +88,14 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import HEATING_RATE
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import HeatingRate
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _DEGREE_C = f"{symbols.DEGREE}C"
 _DEGREE_F = f"{symbols.DEGREE}F"
@@ -196,7 +196,7 @@ def KelvinPerSecond(value: Numeric) -> HeatingRate:
     97.5 s
 
     """
-    return HeatingRate(to_exact(value) * KELVIN_PER_SECOND.scale, KELVIN_PER_SECOND)
+    return HeatingRate.of(value, KELVIN_PER_SECOND)
 
 
 def KelvinPerMinute(value: Numeric) -> HeatingRate:
@@ -227,7 +227,7 @@ def KelvinPerMinute(value: Numeric) -> HeatingRate:
     '0.167 K/s'
 
     """
-    return HeatingRate(to_exact(value) * KELVIN_PER_MINUTE.scale, KELVIN_PER_MINUTE)
+    return HeatingRate.of(value, KELVIN_PER_MINUTE)
 
 
 def KelvinPerHour(value: Numeric) -> HeatingRate:
@@ -259,7 +259,7 @@ def KelvinPerHour(value: Numeric) -> HeatingRate:
     240 h
 
     """
-    return HeatingRate(to_exact(value) * KELVIN_PER_HOUR.scale, KELVIN_PER_HOUR)
+    return HeatingRate.of(value, KELVIN_PER_HOUR)
 
 
 def CelsiusPerSecond(value: Numeric) -> HeatingRate:
@@ -291,7 +291,7 @@ def CelsiusPerSecond(value: Numeric) -> HeatingRate:
     95 °C
 
     """
-    return HeatingRate(to_exact(value) * CELSIUS_PER_SECOND.scale, CELSIUS_PER_SECOND)
+    return HeatingRate.of(value, CELSIUS_PER_SECOND)
 
 
 def CelsiusPerMinute(value: Numeric) -> HeatingRate:
@@ -329,7 +329,7 @@ def CelsiusPerMinute(value: Numeric) -> HeatingRate:
     True
 
     """
-    return HeatingRate(to_exact(value) * CELSIUS_PER_MINUTE.scale, CELSIUS_PER_MINUTE)
+    return HeatingRate.of(value, CELSIUS_PER_MINUTE)
 
 
 def CelsiusPerHour(value: Numeric) -> HeatingRate:
@@ -361,7 +361,7 @@ def CelsiusPerHour(value: Numeric) -> HeatingRate:
     9.8 h
 
     """
-    return HeatingRate(to_exact(value) * CELSIUS_PER_HOUR.scale, CELSIUS_PER_HOUR)
+    return HeatingRate.of(value, CELSIUS_PER_HOUR)
 
 
 def FahrenheitPerSecond(value: Numeric) -> HeatingRate:
@@ -392,9 +392,7 @@ def FahrenheitPerSecond(value: Numeric) -> HeatingRate:
     '0.556 K/s'
 
     """
-    return HeatingRate(
-        to_exact(value) * FAHRENHEIT_PER_SECOND.scale, FAHRENHEIT_PER_SECOND
-    )
+    return HeatingRate.of(value, FAHRENHEIT_PER_SECOND)
 
 
 def FahrenheitPerMinute(value: Numeric) -> HeatingRate:
@@ -432,9 +430,7 @@ def FahrenheitPerMinute(value: Numeric) -> HeatingRate:
     True
 
     """
-    return HeatingRate(
-        to_exact(value) * FAHRENHEIT_PER_MINUTE.scale, FAHRENHEIT_PER_MINUTE
-    )
+    return HeatingRate.of(value, FAHRENHEIT_PER_MINUTE)
 
 
 HEATING_RATE_UNITS: Mapping[str, Callable[[Numeric], HeatingRate]] = unit_table(

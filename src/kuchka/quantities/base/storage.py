@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from typing import Any
 from typing import ClassVar
 from typing import Generic
+from typing import Never
 from typing import NoReturn
 from typing import Self
 from typing import TypeVar
@@ -167,9 +168,36 @@ class ScalarQuantity(Generic[_UnitT]):
             )
             raise TypeError(msg)
 
-    def __init__(self, magnitude: Fraction, display_unit: _UnitT) -> None:
-        """Store `magnitude` (canonical unit) and `display_unit`, validating both."""
-        self._store(magnitude, display_unit)
+    def __init__(self, *args: Never, **kwargs: Never) -> None:  # noqa: ARG002 -- refused
+        """Refuse to be built by calling the class.
+
+        A measurement is built from a number in a unit: a unit constructor such as
+        `Volt(5)` or `Millivolt(5)`, or `Voltage.of(5, unit)` for a unit held as value.
+        A call of the class has no such number to read, and a magnitude in the canonical
+        unit given with a unit to display in would read as a number in that unit, a
+        thousand times out for millivolts, so the class does not take one.
+        """
+        name = type(self).__name__
+        msg = (
+            f"{name} is not built by calling the class, which would take a magnitude "
+            f"in the canonical unit and not a number in the unit. Use a unit "
+            f"constructor from `kuchka.units`, or `{name}.of(value, unit)` for a unit "
+            f"you hold."
+        )
+        raise TypeError(msg)
+
+    @classmethod
+    def _make(cls, magnitude: Fraction, display_unit: _UnitT) -> Self:
+        """Build a measurement from its stored state, validating both parts.
+
+        The magnitude is exact and in the canonical unit, and the display unit says only
+        how it shows.
+        This is what the library builds results with, and it is private because a
+        number in a unit is what a caller has, which is `of`.
+        """
+        made = cls.__new__(cls)
+        made._store(magnitude, display_unit)  # noqa: SLF001 -- the state of its own type
+        return made
 
     @classmethod
     def _validate(cls, magnitude: object, display_unit: object) -> None:
@@ -352,10 +380,9 @@ class ScalarQuantity(Generic[_UnitT]):
         `of` is the constructor for that, `Voltage.of(5, MILLIVOLT)`, and it is the
         inverse of `value_in`: `Voltage.of(q.value_in(unit), unit) == q`.
 
-        The class itself is not the way to build one from a number.
-        `Voltage(Fraction(5), MILLIVOLT)` takes the magnitude in the canonical unit and
-        shows it in millivolts, which is 5 volts and reads `5000 mV`, so a value that is
-        in millivolts is a thousand times out with no error.
+        The class is not called to build one from a number: `Voltage(5, MILLIVOLT)` is a
+        `TypeError`, since a number and a unit could be read as a magnitude in the
+        canonical unit shown in millivolts, a thousand times out.
         `of` multiplies by the unit for you, for every shape: it adds the offset of a
         temperature scale, and takes the reference of a level.
 
@@ -391,11 +418,12 @@ class ScalarQuantity(Generic[_UnitT]):
         >>> Voltage.of(5, MILLIVOLT) == Voltage.of(0.005, VOLT)
         True
 
-        The raw constructor takes the canonical magnitude, and shows what that is:
+        The class itself is refused:
 
-        >>> from fractions import Fraction
-        >>> Voltage(Fraction(5), MILLIVOLT)
-        5000 mV
+        >>> Voltage(5, MILLIVOLT)  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+        ...
+        TypeError: Voltage is not built by calling the class, ...
 
         It works for every shape, offset scales included:
 
@@ -411,7 +439,7 @@ class ScalarQuantity(Generic[_UnitT]):
                 f"{cls.__name__} is built in a {cls._unit_type.__name__}, got {unit!r}."
             )
             raise InvalidMeasurementError(msg)
-        return cls(cls._magnitude_of(to_exact(value), unit), unit)
+        return cls._make(cls._magnitude_of(to_exact(value), unit), unit)
 
     @classmethod
     def _is_a_unit_of_this_kind(cls, unit: object) -> bool:
@@ -624,7 +652,7 @@ class ScalarQuantity(Generic[_UnitT]):
         )
         if chosen == self._display_unit:
             return self
-        return type(self)(self._magnitude, chosen)
+        return type(self)._make(self._magnitude, chosen)
 
     def __bool__(self) -> NoReturn:
         """Raise: a quantity has no truth value.

@@ -44,8 +44,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import ANGULAR_VELOCITY_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AngularVelocitySquared
 from kuchka.quantities import UnitDef
 from kuchka.units.angular import DEGREE
@@ -55,6 +53,8 @@ from kuchka.units.angular import TURN
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _TWO = symbols.SUPERSCRIPT_TWO
 
@@ -114,10 +114,7 @@ def TurnSquaredPerSecondSquared(value: Numeric) -> AngularVelocitySquared:
     True
 
     """
-    return AngularVelocitySquared(
-        to_exact(value) * TURN_SQUARED_PER_SECOND_SQUARED.scale,
-        TURN_SQUARED_PER_SECOND_SQUARED,
-    )
+    return AngularVelocitySquared.of(value, TURN_SQUARED_PER_SECOND_SQUARED)
 
 
 def RadianSquaredPerSecondSquared(value: Numeric) -> AngularVelocitySquared:
@@ -143,10 +140,7 @@ def RadianSquaredPerSecondSquared(value: Numeric) -> AngularVelocitySquared:
     200 m/s²
 
     """
-    return AngularVelocitySquared(
-        to_exact(value) * RADIAN_SQUARED_PER_SECOND_SQUARED.scale,
-        RADIAN_SQUARED_PER_SECOND_SQUARED,
-    )
+    return AngularVelocitySquared.of(value, RADIAN_SQUARED_PER_SECOND_SQUARED)
 
 
 def DegreeSquaredPerSecondSquared(value: Numeric) -> AngularVelocitySquared:
@@ -171,10 +165,7 @@ def DegreeSquaredPerSecondSquared(value: Numeric) -> AngularVelocitySquared:
     True
 
     """
-    return AngularVelocitySquared(
-        to_exact(value) * DEGREE_SQUARED_PER_SECOND_SQUARED.scale,
-        DEGREE_SQUARED_PER_SECOND_SQUARED,
-    )
+    return AngularVelocitySquared.of(value, DEGREE_SQUARED_PER_SECOND_SQUARED)
 
 
 ANGULAR_VELOCITY_SQUARED_UNITS: Mapping[

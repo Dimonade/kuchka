@@ -104,7 +104,7 @@ class SolidAngle(LinearQuantity):
         if radius._magnitude <= 0:  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
             msg = f"a sphere has a positive radius, got {radius}"
             raise InvalidMeasurementError(msg)
-        return cls(area._magnitude / radius._magnitude**2, cls.canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
+        return cls._make(area._magnitude / radius._magnitude**2, cls.canonical_unit)  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
 
 
 _register(SOLID_ANGLE, SolidAngle)

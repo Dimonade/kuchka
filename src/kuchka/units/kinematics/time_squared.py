@@ -44,8 +44,6 @@ from kuchka.dimensions import TIME_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import TimeSquared
 from kuchka.quantities import UnitDef
 from kuchka.units.temporal.time import HOUR
@@ -58,6 +56,8 @@ from kuchka.units.temporal.time import SECOND
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _TWO = symbols.SUPERSCRIPT_TWO
 
@@ -135,7 +135,7 @@ def NanosecondSquared(value: Numeric) -> TimeSquared:
     True
 
     """
-    return TimeSquared(to_exact(value) * NANOSECOND_SQUARED.scale, NANOSECOND_SQUARED)
+    return TimeSquared.of(value, NANOSECOND_SQUARED)
 
 
 def MicrosecondSquared(value: Numeric) -> TimeSquared:
@@ -159,7 +159,7 @@ def MicrosecondSquared(value: Numeric) -> TimeSquared:
     True
 
     """
-    return TimeSquared(to_exact(value) * MICROSECOND_SQUARED.scale, MICROSECOND_SQUARED)
+    return TimeSquared.of(value, MICROSECOND_SQUARED)
 
 
 def MillisecondSquared(value: Numeric) -> TimeSquared:
@@ -184,7 +184,7 @@ def MillisecondSquared(value: Numeric) -> TimeSquared:
     True
 
     """
-    return TimeSquared(to_exact(value) * MILLISECOND_SQUARED.scale, MILLISECOND_SQUARED)
+    return TimeSquared.of(value, MILLISECOND_SQUARED)
 
 
 def SecondSquared(value: Numeric) -> TimeSquared:
@@ -211,7 +211,7 @@ def SecondSquared(value: Numeric) -> TimeSquared:
     2 s²
 
     """
-    return TimeSquared(to_exact(value) * SECOND_SQUARED.scale, SECOND_SQUARED)
+    return TimeSquared.of(value, SECOND_SQUARED)
 
 
 def MinuteSquared(value: Numeric) -> TimeSquared:
@@ -235,7 +235,7 @@ def MinuteSquared(value: Numeric) -> TimeSquared:
     True
 
     """
-    return TimeSquared(to_exact(value) * MINUTE_SQUARED.scale, MINUTE_SQUARED)
+    return TimeSquared.of(value, MINUTE_SQUARED)
 
 
 def HourSquared(value: Numeric) -> TimeSquared:
@@ -262,7 +262,7 @@ def HourSquared(value: Numeric) -> TimeSquared:
     200000 m
 
     """
-    return TimeSquared(to_exact(value) * HOUR_SQUARED.scale, HOUR_SQUARED)
+    return TimeSquared.of(value, HOUR_SQUARED)
 
 
 TIME_SQUARED_UNITS: Mapping[str, Callable[[Numeric], TimeSquared]] = unit_table(

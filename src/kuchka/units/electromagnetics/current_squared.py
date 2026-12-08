@@ -96,8 +96,6 @@ from kuchka.dimensions import CURRENT_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import CurrentSquared
 from kuchka.quantities import UnitDef
 from kuchka.units.current import AMPERE
@@ -111,6 +109,8 @@ from kuchka.units.current import PICOAMPERE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _TWO = symbols.SUPERSCRIPT_TWO
 
@@ -202,7 +202,7 @@ def SquarePicoampere(value: Numeric) -> CurrentSquared:
     0.000016 nA²
 
     """
-    return CurrentSquared(to_exact(value) * SQUARE_PICOAMPERE.scale, SQUARE_PICOAMPERE)
+    return CurrentSquared.of(value, SQUARE_PICOAMPERE)
 
 
 def SquareNanoampere(value: Numeric) -> CurrentSquared:
@@ -234,7 +234,7 @@ def SquareNanoampere(value: Numeric) -> CurrentSquared:
     0.000009 µA²
 
     """
-    return CurrentSquared(to_exact(value) * SQUARE_NANOAMPERE.scale, SQUARE_NANOAMPERE)
+    return CurrentSquared.of(value, SQUARE_NANOAMPERE)
 
 
 def SquareMicroampere(value: Numeric) -> CurrentSquared:
@@ -267,9 +267,7 @@ def SquareMicroampere(value: Numeric) -> CurrentSquared:
     2.5 µW
 
     """
-    return CurrentSquared(
-        to_exact(value) * SQUARE_MICROAMPERE.scale, SQUARE_MICROAMPERE
-    )
+    return CurrentSquared.of(value, SQUARE_MICROAMPERE)
 
 
 def SquareMilliampere(value: Numeric) -> CurrentSquared:
@@ -300,9 +298,7 @@ def SquareMilliampere(value: Numeric) -> CurrentSquared:
     0.1 W
 
     """
-    return CurrentSquared(
-        to_exact(value) * SQUARE_MILLIAMPERE.scale, SQUARE_MILLIAMPERE
-    )
+    return CurrentSquared.of(value, SQUARE_MILLIAMPERE)
 
 
 def SquareAmpere(value: Numeric) -> CurrentSquared:
@@ -346,7 +342,7 @@ def SquareAmpere(value: Numeric) -> CurrentSquared:
     0.0001 kA²
 
     """
-    return CurrentSquared(to_exact(value) * SQUARE_AMPERE.scale, SQUARE_AMPERE)
+    return CurrentSquared.of(value, SQUARE_AMPERE)
 
 
 def SquareKiloampere(value: Numeric) -> CurrentSquared:
@@ -378,7 +374,7 @@ def SquareKiloampere(value: Numeric) -> CurrentSquared:
     31250 W
 
     """
-    return CurrentSquared(to_exact(value) * SQUARE_KILOAMPERE.scale, SQUARE_KILOAMPERE)
+    return CurrentSquared.of(value, SQUARE_KILOAMPERE)
 
 
 def SquareMegaampere(value: Numeric) -> CurrentSquared:
@@ -410,7 +406,7 @@ def SquareMegaampere(value: Numeric) -> CurrentSquared:
     225000000 kA²
 
     """
-    return CurrentSquared(to_exact(value) * SQUARE_MEGAAMPERE.scale, SQUARE_MEGAAMPERE)
+    return CurrentSquared.of(value, SQUARE_MEGAAMPERE)
 
 
 CURRENT_SQUARED_UNITS: Mapping[str, Callable[[Numeric], CurrentSquared]] = unit_table(

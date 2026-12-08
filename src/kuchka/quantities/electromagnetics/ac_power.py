@@ -86,7 +86,7 @@ class ApparentPower(LinearQuantity):
         The volt-ampere and the watt are the same quantity of joules per second, and
         the value is carried over unchanged.
         """
-        return Power(self._magnitude, Power.canonical_unit)
+        return Power._make(self._magnitude, Power.canonical_unit)
 
 
 class ReactivePower(LinearQuantity):
@@ -144,7 +144,7 @@ class ReactivePower(LinearQuantity):
         The var and the watt are the same quantity of joules per second, and the
         value is carried over unchanged.
         """
-        return Power(self._magnitude, Power.canonical_unit)
+        return Power._make(self._magnitude, Power.canonical_unit)
 
 
 _register(POWER, ApparentPower, specialisation_of=Power)

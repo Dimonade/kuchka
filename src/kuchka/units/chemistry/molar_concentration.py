@@ -21,7 +21,6 @@ from kuchka.dimensions import MOLAR_CONCENTRATION
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarConcentration
 from kuchka.quantities import UnitDef
 
@@ -68,9 +67,7 @@ def MolePerCubicMetre(value: Numeric) -> MolarConcentration:
         Molar concentration represented in moles per cubic metre.
 
     """
-    return MolarConcentration(
-        to_exact(value) * MOLE_PER_CUBIC_METRE.scale, MOLE_PER_CUBIC_METRE
-    )
+    return MolarConcentration.of(value, MOLE_PER_CUBIC_METRE)
 
 
 def MolePerLitre(value: Numeric) -> MolarConcentration:
@@ -101,7 +98,7 @@ def MolePerLitre(value: Numeric) -> MolarConcentration:
     58.44 g
 
     """
-    return MolarConcentration(to_exact(value) * MOLE_PER_LITRE.scale, MOLE_PER_LITRE)
+    return MolarConcentration.of(value, MOLE_PER_LITRE)
 
 
 def MillimolePerLitre(value: Numeric) -> MolarConcentration:
@@ -128,9 +125,7 @@ def MillimolePerLitre(value: Numeric) -> MolarConcentration:
     0.9008 g/L
 
     """
-    return MolarConcentration(
-        to_exact(value) * MILLIMOLE_PER_LITRE.scale, MILLIMOLE_PER_LITRE
-    )
+    return MolarConcentration.of(value, MILLIMOLE_PER_LITRE)
 
 
 def MicromolePerLitre(value: Numeric) -> MolarConcentration:
@@ -152,9 +147,7 @@ def MicromolePerLitre(value: Numeric) -> MolarConcentration:
     0.25 mmol/L
 
     """
-    return MolarConcentration(
-        to_exact(value) * MICROMOLE_PER_LITRE.scale, MICROMOLE_PER_LITRE
-    )
+    return MolarConcentration.of(value, MICROMOLE_PER_LITRE)
 
 
 def NanomolePerLitre(value: Numeric) -> MolarConcentration:
@@ -176,9 +169,7 @@ def NanomolePerLitre(value: Numeric) -> MolarConcentration:
     1.5 µmol/L
 
     """
-    return MolarConcentration(
-        to_exact(value) * NANOMOLE_PER_LITRE.scale, NANOMOLE_PER_LITRE
-    )
+    return MolarConcentration.of(value, NANOMOLE_PER_LITRE)
 
 
 MolePerLiter = MolePerLitre

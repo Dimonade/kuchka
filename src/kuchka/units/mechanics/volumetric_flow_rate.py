@@ -21,7 +21,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import VOLUMETRIC_FLOW_RATE
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import VolumetricFlowRate
 from kuchka.units.geometry.volume import CUBIC_FOOT
@@ -149,9 +148,7 @@ def CubicMetrePerSecond(value: Numeric) -> VolumetricFlowRate:
     0.1 m³/s
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * CUBIC_METRE_PER_SECOND.scale, CUBIC_METRE_PER_SECOND
-    )
+    return VolumetricFlowRate.of(value, CUBIC_METRE_PER_SECOND)
 
 
 def CubicMetrePerMinute(value: Numeric) -> VolumetricFlowRate:
@@ -173,9 +170,7 @@ def CubicMetrePerMinute(value: Numeric) -> VolumetricFlowRate:
     0.1 m³/s
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * CUBIC_METRE_PER_MINUTE.scale, CUBIC_METRE_PER_MINUTE
-    )
+    return VolumetricFlowRate.of(value, CUBIC_METRE_PER_MINUTE)
 
 
 def CubicMetrePerHour(value: Numeric) -> VolumetricFlowRate:
@@ -199,9 +194,7 @@ def CubicMetrePerHour(value: Numeric) -> VolumetricFlowRate:
     10 L/s
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * CUBIC_METRE_PER_HOUR.scale, CUBIC_METRE_PER_HOUR
-    )
+    return VolumetricFlowRate.of(value, CUBIC_METRE_PER_HOUR)
 
 
 def LitrePerSecond(value: Numeric) -> VolumetricFlowRate:
@@ -218,9 +211,7 @@ def LitrePerSecond(value: Numeric) -> VolumetricFlowRate:
         Volumetric flow rate represented in litres per second.
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * LITRE_PER_SECOND.scale, LITRE_PER_SECOND
-    )
+    return VolumetricFlowRate.of(value, LITRE_PER_SECOND)
 
 
 def LitrePerMinute(value: Numeric) -> VolumetricFlowRate:
@@ -246,9 +237,7 @@ def LitrePerMinute(value: Numeric) -> VolumetricFlowRate:
     15 L/min
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * LITRE_PER_MINUTE.scale, LITRE_PER_MINUTE
-    )
+    return VolumetricFlowRate.of(value, LITRE_PER_MINUTE)
 
 
 def MillilitrePerMinute(value: Numeric) -> VolumetricFlowRate:
@@ -273,9 +262,7 @@ def MillilitrePerMinute(value: Numeric) -> VolumetricFlowRate:
     1.25 L
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * MILLILITRE_PER_MINUTE.scale, MILLILITRE_PER_MINUTE
-    )
+    return VolumetricFlowRate.of(value, MILLILITRE_PER_MINUTE)
 
 
 def UsGallonPerMinute(value: Numeric) -> VolumetricFlowRate:
@@ -292,9 +279,7 @@ def UsGallonPerMinute(value: Numeric) -> VolumetricFlowRate:
         Volumetric flow rate represented in US gallons per minute.
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * US_GALLON_PER_MINUTE.scale, US_GALLON_PER_MINUTE
-    )
+    return VolumetricFlowRate.of(value, US_GALLON_PER_MINUTE)
 
 
 def CubicFootPerMinute(value: Numeric) -> VolumetricFlowRate:
@@ -311,9 +296,7 @@ def CubicFootPerMinute(value: Numeric) -> VolumetricFlowRate:
         Volumetric flow rate represented in cubic feet per minute.
 
     """
-    return VolumetricFlowRate(
-        to_exact(value) * CUBIC_FOOT_PER_MINUTE.scale, CUBIC_FOOT_PER_MINUTE
-    )
+    return VolumetricFlowRate.of(value, CUBIC_FOOT_PER_MINUTE)
 
 
 CubicMeterPerSecond = CubicMetrePerSecond

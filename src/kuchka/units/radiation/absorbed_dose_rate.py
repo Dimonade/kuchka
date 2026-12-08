@@ -92,7 +92,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_POWER
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import AbsorbedDoseRate
 from kuchka.quantities import UnitDef
 
@@ -212,7 +211,7 @@ def GrayPerSecond(value: Numeric) -> AbsorbedDoseRate:
     40 W/kg
 
     """
-    return AbsorbedDoseRate(to_exact(value) * GRAY_PER_SECOND.scale, GRAY_PER_SECOND)
+    return AbsorbedDoseRate.of(value, GRAY_PER_SECOND)
 
 
 def MilligrayPerSecond(value: Numeric) -> AbsorbedDoseRate:
@@ -243,9 +242,7 @@ def MilligrayPerSecond(value: Numeric) -> AbsorbedDoseRate:
     1.8 Gy/min
 
     """
-    return AbsorbedDoseRate(
-        to_exact(value) * MILLIGRAY_PER_SECOND.scale, MILLIGRAY_PER_SECOND
-    )
+    return AbsorbedDoseRate.of(value, MILLIGRAY_PER_SECOND)
 
 
 def GrayPerMinute(value: Numeric) -> AbsorbedDoseRate:
@@ -277,7 +274,7 @@ def GrayPerMinute(value: Numeric) -> AbsorbedDoseRate:
     30 s
 
     """
-    return AbsorbedDoseRate(to_exact(value) * GRAY_PER_MINUTE.scale, GRAY_PER_MINUTE)
+    return AbsorbedDoseRate.of(value, GRAY_PER_MINUTE)
 
 
 def CentigrayPerMinute(value: Numeric) -> AbsorbedDoseRate:
@@ -310,9 +307,7 @@ def CentigrayPerMinute(value: Numeric) -> AbsorbedDoseRate:
     200 cGy
 
     """
-    return AbsorbedDoseRate(
-        to_exact(value) * CENTIGRAY_PER_MINUTE.scale, CENTIGRAY_PER_MINUTE
-    )
+    return AbsorbedDoseRate.of(value, CENTIGRAY_PER_MINUTE)
 
 
 def GrayPerHour(value: Numeric) -> AbsorbedDoseRate:
@@ -344,7 +339,7 @@ def GrayPerHour(value: Numeric) -> AbsorbedDoseRate:
     2.5 h
 
     """
-    return AbsorbedDoseRate(to_exact(value) * GRAY_PER_HOUR.scale, GRAY_PER_HOUR)
+    return AbsorbedDoseRate.of(value, GRAY_PER_HOUR)
 
 
 def MilligrayPerHour(value: Numeric) -> AbsorbedDoseRate:
@@ -376,9 +371,7 @@ def MilligrayPerHour(value: Numeric) -> AbsorbedDoseRate:
     1.6 mGy
 
     """
-    return AbsorbedDoseRate(
-        to_exact(value) * MILLIGRAY_PER_HOUR.scale, MILLIGRAY_PER_HOUR
-    )
+    return AbsorbedDoseRate.of(value, MILLIGRAY_PER_HOUR)
 
 
 def MicrograyPerHour(value: Numeric) -> AbsorbedDoseRate:
@@ -410,9 +403,7 @@ def MicrograyPerHour(value: Numeric) -> AbsorbedDoseRate:
     '0.79 mGy'
 
     """
-    return AbsorbedDoseRate(
-        to_exact(value) * MICROGRAY_PER_HOUR.scale, MICROGRAY_PER_HOUR
-    )
+    return AbsorbedDoseRate.of(value, MICROGRAY_PER_HOUR)
 
 
 def NanograyPerHour(value: Numeric) -> AbsorbedDoseRate:
@@ -446,9 +437,7 @@ def NanograyPerHour(value: Numeric) -> AbsorbedDoseRate:
     True
 
     """
-    return AbsorbedDoseRate(
-        to_exact(value) * NANOGRAY_PER_HOUR.scale, NANOGRAY_PER_HOUR
-    )
+    return AbsorbedDoseRate.of(value, NANOGRAY_PER_HOUR)
 
 
 def RadPerHour(value: Numeric) -> AbsorbedDoseRate:
@@ -479,7 +468,7 @@ def RadPerHour(value: Numeric) -> AbsorbedDoseRate:
     True
 
     """
-    return AbsorbedDoseRate(to_exact(value) * RAD_PER_HOUR.scale, RAD_PER_HOUR)
+    return AbsorbedDoseRate.of(value, RAD_PER_HOUR)
 
 
 def MilliradPerHour(value: Numeric) -> AbsorbedDoseRate:
@@ -510,9 +499,7 @@ def MilliradPerHour(value: Numeric) -> AbsorbedDoseRate:
     0.1 µGy/h
 
     """
-    return AbsorbedDoseRate(
-        to_exact(value) * MILLIRAD_PER_HOUR.scale, MILLIRAD_PER_HOUR
-    )
+    return AbsorbedDoseRate.of(value, MILLIRAD_PER_HOUR)
 
 
 ABSORBED_DOSE_RATE_UNITS: Mapping[str, Callable[[Numeric], AbsorbedDoseRate]] = (

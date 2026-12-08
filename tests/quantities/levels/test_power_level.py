@@ -108,7 +108,7 @@ def test_refusals_two_levels_do_not_add() -> None:
 
 
 def test_refusals_a_level_of_another_kind_does_not_combine() -> None:
-    other = _OtherLevel(Fraction(0), power_level.DECIBEL_WATT)
+    other = _OtherLevel._make(Fraction(0), power_level.DECIBEL_WATT)
     with pytest.raises(IncompatibleDimensionError):
         power_level.DecibelMilliwatt(0) + other  # type: ignore[operator]
     with pytest.raises(IncompatibleDimensionError):

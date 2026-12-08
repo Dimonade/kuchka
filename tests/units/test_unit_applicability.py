@@ -37,19 +37,19 @@ def test_a_frequency_is_not_displayed_in_samples_per_second() -> None:
 
 def test_a_baud_rate_is_not_displayed_in_hertz() -> None:
     with pytest.raises(InvalidConversionError, match="is not a unit of BaudRate"):
-        BaudRate(Fraction(1), baud_rate.BAUD).to(frequency.HERTZ)
+        BaudRate._make(Fraction(1), baud_rate.BAUD).to(frequency.HERTZ)
 
 
 def test_the_class_constructor_refuses_a_unit_of_a_sibling_type() -> None:
     with pytest.raises(InvalidMeasurementError, match="is not a unit of Frequency"):
-        Frequency(Fraction(1), baud_rate.BAUD)
+        Frequency._make(Fraction(1), baud_rate.BAUD)
 
 
 def test_the_message_names_the_type_the_unit_belongs_to() -> None:
     with pytest.raises(InvalidMeasurementError, match="It is a unit of BaudRate"):
-        Frequency(Fraction(1), baud_rate.BAUD)
+        Frequency._make(Fraction(1), baud_rate.BAUD)
     with pytest.raises(InvalidConversionError, match="It is a unit of Frequency"):
-        BaudRate(Fraction(1), baud_rate.BAUD).to(frequency.HERTZ)
+        BaudRate._make(Fraction(1), baud_rate.BAUD).to(frequency.HERTZ)
 
 
 def test_the_conversion_message_names_both_units() -> None:
@@ -64,7 +64,7 @@ def test_a_unit_that_belongs_to_no_type_names_no_owner() -> None:
 
     stray = UnitDef("stray", "st", 1, Frequency.dimension)
     with pytest.raises(InvalidMeasurementError) as caught:
-        Frequency(Fraction(1), stray)
+        Frequency._make(Fraction(1), stray)
     assert str(caught.value) == "stray (st) is not a unit of Frequency."
 
 
@@ -96,6 +96,6 @@ def test_a_unit_of_the_type_converts_as_before() -> None:
 
 def test_a_foreign_dimension_still_reports_incompatible_dimensions() -> None:
     with pytest.raises(InvalidMeasurementError, match="incompatible dimensions"):
-        Frequency(Fraction(1), voltage.VOLT)
+        Frequency._make(Fraction(1), voltage.VOLT)
     with pytest.raises(InvalidConversionError, match="incompatible dimensions"):
         frequency.Hertz(1).to(voltage.VOLT)

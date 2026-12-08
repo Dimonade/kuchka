@@ -27,7 +27,6 @@ from kuchka.internal.constants import PI
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Luminance
 from kuchka.quantities import UnitDef
 from kuchka.units.length import FOOT
@@ -95,9 +94,7 @@ def CandelaPerSquareMetre(value: Numeric) -> Luminance:
     200 cd/m²
 
     """
-    return Luminance(
-        to_exact(value) * CANDELA_PER_SQUARE_METRE.scale, CANDELA_PER_SQUARE_METRE
-    )
+    return Luminance.of(value, CANDELA_PER_SQUARE_METRE)
 
 
 def MillicandelaPerSquareMetre(value: Numeric) -> Luminance:
@@ -119,10 +116,7 @@ def MillicandelaPerSquareMetre(value: Numeric) -> Luminance:
     1.5 cd/m²
 
     """
-    return Luminance(
-        to_exact(value) * MILLICANDELA_PER_SQUARE_METRE.scale,
-        MILLICANDELA_PER_SQUARE_METRE,
-    )
+    return Luminance.of(value, MILLICANDELA_PER_SQUARE_METRE)
 
 
 def KilocandelaPerSquareMetre(value: Numeric) -> Luminance:
@@ -146,10 +140,7 @@ def KilocandelaPerSquareMetre(value: Numeric) -> Luminance:
     4000 cd/m²
 
     """
-    return Luminance(
-        to_exact(value) * KILOCANDELA_PER_SQUARE_METRE.scale,
-        KILOCANDELA_PER_SQUARE_METRE,
-    )
+    return Luminance.of(value, KILOCANDELA_PER_SQUARE_METRE)
 
 
 def Stilb(value: Numeric) -> Luminance:
@@ -171,7 +162,7 @@ def Stilb(value: Numeric) -> Luminance:
     True
 
     """
-    return Luminance(to_exact(value) * STILB.scale, STILB)
+    return Luminance.of(value, STILB)
 
 
 def FootLambert(value: Numeric) -> Luminance:
@@ -196,7 +187,7 @@ def FootLambert(value: Numeric) -> Luminance:
     True
 
     """
-    return Luminance(to_exact(value) * FOOT_LAMBERT.scale, FOOT_LAMBERT)
+    return Luminance.of(value, FOOT_LAMBERT)
 
 
 LUMINANCE_UNITS: Mapping[str, Callable[[Numeric], Luminance]] = unit_table(

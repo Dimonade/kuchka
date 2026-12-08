@@ -33,8 +33,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import FIRST_MOMENT_OF_MASS
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import FirstMomentOfMass
 from kuchka.quantities import UnitDef
 from kuchka.units.length import INCH
@@ -43,6 +41,8 @@ from kuchka.units.mass import OUNCE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 KILOGRAM_METRE = UnitDef(
     "kilogram_metre",
@@ -105,7 +105,7 @@ def KilogramMetre(value: Numeric) -> FirstMomentOfMass:
     True
 
     """
-    return FirstMomentOfMass(to_exact(value) * KILOGRAM_METRE.scale, KILOGRAM_METRE)
+    return FirstMomentOfMass.of(value, KILOGRAM_METRE)
 
 
 def GramCentimetre(value: Numeric) -> FirstMomentOfMass:
@@ -127,7 +127,7 @@ def GramCentimetre(value: Numeric) -> FirstMomentOfMass:
     True
 
     """
-    return FirstMomentOfMass(to_exact(value) * GRAM_CENTIMETRE.scale, GRAM_CENTIMETRE)
+    return FirstMomentOfMass.of(value, GRAM_CENTIMETRE)
 
 
 def GramMillimetre(value: Numeric) -> FirstMomentOfMass:
@@ -153,7 +153,7 @@ def GramMillimetre(value: Numeric) -> FirstMomentOfMass:
     True
 
     """
-    return FirstMomentOfMass(to_exact(value) * GRAM_MILLIMETRE.scale, GRAM_MILLIMETRE)
+    return FirstMomentOfMass.of(value, GRAM_MILLIMETRE)
 
 
 def OunceInch(value: Numeric) -> FirstMomentOfMass:
@@ -175,7 +175,7 @@ def OunceInch(value: Numeric) -> FirstMomentOfMass:
     '720.1 g·mm'
 
     """
-    return FirstMomentOfMass(to_exact(value) * OUNCE_INCH.scale, OUNCE_INCH)
+    return FirstMomentOfMass.of(value, OUNCE_INCH)
 
 
 KilogramMeter = KilogramMetre

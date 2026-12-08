@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MOLAR_VOLUME
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarVolume
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.volume import LITRE
@@ -70,9 +69,7 @@ def CubicMetrePerMole(value: Numeric) -> MolarVolume:
         Molar volume represented in cubic metres per mole.
 
     """
-    return MolarVolume(
-        to_exact(value) * CUBIC_METRE_PER_MOLE.scale, CUBIC_METRE_PER_MOLE
-    )
+    return MolarVolume.of(value, CUBIC_METRE_PER_MOLE)
 
 
 def LitrePerMole(value: Numeric) -> MolarVolume:
@@ -97,7 +94,7 @@ def LitrePerMole(value: Numeric) -> MolarVolume:
     45.422 L
 
     """
-    return MolarVolume(to_exact(value) * LITRE_PER_MOLE.scale, LITRE_PER_MOLE)
+    return MolarVolume.of(value, LITRE_PER_MOLE)
 
 
 def CubicCentimetrePerMole(value: Numeric) -> MolarVolume:
@@ -121,9 +118,7 @@ def CubicCentimetrePerMole(value: Numeric) -> MolarVolume:
     0.01807 L/mol
 
     """
-    return MolarVolume(
-        to_exact(value) * CUBIC_CENTIMETRE_PER_MOLE.scale, CUBIC_CENTIMETRE_PER_MOLE
-    )
+    return MolarVolume.of(value, CUBIC_CENTIMETRE_PER_MOLE)
 
 
 CubicMeterPerMole = CubicMetrePerMole

@@ -38,7 +38,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SURFACE_ACTIVITY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SurfaceActivity
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.area import SQUARE_CENTIMETRE
@@ -110,9 +109,7 @@ def BecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:
         SurfaceActivity represented in becquerels per square metre.
 
     """
-    return SurfaceActivity(
-        to_exact(value) * BECQUEREL_PER_SQUARE_METRE.scale, BECQUEREL_PER_SQUARE_METRE
-    )
+    return SurfaceActivity.of(value, BECQUEREL_PER_SQUARE_METRE)
 
 
 def KilobecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:
@@ -129,10 +126,7 @@ def KilobecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:
         SurfaceActivity represented in kilobecquerels per square metre.
 
     """
-    return SurfaceActivity(
-        to_exact(value) * KILOBECQUEREL_PER_SQUARE_METRE.scale,
-        KILOBECQUEREL_PER_SQUARE_METRE,
-    )
+    return SurfaceActivity.of(value, KILOBECQUEREL_PER_SQUARE_METRE)
 
 
 def BecquerelPerSquareCentimetre(value: Numeric) -> SurfaceActivity:
@@ -149,10 +143,7 @@ def BecquerelPerSquareCentimetre(value: Numeric) -> SurfaceActivity:
         SurfaceActivity represented in becquerels per square centimetre.
 
     """
-    return SurfaceActivity(
-        to_exact(value) * BECQUEREL_PER_SQUARE_CENTIMETRE.scale,
-        BECQUEREL_PER_SQUARE_CENTIMETRE,
-    )
+    return SurfaceActivity.of(value, BECQUEREL_PER_SQUARE_CENTIMETRE)
 
 
 def DpmPer100SquareCentimetre(value: Numeric) -> SurfaceActivity:
@@ -169,10 +160,7 @@ def DpmPer100SquareCentimetre(value: Numeric) -> SurfaceActivity:
         SurfaceActivity represented in dpm per 100 square centimetres.
 
     """
-    return SurfaceActivity(
-        to_exact(value) * DPM_PER_100_SQUARE_CENTIMETRE.scale,
-        DPM_PER_100_SQUARE_CENTIMETRE,
-    )
+    return SurfaceActivity.of(value, DPM_PER_100_SQUARE_CENTIMETRE)
 
 
 def CuriePerSquareKilometre(value: Numeric) -> SurfaceActivity:
@@ -189,9 +177,7 @@ def CuriePerSquareKilometre(value: Numeric) -> SurfaceActivity:
         SurfaceActivity represented in curies per square kilometre.
 
     """
-    return SurfaceActivity(
-        to_exact(value) * CURIE_PER_SQUARE_KILOMETRE.scale, CURIE_PER_SQUARE_KILOMETRE
-    )
+    return SurfaceActivity.of(value, CURIE_PER_SQUARE_KILOMETRE)
 
 
 SURFACE_ACTIVITY_UNITS: Mapping[str, Callable[[Numeric], SurfaceActivity]] = unit_table(

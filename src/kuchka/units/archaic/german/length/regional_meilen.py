@@ -111,8 +111,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LENGTH
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Length
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -129,6 +127,8 @@ from kuchka.units.length import METRE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 # Nominal scale from the historical source: 6,700 m.
@@ -467,7 +467,7 @@ def BreslauerMeile(value: Numeric) -> Length:
     40.2 km
 
     """
-    return Length(to_exact(value) * BRESLAUER_MEILE.scale, BRESLAUER_MEILE)
+    return Length.of(value, BRESLAUER_MEILE)
 
 
 def BayerischeMeile(value: Numeric) -> Length:
@@ -498,7 +498,7 @@ def BayerischeMeile(value: Numeric) -> Length:
     29.66 km
 
     """
-    return Length(to_exact(value) * BAYERISCHE_MEILE.scale, BAYERISCHE_MEILE)
+    return Length.of(value, BAYERISCHE_MEILE)
 
 
 def WuerttembergischeMeile(value: Numeric) -> Length:
@@ -528,9 +528,7 @@ def WuerttembergischeMeile(value: Numeric) -> Length:
     22.347 km
 
     """
-    return Length(
-        to_exact(value) * WUERTTEMBERGISCHE_MEILE.scale, WUERTTEMBERGISCHE_MEILE
-    )
+    return Length.of(value, WUERTTEMBERGISCHE_MEILE)
 
 
 def AnhaltischeMeile(value: Numeric) -> Length:
@@ -560,7 +558,7 @@ def AnhaltischeMeile(value: Numeric) -> Length:
     37.66 km
 
     """
-    return Length(to_exact(value) * ANHALTISCHE_MEILE.scale, ANHALTISCHE_MEILE)
+    return Length.of(value, ANHALTISCHE_MEILE)
 
 
 def SaechsischeMeile(value: Numeric) -> Length:
@@ -592,7 +590,7 @@ def SaechsischeMeile(value: Numeric) -> Length:
     60 km
 
     """
-    return Length(to_exact(value) * SAECHSISCHE_MEILE.scale, SAECHSISCHE_MEILE)
+    return Length.of(value, SAECHSISCHE_MEILE)
 
 
 def AlteSaechsischeMeile(value: Numeric) -> Length:
@@ -623,9 +621,7 @@ def AlteSaechsischeMeile(value: Numeric) -> Length:
     27.186 km
 
     """
-    return Length(
-        to_exact(value) * ALTE_SAECHSISCHE_MEILE.scale, ALTE_SAECHSISCHE_MEILE
-    )
+    return Length.of(value, ALTE_SAECHSISCHE_MEILE)
 
 
 def SchleswigHolsteinischeMeile(value: Numeric) -> Length:
@@ -655,10 +651,7 @@ def SchleswigHolsteinischeMeile(value: Numeric) -> Length:
     35.212 km
 
     """
-    return Length(
-        to_exact(value) * SCHLESWIG_HOLSTEINISCHE_MEILE.scale,
-        SCHLESWIG_HOLSTEINISCHE_MEILE,
-    )
+    return Length.of(value, SCHLESWIG_HOLSTEINISCHE_MEILE)
 
 
 def BadischeMeile(value: Numeric) -> Length:
@@ -690,7 +683,7 @@ def BadischeMeile(value: Numeric) -> Length:
     24 km
 
     """
-    return Length(to_exact(value) * BADISCHE_MEILE.scale, BADISCHE_MEILE)
+    return Length.of(value, BADISCHE_MEILE)
 
 
 def BadischeMeileVor1810(value: Numeric) -> Length:
@@ -720,9 +713,7 @@ def BadischeMeileVor1810(value: Numeric) -> Length:
     17.778 km
 
     """
-    return Length(
-        to_exact(value) * BADISCHE_MEILE_VOR_1810.scale, BADISCHE_MEILE_VOR_1810
-    )
+    return Length.of(value, BADISCHE_MEILE_VOR_1810)
 
 
 def BadischeMeile1810Bis1871(value: Numeric) -> Length:
@@ -753,10 +744,7 @@ def BadischeMeile1810Bis1871(value: Numeric) -> Length:
     17.888 km
 
     """
-    return Length(
-        to_exact(value) * BADISCHE_MEILE_1810_BIS_1871.scale,
-        BADISCHE_MEILE_1810_BIS_1871,
-    )
+    return Length.of(value, BADISCHE_MEILE_1810_BIS_1871)
 
 
 def HessischeMeile(value: Numeric) -> Length:
@@ -786,7 +774,7 @@ def HessischeMeile(value: Numeric) -> Length:
     27.618 km
 
     """
-    return Length(to_exact(value) * HESSISCHE_MEILE.scale, HESSISCHE_MEILE)
+    return Length.of(value, HESSISCHE_MEILE)
 
 
 def LippeDetmolderMeile(value: Numeric) -> Length:
@@ -816,7 +804,7 @@ def LippeDetmolderMeile(value: Numeric) -> Length:
     18.528 km
 
     """
-    return Length(to_exact(value) * LIPPE_DETMOLDER_MEILE.scale, LIPPE_DETMOLDER_MEILE)
+    return Length.of(value, LIPPE_DETMOLDER_MEILE)
 
 
 def WestfaelischeMeile(value: Numeric) -> Length:
@@ -846,7 +834,7 @@ def WestfaelischeMeile(value: Numeric) -> Length:
     22.2 km
 
     """
-    return Length(to_exact(value) * WESTFAELISCHE_MEILE.scale, WESTFAELISCHE_MEILE)
+    return Length.of(value, WESTFAELISCHE_MEILE)
 
 
 def WestfaelischeMeileKurz(value: Numeric) -> Length:
@@ -876,9 +864,7 @@ def WestfaelischeMeileKurz(value: Numeric) -> Length:
     18.5 km
 
     """
-    return Length(
-        to_exact(value) * WESTFAELISCHE_MEILE_KURZ.scale, WESTFAELISCHE_MEILE_KURZ
-    )
+    return Length.of(value, WESTFAELISCHE_MEILE_KURZ)
 
 
 def OldenburgerMeile(value: Numeric) -> Length:
@@ -908,7 +894,7 @@ def OldenburgerMeile(value: Numeric) -> Length:
     29.682 km
 
     """
-    return Length(to_exact(value) * OLDENBURGER_MEILE.scale, OLDENBURGER_MEILE)
+    return Length.of(value, OLDENBURGER_MEILE)
 
 
 def RheinlaendischeMeile(value: Numeric) -> Length:
@@ -939,7 +925,7 @@ def RheinlaendischeMeile(value: Numeric) -> Length:
     16.476 km
 
     """
-    return Length(to_exact(value) * RHEINLAENDISCHE_MEILE.scale, RHEINLAENDISCHE_MEILE)
+    return Length.of(value, RHEINLAENDISCHE_MEILE)
 
 
 def PfaelzischeMeile(value: Numeric) -> Length:
@@ -969,7 +955,7 @@ def PfaelzischeMeile(value: Numeric) -> Length:
     23.15 km
 
     """
-    return Length(to_exact(value) * PFAELZISCHE_MEILE.scale, PFAELZISCHE_MEILE)
+    return Length.of(value, PFAELZISCHE_MEILE)
 
 
 def OsnabrueckerMeile(value: Numeric) -> Length:
@@ -999,7 +985,7 @@ def OsnabrueckerMeile(value: Numeric) -> Length:
     10.32 km
 
     """
-    return Length(to_exact(value) * OSNABRUECKER_MEILE.scale, OSNABRUECKER_MEILE)
+    return Length.of(value, OSNABRUECKER_MEILE)
 
 
 def WiesbadenerMeile(value: Numeric) -> Length:
@@ -1029,7 +1015,7 @@ def WiesbadenerMeile(value: Numeric) -> Length:
     3 km
 
     """
-    return Length(to_exact(value) * WIESBADENER_MEILE.scale, WIESBADENER_MEILE)
+    return Length.of(value, WIESBADENER_MEILE)
 
 
 def OesterreichischePostmeile(value: Numeric) -> Length:
@@ -1061,9 +1047,7 @@ def OesterreichischePostmeile(value: Numeric) -> Length:
     14.8305036288 km
 
     """
-    return Length(
-        to_exact(value) * OESTERREICHISCHE_POSTMEILE.scale, OESTERREICHISCHE_POSTMEILE
-    )
+    return Length.of(value, OESTERREICHISCHE_POSTMEILE)
 
 
 def HelvetischeMeile(value: Numeric) -> Length:
@@ -1095,7 +1079,7 @@ def HelvetischeMeile(value: Numeric) -> Length:
     19.2 km
 
     """
-    return Length(to_exact(value) * HELVETISCHE_MEILE.scale, HELVETISCHE_MEILE)
+    return Length.of(value, HELVETISCHE_MEILE)
 
 
 def ZuercherMeile(value: Numeric) -> Length:
@@ -1126,7 +1110,7 @@ def ZuercherMeile(value: Numeric) -> Length:
     21.6 km
 
     """
-    return Length(to_exact(value) * ZUERCHER_MEILE.scale, ZUERCHER_MEILE)
+    return Length.of(value, ZUERCHER_MEILE)
 
 
 def BernerMeile(value: Numeric) -> Length:
@@ -1157,7 +1141,7 @@ def BernerMeile(value: Numeric) -> Length:
     21.12 km
 
     """
-    return Length(to_exact(value) * BERNER_MEILE.scale, BERNER_MEILE)
+    return Length.of(value, BERNER_MEILE)
 
 
 GERMAN_REGIONAL_MEILE_UNITS: Mapping[str, Callable[[Numeric], Length]] = unit_table(

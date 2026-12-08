@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MOLAR_CHARGE
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarCharge
 from kuchka.quantities import UnitDef
 
@@ -57,7 +56,7 @@ def CoulombPerMole(value: Numeric) -> MolarCharge:
         Molar charge represented in coulombs per mole.
 
     """
-    return MolarCharge(to_exact(value) * COULOMB_PER_MOLE.scale, COULOMB_PER_MOLE)
+    return MolarCharge.of(value, COULOMB_PER_MOLE)
 
 
 def KilocoulombPerMole(value: Numeric) -> MolarCharge:
@@ -85,9 +84,7 @@ def KilocoulombPerMole(value: Numeric) -> MolarCharge:
     '2.000000 mol'
 
     """
-    return MolarCharge(
-        to_exact(value) * KILOCOULOMB_PER_MOLE.scale, KILOCOULOMB_PER_MOLE
-    )
+    return MolarCharge.of(value, KILOCOULOMB_PER_MOLE)
 
 
 MOLAR_CHARGE_UNITS: Mapping[str, Callable[[Numeric], MolarCharge]] = unit_table(

@@ -87,7 +87,7 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: UnitDef) -> Fraction:
@@ -131,7 +131,9 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
         if isinstance(other, LinearQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("add", self, other)
-            return type(self)(self._magnitude + other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude + other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("add", other)
         return NotImplemented
@@ -143,7 +145,9 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
         if isinstance(other, LinearQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
-            return type(self)(self._magnitude - other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude - other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("subtract", other)
         return NotImplemented
@@ -176,12 +180,16 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
         if isinstance(other, LinearQuantity):
             return _combine("*", self, other, self._magnitude * other._magnitude)
         if isinstance(other, Numeric):
-            return type(self)(self._magnitude * to_exact(other), self._display_unit)
+            return type(self)._make(
+                self._magnitude * to_exact(other), self._display_unit
+            )
         return NotImplemented
 
     def __rmul__(self, other: Numeric) -> Self:
         if isinstance(other, Numeric):
-            return type(self)(self._magnitude * to_exact(other), self._display_unit)
+            return type(self)._make(
+                self._magnitude * to_exact(other), self._display_unit
+            )
         return NotImplemented
 
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
@@ -194,7 +202,7 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
             magnitude = exact_quotient(
                 self._magnitude, to_exact(other), left=self, right=other
             )
-            return type(self)(magnitude, self._display_unit)
+            return type(self)._make(magnitude, self._display_unit)
         return NotImplemented
 
     def __rtruediv__(
@@ -259,17 +267,17 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
         for unit in units[:-1]:
             count = remainder // unit.scale
             if count:
-                parts.append(type(self)(sign * count * unit.scale, unit))
+                parts.append(type(self)._make(sign * count * unit.scale, unit))
                 remainder -= count * unit.scale
         if remainder:
-            parts.append(type(self)(sign * remainder, units[-1]))
+            parts.append(type(self)._make(sign * remainder, units[-1]))
         return tuple(parts)
 
     def __neg__(self) -> Self:
-        return type(self)(-self._magnitude, self._display_unit)
+        return type(self)._make(-self._magnitude, self._display_unit)
 
     def __abs__(self) -> Self:
-        return type(self)(abs(self._magnitude), self._display_unit)
+        return type(self)._make(abs(self._magnitude), self._display_unit)
 
 
 __all__ = ["LinearQuantity"]

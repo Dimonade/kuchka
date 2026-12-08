@@ -77,14 +77,14 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LUMINOUS_INTENSITY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import LuminousIntensity
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 CANDELA = UnitDef("candela", "cd", Decimal(1), LUMINOUS_INTENSITY)
 """Definition of the candela unit."""
@@ -128,7 +128,7 @@ def Candela(value: Numeric) -> LuminousIntensity:
     True
 
     """
-    return LuminousIntensity(to_exact(value) * CANDELA.scale, CANDELA)
+    return LuminousIntensity.of(value, CANDELA)
 
 
 LUMINOUS_INTENSITY_UNITS: Mapping[str, Callable[[Numeric], LuminousIntensity]] = (

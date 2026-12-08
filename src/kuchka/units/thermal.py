@@ -134,8 +134,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AffineUnitDef
 from kuchka.quantities import Temperature
 from kuchka.quantities import TemperatureDelta
@@ -146,6 +144,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from kuchka.internal.prefixes import Prefix
+    from kuchka.numeric import Numeric
 
 
 def _degree_words(letter: str, name: str) -> tuple[str, ...]:
@@ -329,7 +328,7 @@ def DeltaKelvin(value: Numeric) -> TemperatureDelta:
     True
 
     """
-    return TemperatureDelta(to_exact(value) * DELTA_KELVIN.scale, DELTA_KELVIN)
+    return TemperatureDelta.of(value, DELTA_KELVIN)
 
 
 def DeltaCelsius(value: Numeric) -> TemperatureDelta:
@@ -359,7 +358,7 @@ def DeltaCelsius(value: Numeric) -> TemperatureDelta:
     25 °C
 
     """
-    return TemperatureDelta(to_exact(value) * DELTA_CELSIUS.scale, DELTA_CELSIUS)
+    return TemperatureDelta.of(value, DELTA_CELSIUS)
 
 
 def DeltaFahrenheit(value: Numeric) -> TemperatureDelta:
@@ -394,7 +393,7 @@ def DeltaFahrenheit(value: Numeric) -> TemperatureDelta:
     68 °F
 
     """
-    return TemperatureDelta(to_exact(value) * DELTA_FAHRENHEIT.scale, DELTA_FAHRENHEIT)
+    return TemperatureDelta.of(value, DELTA_FAHRENHEIT)
 
 
 def DeltaRankine(value: Numeric) -> TemperatureDelta:
@@ -429,7 +428,7 @@ def DeltaRankine(value: Numeric) -> TemperatureDelta:
     590 °R
 
     """
-    return TemperatureDelta(to_exact(value) * DELTA_RANKINE.scale, DELTA_RANKINE)
+    return TemperatureDelta.of(value, DELTA_RANKINE)
 
 
 def DeltaMillikelvin(value: Numeric) -> TemperatureDelta:
@@ -459,9 +458,7 @@ def DeltaMillikelvin(value: Numeric) -> TemperatureDelta:
     15 mK
 
     """
-    return TemperatureDelta(
-        to_exact(value) * DELTA_MILLIKELVIN.scale, DELTA_MILLIKELVIN
-    )
+    return TemperatureDelta.of(value, DELTA_MILLIKELVIN)
 
 
 def DeltaMicrokelvin(value: Numeric) -> TemperatureDelta:
@@ -491,9 +488,7 @@ def DeltaMicrokelvin(value: Numeric) -> TemperatureDelta:
     170 µK
 
     """
-    return TemperatureDelta(
-        to_exact(value) * DELTA_MICROKELVIN.scale, DELTA_MICROKELVIN
-    )
+    return TemperatureDelta.of(value, DELTA_MICROKELVIN)
 
 
 def DeltaMillicelsius(value: Numeric) -> TemperatureDelta:
@@ -528,9 +523,7 @@ def DeltaMillicelsius(value: Numeric) -> TemperatureDelta:
     True
 
     """
-    return TemperatureDelta(
-        to_exact(value) * DELTA_MILLICELSIUS.scale, DELTA_MILLICELSIUS
-    )
+    return TemperatureDelta.of(value, DELTA_MILLICELSIUS)
 
 
 def DeltaMicrocelsius(value: Numeric) -> TemperatureDelta:
@@ -568,9 +561,7 @@ def DeltaMicrocelsius(value: Numeric) -> TemperatureDelta:
     1 J
 
     """
-    return TemperatureDelta(
-        to_exact(value) * DELTA_MICROCELSIUS.scale, DELTA_MICROCELSIUS
-    )
+    return TemperatureDelta.of(value, DELTA_MICROCELSIUS)
 
 
 TEMPERATURE_DELTA_UNITS: Mapping[str, Callable[[Numeric], TemperatureDelta]] = (
@@ -677,7 +668,7 @@ def Kelvin(value: Numeric) -> Temperature:
     True
 
     """
-    return Temperature(to_exact(value) * KELVIN.scale + KELVIN.offset, KELVIN)
+    return Temperature.of(value, KELVIN)
 
 
 def Celsius(value: Numeric) -> Temperature:
@@ -711,7 +702,7 @@ def Celsius(value: Numeric) -> Temperature:
     True
 
     """
-    return Temperature(to_exact(value) * CELSIUS.scale + CELSIUS.offset, CELSIUS)
+    return Temperature.of(value, CELSIUS)
 
 
 def Fahrenheit(value: Numeric) -> Temperature:
@@ -751,9 +742,7 @@ def Fahrenheit(value: Numeric) -> Temperature:
     True
 
     """
-    return Temperature(
-        to_exact(value) * FAHRENHEIT.scale + FAHRENHEIT.offset, FAHRENHEIT
-    )
+    return Temperature.of(value, FAHRENHEIT)
 
 
 def Rankine(value: Numeric) -> Temperature:
@@ -788,7 +777,7 @@ def Rankine(value: Numeric) -> Temperature:
     True
 
     """
-    return Temperature(to_exact(value) * RANKINE.scale + RANKINE.offset, RANKINE)
+    return Temperature.of(value, RANKINE)
 
 
 def Millikelvin(value: Numeric) -> Temperature:
@@ -819,9 +808,7 @@ def Millikelvin(value: Numeric) -> Temperature:
     3.99 ΔK
 
     """
-    return Temperature(
-        to_exact(value) * MILLIKELVIN.scale + MILLIKELVIN.offset, MILLIKELVIN
-    )
+    return Temperature.of(value, MILLIKELVIN)
 
 
 def Microkelvin(value: Numeric) -> Temperature:
@@ -853,9 +840,7 @@ def Microkelvin(value: Numeric) -> Temperature:
     4 ΔµK
 
     """
-    return Temperature(
-        to_exact(value) * MICROKELVIN.scale + MICROKELVIN.offset, MICROKELVIN
-    )
+    return Temperature.of(value, MICROKELVIN)
 
 
 def Millicelsius(value: Numeric) -> Temperature:
@@ -892,9 +877,7 @@ def Millicelsius(value: Numeric) -> Temperature:
     True
 
     """
-    return Temperature(
-        to_exact(value) * MILLICELSIUS.scale + MILLICELSIUS.offset, MILLICELSIUS
-    )
+    return Temperature.of(value, MILLICELSIUS)
 
 
 def Microcelsius(value: Numeric) -> Temperature:
@@ -932,9 +915,7 @@ def Microcelsius(value: Numeric) -> Temperature:
     True
 
     """
-    return Temperature(
-        to_exact(value) * MICROCELSIUS.scale + MICROCELSIUS.offset, MICROCELSIUS
-    )
+    return Temperature.of(value, MICROCELSIUS)
 
 
 TEMPERATURE_UNITS: Mapping[str, Callable[[Numeric], Temperature]] = unit_table(

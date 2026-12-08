@@ -136,7 +136,7 @@ class AngularVelocity(LinearQuantity):
 
         One turn per second is one hertz.
         """
-        return Frequency(self._magnitude, Frequency.canonical_unit)
+        return Frequency._make(self._magnitude, Frequency.canonical_unit)
 
     @classmethod
     def from_tangential(cls, velocity: Velocity, radius: Length) -> Self:
@@ -153,7 +153,7 @@ class AngularVelocity(LinearQuantity):
                 "build an angular velocity from", velocity, radius
             )
         radians_per_second = (velocity / radius)._magnitude  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
-        return cls(radians_per_second / (2 * PI), cls._result_unit)
+        return cls._make(radians_per_second / (2 * PI), cls._result_unit)
 
     # BEGIN GENERATED __pow__
     @overload

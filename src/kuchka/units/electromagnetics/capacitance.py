@@ -64,14 +64,13 @@ from kuchka.dimensions import CAPACITANCE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Capacitance
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 FARAD_NAME = "farad"
 FARAD_SYMBOL = "F"
@@ -115,7 +114,7 @@ def Femtofarad(value: Numeric) -> Capacitance:
     0.016 pC
 
     """
-    return Capacitance(to_exact(value) * FEMTOFARAD.scale, FEMTOFARAD)
+    return Capacitance.of(value, FEMTOFARAD)
 
 
 def Picofarad(value: Numeric) -> Capacitance:
@@ -147,7 +146,7 @@ def Picofarad(value: Numeric) -> Capacitance:
     155.1 pC
 
     """
-    return Capacitance(to_exact(value) * PICOFARAD.scale, PICOFARAD)
+    return Capacitance.of(value, PICOFARAD)
 
 
 def Nanofarad(value: Numeric) -> Capacitance:
@@ -181,7 +180,7 @@ def Nanofarad(value: Numeric) -> Capacitance:
     24 mA
 
     """
-    return Capacitance(to_exact(value) * NANOFARAD.scale, NANOFARAD)
+    return Capacitance.of(value, NANOFARAD)
 
 
 def Microfarad(value: Numeric) -> Capacitance:
@@ -215,7 +214,7 @@ def Microfarad(value: Numeric) -> Capacitance:
     0.00288 J
 
     """
-    return Capacitance(to_exact(value) * MICROFARAD.scale, MICROFARAD)
+    return Capacitance.of(value, MICROFARAD)
 
 
 def Millifarad(value: Numeric) -> Capacitance:
@@ -252,7 +251,7 @@ def Millifarad(value: Numeric) -> Capacitance:
     12 J
 
     """
-    return Capacitance(to_exact(value) * MILLIFARAD.scale, MILLIFARAD)
+    return Capacitance.of(value, MILLIFARAD)
 
 
 def Farad(value: Numeric) -> Capacitance:
@@ -287,7 +286,7 @@ def Farad(value: Numeric) -> Capacitance:
     40 s
 
     """
-    return Capacitance(to_exact(value) * FARAD.scale, FARAD)
+    return Capacitance.of(value, FARAD)
 
 
 def Kilofarad(value: Numeric) -> Capacitance:
@@ -327,7 +326,7 @@ def Kilofarad(value: Numeric) -> Capacitance:
     115.2 s
 
     """
-    return Capacitance(to_exact(value) * KILOFARAD.scale, KILOFARAD)
+    return Capacitance.of(value, KILOFARAD)
 
 
 CAPACITANCE_UNITS: Mapping[str, Callable[[Numeric], Capacitance]] = unit_table(

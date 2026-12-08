@@ -63,14 +63,13 @@ from kuchka.dimensions import INDUCTANCE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Inductance
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 HENRY_NAME = "henry"
 HENRY_SYMBOL = "H"
@@ -129,7 +128,7 @@ def Picohenry(value: Numeric) -> Inductance:
     1 V
 
     """
-    return Inductance(to_exact(value) * PICOHENRY.scale, PICOHENRY)
+    return Inductance.of(value, PICOHENRY)
 
 
 def Nanohenry(value: Numeric) -> Inductance:
@@ -158,7 +157,7 @@ def Nanohenry(value: Numeric) -> Inductance:
     0.001 J
 
     """
-    return Inductance(to_exact(value) * NANOHENRY.scale, NANOHENRY)
+    return Inductance.of(value, NANOHENRY)
 
 
 def Microhenry(value: Numeric) -> Inductance:
@@ -189,7 +188,7 @@ def Microhenry(value: Numeric) -> Inductance:
     1 A
 
     """
-    return Inductance(to_exact(value) * MICROHENRY.scale, MICROHENRY)
+    return Inductance.of(value, MICROHENRY)
 
 
 def Millihenry(value: Numeric) -> Inductance:
@@ -221,7 +220,7 @@ def Millihenry(value: Numeric) -> Inductance:
     50 V
 
     """
-    return Inductance(to_exact(value) * MILLIHENRY.scale, MILLIHENRY)
+    return Inductance.of(value, MILLIHENRY)
 
 
 def Henry(value: Numeric) -> Inductance:
@@ -253,7 +252,7 @@ def Henry(value: Numeric) -> Inductance:
     300 A
 
     """
-    return Inductance(to_exact(value) * HENRY.scale, HENRY)
+    return Inductance.of(value, HENRY)
 
 
 def Kilohenry(value: Numeric) -> Inductance:
@@ -291,7 +290,7 @@ def Kilohenry(value: Numeric) -> Inductance:
     1000 s
 
     """
-    return Inductance(to_exact(value) * KILOHENRY.scale, KILOHENRY)
+    return Inductance.of(value, KILOHENRY)
 
 
 INDUCTANCE_UNITS: Mapping[str, Callable[[Numeric], Inductance]] = unit_table(

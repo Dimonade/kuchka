@@ -91,8 +91,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LENGTH
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Length
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -101,6 +99,8 @@ from kuchka.units.length import METRE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 # Corrected German geographic mile, following Bessel (1841): 7,420.439 m.
@@ -196,7 +196,7 @@ def GeographischeMeile(value: Numeric) -> Length:
     111.306585 km
 
     """
-    return Length(to_exact(value) * GEOGRAPHISCHE_MEILE.scale, GEOGRAPHISCHE_MEILE)
+    return Length.of(value, GEOGRAPHISCHE_MEILE)
 
 
 def Reichsmeile(value: Numeric) -> Length:
@@ -227,7 +227,7 @@ def Reichsmeile(value: Numeric) -> Length:
     90 km
 
     """
-    return Length(to_exact(value) * REICHSMEILE.scale, REICHSMEILE)
+    return Length.of(value, REICHSMEILE)
 
 
 def PreussischeLandmeile(value: Numeric) -> Length:
@@ -259,7 +259,7 @@ def PreussischeLandmeile(value: Numeric) -> Length:
     15.065 km
 
     """
-    return Length(to_exact(value) * PREUSSISCHE_LANDMEILE.scale, PREUSSISCHE_LANDMEILE)
+    return Length.of(value, PREUSSISCHE_LANDMEILE)
 
 
 def OesterreichischeMeile(value: Numeric) -> Length:
@@ -290,9 +290,7 @@ def OesterreichischeMeile(value: Numeric) -> Length:
     15.17187072 km
 
     """
-    return Length(
-        to_exact(value) * OESTERREICHISCHE_MEILE.scale, OESTERREICHISCHE_MEILE
-    )
+    return Length.of(value, OESTERREICHISCHE_MEILE)
 
 
 # Orthographic aliases share the same constructor and UnitDef.

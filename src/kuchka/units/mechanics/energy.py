@@ -228,14 +228,14 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Energy
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 # Joule and its SI prefixes.
@@ -282,7 +282,7 @@ def Picojoule(value: Numeric) -> Energy:
     1 nJ
 
     """
-    return Energy(to_exact(value) * PICOJOULE.scale, PICOJOULE)
+    return Energy.of(value, PICOJOULE)
 
 
 def Nanojoule(value: Numeric) -> Energy:
@@ -308,7 +308,7 @@ def Nanojoule(value: Numeric) -> Energy:
     45 nJ
 
     """
-    return Energy(to_exact(value) * NANOJOULE.scale, NANOJOULE)
+    return Energy.of(value, NANOJOULE)
 
 
 def Microjoule(value: Numeric) -> Energy:
@@ -336,7 +336,7 @@ def Microjoule(value: Numeric) -> Energy:
     0.045 mJ
 
     """
-    return Energy(to_exact(value) * MICROJOULE.scale, MICROJOULE)
+    return Energy.of(value, MICROJOULE)
 
 
 def Millijoule(value: Numeric) -> Energy:
@@ -362,7 +362,7 @@ def Millijoule(value: Numeric) -> Energy:
     2.5 mJ
 
     """
-    return Energy(to_exact(value) * MILLIJOULE.scale, MILLIJOULE)
+    return Energy.of(value, MILLIJOULE)
 
 
 def Joule(value: Numeric) -> Energy:
@@ -389,7 +389,7 @@ def Joule(value: Numeric) -> Energy:
     64 J
 
     """
-    return Energy(to_exact(value) * JOULE.scale, JOULE)
+    return Energy.of(value, JOULE)
 
 
 def Kilojoule(value: Numeric) -> Energy:
@@ -416,7 +416,7 @@ def Kilojoule(value: Numeric) -> Energy:
     4.3 kJ
 
     """
-    return Energy(to_exact(value) * KILOJOULE.scale, KILOJOULE)
+    return Energy.of(value, KILOJOULE)
 
 
 def Megajoule(value: Numeric) -> Energy:
@@ -443,7 +443,7 @@ def Megajoule(value: Numeric) -> Energy:
     1.4 MJ
 
     """
-    return Energy(to_exact(value) * MEGAJOULE.scale, MEGAJOULE)
+    return Energy.of(value, MEGAJOULE)
 
 
 def Gigajoule(value: Numeric) -> Energy:
@@ -470,7 +470,7 @@ def Gigajoule(value: Numeric) -> Energy:
     2.05 GJ
 
     """
-    return Energy(to_exact(value) * GIGAJOULE.scale, GIGAJOULE)
+    return Energy.of(value, GIGAJOULE)
 
 
 def Terajoule(value: Numeric) -> Energy:
@@ -495,7 +495,7 @@ def Terajoule(value: Numeric) -> Energy:
     1.008 TJ
 
     """
-    return Energy(to_exact(value) * TERAJOULE.scale, TERAJOULE)
+    return Energy.of(value, TERAJOULE)
 
 
 def Petajoule(value: Numeric) -> Energy:
@@ -536,7 +536,7 @@ def Petajoule(value: Numeric) -> Energy:
     1.2096 PJ
 
     """
-    return Energy(to_exact(value) * PETAJOULE.scale, PETAJOULE)
+    return Energy.of(value, PETAJOULE)
 
 
 # Electronvolt and its SI prefixes.
@@ -620,7 +620,7 @@ def Microelectronvolt(value: Numeric) -> Energy:
     0.11577 meV
 
     """
-    return Energy(to_exact(value) * MICROELECTRONVOLT.scale, MICROELECTRONVOLT)
+    return Energy.of(value, MICROELECTRONVOLT)
 
 
 def Millielectronvolt(value: Numeric) -> Energy:
@@ -645,7 +645,7 @@ def Millielectronvolt(value: Numeric) -> Energy:
     25.85 meV
 
     """
-    return Energy(to_exact(value) * MILLIELECTRONVOLT.scale, MILLIELECTRONVOLT)
+    return Energy.of(value, MILLIELECTRONVOLT)
 
 
 def Electronvolt(value: Numeric) -> Energy:
@@ -673,7 +673,7 @@ def Electronvolt(value: Numeric) -> Energy:
     3.4 eV
 
     """
-    return Energy(to_exact(value) * ELECTRONVOLT.scale, ELECTRONVOLT)
+    return Energy.of(value, ELECTRONVOLT)
 
 
 def Kiloelectronvolt(value: Numeric) -> Energy:
@@ -701,7 +701,7 @@ def Kiloelectronvolt(value: Numeric) -> Energy:
     15 keV
 
     """
-    return Energy(to_exact(value) * KILOELECTRONVOLT.scale, KILOELECTRONVOLT)
+    return Energy.of(value, KILOELECTRONVOLT)
 
 
 def Megaelectronvolt(value: Numeric) -> Energy:
@@ -728,7 +728,7 @@ def Megaelectronvolt(value: Numeric) -> Energy:
     1.022 MeV
 
     """
-    return Energy(to_exact(value) * MEGAELECTRONVOLT.scale, MEGAELECTRONVOLT)
+    return Energy.of(value, MEGAELECTRONVOLT)
 
 
 def Gigaelectronvolt(value: Numeric) -> Energy:
@@ -755,7 +755,7 @@ def Gigaelectronvolt(value: Numeric) -> Energy:
     1.876544176 GeV
 
     """
-    return Energy(to_exact(value) * GIGAELECTRONVOLT.scale, GIGAELECTRONVOLT)
+    return Energy.of(value, GIGAELECTRONVOLT)
 
 
 def Teraelectronvolt(value: Numeric) -> Energy:
@@ -781,7 +781,7 @@ def Teraelectronvolt(value: Numeric) -> Energy:
     13.6 TeV
 
     """
-    return Energy(to_exact(value) * TERAELECTRONVOLT.scale, TERAELECTRONVOLT)
+    return Energy.of(value, TERAELECTRONVOLT)
 
 
 def Petaelectronvolt(value: Numeric) -> Energy:
@@ -809,7 +809,7 @@ def Petaelectronvolt(value: Numeric) -> Energy:
     1.5 PeV
 
     """
-    return Energy(to_exact(value) * PETAELECTRONVOLT.scale, PETAELECTRONVOLT)
+    return Energy.of(value, PETAELECTRONVOLT)
 
 
 # Watt times Time.
@@ -861,7 +861,7 @@ def MilliwattHour(value: Numeric) -> Energy:
     5 mWh
 
     """
-    return Energy(to_exact(value) * MILLIWATT_HOUR.scale, MILLIWATT_HOUR)
+    return Energy.of(value, MILLIWATT_HOUR)
 
 
 def WattHour(value: Numeric) -> Energy:
@@ -887,7 +887,7 @@ def WattHour(value: Numeric) -> Energy:
     0.3 kWh
 
     """
-    return Energy(to_exact(value) * WATT_HOUR.scale, WATT_HOUR)
+    return Energy.of(value, WATT_HOUR)
 
 
 def KilowattHour(value: Numeric) -> Energy:
@@ -915,7 +915,7 @@ def KilowattHour(value: Numeric) -> Energy:
     2.5 kWh
 
     """
-    return Energy(to_exact(value) * KILOWATT_HOUR.scale, KILOWATT_HOUR)
+    return Energy.of(value, KILOWATT_HOUR)
 
 
 # Erg: the CGS unit of energy.
@@ -949,7 +949,7 @@ def Erg(value: Numeric) -> Energy:
     Joule : The SI unit an erg relates to by an exact factor of 1e-7.
 
     """
-    return Energy(to_exact(value) * ERG.scale, ERG)
+    return Energy.of(value, ERG)
 
 
 # Calories: nutritional and thermochemical.
@@ -1005,7 +1005,7 @@ def Calorie(value: Numeric) -> Energy:
     ThermochemicalCalorie : The unrelated, smaller thermochemical calorie.
 
     """
-    return Energy(to_exact(value) * KILOCALORIE.scale, KILOCALORIE)
+    return Energy.of(value, KILOCALORIE)
 
 
 Kilocalorie = Calorie
@@ -1046,9 +1046,7 @@ def ThermochemicalCalorie(value: Numeric) -> Energy:
     True
 
     """
-    return Energy(
-        to_exact(value) * THERMOCHEMICAL_CALORIE.scale, THERMOCHEMICAL_CALORIE
-    )
+    return Energy.of(value, THERMOCHEMICAL_CALORIE)
 
 
 # TNT Equivalent.
@@ -1104,7 +1102,7 @@ def TonneOfTNT(value: Numeric) -> Energy:
     2000 tTNT
 
     """
-    return Energy(to_exact(value) * TONNE_OF_TNT.scale, TONNE_OF_TNT)
+    return Energy.of(value, TONNE_OF_TNT)
 
 
 def KilotonneOfTNT(value: Numeric) -> Energy:
@@ -1130,7 +1128,7 @@ def KilotonneOfTNT(value: Numeric) -> Energy:
     0.35 MtTNT
 
     """
-    return Energy(to_exact(value) * KILOTONNE_OF_TNT.scale, KILOTONNE_OF_TNT)
+    return Energy.of(value, KILOTONNE_OF_TNT)
 
 
 def MegatonneOfTNT(value: Numeric) -> Energy:
@@ -1158,7 +1156,7 @@ def MegatonneOfTNT(value: Numeric) -> Energy:
     2.05 MtTNT
 
     """
-    return Energy(to_exact(value) * MEGATONNE_OF_TNT.scale, MEGATONNE_OF_TNT)
+    return Energy.of(value, MEGATONNE_OF_TNT)
 
 
 ENERGY_UNITS: Mapping[str, Callable[[Numeric], Energy]] = unit_table(

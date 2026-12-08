@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MOLAR_ENERGY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import MolarEnergy
 from kuchka.quantities import UnitDef
 from kuchka.units.mechanics.energy import KILOCALORIE
@@ -66,7 +65,7 @@ def JoulePerMole(value: Numeric) -> MolarEnergy:
         Molar energy represented in joules per mole.
 
     """
-    return MolarEnergy(to_exact(value) * JOULE_PER_MOLE.scale, JOULE_PER_MOLE)
+    return MolarEnergy.of(value, JOULE_PER_MOLE)
 
 
 def KilojoulePerMole(value: Numeric) -> MolarEnergy:
@@ -92,7 +91,7 @@ def KilojoulePerMole(value: Numeric) -> MolarEnergy:
     1780 kJ
 
     """
-    return MolarEnergy(to_exact(value) * KILOJOULE_PER_MOLE.scale, KILOJOULE_PER_MOLE)
+    return MolarEnergy.of(value, KILOJOULE_PER_MOLE)
 
 
 def KilocaloriePerMole(value: Numeric) -> MolarEnergy:
@@ -114,9 +113,7 @@ def KilocaloriePerMole(value: Numeric) -> MolarEnergy:
     4.184 kJ/mol
 
     """
-    return MolarEnergy(
-        to_exact(value) * KILOCALORIE_PER_MOLE.scale, KILOCALORIE_PER_MOLE
-    )
+    return MolarEnergy.of(value, KILOCALORIE_PER_MOLE)
 
 
 MOLAR_ENERGY_UNITS: Mapping[str, Callable[[Numeric], MolarEnergy]] = unit_table(

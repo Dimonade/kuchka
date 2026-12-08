@@ -20,14 +20,14 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import FREQUENCY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import SampleRate
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 SAMPLES_PER_SECOND = UnitDef("samples_per_second", "Sa/s", Decimal(1), FREQUENCY)
 KILOSAMPLES_PER_SECOND = UnitDef(
@@ -48,23 +48,17 @@ SampleRate.canonical_unit = SAMPLES_PER_SECOND
 
 def SamplesPerSecond(value: Numeric) -> SampleRate:
     """Construct a SampleRate from a magnitude expressed in samples per second."""
-    return SampleRate(to_exact(value) * SAMPLES_PER_SECOND.scale, SAMPLES_PER_SECOND)
+    return SampleRate.of(value, SAMPLES_PER_SECOND)
 
 
 def KilosamplesPerSecond(value: Numeric) -> SampleRate:
     """Construct a SampleRate from a magnitude expressed in kilosamples per second."""
-    return SampleRate(
-        to_exact(value) * KILOSAMPLES_PER_SECOND.scale,
-        KILOSAMPLES_PER_SECOND,
-    )
+    return SampleRate.of(value, KILOSAMPLES_PER_SECOND)
 
 
 def MegasamplesPerSecond(value: Numeric) -> SampleRate:
     """Construct a SampleRate from a magnitude expressed in megasamples per second."""
-    return SampleRate(
-        to_exact(value) * MEGASAMPLES_PER_SECOND.scale,
-        MEGASAMPLES_PER_SECOND,
-    )
+    return SampleRate.of(value, MEGASAMPLES_PER_SECOND)
 
 
 SAMPLE_RATE_UNITS: Mapping[str, Callable[[Numeric], SampleRate]] = unit_table(

@@ -87,8 +87,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import ELECTRIC_FIELD_STRENGTH_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import ElectricFieldStrengthSquared
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.electric_field_strength import (
@@ -108,6 +106,8 @@ from kuchka.units.electromagnetics.electric_field_strength import VOLT_PER_MILLI
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _TWO = symbols.SUPERSCRIPT_TWO
 
@@ -273,10 +273,7 @@ def SquareMicrovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquare
     0.01 mV²/m²
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_MICROVOLT_PER_SQUARE_METRE.scale,
-        SQUARE_MICROVOLT_PER_SQUARE_METRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_MICROVOLT_PER_SQUARE_METRE)
 
 
 def SquareMillivoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -308,10 +305,7 @@ def SquareMillivoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquare
     0.0004 V²/m²
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_MILLIVOLT_PER_SQUARE_METRE.scale,
-        SQUARE_MILLIVOLT_PER_SQUARE_METRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_MILLIVOLT_PER_SQUARE_METRE)
 
 
 def SquareVoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -357,10 +351,7 @@ def SquareVoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
     0.000001 kV²/m²
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_VOLT_PER_SQUARE_METRE.scale,
-        SQUARE_VOLT_PER_SQUARE_METRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_VOLT_PER_SQUARE_METRE)
 
 
 def SquareVoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -392,10 +383,7 @@ def SquareVoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSquare
     250000 V²/m²
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_VOLT_PER_SQUARE_CENTIMETRE.scale,
-        SQUARE_VOLT_PER_SQUARE_CENTIMETRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_VOLT_PER_SQUARE_CENTIMETRE)
 
 
 def SquareVoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -429,10 +417,7 @@ def SquareVoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSquare
     90000000000 V²/m²
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_VOLT_PER_SQUARE_MILLIMETRE.scale,
-        SQUARE_VOLT_PER_SQUARE_MILLIMETRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_VOLT_PER_SQUARE_MILLIMETRE)
 
 
 def SquareKilovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -465,10 +450,7 @@ def SquareKilovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared
     0.000110675 J/m³
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_KILOVOLT_PER_SQUARE_METRE.scale,
-        SQUARE_KILOVOLT_PER_SQUARE_METRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_KILOVOLT_PER_SQUARE_METRE)
 
 
 def SquareKilovoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -500,10 +482,7 @@ def SquareKilovoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSq
     9 MV²/m²
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE.scale,
-        SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE)
 
 
 def SquareKilovoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -539,10 +518,7 @@ def SquareKilovoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSq
     1.018 kJ/m³
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE.scale,
-        SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE)
 
 
 def SquareMegavoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -575,10 +551,7 @@ def SquareMegavoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared
     39.843 J/m³
 
     """
-    return ElectricFieldStrengthSquared(
-        to_exact(value) * SQUARE_MEGAVOLT_PER_SQUARE_METRE.scale,
-        SQUARE_MEGAVOLT_PER_SQUARE_METRE,
-    )
+    return ElectricFieldStrengthSquared.of(value, SQUARE_MEGAVOLT_PER_SQUARE_METRE)
 
 
 ELECTRIC_FIELD_STRENGTH_SQUARED_UNITS: Mapping[

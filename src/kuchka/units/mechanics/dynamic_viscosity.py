@@ -50,7 +50,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import DynamicViscosity
 from kuchka.quantities import UnitDef
 
@@ -120,7 +119,7 @@ def PascalSecond(value: Numeric) -> DynamicViscosity:
         DynamicViscosity represented in pascal-seconds.
 
     """
-    return DynamicViscosity(to_exact(value) * PASCAL_SECOND.scale, PASCAL_SECOND)
+    return DynamicViscosity.of(value, PASCAL_SECOND)
 
 
 def MillipascalSecond(value: Numeric) -> DynamicViscosity:
@@ -137,9 +136,7 @@ def MillipascalSecond(value: Numeric) -> DynamicViscosity:
         DynamicViscosity represented in millipascal-seconds.
 
     """
-    return DynamicViscosity(
-        to_exact(value) * MILLIPASCAL_SECOND.scale, MILLIPASCAL_SECOND
-    )
+    return DynamicViscosity.of(value, MILLIPASCAL_SECOND)
 
 
 def MicropascalSecond(value: Numeric) -> DynamicViscosity:
@@ -156,9 +153,7 @@ def MicropascalSecond(value: Numeric) -> DynamicViscosity:
         DynamicViscosity represented in micropascal-seconds.
 
     """
-    return DynamicViscosity(
-        to_exact(value) * MICROPASCAL_SECOND.scale, MICROPASCAL_SECOND
-    )
+    return DynamicViscosity.of(value, MICROPASCAL_SECOND)
 
 
 def Poise(value: Numeric) -> DynamicViscosity:
@@ -175,7 +170,7 @@ def Poise(value: Numeric) -> DynamicViscosity:
         DynamicViscosity represented in poise.
 
     """
-    return DynamicViscosity(to_exact(value) * POISE.scale, POISE)
+    return DynamicViscosity.of(value, POISE)
 
 
 def Centipoise(value: Numeric) -> DynamicViscosity:
@@ -192,7 +187,7 @@ def Centipoise(value: Numeric) -> DynamicViscosity:
         DynamicViscosity represented in centipoise.
 
     """
-    return DynamicViscosity(to_exact(value) * CENTIPOISE.scale, CENTIPOISE)
+    return DynamicViscosity.of(value, CENTIPOISE)
 
 
 DYNAMIC_VISCOSITY_UNITS: Mapping[str, Callable[[Numeric], DynamicViscosity]] = (

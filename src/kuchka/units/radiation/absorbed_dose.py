@@ -166,7 +166,6 @@ from kuchka.dimensions import SPECIFIC_ENERGY
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import AbsorbedDose
 from kuchka.quantities import UnitDef
 
@@ -220,7 +219,7 @@ def Gray(value: Numeric) -> AbsorbedDose:
     2 Gy
 
     """
-    return AbsorbedDose(to_exact(value) * GRAY.scale, GRAY)
+    return AbsorbedDose.of(value, GRAY)
 
 
 def Nanogray(value: Numeric) -> AbsorbedDose:
@@ -254,7 +253,7 @@ def Nanogray(value: Numeric) -> AbsorbedDose:
     True
 
     """
-    return AbsorbedDose(to_exact(value) * NANOGRAY.scale, NANOGRAY)
+    return AbsorbedDose.of(value, NANOGRAY)
 
 
 def Microgray(value: Numeric) -> AbsorbedDose:
@@ -285,7 +284,7 @@ def Microgray(value: Numeric) -> AbsorbedDose:
     12000 nGy
 
     """
-    return AbsorbedDose(to_exact(value) * MICROGRAY.scale, MICROGRAY)
+    return AbsorbedDose.of(value, MICROGRAY)
 
 
 def Milligray(value: Numeric) -> AbsorbedDose:
@@ -319,7 +318,7 @@ def Milligray(value: Numeric) -> AbsorbedDose:
     0.8 mGy
 
     """
-    return AbsorbedDose(to_exact(value) * MILLIGRAY.scale, MILLIGRAY)
+    return AbsorbedDose.of(value, MILLIGRAY)
 
 
 def Centigray(value: Numeric) -> AbsorbedDose:
@@ -351,7 +350,7 @@ def Centigray(value: Numeric) -> AbsorbedDose:
     60 Gy
 
     """
-    return AbsorbedDose(to_exact(value) * CENTIGRAY.scale, CENTIGRAY)
+    return AbsorbedDose.of(value, CENTIGRAY)
 
 
 def Kilogray(value: Numeric) -> AbsorbedDose:
@@ -382,7 +381,7 @@ def Kilogray(value: Numeric) -> AbsorbedDose:
     25000 Gy
 
     """
-    return AbsorbedDose(to_exact(value) * KILOGRAY.scale, KILOGRAY)
+    return AbsorbedDose.of(value, KILOGRAY)
 
 
 def Megagray(value: Numeric) -> AbsorbedDose:
@@ -413,7 +412,7 @@ def Megagray(value: Numeric) -> AbsorbedDose:
     1000 kGy
 
     """
-    return AbsorbedDose(to_exact(value) * MEGAGRAY.scale, MEGAGRAY)
+    return AbsorbedDose.of(value, MEGAGRAY)
 
 
 def Rad(value: Numeric) -> AbsorbedDose:
@@ -451,7 +450,7 @@ def Rad(value: Numeric) -> AbsorbedDose:
     True
 
     """
-    return AbsorbedDose(to_exact(value) * RAD.scale, RAD)
+    return AbsorbedDose.of(value, RAD)
 
 
 def Millirad(value: Numeric) -> AbsorbedDose:
@@ -484,7 +483,7 @@ def Millirad(value: Numeric) -> AbsorbedDose:
     1 rad
 
     """
-    return AbsorbedDose(to_exact(value) * MILLIRAD.scale, MILLIRAD)
+    return AbsorbedDose.of(value, MILLIRAD)
 
 
 ABSORBED_DOSE_UNITS: Mapping[str, Callable[[Numeric], AbsorbedDose]] = unit_table(

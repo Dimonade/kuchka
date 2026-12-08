@@ -43,8 +43,6 @@ from kuchka.dimensions import ANGULAR_ACCELERATION
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AngularAcceleration
 from kuchka.quantities import UnitDef
 from kuchka.units.angular import DEGREE
@@ -55,6 +53,8 @@ from kuchka.units.temporal.time import MINUTE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 TURN_PER_SECOND_SQUARED = UnitDef(
     "turn_per_second_squared",
@@ -114,9 +114,7 @@ def TurnPerSecondSquared(value: Numeric) -> AngularAcceleration:
     0.5 tr/s²
 
     """
-    return AngularAcceleration(
-        to_exact(value) * TURN_PER_SECOND_SQUARED.scale, TURN_PER_SECOND_SQUARED
-    )
+    return AngularAcceleration.of(value, TURN_PER_SECOND_SQUARED)
 
 
 def RadianPerSecondSquared(value: Numeric) -> AngularAcceleration:
@@ -141,9 +139,7 @@ def RadianPerSecondSquared(value: Numeric) -> AngularAcceleration:
     3 s
 
     """
-    return AngularAcceleration(
-        to_exact(value) * RADIAN_PER_SECOND_SQUARED.scale, RADIAN_PER_SECOND_SQUARED
-    )
+    return AngularAcceleration.of(value, RADIAN_PER_SECOND_SQUARED)
 
 
 def DegreePerSecondSquared(value: Numeric) -> AngularAcceleration:
@@ -167,9 +163,7 @@ def DegreePerSecondSquared(value: Numeric) -> AngularAcceleration:
     True
 
     """
-    return AngularAcceleration(
-        to_exact(value) * DEGREE_PER_SECOND_SQUARED.scale, DEGREE_PER_SECOND_SQUARED
-    )
+    return AngularAcceleration.of(value, DEGREE_PER_SECOND_SQUARED)
 
 
 def RevolutionPerMinutePerSecond(value: Numeric) -> AngularAcceleration:
@@ -194,10 +188,7 @@ def RevolutionPerMinutePerSecond(value: Numeric) -> AngularAcceleration:
     5 s
 
     """
-    return AngularAcceleration(
-        to_exact(value) * REVOLUTION_PER_MINUTE_PER_SECOND.scale,
-        REVOLUTION_PER_MINUTE_PER_SECOND,
-    )
+    return AngularAcceleration.of(value, REVOLUTION_PER_MINUTE_PER_SECOND)
 
 
 ANGULAR_ACCELERATION_UNITS: Mapping[str, Callable[[Numeric], AngularAcceleration]] = (

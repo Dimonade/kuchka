@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LUMINOUS_EFFICACY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import LuminousEfficacy
 from kuchka.quantities import UnitDef
 
@@ -61,7 +60,7 @@ def LumenPerWatt(value: Numeric) -> LuminousEfficacy:
     100 lm/W
 
     """
-    return LuminousEfficacy(to_exact(value) * LUMEN_PER_WATT.scale, LUMEN_PER_WATT)
+    return LuminousEfficacy.of(value, LUMEN_PER_WATT)
 
 
 LUMINOUS_EFFICACY_UNITS: Mapping[str, Callable[[Numeric], LuminousEfficacy]] = (

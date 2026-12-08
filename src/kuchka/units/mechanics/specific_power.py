@@ -30,7 +30,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import SPECIFIC_POWER
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import SpecificPower
 from kuchka.quantities import UnitDef
 
@@ -93,7 +92,7 @@ def WattPerKilogram(value: Numeric) -> SpecificPower:
         SpecificPower represented in watts per kilogram.
 
     """
-    return SpecificPower(to_exact(value) * WATT_PER_KILOGRAM.scale, WATT_PER_KILOGRAM)
+    return SpecificPower.of(value, WATT_PER_KILOGRAM)
 
 
 def MilliwattPerKilogram(value: Numeric) -> SpecificPower:
@@ -110,9 +109,7 @@ def MilliwattPerKilogram(value: Numeric) -> SpecificPower:
         SpecificPower represented in milliwatts per kilogram.
 
     """
-    return SpecificPower(
-        to_exact(value) * MILLIWATT_PER_KILOGRAM.scale, MILLIWATT_PER_KILOGRAM
-    )
+    return SpecificPower.of(value, MILLIWATT_PER_KILOGRAM)
 
 
 def KilowattPerKilogram(value: Numeric) -> SpecificPower:
@@ -129,9 +126,7 @@ def KilowattPerKilogram(value: Numeric) -> SpecificPower:
         SpecificPower represented in kilowatts per kilogram.
 
     """
-    return SpecificPower(
-        to_exact(value) * KILOWATT_PER_KILOGRAM.scale, KILOWATT_PER_KILOGRAM
-    )
+    return SpecificPower.of(value, KILOWATT_PER_KILOGRAM)
 
 
 def WattPerGram(value: Numeric) -> SpecificPower:
@@ -148,7 +143,7 @@ def WattPerGram(value: Numeric) -> SpecificPower:
         SpecificPower represented in watts per gram.
 
     """
-    return SpecificPower(to_exact(value) * WATT_PER_GRAM.scale, WATT_PER_GRAM)
+    return SpecificPower.of(value, WATT_PER_GRAM)
 
 
 def MilliwattPerGram(value: Numeric) -> SpecificPower:
@@ -165,7 +160,7 @@ def MilliwattPerGram(value: Numeric) -> SpecificPower:
         SpecificPower represented in milliwatts per gram.
 
     """
-    return SpecificPower(to_exact(value) * MILLIWATT_PER_GRAM.scale, MILLIWATT_PER_GRAM)
+    return SpecificPower.of(value, MILLIWATT_PER_GRAM)
 
 
 SPECIFIC_POWER_UNITS: Mapping[str, Callable[[Numeric], SpecificPower]] = unit_table(

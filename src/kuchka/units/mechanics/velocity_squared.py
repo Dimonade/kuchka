@@ -19,14 +19,14 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import VELOCITY_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import VelocitySquared
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _DOT = symbols.MIDDLE_DOT
 
@@ -61,18 +61,12 @@ VelocitySquared.canonical_unit = SQUARE_METRE_PER_SECOND_SQUARED
 
 def SquareMetrePerSecondSquared(value: Numeric) -> VelocitySquared:
     """Construct a VelocitySquared from square metres per second squared."""
-    return VelocitySquared(
-        to_exact(value) * SQUARE_METRE_PER_SECOND_SQUARED.scale,
-        SQUARE_METRE_PER_SECOND_SQUARED,
-    )
+    return VelocitySquared.of(value, SQUARE_METRE_PER_SECOND_SQUARED)
 
 
 def SquareKilometrePerSecondSquared(value: Numeric) -> VelocitySquared:
     """Construct a VelocitySquared from square kilometres per second squared."""
-    return VelocitySquared(
-        to_exact(value) * SQUARE_KILOMETRE_PER_SECOND_SQUARED.scale,
-        SQUARE_KILOMETRE_PER_SECOND_SQUARED,
-    )
+    return VelocitySquared.of(value, SQUARE_KILOMETRE_PER_SECOND_SQUARED)
 
 
 VELOCITY_SQUARED_UNITS: Mapping[str, Callable[[Numeric], VelocitySquared]] = unit_table(

@@ -74,10 +74,10 @@ def test_of_round_trips_any_value_in_a_scale_with_an_offset(value: Fraction) -> 
         assert Temperature.of(value, unit).value_in(unit) == value
 
 
-def test_the_raw_constructor_is_what_of_keeps_a_caller_from() -> None:
-    assert Voltage(Fraction(5), MILLIVOLT) == Voltage.of(5000, MILLIVOLT)
-    assert Voltage(Fraction(5), MILLIVOLT) != Voltage.of(5, MILLIVOLT)
+def test_of_reads_the_number_in_the_unit_it_is_given() -> None:
     assert Voltage.of(5, MILLIVOLT) == Voltage.of(Fraction(5, 1000), VOLT)
+    assert Voltage.of(5, MILLIVOLT) != Voltage.of(5000, MILLIVOLT)
+    assert Voltage.of(5000, MILLIVOLT) == Voltage.of(5, VOLT)
 
 
 def test_of_builds_in_the_unit_it_was_given() -> None:

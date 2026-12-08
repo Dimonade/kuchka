@@ -38,7 +38,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import HEAT_CAPACITY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import HeatCapacity
 from kuchka.quantities import UnitDef
 from kuchka.units.mechanics.energy import JOULE
@@ -101,7 +100,7 @@ def JoulePerKelvin(value: Numeric) -> HeatCapacity:
         HeatCapacity represented in joules per kelvin.
 
     """
-    return HeatCapacity(to_exact(value) * JOULE_PER_KELVIN.scale, JOULE_PER_KELVIN)
+    return HeatCapacity.of(value, JOULE_PER_KELVIN)
 
 
 def KilojoulePerKelvin(value: Numeric) -> HeatCapacity:
@@ -118,9 +117,7 @@ def KilojoulePerKelvin(value: Numeric) -> HeatCapacity:
         HeatCapacity represented in kilojoules per kelvin.
 
     """
-    return HeatCapacity(
-        to_exact(value) * KILOJOULE_PER_KELVIN.scale, KILOJOULE_PER_KELVIN
-    )
+    return HeatCapacity.of(value, KILOJOULE_PER_KELVIN)
 
 
 def ThermochemicalCaloriePerKelvin(value: Numeric) -> HeatCapacity:
@@ -137,10 +134,7 @@ def ThermochemicalCaloriePerKelvin(value: Numeric) -> HeatCapacity:
         HeatCapacity represented in thermochemical calories per kelvin.
 
     """
-    return HeatCapacity(
-        to_exact(value) * THERMOCHEMICAL_CALORIE_PER_KELVIN.scale,
-        THERMOCHEMICAL_CALORIE_PER_KELVIN,
-    )
+    return HeatCapacity.of(value, THERMOCHEMICAL_CALORIE_PER_KELVIN)
 
 
 def KilocaloriePerKelvin(value: Numeric) -> HeatCapacity:
@@ -157,9 +151,7 @@ def KilocaloriePerKelvin(value: Numeric) -> HeatCapacity:
         HeatCapacity represented in kilocalories per kelvin.
 
     """
-    return HeatCapacity(
-        to_exact(value) * KILOCALORIE_PER_KELVIN.scale, KILOCALORIE_PER_KELVIN
-    )
+    return HeatCapacity.of(value, KILOCALORIE_PER_KELVIN)
 
 
 HEAT_CAPACITY_UNITS: UnitTable[HeatCapacity] = unit_table(

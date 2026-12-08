@@ -118,7 +118,6 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ElectricalConductivity
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.conductance import SIEMENS
@@ -206,9 +205,7 @@ def SiemensPerMetre(value: Numeric) -> ElectricalConductivity:
     0.2 A/m²
 
     """
-    return ElectricalConductivity(
-        to_exact(value) * SIEMENS_PER_METRE.scale, SIEMENS_PER_METRE
-    )
+    return ElectricalConductivity.of(value, SIEMENS_PER_METRE)
 
 
 def SiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
@@ -253,9 +250,7 @@ def SiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     2 mΩ
 
     """
-    return ElectricalConductivity(
-        to_exact(value) * SIEMENS_PER_CENTIMETRE.scale, SIEMENS_PER_CENTIMETRE
-    )
+    return ElectricalConductivity.of(value, SIEMENS_PER_CENTIMETRE)
 
 
 def MetrePerOhmSquareMillimetre(value: Numeric) -> ElectricalConductivity:
@@ -295,10 +290,7 @@ def MetrePerOhmSquareMillimetre(value: Numeric) -> ElectricalConductivity:
     58.58 m/(Ω·mm²)
 
     """
-    return ElectricalConductivity(
-        to_exact(value) * METRE_PER_OHM_SQUARE_MILLIMETRE.scale,
-        METRE_PER_OHM_SQUARE_MILLIMETRE,
-    )
+    return ElectricalConductivity.of(value, METRE_PER_OHM_SQUARE_MILLIMETRE)
 
 
 def MillisiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
@@ -332,10 +324,7 @@ def MillisiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     0.4 S/m
 
     """
-    return ElectricalConductivity(
-        to_exact(value) * MILLISIEMENS_PER_CENTIMETRE.scale,
-        MILLISIEMENS_PER_CENTIMETRE,
-    )
+    return ElectricalConductivity.of(value, MILLISIEMENS_PER_CENTIMETRE)
 
 
 def MicrosiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
@@ -375,10 +364,7 @@ def MicrosiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     250 µS/cm
 
     """
-    return ElectricalConductivity(
-        to_exact(value) * MICROSIEMENS_PER_CENTIMETRE.scale,
-        MICROSIEMENS_PER_CENTIMETRE,
-    )
+    return ElectricalConductivity.of(value, MICROSIEMENS_PER_CENTIMETRE)
 
 
 ELECTRICAL_CONDUCTIVITY_UNITS: Mapping[

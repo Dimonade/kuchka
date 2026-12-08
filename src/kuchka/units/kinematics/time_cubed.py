@@ -38,8 +38,6 @@ from kuchka.dimensions import TIME_CUBED
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import TimeCubed
 from kuchka.quantities import UnitDef
 from kuchka.units.temporal.time import HOUR
@@ -52,6 +50,8 @@ from kuchka.units.temporal.time import SECOND
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _THREE = symbols.SUPERSCRIPT_THREE
 
@@ -129,7 +129,7 @@ def NanosecondCubed(value: Numeric) -> TimeCubed:
     True
 
     """
-    return TimeCubed(to_exact(value) * NANOSECOND_CUBED.scale, NANOSECOND_CUBED)
+    return TimeCubed.of(value, NANOSECOND_CUBED)
 
 
 def MicrosecondCubed(value: Numeric) -> TimeCubed:
@@ -153,7 +153,7 @@ def MicrosecondCubed(value: Numeric) -> TimeCubed:
     True
 
     """
-    return TimeCubed(to_exact(value) * MICROSECOND_CUBED.scale, MICROSECOND_CUBED)
+    return TimeCubed.of(value, MICROSECOND_CUBED)
 
 
 def MillisecondCubed(value: Numeric) -> TimeCubed:
@@ -178,7 +178,7 @@ def MillisecondCubed(value: Numeric) -> TimeCubed:
     True
 
     """
-    return TimeCubed(to_exact(value) * MILLISECOND_CUBED.scale, MILLISECOND_CUBED)
+    return TimeCubed.of(value, MILLISECOND_CUBED)
 
 
 def SecondCubed(value: Numeric) -> TimeCubed:
@@ -205,7 +205,7 @@ def SecondCubed(value: Numeric) -> TimeCubed:
     8 s³
 
     """
-    return TimeCubed(to_exact(value) * SECOND_CUBED.scale, SECOND_CUBED)
+    return TimeCubed.of(value, SECOND_CUBED)
 
 
 def MinuteCubed(value: Numeric) -> TimeCubed:
@@ -229,7 +229,7 @@ def MinuteCubed(value: Numeric) -> TimeCubed:
     True
 
     """
-    return TimeCubed(to_exact(value) * MINUTE_CUBED.scale, MINUTE_CUBED)
+    return TimeCubed.of(value, MINUTE_CUBED)
 
 
 def HourCubed(value: Numeric) -> TimeCubed:
@@ -253,7 +253,7 @@ def HourCubed(value: Numeric) -> TimeCubed:
     True
 
     """
-    return TimeCubed(to_exact(value) * HOUR_CUBED.scale, HOUR_CUBED)
+    return TimeCubed.of(value, HOUR_CUBED)
 
 
 TIME_CUBED_UNITS: Mapping[str, Callable[[Numeric], TimeCubed]] = unit_table(

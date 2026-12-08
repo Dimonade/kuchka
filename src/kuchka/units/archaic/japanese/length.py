@@ -102,8 +102,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LENGTH
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Length
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -111,6 +109,8 @@ from kuchka.quantities.base.units import extend_units
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 _SHAKU = Fraction(10, 33)
@@ -171,7 +171,7 @@ def Mo(value: Numeric) -> Length:
     5 mm
 
     """
-    return Length(to_exact(value) * MO.scale, MO)
+    return Length.of(value, MO)
 
 
 def Rin(value: Numeric) -> Length:
@@ -202,7 +202,7 @@ def Rin(value: Numeric) -> Length:
     20 mm
 
     """
-    return Length(to_exact(value) * RIN.scale, RIN)
+    return Length.of(value, RIN)
 
 
 def Bu(value: Numeric) -> Length:
@@ -233,7 +233,7 @@ def Bu(value: Numeric) -> Length:
     30 cm
 
     """
-    return Length(to_exact(value) * BU.scale, BU)
+    return Length.of(value, BU)
 
 
 def Sun(value: Numeric) -> Length:
@@ -264,7 +264,7 @@ def Sun(value: Numeric) -> Length:
     1.2 shaku
 
     """
-    return Length(to_exact(value) * SUN.scale, SUN)
+    return Length.of(value, SUN)
 
 
 def Shaku(value: Numeric) -> Length:
@@ -294,7 +294,7 @@ def Shaku(value: Numeric) -> Length:
     1.8 shaku
 
     """
-    return Length(to_exact(value) * SHAKU.scale, SHAKU)
+    return Length.of(value, SHAKU)
 
 
 def Ken(value: Numeric) -> Length:
@@ -325,7 +325,7 @@ def Ken(value: Numeric) -> Length:
     60 m
 
     """
-    return Length(to_exact(value) * KEN.scale, KEN)
+    return Length.of(value, KEN)
 
 
 def Jo(value: Numeric) -> Length:
@@ -357,7 +357,7 @@ def Jo(value: Numeric) -> Length:
     10 m
 
     """
-    return Length(to_exact(value) * JO.scale, JO)
+    return Length.of(value, JO)
 
 
 def Cho(value: Numeric) -> Length:
@@ -388,7 +388,7 @@ def Cho(value: Numeric) -> Length:
     1.2 km
 
     """
-    return Length(to_exact(value) * CHO.scale, CHO)
+    return Length.of(value, CHO)
 
 
 def Ri(value: Numeric) -> Length:
@@ -419,7 +419,7 @@ def Ri(value: Numeric) -> Length:
     43.2 km
 
     """
-    return Length(to_exact(value) * RI.scale, RI)
+    return Length.of(value, RI)
 
 
 Hiro = Ken

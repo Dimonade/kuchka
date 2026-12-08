@@ -144,7 +144,7 @@ def test_division_by_zero_raises():
 
 
 def test_two_distinct_level_types_do_not_combine():
-    other = _OtherLogarithmicQuantity(Fraction(3), logarithmic.DECIBEL)
+    other = _OtherLogarithmicQuantity._make(Fraction(3), logarithmic.DECIBEL)
     for operation in (
         lambda: logarithmic.Decibel(3) + other,  # type: ignore[operator]
         lambda: other + logarithmic.Decibel(3),  # type: ignore[operator]

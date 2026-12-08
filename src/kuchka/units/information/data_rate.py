@@ -85,14 +85,14 @@ from kuchka.dimensions import DATA_RATE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import DataRate
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 BIT_PER_SECOND = UnitDef(
     "bit_per_second",
@@ -159,7 +159,7 @@ def BitPerSecond(value: Numeric) -> DataRate:
     480 bit/s
 
     """
-    return DataRate(to_exact(value) * BIT_PER_SECOND.scale, BIT_PER_SECOND)
+    return DataRate.of(value, BIT_PER_SECOND)
 
 
 def KilobitPerSecond(value: Numeric) -> DataRate:
@@ -186,7 +186,7 @@ def KilobitPerSecond(value: Numeric) -> DataRate:
     '20.48 s'
 
     """
-    return DataRate(to_exact(value) * KILOBIT_PER_SECOND.scale, KILOBIT_PER_SECOND)
+    return DataRate.of(value, KILOBIT_PER_SECOND)
 
 
 def MegabitPerSecond(value: Numeric) -> DataRate:
@@ -214,7 +214,7 @@ def MegabitPerSecond(value: Numeric) -> DataRate:
     4.05 GB
 
     """
-    return DataRate(to_exact(value) * MEGABIT_PER_SECOND.scale, MEGABIT_PER_SECOND)
+    return DataRate.of(value, MEGABIT_PER_SECOND)
 
 
 def GigabitPerSecond(value: Numeric) -> DataRate:
@@ -241,7 +241,7 @@ def GigabitPerSecond(value: Numeric) -> DataRate:
     '200 s'
 
     """
-    return DataRate(to_exact(value) * GIGABIT_PER_SECOND.scale, GIGABIT_PER_SECOND)
+    return DataRate.of(value, GIGABIT_PER_SECOND)
 
 
 def TerabitPerSecond(value: Numeric) -> DataRate:
@@ -269,7 +269,7 @@ def TerabitPerSecond(value: Numeric) -> DataRate:
     7.5 TB
 
     """
-    return DataRate(to_exact(value) * TERABIT_PER_SECOND.scale, TERABIT_PER_SECOND)
+    return DataRate.of(value, TERABIT_PER_SECOND)
 
 
 def PetabitPerSecond(value: Numeric) -> DataRate:
@@ -296,7 +296,7 @@ def PetabitPerSecond(value: Numeric) -> DataRate:
     1 PB
 
     """
-    return DataRate(to_exact(value) * PETABIT_PER_SECOND.scale, PETABIT_PER_SECOND)
+    return DataRate.of(value, PETABIT_PER_SECOND)
 
 
 def KibibitPerSecond(value: Numeric) -> DataRate:
@@ -323,7 +323,7 @@ def KibibitPerSecond(value: Numeric) -> DataRate:
     120 KiB
 
     """
-    return DataRate(to_exact(value) * KIBIBIT_PER_SECOND.scale, KIBIBIT_PER_SECOND)
+    return DataRate.of(value, KIBIBIT_PER_SECOND)
 
 
 def MebibitPerSecond(value: Numeric) -> DataRate:
@@ -349,7 +349,7 @@ def MebibitPerSecond(value: Numeric) -> DataRate:
     '32 s'
 
     """
-    return DataRate(to_exact(value) * MEBIBIT_PER_SECOND.scale, MEBIBIT_PER_SECOND)
+    return DataRate.of(value, MEBIBIT_PER_SECOND)
 
 
 def GibibitPerSecond(value: Numeric) -> DataRate:
@@ -375,7 +375,7 @@ def GibibitPerSecond(value: Numeric) -> DataRate:
     1.25 GiB
 
     """
-    return DataRate(to_exact(value) * GIBIBIT_PER_SECOND.scale, GIBIBIT_PER_SECOND)
+    return DataRate.of(value, GIBIBIT_PER_SECOND)
 
 
 def TebibitPerSecond(value: Numeric) -> DataRate:
@@ -402,7 +402,7 @@ def TebibitPerSecond(value: Numeric) -> DataRate:
     '64 s'
 
     """
-    return DataRate(to_exact(value) * TEBIBIT_PER_SECOND.scale, TEBIBIT_PER_SECOND)
+    return DataRate.of(value, TEBIBIT_PER_SECOND)
 
 
 def PebibitPerSecond(value: Numeric) -> DataRate:
@@ -429,7 +429,7 @@ def PebibitPerSecond(value: Numeric) -> DataRate:
     '16 s'
 
     """
-    return DataRate(to_exact(value) * PEBIBIT_PER_SECOND.scale, PEBIBIT_PER_SECOND)
+    return DataRate.of(value, PEBIBIT_PER_SECOND)
 
 
 def BytePerSecond(value: Numeric) -> DataRate:
@@ -457,7 +457,7 @@ def BytePerSecond(value: Numeric) -> DataRate:
     480 B/s
 
     """
-    return DataRate(to_exact(value) * BYTE_PER_SECOND.scale, BYTE_PER_SECOND)
+    return DataRate.of(value, BYTE_PER_SECOND)
 
 
 def KilobytePerSecond(value: Numeric) -> DataRate:
@@ -483,7 +483,7 @@ def KilobytePerSecond(value: Numeric) -> DataRate:
     '40 s'
 
     """
-    return DataRate(to_exact(value) * KILOBYTE_PER_SECOND.scale, KILOBYTE_PER_SECOND)
+    return DataRate.of(value, KILOBYTE_PER_SECOND)
 
 
 def MegabytePerSecond(value: Numeric) -> DataRate:
@@ -511,7 +511,7 @@ def MegabytePerSecond(value: Numeric) -> DataRate:
     90 GB
 
     """
-    return DataRate(to_exact(value) * MEGABYTE_PER_SECOND.scale, MEGABYTE_PER_SECOND)
+    return DataRate.of(value, MEGABYTE_PER_SECOND)
 
 
 def GigabytePerSecond(value: Numeric) -> DataRate:
@@ -537,7 +537,7 @@ def GigabytePerSecond(value: Numeric) -> DataRate:
     '160 s'
 
     """
-    return DataRate(to_exact(value) * GIGABYTE_PER_SECOND.scale, GIGABYTE_PER_SECOND)
+    return DataRate.of(value, GIGABYTE_PER_SECOND)
 
 
 def TerabytePerSecond(value: Numeric) -> DataRate:
@@ -564,7 +564,7 @@ def TerabytePerSecond(value: Numeric) -> DataRate:
     '4 s'
 
     """
-    return DataRate(to_exact(value) * TERABYTE_PER_SECOND.scale, TERABYTE_PER_SECOND)
+    return DataRate.of(value, TERABYTE_PER_SECOND)
 
 
 def PetabytePerSecond(value: Numeric) -> DataRate:
@@ -591,7 +591,7 @@ def PetabytePerSecond(value: Numeric) -> DataRate:
     '6 s'
 
     """
-    return DataRate(to_exact(value) * PETABYTE_PER_SECOND.scale, PETABYTE_PER_SECOND)
+    return DataRate.of(value, PETABYTE_PER_SECOND)
 
 
 def KibibytePerSecond(value: Numeric) -> DataRate:
@@ -618,7 +618,7 @@ def KibibytePerSecond(value: Numeric) -> DataRate:
     '6 s'
 
     """
-    return DataRate(to_exact(value) * KIBIBYTE_PER_SECOND.scale, KIBIBYTE_PER_SECOND)
+    return DataRate.of(value, KIBIBYTE_PER_SECOND)
 
 
 def MebibytePerSecond(value: Numeric) -> DataRate:
@@ -645,7 +645,7 @@ def MebibytePerSecond(value: Numeric) -> DataRate:
     '0.977 GiB/s'
 
     """
-    return DataRate(to_exact(value) * MEBIBYTE_PER_SECOND.scale, MEBIBYTE_PER_SECOND)
+    return DataRate.of(value, MEBIBYTE_PER_SECOND)
 
 
 def GibibytePerSecond(value: Numeric) -> DataRate:
@@ -671,7 +671,7 @@ def GibibytePerSecond(value: Numeric) -> DataRate:
     16 GiB
 
     """
-    return DataRate(to_exact(value) * GIBIBYTE_PER_SECOND.scale, GIBIBYTE_PER_SECOND)
+    return DataRate.of(value, GIBIBYTE_PER_SECOND)
 
 
 def TebibytePerSecond(value: Numeric) -> DataRate:
@@ -698,7 +698,7 @@ def TebibytePerSecond(value: Numeric) -> DataRate:
     24 TiB
 
     """
-    return DataRate(to_exact(value) * TEBIBYTE_PER_SECOND.scale, TEBIBYTE_PER_SECOND)
+    return DataRate.of(value, TEBIBYTE_PER_SECOND)
 
 
 def PebibytePerSecond(value: Numeric) -> DataRate:
@@ -725,7 +725,7 @@ def PebibytePerSecond(value: Numeric) -> DataRate:
     '5 s'
 
     """
-    return DataRate(to_exact(value) * PEBIBYTE_PER_SECOND.scale, PEBIBYTE_PER_SECOND)
+    return DataRate.of(value, PEBIBYTE_PER_SECOND)
 
 
 DATA_RATE_UNITS: Mapping[str, Callable[[Numeric], DataRate]] = unit_table(

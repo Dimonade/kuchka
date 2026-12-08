@@ -96,8 +96,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import MASS
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Mass
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -105,6 +103,8 @@ from kuchka.quantities.base.units import extend_units
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 KAN = UnitDef(
@@ -184,7 +184,7 @@ def Mo(value: Numeric) -> Mass:
     3 g
 
     """
-    return Mass(to_exact(value) * MO.scale, MO)
+    return Mass.of(value, MO)
 
 
 def Rin(value: Numeric) -> Mass:
@@ -215,7 +215,7 @@ def Rin(value: Numeric) -> Mass:
     0.3 g
 
     """
-    return Mass(to_exact(value) * RIN.scale, RIN)
+    return Mass.of(value, RIN)
 
 
 def Fun(value: Numeric) -> Mass:
@@ -246,7 +246,7 @@ def Fun(value: Numeric) -> Mass:
     3 g
 
     """
-    return Mass(to_exact(value) * FUN.scale, FUN)
+    return Mass.of(value, FUN)
 
 
 def Monme(value: Numeric) -> Mass:
@@ -277,7 +277,7 @@ def Monme(value: Numeric) -> Mass:
     75 g
 
     """
-    return Mass(to_exact(value) * MONME.scale, MONME)
+    return Mass.of(value, MONME)
 
 
 def Hyakume(value: Numeric) -> Mass:
@@ -309,7 +309,7 @@ def Hyakume(value: Numeric) -> Mass:
     125 g
 
     """
-    return Mass(to_exact(value) * HYAKUME.scale, HYAKUME)
+    return Mass.of(value, HYAKUME)
 
 
 def Kin(value: Numeric) -> Mass:
@@ -341,7 +341,7 @@ def Kin(value: Numeric) -> Mass:
     500 g
 
     """
-    return Mass(to_exact(value) * KIN.scale, KIN)
+    return Mass.of(value, KIN)
 
 
 def Kan(value: Numeric) -> Mass:
@@ -374,7 +374,7 @@ def Kan(value: Numeric) -> Mass:
     7.5 kg
 
     """
-    return Mass(to_exact(value) * KAN.scale, KAN)
+    return Mass.of(value, KAN)
 
 
 def Maru(value: Numeric) -> Mass:
@@ -406,7 +406,7 @@ def Maru(value: Numeric) -> Mass:
     15 kg
 
     """
-    return Mass(to_exact(value) * MARU.scale, MARU)
+    return Mass.of(value, MARU)
 
 
 def Tan(value: Numeric) -> Mass:
@@ -438,7 +438,7 @@ def Tan(value: Numeric) -> Mass:
     30 kg
 
     """
-    return Mass(to_exact(value) * TAN.scale, TAN)
+    return Mass.of(value, TAN)
 
 
 JAPANESE_MASS_UNITS: Mapping[str, Callable[[Numeric], Mass]] = unit_table(

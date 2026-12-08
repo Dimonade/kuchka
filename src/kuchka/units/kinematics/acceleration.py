@@ -150,14 +150,14 @@ from kuchka.dimensions import ACCELERATION
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Acceleration
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 METRE_PER_SECOND_SQUARED = UnitDef(
@@ -201,10 +201,7 @@ def MetrePerSecondSquared(value: Numeric) -> Acceleration:
     10 m/s
 
     """
-    return Acceleration(
-        to_exact(value) * METRE_PER_SECOND_SQUARED.scale,
-        METRE_PER_SECOND_SQUARED,
-    )
+    return Acceleration.of(value, METRE_PER_SECOND_SQUARED)
 
 
 MeterPerSecondSquared = MetrePerSecondSquared
@@ -246,7 +243,7 @@ def Gal(value: Numeric) -> Acceleration:
     True
 
     """
-    return Acceleration(to_exact(value) * GAL.scale, GAL)
+    return Acceleration.of(value, GAL)
 
 
 def Milligal(value: Numeric) -> Acceleration:
@@ -273,7 +270,7 @@ def Milligal(value: Numeric) -> Acceleration:
     True
 
     """
-    return Acceleration(to_exact(value) * MILLIGAL.scale, MILLIGAL)
+    return Acceleration.of(value, MILLIGAL)
 
 
 def Microgal(value: Numeric) -> Acceleration:
@@ -300,7 +297,7 @@ def Microgal(value: Numeric) -> Acceleration:
     True
 
     """
-    return Acceleration(to_exact(value) * MICROGAL.scale, MICROGAL)
+    return Acceleration.of(value, MICROGAL)
 
 
 ACCELERATION_UNITS: Mapping[str, Callable[[Numeric], Acceleration]] = unit_table(

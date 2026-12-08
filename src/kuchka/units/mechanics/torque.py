@@ -100,8 +100,6 @@ from kuchka.dimensions import TORQUE
 from kuchka.internal import symbols
 from kuchka.internal.constants import PI
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Torque
 from kuchka.quantities import UnitDef
 from kuchka.units.length import FOOT
@@ -111,6 +109,8 @@ from kuchka.units.mechanics.force import POUND_FORCE
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _PER_RADIAN = 2 * PI
 
@@ -200,7 +200,7 @@ def JoulePerTurn(value: Numeric) -> Torque:
     18 J
 
     """
-    return Torque(to_exact(value) * JOULE_PER_TURN.scale, JOULE_PER_TURN)
+    return Torque.of(value, JOULE_PER_TURN)
 
 
 def NewtonMetre(value: Numeric) -> Torque:
@@ -242,7 +242,7 @@ def NewtonMetre(value: Numeric) -> Torque:
     True
 
     """
-    return Torque(to_exact(value) * NEWTON_METRE.scale, NEWTON_METRE)
+    return Torque.of(value, NEWTON_METRE)
 
 
 def MillinewtonMetre(value: Numeric) -> Torque:
@@ -274,7 +274,7 @@ def MillinewtonMetre(value: Numeric) -> Torque:
     '25.1 W'
 
     """
-    return Torque(to_exact(value) * MILLINEWTON_METRE.scale, MILLINEWTON_METRE)
+    return Torque.of(value, MILLINEWTON_METRE)
 
 
 def KilonewtonMetre(value: Numeric) -> Torque:
@@ -314,7 +314,7 @@ def KilonewtonMetre(value: Numeric) -> Torque:
     '955 kN·m'
 
     """
-    return Torque(to_exact(value) * KILONEWTON_METRE.scale, KILONEWTON_METRE)
+    return Torque.of(value, KILONEWTON_METRE)
 
 
 def PoundForceFoot(value: Numeric) -> Torque:
@@ -353,7 +353,7 @@ def PoundForceFoot(value: Numeric) -> Torque:
     '250.0 hp'
 
     """
-    return Torque(to_exact(value) * POUND_FORCE_FOOT.scale, POUND_FORCE_FOOT)
+    return Torque.of(value, POUND_FORCE_FOOT)
 
 
 def PoundForceInch(value: Numeric) -> Torque:
@@ -385,7 +385,7 @@ def PoundForceInch(value: Numeric) -> Torque:
     True
 
     """
-    return Torque(to_exact(value) * POUND_FORCE_INCH.scale, POUND_FORCE_INCH)
+    return Torque.of(value, POUND_FORCE_INCH)
 
 
 NewtonMeter = NewtonMetre

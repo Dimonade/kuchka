@@ -125,8 +125,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import DENSITY
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Density
 from kuchka.quantities import UnitDef
 from kuchka.units.geometry.volume import LITRE
@@ -135,6 +133,8 @@ from kuchka.units.mass import POUND
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 KILOGRAM_PER_CUBIC_METRE = UnitDef(
@@ -179,10 +179,7 @@ def KilogramPerCubicMetre(value: Numeric) -> Density:
     9840 kg
 
     """
-    return Density(
-        to_exact(value) * KILOGRAM_PER_CUBIC_METRE.scale,
-        KILOGRAM_PER_CUBIC_METRE,
-    )
+    return Density.of(value, KILOGRAM_PER_CUBIC_METRE)
 
 
 def GramPerCubicCentimetre(value: Numeric) -> Density:
@@ -208,10 +205,7 @@ def GramPerCubicCentimetre(value: Numeric) -> Density:
     1.9625 kg
 
     """
-    return Density(
-        to_exact(value) * GRAM_PER_CUBIC_CENTIMETRE.scale,
-        GRAM_PER_CUBIC_CENTIMETRE,
-    )
+    return Density.of(value, GRAM_PER_CUBIC_CENTIMETRE)
 
 
 KilogramPerCubicMeter = KilogramPerCubicMetre
@@ -284,10 +278,7 @@ def GramPerLitre(value: Numeric) -> Density:
     1.2 kg
 
     """
-    return Density(
-        to_exact(value) * GRAM_PER_LITRE.scale,
-        GRAM_PER_LITRE,
-    )
+    return Density.of(value, GRAM_PER_LITRE)
 
 
 def GramPerMillilitre(value: Numeric) -> Density:
@@ -313,10 +304,7 @@ def GramPerMillilitre(value: Numeric) -> Density:
     0.27 kg
 
     """
-    return Density(
-        to_exact(value) * GRAM_PER_MILLILITRE.scale,
-        GRAM_PER_MILLILITRE,
-    )
+    return Density.of(value, GRAM_PER_MILLILITRE)
 
 
 def KilogramPerLitre(value: Numeric) -> Density:
@@ -342,10 +330,7 @@ def KilogramPerLitre(value: Numeric) -> Density:
     14.58 kg
 
     """
-    return Density(
-        to_exact(value) * KILOGRAM_PER_LITRE.scale,
-        KILOGRAM_PER_LITRE,
-    )
+    return Density.of(value, KILOGRAM_PER_LITRE)
 
 
 def PoundPerLitre(value: Numeric) -> Density:
@@ -371,7 +356,7 @@ def PoundPerLitre(value: Numeric) -> Density:
     True
 
     """
-    return Density(to_exact(value) * POUND_PER_LITRE.scale, POUND_PER_LITRE)
+    return Density.of(value, POUND_PER_LITRE)
 
 
 def MilligramPerLitre(value: Numeric) -> Density:
@@ -397,7 +382,7 @@ def MilligramPerLitre(value: Numeric) -> Density:
     0.000004 kg
 
     """
-    return Density(to_exact(value) * MILLIGRAM_PER_LITRE.scale, MILLIGRAM_PER_LITRE)
+    return Density.of(value, MILLIGRAM_PER_LITRE)
 
 
 def MicrogramPerLitre(value: Numeric) -> Density:
@@ -419,7 +404,7 @@ def MicrogramPerLitre(value: Numeric) -> Density:
     0.5 mg/L
 
     """
-    return Density(to_exact(value) * MICROGRAM_PER_LITRE.scale, MICROGRAM_PER_LITRE)
+    return Density.of(value, MICROGRAM_PER_LITRE)
 
 
 GramPerLiter = GramPerLitre

@@ -15,13 +15,13 @@ from kuchka.units import proportion
 from kuchka.units.electromagnetics import voltage
 from tests.support.stored import stored
 
-SAMPLE_RATE = SampleRate(Fraction(8), SampleRate.canonical_unit)
+SAMPLE_RATE = SampleRate._make(Fraction(8), SampleRate.canonical_unit)
 
 
-SAMPLING_PERIOD = SamplingPeriod(Fraction(1, 8), SamplingPeriod.canonical_unit)
+SAMPLING_PERIOD = SamplingPeriod._make(Fraction(1, 8), SamplingPeriod.canonical_unit)
 
 
-BAUD_RATE = BaudRate(Fraction(9600), BaudRate.canonical_unit)
+BAUD_RATE = BaudRate._make(Fraction(9600), BaudRate.canonical_unit)
 
 
 @pytest.mark.parametrize(

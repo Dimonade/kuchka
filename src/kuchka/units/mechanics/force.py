@@ -133,14 +133,14 @@ from kuchka.dimensions import FORCE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Force
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 NEWTON_NAME = "newton"
@@ -177,7 +177,7 @@ def Micronewton(value: Numeric) -> Force:
     2.5 µN
 
     """
-    return Force(to_exact(value) * MICRONEWTON.scale, MICRONEWTON)
+    return Force.of(value, MICRONEWTON)
 
 
 def Millinewton(value: Numeric) -> Force:
@@ -202,7 +202,7 @@ def Millinewton(value: Numeric) -> Force:
     750 mN
 
     """
-    return Force(to_exact(value) * MILLINEWTON.scale, MILLINEWTON)
+    return Force.of(value, MILLINEWTON)
 
 
 def Newton(value: Numeric) -> Force:
@@ -230,7 +230,7 @@ def Newton(value: Numeric) -> Force:
     6 N
 
     """
-    return Force(to_exact(value) * NEWTON.scale, NEWTON)
+    return Force.of(value, NEWTON)
 
 
 def Kilonewton(value: Numeric) -> Force:
@@ -255,7 +255,7 @@ def Kilonewton(value: Numeric) -> Force:
     125 kN
 
     """
-    return Force(to_exact(value) * KILONEWTON.scale, KILONEWTON)
+    return Force.of(value, KILONEWTON)
 
 
 def Meganewton(value: Numeric) -> Force:
@@ -280,7 +280,7 @@ def Meganewton(value: Numeric) -> Force:
     2 MN
 
     """
-    return Force(to_exact(value) * MEGANEWTON.scale, MEGANEWTON)
+    return Force.of(value, MEGANEWTON)
 
 
 # Non-SI units.
@@ -341,7 +341,7 @@ def Dyne(value: Numeric) -> Force:
     True
 
     """
-    return Force(to_exact(value) * DYNE.scale, DYNE)
+    return Force.of(value, DYNE)
 
 
 def PoundForce(value: Numeric) -> Force:
@@ -365,7 +365,7 @@ def PoundForce(value: Numeric) -> Force:
     4.4482216152605 N
 
     """
-    return Force(to_exact(value) * POUND_FORCE.scale, POUND_FORCE)
+    return Force.of(value, POUND_FORCE)
 
 
 def KilogramForce(value: Numeric) -> Force:
@@ -389,7 +389,7 @@ def KilogramForce(value: Numeric) -> Force:
     9.80665 N
 
     """
-    return Force(to_exact(value) * KILOGRAM_FORCE.scale, KILOGRAM_FORCE)
+    return Force.of(value, KILOGRAM_FORCE)
 
 
 FORCE_UNITS: Mapping[str, Callable[[Numeric], Force]] = unit_table(

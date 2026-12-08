@@ -105,7 +105,7 @@ class Angle(ModularQuantity):
         To keep a running total from readings, which can go back, use `unwrapped`.
         """
         wrapped = self._wrap(self._magnitude)
-        return AngularDisplacement(wrapped, self._display_unit)
+        return AngularDisplacement._make(wrapped, self._display_unit)
 
     def unwrapped(self, previous: AngularDisplacement) -> AngularDisplacement:
         """Carry an accumulated angle forward to this new reading.
@@ -192,7 +192,7 @@ class Angle(ModularQuantity):
         step = self._wrap(self._magnitude - reached)
         if step > half_period:
             step -= self._period
-        return AngularDisplacement(reached + step, self._display_unit)
+        return AngularDisplacement._make(reached + step, self._display_unit)
 
 
 def _refuse_a_quantity(operation: str, left: object, right: object) -> None:
@@ -283,7 +283,7 @@ class AngularDisplacement(LinearQuantity):
 
         The full turns it swept are dropped.
         """
-        return Angle(self._magnitude, self._display_unit).normalize()
+        return Angle._make(self._magnitude, self._display_unit).normalize()
 
     @classmethod
     def from_arc(cls, arc: Length, radius: Length) -> Self:
@@ -297,7 +297,7 @@ class AngularDisplacement(LinearQuantity):
         if not isinstance(arc, Length) or not isinstance(radius, Length):
             raise IncompatibleDimensionError("build an angle from", arc, radius)
         radians = (arc / radius)._magnitude  # noqa: SLF001 -- same-package arithmetic on canonical magnitudes
-        return cls(radians / (2 * PI), cls._result_unit)
+        return cls._make(radians / (2 * PI), cls._result_unit)
 
 
 _register(ANGLE, Angle)

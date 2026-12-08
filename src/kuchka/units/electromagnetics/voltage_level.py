@@ -142,7 +142,6 @@ from typing import TYPE_CHECKING
 from kuchka.internal import symbols
 from kuchka.internal.constants import DBU_IN_DBV
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import ReferencedLogarithmicUnitDef
 from kuchka.quantities import VoltageLevel
 
@@ -224,9 +223,7 @@ def DecibelVolt(value: Numeric) -> VoltageLevel:
     True
 
     """
-    return VoltageLevel(
-        to_exact(value) * DECIBEL_VOLT.scale + DECIBEL_VOLT.offset, DECIBEL_VOLT
-    )
+    return VoltageLevel.of(value, DECIBEL_VOLT)
 
 
 def DecibelMillivolt(value: Numeric) -> VoltageLevel:
@@ -263,10 +260,7 @@ def DecibelMillivolt(value: Numeric) -> VoltageLevel:
     True
 
     """
-    return VoltageLevel(
-        to_exact(value) * DECIBEL_MILLIVOLT.scale + DECIBEL_MILLIVOLT.offset,
-        DECIBEL_MILLIVOLT,
-    )
+    return VoltageLevel.of(value, DECIBEL_MILLIVOLT)
 
 
 def DecibelMicrovolt(value: Numeric) -> VoltageLevel:
@@ -301,10 +295,7 @@ def DecibelMicrovolt(value: Numeric) -> VoltageLevel:
     7.5 dB
 
     """
-    return VoltageLevel(
-        to_exact(value) * DECIBEL_MICROVOLT.scale + DECIBEL_MICROVOLT.offset,
-        DECIBEL_MICROVOLT,
-    )
+    return VoltageLevel.of(value, DECIBEL_MICROVOLT)
 
 
 def DecibelUnloaded(value: Numeric) -> VoltageLevel:
@@ -347,10 +338,7 @@ def DecibelUnloaded(value: Numeric) -> VoltageLevel:
     True
 
     """
-    return VoltageLevel(
-        to_exact(value) * DECIBEL_UNLOADED.scale + DECIBEL_UNLOADED.offset,
-        DECIBEL_UNLOADED,
-    )
+    return VoltageLevel.of(value, DECIBEL_UNLOADED)
 
 
 VOLTAGE_LEVEL_UNITS: Mapping[str, Callable[[Numeric], VoltageLevel]] = unit_table(

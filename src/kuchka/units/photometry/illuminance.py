@@ -20,7 +20,6 @@ from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Illuminance
 from kuchka.quantities import UnitDef
 from kuchka.units.length import FOOT
@@ -88,7 +87,7 @@ def Millilux(value: Numeric) -> Illuminance:
     0.25 lx
 
     """
-    return Illuminance(to_exact(value) * MILLILUX.scale, MILLILUX)
+    return Illuminance.of(value, MILLILUX)
 
 
 def Lux(value: Numeric) -> Illuminance:
@@ -116,7 +115,7 @@ def Lux(value: Numeric) -> Illuminance:
     800 lm
 
     """
-    return Illuminance(to_exact(value) * LUX.scale, LUX)
+    return Illuminance.of(value, LUX)
 
 
 def Kilolux(value: Numeric) -> Illuminance:
@@ -140,7 +139,7 @@ def Kilolux(value: Numeric) -> Illuminance:
     100000 lx
 
     """
-    return Illuminance(to_exact(value) * KILOLUX.scale, KILOLUX)
+    return Illuminance.of(value, KILOLUX)
 
 
 def Phot(value: Numeric) -> Illuminance:
@@ -162,7 +161,7 @@ def Phot(value: Numeric) -> Illuminance:
     10000 lx
 
     """
-    return Illuminance(to_exact(value) * PHOT.scale, PHOT)
+    return Illuminance.of(value, PHOT)
 
 
 def FootCandle(value: Numeric) -> Illuminance:
@@ -188,7 +187,7 @@ def FootCandle(value: Numeric) -> Illuminance:
     True
 
     """
-    return Illuminance(to_exact(value) * FOOT_CANDLE.scale, FOOT_CANDLE)
+    return Illuminance.of(value, FOOT_CANDLE)
 
 
 ILLUMINANCE_UNITS: Mapping[str, Callable[[Numeric], Illuminance]] = unit_table(
