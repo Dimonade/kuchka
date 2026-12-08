@@ -38,6 +38,7 @@ from kuchka import Length
 from kuchka import LogarithmicRatio
 from kuchka import MegabitPerSecond
 from kuchka import Meter
+from kuchka import Millisecond
 from kuchka import Newton
 from kuchka import NewtonMetre
 from kuchka import Ohm
@@ -296,3 +297,11 @@ wrong_from_a_held_unit: Current = Voltage.of(5, MILLIVOLT)  # type: ignore[assig
 # A class is not called to build a measurement: a magnitude and a unit read as a number
 # in that unit would be a thousand times out for millivolts.
 _called_class = Voltage(5, MILLIVOLT)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+# Whole steps and what is left: a count is an `int`, the rest is of the dividend's type.
+whole_steps: int = Second(1.6) // Millisecond(250)  # OK
+leftover: Time = Second(1.6) % Millisecond(250)  # OK
+whole, rest = divmod(Second(1.6), Millisecond(250))  # OK
+wrong_leftover: Frequency = Second(1.6) % Millisecond(250)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+_steps_of_another_type = Second(1.6) // Volt(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_steps_of_a_number = Second(1.6) // 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
