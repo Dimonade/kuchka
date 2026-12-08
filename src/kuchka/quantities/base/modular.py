@@ -149,6 +149,11 @@ class ModularQuantity(ScalarQuantity[UnitDef]):
     def _magnitude_in(self, unit: UnitDef) -> Fraction:
         return self._magnitude / unit.scale
 
+    @classmethod
+    @override
+    def _magnitude_of(cls, value: Fraction, unit: UnitDef) -> Fraction:
+        return value * unit.scale
+
     def is_close(self, other: Self, *, tolerance: Self) -> bool:
         """Return whether `other` is within `tolerance` of `self`, the short way round.
 

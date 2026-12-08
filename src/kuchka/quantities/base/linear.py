@@ -106,6 +106,11 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
     def _magnitude_in(self, unit: UnitDef) -> Fraction:
         return self._magnitude / unit.scale
 
+    @classmethod
+    @override
+    def _magnitude_of(cls, value: Fraction, unit: UnitDef) -> Fraction:
+        return value * unit.scale
+
     def __add__(self, other: Self) -> Self:
         # NOTE: `other` is typed as `Self` instead of an `object` so that
         # `Volt(5) + Ampere(2)` and `Volt(5) + 4.2` are both rejected by type checkers,

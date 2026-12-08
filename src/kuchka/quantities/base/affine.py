@@ -133,6 +133,11 @@ class AffineQuantity(
     def _magnitude_in(self, unit: AffineUnitDef) -> Fraction:
         return (self._magnitude - unit.offset) / unit.scale
 
+    @classmethod
+    @override
+    def _magnitude_of(cls, value: Fraction, unit: AffineUnitDef) -> Fraction:
+        return value * unit.scale + unit.offset
+
     def __add__(self, other: _DeltaT) -> Self:
         # NOTE: `other` is typed as `_DeltaT`, not `object`, so `Celsius(20) +
         # Celsius(5)` is a *static* error (a `Temperature` is not a
