@@ -29,6 +29,7 @@ from kuchka.quantities.base.registry import _arithmetic_roots
 from kuchka.quantities.base.registry import _combine
 from kuchka.quantities.base.registry import _promote
 from kuchka.quantities.base.registry import _ratio
+from kuchka.quantities.base.registry import _refuse_a_missing_reciprocal
 from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import UnitDef
 
@@ -360,6 +361,7 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
         # well-defined reciprocal (see `SamplingPeriod`/`SampleRate`), and has none
         # if it does not (see `BaudRate`, whose reciprocal is not a modelled concept).
         if isinstance(other, Numeric):
+            _refuse_a_missing_reciprocal(other, self)
             if type(self) not in _arithmetic_roots(self.dimension):
                 return NotImplemented
             result_dimension = DIMENSIONLESS / self.dimension
