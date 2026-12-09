@@ -9,6 +9,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **How many fit in a duration:**
+  `SampleRate * Time` and `BaudRate * Time`, in either order, are how many samples or symbols fit in the duration, an exact `Fraction`: `SampleRate.of(48, KILOHERTZ) * Millisecond(250)` is `12000` and `BaudRate.of(115200, BAUD) * Millisecond(10)` is `1152`.
+  A count is a plain number and makes no kind of the frequency dimension, so the other products and quotients of the two kinds stay refused, and `1 / BaudRate`, the time of one symbol, is refused with the count named instead of Python's generic `TypeError`.
 - **A sample rate written in hertz:**
   The hertz family is a unit of `SampleRate` as well as of `Frequency`, so `parse("48 kHz", SampleRate)`, `wire.load`, and each bridge read an acquisition rate written in hertz or in samples per second as a `SampleRate`, a `SampleRate` displays in hertz (`rate.to(KILOHERTZ)`), and `auto_scale` keeps to the family it was written in.
   The sample per second stays `SampleRate`'s alone, `Frequency` reads no `kSa/s`, and nothing on a `Frequency` turns into a `SampleRate`.
