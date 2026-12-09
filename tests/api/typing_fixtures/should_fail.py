@@ -69,7 +69,9 @@ from kuchka import Volume
 from kuchka import Watt
 from kuchka import parse
 from kuchka import wire
+from kuchka.units import BAUD
 from kuchka.units import MILLIVOLT
+from kuchka.units import SAMPLES_PER_SECOND
 
 
 def analyse_voltage(_voltage: Voltage) -> None: ...
@@ -305,3 +307,10 @@ whole, rest = divmod(Second(1.6), Millisecond(250))  # OK
 wrong_leftover: Frequency = Second(1.6) % Millisecond(250)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 _steps_of_another_type = Second(1.6) // Volt(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _steps_of_a_number = Second(1.6) // 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+# A rate times a duration is how many fit in it, a plain number.
+symbols_in_a_window: Fraction = BaudRate.of(115200, BAUD) * Millisecond(10)  # OK
+samples_in_a_window: Fraction = Millisecond(250) * SampleRate.of(
+    48, SAMPLES_PER_SECOND
+)  # OK
+wrong_count: Frequency = BaudRate.of(115200, BAUD) * Millisecond(10)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]

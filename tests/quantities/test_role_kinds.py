@@ -69,8 +69,12 @@ CONVERSION = {
 
 
 def _is_ruled(role: type, other: type) -> bool:
-    """Return whether a rule names a product or quotient of the two kinds."""
-    return any(
+    """Return whether a rule or a count names a product or quotient of the two kinds."""
+    counted = (
+        registry._COUNTS.get(role) is other  # noqa: SLF001
+        or registry._COUNTS.get(other) is role  # noqa: SLF001
+    )
+    return counted or any(
         (left, operation, right) in registry._RULES  # noqa: SLF001
         for operation in ("*", "/")
         for left, right in ((role, other), (other, role))
