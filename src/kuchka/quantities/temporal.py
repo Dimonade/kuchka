@@ -723,6 +723,10 @@ class SampleRate(LinearQuantity):
     `SamplingPeriod` directly, but never produced by generic arithmetic:
     see the `SamplingPeriod` docstring for why.
 
+    It is written in samples per second or in hertz, `48 kSa/s` or `48 kHz`, and reads
+    as a `SampleRate` in either, since the hertz units belong to it as well as to
+    `Frequency`; the sample per second belongs to it alone.
+
     It scales by a plain number or a `Proportion`, divides by another `SampleRate`
     into a `Proportion`, and multiplies with its reciprocal `SamplingPeriod`.
     `to_frequency()` takes it as a `Frequency` for any other arithmetic.
