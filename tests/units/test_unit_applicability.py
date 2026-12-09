@@ -3,7 +3,7 @@
 `Frequency` has the hertz, `BaudRate` the baud, and `SampleRate` the sample per second,
 all of dimension time to the minus one.
 A unit may belong to several types: the second is a unit of `Time` and of
-`SamplingPeriod`.
+`SamplingPeriod`, and the hertz is a unit of `Frequency` and of `SampleRate`.
 """
 
 from fractions import Fraction
