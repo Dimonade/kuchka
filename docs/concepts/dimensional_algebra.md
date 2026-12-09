@@ -119,19 +119,28 @@ The type of a product or quotient is decided in this order:
 5. Otherwise the principal kind of the dimension is the result, and a contested dimension raises `AmbiguousKindError`.
 
 A specialisation is checked before any of those.
-It combines with a plain number, with a `Proportion`, with itself in a quotient, and with its reciprocal: `SampleRate` times `SamplingPeriod` is a `Fraction`.
+It combines with a plain number, with a `Proportion`, with itself in a quotient, with its reciprocal, and with the duration it counts: `SampleRate` times `SamplingPeriod` is a `Fraction`, and so is `SampleRate` times `Time`, the samples in it.
 Any other operand is refused, and the error names the conversion that leaves the role:
 
 ```python
 from kuchka import Baud
 from kuchka import Metre
+from kuchka import Millisecond
 from kuchka import SamplesPerSecond
 from kuchka import Second
 
 Baud(9600) * Metre(1)  # rejected: `IncompatibleDimensionError`.
-SamplesPerSecond(48_000) * Second(2)  # rejected: `IncompatibleDimensionError`.
+SamplesPerSecond(48_000) * Second(2) == 96_000
+# the samples in two seconds, a plain number.
 SamplesPerSecond(48_000).to_frequency() * Second(2) == 96_000
+Baud(115_200) * Millisecond(10)
+# 1152 symbols fit in 10 ms, which is 115 bytes of 10 bits.
+1 / Baud(9600)
+# rejected: `IncompatibleDimensionError`, which says what a baud rate counts.
 ```
+
+A `SampleRate` or a `BaudRate` times a `Time`, in either order, is how many samples or symbols fit in it, an exact `Fraction`: a count is a plain number, and it makes no kind of the frequency dimension, so no concept is mixed.
+The time of one symbol, `1 / Baud(9600)`, is a duration the library does not model as a kind, as the period of a sampling clock is, so it is refused with the count named; that time is the duration divided by the count of symbols in it.
 
 ## Powers
 
@@ -296,7 +305,7 @@ isinstance(rate, Frequency)
 # False
 ```
 
-`BaudRate` has no automatic reciprocal relationship because baud counts symbols per second, not bits or cycles.
+`BaudRate` has no automatic reciprocal relationship because baud counts symbols per second, not bits or cycles, and `1 / BaudRate`, the time of one symbol, is refused with the count named: `BaudRate` times `Time` is how many symbols fit in it.
 
 ## When a name earns a kind
 
