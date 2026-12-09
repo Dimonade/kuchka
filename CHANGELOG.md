@@ -9,6 +9,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **A sample rate written in hertz:**
+  The hertz family is a unit of `SampleRate` as well as of `Frequency`, so `parse("48 kHz", SampleRate)`, `wire.load`, and each bridge read an acquisition rate written in hertz or in samples per second as a `SampleRate`, a `SampleRate` displays in hertz (`rate.to(KILOHERTZ)`), and `auto_scale` keeps to the family it was written in.
+  The sample per second stays `SampleRate`'s alone, `Frequency` reads no `kSa/s`, and nothing on a `Frequency` turns into a `SampleRate`.
 - **Whole steps and what is left:**
   `//`, `%`, and `divmod` between two quantities of one type give how many whole `b` fit in `a` as an exact `int` and what is left as a quantity of the type of `a`, with the sign of `b` as Python has it, so `Second(1.6) // Millisecond(250)` is `6` and `Second(1.6) % Millisecond(250)` is `0.1 s`, where a float quotient says `2.9999999` for three steps; a zero divisor, a plain number, and a quantity of another type are refused.
 - **Building a measurement from a unit you hold:**
