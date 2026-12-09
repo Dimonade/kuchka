@@ -15,7 +15,8 @@ from tests.support.kinds import PUBLISHED_UNITS
 from tests.support.kinds import UNIT_TABLES
 
 # Tables derived from another by wrapping its constructors, which are not exported.
-# `EXPOSURE_UNITS` is derived in part: its `C/kg` entry reads a `SpecificCharge`.
+# `EXPOSURE_UNITS` is derived in part: its `C/kg` entry reads a `SpecificCharge`, and
+# `SAMPLE_RATE_UNITS` too: its hertz entries read a number in hertz as a `SampleRate`.
 DERIVED_TABLES = (
     "ELECTRIC_FLUX_DENSITY_UNITS",
     "ENTROPY_UNITS",
@@ -27,6 +28,7 @@ DERIVED_TABLES = (
     "INSTANT_UNITS",
     "MAGNETIZATION_UNITS",
     "REACTANCE_UNITS",
+    "SAMPLE_RATE_UNITS",
     "SAMPLING_PERIOD_UNITS",
     "STRESS_UNITS",
 )
