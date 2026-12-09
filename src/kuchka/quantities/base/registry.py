@@ -113,6 +113,8 @@ A product is entered in both operand orders.
 """
 
 _RECIPROCALS: dict[_Kind, _Kind] = {}
+_COUNTS: dict[_Kind, _Kind] = {}
+"""A rate specialisation, and the principal kind whose duration it counts."""
 """Maps a specialisation to the specialisation it is the reciprocal of, in both ways.
 
 A specialisation combines with a plain number, a dimensionless quantity, and itself in
@@ -576,6 +578,64 @@ def _register_reciprocal(first: _Kind, second: _Kind) -> None:
     _RECIPROCALS[second] = first
 
 
+def _register_count(rate: _Kind, duration: _Kind) -> None:
+    """Declare that `rate * duration` counts how many fit: a plain `Fraction`.
+
+    `SampleRate * Time` is the number of samples in a duration, and
+    `BaudRate * Time` the number of symbols, in either order.
+    The rate is a specialisation, which is otherwise refused a product with a kind of
+    another dimension, and the duration is a registered principal kind whose dimension
+    makes the product dimensionless; a specialisation of it is a reciprocal instead.
+
+    Raises `TypeError` for a pair that does not fit and `RuntimeError` once the
+    registry is closed.
+    """
+    if _closed:
+        msg = (
+            f"cannot make {rate.__name__} * {duration.__name__} a count: the "
+            "dimension registry is closed once `kuchka` has finished importing."
+        )
+        raise RuntimeError(msg)
+    if (
+        rate not in _SPECIALISATIONS
+        or duration in _SPECIALISATIONS
+        or not (_is_registered(duration) and _is_arithmetic_kind(duration))
+        or rate.dimension * duration.dimension != DIMENSIONLESS
+    ):
+        msg = (
+            f"{rate.__name__} * {duration.__name__} cannot be a count: the rate is a "
+            "specialisation, and the other is a registered principal linear kind whose "
+            "dimension makes the product dimensionless."
+        )
+        raise TypeError(msg)
+    _COUNTS[rate] = duration
+
+
+def _count_hint(rate: _Kind) -> str:
+    """Return what `rate` counts, when it counts anything, for what refuses it."""
+    duration = _COUNTS.get(rate)
+    if duration is None:
+        return ""
+    return (
+        f" `{rate.__name__} * {duration.__name__}` is how many fit in the duration, "
+        f"a plain number, and the {duration.__name__.lower()} of one is that duration "
+        "divided by it."
+    )
+
+
+def _refuse_a_missing_reciprocal(numerator: object, divisor: LinearQuantity) -> None:
+    """Raise for a plain number over a specialisation that has no reciprocal kind.
+
+    `1 / BaudRate` is the time of one symbol, a kind the library does not model, so
+    the refusal says what a rate does count.
+    """
+    kind = type(divisor)
+    if kind not in _SPECIALISATIONS or kind in _RECIPROCALS:
+        return
+    hint = _conversion_hint(kind) + _count_hint(kind)
+    raise IncompatibleDimensionError("divide", numerator, divisor, hint=hint)
+
+
 def _conversion_hint(role: _Kind) -> str:
     """Return how to leave a specialisation: its conversion, or that it has none."""
     kind = _SPECIALISATIONS[role]
@@ -622,6 +682,10 @@ def _refuse_a_role(
     if operation == "/" and left_kind is right_kind:
         return
     if operation == "*" and _RECIPROCALS.get(left_kind) is right_kind:
+        return
+    if operation == "*" and (
+        _COUNTS.get(left_kind) is right_kind or _COUNTS.get(right_kind) is left_kind
+    ):
         return
     if (left_kind, operation, right_kind) in _RULES:
         return

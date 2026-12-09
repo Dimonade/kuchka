@@ -24,6 +24,8 @@ A read gives a `SampleRate` either way, since the type that is asked for decides
 `Frequency` has no samples per second.
 Nothing on `Frequency` turns into a `SampleRate`: a value read as a frequency has no
 acquisition system to belong to, and the field that is declared a `SampleRate` says so.
+How many samples fit in a duration is the rate times it, `SampleRate.of(48, KILOHERTZ) *
+Millisecond(250)`, a plain number of 12000.
 
 `SAMPLE_RATE_UNITS` maps each symbol to its constructor, for boundary code that reads a
 unit as a string from outside the application.
