@@ -269,6 +269,27 @@ The runtime engine can derive arbitrary dimensions, but static type checkers can
 
 This keeps arithmetic visible to mypy and ty while retaining a general runtime model.
 
+Scaling by a number types the same in either order for every concrete type: `0.5 * m * v ** 2` and `m * 0.5 * v ** 2` are both an `Energy`, and so are `v * 0.5 * d ** 2` and `0.5 * v * d ** 2` a `VolumetricFlowRate`.
+Only code that is generic over the quantity type, with a type variable bound to `LinearQuantity`, sees a difference, since the overloads of a product belong to the concrete types and the base class has none: `number * q` keeps the type of `q`, and `q * number` and `q / number` are typed `LinearQuantity | Fraction`.
+In generic code, scale from the left, and divide by writing the reciprocal: `Fraction(1, n) * q`.
+
+```python
+from fractions import Fraction
+from typing import TypeVar
+
+from kuchka import Volt
+from kuchka.quantities import LinearQuantity
+
+_QuantityT = TypeVar("_QuantityT", bound=LinearQuantity)
+
+
+def third(quantity: _QuantityT) -> _QuantityT:
+    return Fraction(1, 3) * quantity
+
+
+third(Volt(6))  # 2 V
+```
+
 ## Unrepresentable dimensions
 
 A mathematically valid dimension does not automatically become a public quantity type.

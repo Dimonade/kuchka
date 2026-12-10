@@ -7,6 +7,7 @@ not just a runtime one.
 
 from decimal import Decimal
 from fractions import Fraction
+from typing import TypeVar
 
 from kuchka import Ampere
 from kuchka import AngularVelocity
@@ -33,11 +34,13 @@ from kuchka import Frequency
 from kuchka import Gibibyte
 from kuchka import Hertz
 from kuchka import Joule
+from kuchka import Kilogram
 from kuchka import KilovoltAmpere
 from kuchka import Length
 from kuchka import LogarithmicRatio
 from kuchka import MegabitPerSecond
 from kuchka import Meter
+from kuchka import MetrePerSecond
 from kuchka import Millisecond
 from kuchka import Newton
 from kuchka import NewtonMetre
@@ -69,6 +72,7 @@ from kuchka import Volume
 from kuchka import Watt
 from kuchka import parse
 from kuchka import wire
+from kuchka.quantities import LinearQuantity
 from kuchka.units import BAUD
 from kuchka.units import MILLIVOLT
 from kuchka.units import SAMPLES_PER_SECOND
@@ -314,3 +318,27 @@ samples_in_a_window: Fraction = Millisecond(250) * SampleRate.of(
     48, SAMPLES_PER_SECOND
 )  # OK
 wrong_count: Frequency = BaudRate.of(115200, BAUD) * Millisecond(10)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# Scaling by a number types the same in either order for every concrete type.
+kinetic_energy: Energy = 0.5 * Kilogram(2) * MetrePerSecond(3) ** 2  # OK
+kinetic_energy_scaled_second: Energy = Kilogram(2) * 0.5 * MetrePerSecond(3) ** 2  # OK
+
+
+# Code generic over the quantity type keeps the type of `number * q`, and the
+# spellings `q * number` and `q / number` are typed `LinearQuantity | Fraction`:
+# mypy rejects a signature of the operator in a subclass that takes wider arguments
+# than its base, and every concrete type ends with a catch-all overload, so the base
+# cannot be narrowed. When this changes, the two ignores below are reported as unused.
+_LinearT = TypeVar("_LinearT", bound=LinearQuantity)
+
+
+def generic_scaled_from_the_left(quantity: _LinearT) -> _LinearT:
+    return Fraction(1, 2) * quantity  # OK
+
+
+def generic_scaled_from_the_right(quantity: _LinearT) -> _LinearT:
+    return quantity * Fraction(1, 2)  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
+
+
+def generic_divided(quantity: _LinearT) -> _LinearT:
+    return quantity / 2  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
