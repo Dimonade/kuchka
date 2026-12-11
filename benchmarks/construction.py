@@ -13,13 +13,14 @@ from __future__ import annotations
 
 import argparse
 import cProfile
+import json
 import platform
 import pstats
 import statistics
 import sys
 import timeit
 from dataclasses import dataclass
-from decimal import Decimal
+from importlib.util import find_spec
 
 import kuchka
 
@@ -72,22 +73,22 @@ class Result:
 
 CASES: list[BenchmarkCase] = [
     BenchmarkCase(
-        label="raw float divide (no correctness guarantees)",
+        label="`raw / 1000.0`: a raw float divide, no correctness guarantees",
         stmt="raw / 1000.0",
         setup="raw = 2350.0",
     ),
     BenchmarkCase(
-        label="Fraction(x) * scale (kuchka's own construction cost, no wrapper)",
+        label="`Fraction(raw) * SCALE`: the conversion `kuchka` inherits, no wrapper",
         stmt="Fraction(raw) * SCALE",
         setup=("from fractions import Fraction\nraw = 2350\nSCALE = Fraction(1, 1000)"),
     ),
     BenchmarkCase(
-        label="Millivolt(x): a single kuchka construction",
+        label="`Millivolt(x)`: a single `kuchka` construction",
         stmt="Millivolt(2350)",
         setup="from kuchka import Millivolt",
     ),
     BenchmarkCase(
-        label=f"Millivolt(x) over a batch of {BATCH_SIZE} raw readings",
+        label=f"`Millivolt(x)` over a batch of {BATCH_SIZE} raw readings",
         stmt="[Millivolt(v) for v in readings]",
         setup=(
             f"from kuchka import Millivolt\nreadings = list(range(1, {BATCH_SIZE} + 1))"
@@ -95,17 +96,65 @@ CASES: list[BenchmarkCase] = [
         iterations_per_call=BATCH_SIZE,
     ),
     BenchmarkCase(
-        label='parse("2350 mV", Voltage): reading a value from text',
+        label="`Voltage.of(x, MILLIVOLT)`: a unit held as a value",
+        stmt="Voltage.of(2350, MILLIVOLT)",
+        setup="from kuchka import Voltage\nfrom kuchka.units import MILLIVOLT",
+    ),
+    BenchmarkCase(
+        label="`Celsius(x)`: an affine construction, with its offset",
+        stmt="Celsius(25)",
+        setup="from kuchka import Celsius",
+    ),
+    BenchmarkCase(
+        label='`parse("2350 mV", Voltage)`: reading a value from text',
         stmt='parse("2350 mV", Voltage)',
         setup="from kuchka import Voltage, parse",
     ),
     BenchmarkCase(
-        label="repr(Millivolt): display cost, not construction",
+        label="`wire.dump(value)`: writing a value as text",
+        stmt="wire.dump(value)",
+        setup="from kuchka import Millivolt, wire\nvalue = Millivolt(2350)",
+    ),
+    BenchmarkCase(
+        label="`model_validate` of a Pydantic field `Annotated[Voltage, Quantity]`",
+        stmt='Config.model_validate({"v": "2350 mV"})',
+        setup=(
+            "from typing import Annotated\n"
+            "from pydantic import BaseModel\n"
+            "from kuchka import Voltage\n"
+            "from kuchka.pydantic import Quantity\n"
+            "class Config(BaseModel):\n"
+            "    v: Annotated[Voltage, Quantity]"
+        ),
+    ),
+    BenchmarkCase(
+        label="`repr(value)`: display cost, not construction",
         stmt="repr(value)",
         setup="from kuchka import Millivolt\nvalue = Millivolt(2350)",
     ),
     BenchmarkCase(
-        label="Voltage + Voltage (steady-state hot-loop addition)",
+        label="`value.auto_scale()`: the unit that reads best",
+        stmt="value.auto_scale()",
+        setup="from kuchka import Millivolt\nvalue = Millivolt(2350)",
+    ),
+    BenchmarkCase(
+        label="`value.to(VOLT)`: a conversion to another unit",
+        stmt="value.to(VOLT)",
+        setup=(
+            "from kuchka import Millivolt\nfrom kuchka.units import VOLT\n"
+            "value = Millivolt(2350)"
+        ),
+    ),
+    BenchmarkCase(
+        label="`value.float_in(VOLT)`: a plain `float` at a hardware boundary",
+        stmt="value.float_in(VOLT)",
+        setup=(
+            "from kuchka import Millivolt\nfrom kuchka.units import VOLT\n"
+            "value = Millivolt(2350)"
+        ),
+    ),
+    BenchmarkCase(
+        label="`a + b`: `Voltage + Voltage`, steady-state hot-loop addition",
         stmt="a + b",
         setup=(
             "from decimal import Decimal\n"
@@ -115,19 +164,36 @@ CASES: list[BenchmarkCase] = [
         ),
     ),
     BenchmarkCase(
-        label="Voltage < Voltage (a threshold check)",
+        label="`a < b`: `Voltage < Voltage`, a threshold check",
         stmt="a < b",
         setup="from kuchka import Volt\na = Volt(5)\nb = Volt(6)",
     ),
     BenchmarkCase(
-        label="Voltage * Current -> Power (one multiplication)",
+        label="`voltage * current` -> `Power`: one multiplication",
         stmt="voltage * current",
         setup="from kuchka import Volt, Ampere; voltage = Volt(5); current = Ampere(2)",
     ),
     BenchmarkCase(
-        label="Voltage / Current -> Resistance (Ohm's law, one division)",
+        label="`voltage / current` -> `Resistance`: Ohm's law, one division",
         stmt="voltage / current",
         setup="from kuchka import Volt, Ampere; voltage = Volt(5); current = Ampere(2)",
+    ),
+    BenchmarkCase(
+        label="`window // step`: whole steps of a duration, exact",
+        stmt="window // step",
+        setup=(
+            "from kuchka import Millisecond, Second\n"
+            "window = Second(1.6)\nstep = Millisecond(250)"
+        ),
+    ),
+    BenchmarkCase(
+        label="`rate * window`: the samples in a window, a count",
+        stmt="rate * window",
+        setup=(
+            "from kuchka import Millisecond, SampleRate\n"
+            "from kuchka.units import KILOHERTZ\n"
+            "rate = SampleRate.of(48, KILOHERTZ)\nwindow = Millisecond(250)"
+        ),
     ),
 ]
 
@@ -142,7 +208,7 @@ def run_case(case: BenchmarkCase) -> Result | None:
     timer = timeit.Timer(case.stmt, setup=case.setup)
     try:
         number, _ = timer.autorange()
-    except (ImportError, AttributeError, NameError):
+    except (ImportError, AttributeError, NameError, TypeError):
         return None
     repeats = timer.repeat(repeat=REPEATS, number=number)
     best = min(repeats)
@@ -161,16 +227,24 @@ def loop_overhead() -> float:
     return min(timer.repeat(repeat=REPEATS, number=number)) / number
 
 
+def environment() -> dict[str, str]:
+    """Return the interpreter, platform, and tree the numbers need to be comparable."""
+    return {
+        "python": f"{sys.version.split()[0]} ({platform.python_implementation()})",
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "decimal": "C (_decimal)" if find_spec("_decimal") else "pure Python",
+        "kuchka": str(kuchka.__file__),
+        "method": f"best of {REPEATS} repeats, each at least 0.2 s",
+        "loop": f"{loop_overhead() * 1e9:.1f} ns per empty iteration",
+    }
+
+
 def print_environment() -> None:
-    """Print interpreter, platform, and tree info the numbers need to be comparable."""
+    """Print the environment the numbers came from."""
     print("environment:")
-    print(f"  python:   {sys.version.split()[0]} ({platform.python_implementation()})")
-    print(f"  platform: {platform.platform()}")
-    print(f"  machine:  {platform.machine()}")
-    print(f"  decimal:  {Decimal(1).__class__.__module__}")  # C or pure-python backend
-    print(f"  kuchka:   {kuchka.__file__}")
-    print(f"  method:   best of {REPEATS} repeats, each at least 0.2 s")
-    print(f"  loop:     {loop_overhead() * 1e9:.1f} ns per empty iteration")
+    for key, value in environment().items():
+        print(f"  {key + ':':<10}{value}")
     print()
 
 
@@ -230,9 +304,26 @@ def main() -> None:
         action="store_true",
         help="print where the time of one construction goes instead of timing",
     )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print the environment and the results as JSON, for a runner to collect",
+    )
     arguments = parser.parse_args()
     if arguments.profile:
         print_profile()
+        return
+    if arguments.json:
+        results = [result for case in CASES if (result := run_case(case)) is not None]
+        rows = [
+            {
+                "label": result.label,
+                "us_per_sample": result.seconds_per_sample * 1e6,
+                "spread": result.spread,
+            }
+            for result in results
+        ]
+        print(json.dumps({"environment": environment(), "results": rows}))
         return
     print_environment()
     results = [result for case in CASES if (result := run_case(case)) is not None]

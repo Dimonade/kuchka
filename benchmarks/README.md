@@ -14,10 +14,15 @@ Cases:
 2. `Fraction` construction alone (`Fraction(x) * scale`, same `int` input as case 3 so the two isolate the same layer) -- the cost `kuchka` inherits from its own design choice, independent of `kuchka`.
 3. A single `kuchka` constructor call (`Millivolt(x)`) -- construction cost, what a boundary layer pays once per raw reading.
 4. A batch of `kuchka` constructor calls over a list -- the realistic shape of translating a burst of acquisition samples, not just one call in isolation.
-5. `parse("2350 mV", Voltage)` -- reading a value from text, as a configuration file or a command line delivers it.
-6. `repr` of a quantity -- the cost of displaying a value.
-7. Arithmetic on already-constructed quantities that keeps the dimension (`+`, `<`) -- the steady-state cost once inside the measurement domain, which is what dominates a hot loop that does more than one operation per sample.
-8. Arithmetic that changes the dimension (`*`, `/`) -- the same, for products and ratios such as Ohm's law.
+5. `Voltage.of(x, MILLIVOLT)` -- the same construction for a unit that is held as a value, which is how every unit constructor is built.
+6. `Celsius(x)` -- a construction on an affine scale, which adds an offset.
+7. `parse("2350 mV", Voltage)` -- reading a value from text, as a configuration file or a command line delivers it.
+8. `wire.dump(value)` and a Pydantic `model_validate` of a `Voltage` field -- the two boundaries a value crosses on its way to and from a configuration or a report.
+9. `repr`, `auto_scale()` -- displaying a value and finding the unit it reads best in.
+10. `to(VOLT)` and `float_in(VOLT)` -- a conversion to another unit, and the plain `float` a driver or a plot takes.
+11. Arithmetic on already-constructed quantities that keeps the dimension (`+`, `<`) -- the steady-state cost once inside the measurement domain, which is what dominates a hot loop that does more than one operation.
+12. Arithmetic that changes the dimension (`*`, `/`) -- the same, for products and ratios such as Ohm's law.
+13. Whole steps and counts (`//`, and a sample rate times a window) -- the exact count of steps in a duration, and of samples in a window.
 
 ## Method
 
@@ -36,6 +41,23 @@ uv run python benchmarks/construction.py
 
 and with `--profile` to see where the time of one construction goes, per function.
 
+The same script prints JSON with `--json`, which two other views are built on.
+The cases on several interpreters side by side, each in an environment of its own outside the repository, installing the interpreters `uv` does not have yet:
+
+```sh
+uv run python benchmarks/matrix.py 3.11 3.12 3.13
+```
+
+And a previous release against this tree, with the same script and the same interpreter, since the numbers of two machines do not compare and those of one machine do.
+A case that a release does not have is skipped:
+
+```sh
+uv run --python 3.11 --no-project --with "kuchka==0.2.0" --with pydantic python benchmarks/construction.py
+uv run --python 3.11 --no-dev --extra pydantic python benchmarks/construction.py
+```
+
+Timings on a machine that is doing something else spread, and the best repeat is the one that survives it: run these on a quiet machine, and trust the ratios between rows before the microseconds.
+
 ```text
 environment:
   python:   3.11.16 (CPython)
@@ -47,18 +69,18 @@ environment:
   loop:     7.4 ns per empty iteration
 ```
 
-| Case                                                              | us/sample |   MSa/s | spread |
-| ----------------------------------------------------------------- | --------: | ------: | -----: |
-| raw float divide (no correctness guarantees)                      |    0.0152 | 65.9100 |   0.2% |
-| Fraction(x) \* scale (kuchka's own construction cost, no wrapper) |    0.8590 |  1.1642 |   0.3% |
-| Millivolt(x): a single kuchka construction                        |    2.8837 |  0.3468 |   0.0% |
-| Millivolt(x) over a batch of 1000 raw readings                    |    2.8323 |  0.3531 |   1.2% |
-| parse("2350 mV", Voltage): reading a value from text              |    8.3692 |  0.1195 |   0.3% |
-| repr(Millivolt): display cost, not construction                   |    3.9620 |  0.2524 |   0.3% |
-| Voltage + Voltage (steady-state hot-loop addition)                |    1.9351 |  0.5168 |   1.9% |
-| Voltage < Voltage (a threshold check)                             |    0.3428 |  2.9168 |   0.4% |
-| Voltage \* Current -> Power (one multiplication)                  |    5.0966 |  0.1962 |   0.2% |
-| Voltage / Current -> Resistance (Ohm's law, one division)         |    5.3588 |  0.1866 |   0.4% |
+| Case                                                                   | us/sample |   MSa/s | spread |
+| ---------------------------------------------------------------------- | --------: | ------: | -----: |
+| `raw / 1000.0` (raw float divide, no correctness guarantees)           |    0.0152 | 65.9100 |   0.2% |
+| `Fraction(raw) * SCALE` (`kuchka`'s own construction cost, no wrapper) |    0.8590 |  1.1642 |   0.3% |
+| `Millivolt(x)`: a single `kuchka` construction                         |    2.8837 |  0.3468 |   0.0% |
+| `Millivolt(x)` over a batch of 1000 raw readings                       |    2.8323 |  0.3531 |   1.2% |
+| `parse("2350 mV", Voltage)`: reading a value from text                 |    8.3692 |  0.1195 |   0.3% |
+| `repr(value)`: display cost, not construction                          |    3.9620 |  0.2524 |   0.3% |
+| `a + b`: `Voltage + Voltage`, steady-state hot-loop addition           |    1.9351 |  0.5168 |   1.9% |
+| `a < b`: `Voltage < Voltage`, a threshold check                        |    0.3428 |  2.9168 |   0.4% |
+| `voltage * current` -> `Power`: one multiplication                     |    5.0966 |  0.1962 |   0.2% |
+| `voltage / current` -> `Resistance`: Ohm's law, one division           |    5.3588 |  0.1866 |   0.4% |
 
 ## Conclusion
 
