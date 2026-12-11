@@ -16,7 +16,7 @@ It can be adopted one function signature at a time.
 Key features are:
 
 - **Checked before it runs**: a wrong dimension is a static type error in `mypy` and `pyright`, on ordinary Python types.
-- **Physics in the arithmetic**: over 120 quantities and more than 700 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
+- **Physics in the arithmetic**: over 120 quantities in 5 quantity families and more than 770 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
 - **Exact**: magnitudes are rational numbers, so `Volt(0.1) + Volt(0.2) == Volt(0.3)`, and a conversion never rounds.
 - **Strict at the boundary**: `parse("2800 mV", Voltage)` reads text, a bare number is refused, no unit spelling can mean two units, and `Bounds` limits a range in any unit.
 - **Interoperable**: Pydantic v2 models, `msgspec` structs, and `attrs` classes read and write measurements as exact text.
@@ -90,7 +90,8 @@ Plain numbers carry their unit in a variable name, and a name cannot stop a mist
 ```python
 voltage_mv = 4200
 current_ma = 150
-power_w = voltage_mv * current_ma  # 630000: microwatts, named watts.
+power = voltage_mv * current_ma
+# 630000: microwatts. The prefixes shift, so the name must too, but does not.
 ```
 
 With `kuchka` the product is a `Power`, whatever the prefixes of the factors are:
@@ -176,14 +177,14 @@ The [Quick start](#quick-start) reads the same measurements from TOML, JSON, and
 A `NewType("Voltage", float)` or a frozen dataclass with a `volts` field is a fair answer for one quantity and no arithmetic.
 It stops being one when the program has to read `"2800 mV"`, divide a `Voltage` by a `Resistance`, compare `0.1 V + 0.2 V` with `0.3 V`, or accept a `Current` field from a configuration file:
 
-| You need                                | A hand-rolled wrapper                        | `kuchka`                                              |
-| --------------------------------------- | -------------------------------------------- | ----------------------------------------------------- |
-| `Voltage / Resistance` is a `Current`   | one function per formula, written and tested | `Volt(3.3) / Ohm(100)`, typed by the checker          |
-| Read `"2800 mV"` from text              | a parser, a prefix table, and error messages | `parse("2800 mV", Voltage)`                           |
-| `0.1 V + 0.2 V == 0.3 V`                | false with `float`                           | true: exact rational arithmetic                       |
-| mV, V, and kV in one program            | converted by hand at every use               | `.to(VOLT)`, and display in the unit that reads best  |
-| A Pydantic, `msgspec`, or `attrs` field | a validator per field and per serializer     | `kuchka.pydantic`, `kuchka.msgspec`, `kuchka.attrs`   |
-| The next hundred quantities             | written and maintained by you                | included: over 120 quantities and more than 700 units |
+| You need                                | A hand-rolled wrapper                        | `kuchka`                                                                     |
+| --------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Voltage / Resistance` is a `Current`   | one function per formula, written and tested | `Volt(3.3) / Ohm(100)`, typed by the checker                                 |
+| Read `"2800 mV"` from text              | a parser, a prefix table, and error messages | `parse("2800 mV", Voltage)`                                                  |
+| `0.1 V + 0.2 V == 0.3 V`                | false with `float`                           | true: exact rational arithmetic                                              |
+| mV, V, and kV in one program            | converted by hand at every use               | `.to(VOLT)`, `.auto_scale()`, and `.clock_parts()`                           |
+| A Pydantic, `msgspec`, or `attrs` field | a validator per field and per serializer     | `kuchka.pydantic`, `kuchka.msgspec`, `kuchka.attrs`                          |
+| The next hundred quantities             | written and maintained by you                | included: over 120 quantities in 5 quantity families and more than 770 units |
 
 If the program needs one quantity and no arithmetic, a `NewType` is the right tool.
 
@@ -192,7 +193,7 @@ If the program needs one quantity and no arithmetic, a `NewType` is the right to
 `kuchka` is aimed at engineering application code where the physical vocabulary is known ahead of time and correctness matters more than arbitrary unit flexibility.
 Typical examples include device configuration, hardware interfaces, control logic, protocol handling, test infrastructure, and reports.
 
-It is less suited to scientific workloads where quantities are primarily NumPy arrays, units are user-defined or discovered at runtime, or arbitrary compound units need to be parsed.
+Currently, it is less suited to scientific workloads where quantities are primarily NumPy arrays, units are user-defined or discovered at runtime, or arbitrary compound units need to be parsed.
 In those cases, an established general-purpose library may fit the problem better.
 See [Comparison with existing tools][docs/comparison.md] for the trade-offs.
 
@@ -359,7 +360,7 @@ LedLimits.model_validate({**raw, "max_current": 20})  # rejected: `ValueError`.
 ```
 
 The refusals are Pydantic's own `ValidationError`, with the path of the field and a message that says what to write: `0.5 A is above 100 mA, the most allowed.` and `20 has no unit, so it does not say what it measures`.
-The model also writes JSON back, and describes the field in its JSON Schema (`pip install kuchka[pydantic]`).
+The model also writes JSON back, and describes the field in its JSON Schema (`uv add "kuchka[pydantic]"`, or `pip install "kuchka[pydantic]"`).
 
 **With `attrs`**, the same in a converter and a validator per field; `kuchka.attrs` imports nothing from `attrs`, so there is no extra to install:
 
@@ -418,13 +419,13 @@ from fractions import Fraction
 from kuchka import Proportion
 from kuchka import Volt
 
-parse("0.1 V", Voltage) == Volt(Fraction(1, 10))  # True: the number is read exactly
-parse("1/3 V", Voltage) == Volt(1) / 3  # True: a fraction holds what no decimal can
+parse("0.1 V", Voltage) == Volt(Fraction(1, 10))  # True: the number is read exactly.
+parse("1/3 V", Voltage) == Volt(1) / 3  # True: a fraction holds what no decimal can.
 parse("-40 °C", Temperature)  # -40 °C
 parse("25 %", Proportion)
-# 25 %: a proportion needs its unit too, since 25 is a ratio of 25
+# 25 %: a proportion needs its unit too, since 25 is a ratio of 25.
 parse("0.25", Proportion, require_unit=False)
-# 0.25 1: a ratio, where a text is known to be one
+# 0.25 1: a ratio, where a text is known to be one.
 ```
 
 The tables accept the notations that real files use, so these all read as the same temperature:
@@ -489,7 +490,7 @@ wire.to_dict(Volt(1) / 3)  # {'value': '1/3', 'unit': 'V'}
 `to_dict` writes the number and the unit as two fields, for a JSON document or a database row, and `from_dict` reads them back exactly.
 
 Every refusal is a `ParseError`, which is a `ValueError`, so a validation framework reports it without a wrapper.
-A `msgspec` struct reads and writes the same text through the hooks of `kuchka.msgspec` (`pip install kuchka[msgspec]`); see [The wire form][docs/concepts/wire_form.md] and [Bounds][docs/concepts/bounds.md].
+A `msgspec` struct reads and writes the same text through the hooks of `kuchka.msgspec` (`uv add "kuchka[msgspec]"`, or `pip install "kuchka[msgspec]"`); see [The wire form][docs/concepts/wire_form.md] and [Bounds][docs/concepts/bounds.md].
 
 The [limits-file example][docs/examples/config_migration/README.md] reads one realistic file all four ways, and migrates the legacy file it came from.
 
@@ -532,23 +533,23 @@ drum_speed = RadianPerSecond(2.5)  # 0.5 m/s on a 0.2 m drum.
 winding_heat_capacity = JoulePerKelvin(900)
 
 # Mechanics: the weight and the work of lifting it.
-weight = load * gravity  # Mass * Acceleration -> Force
-work = weight * height  # Force * Length -> Energy
-lift_time = height / lift_speed  # Length / Velocity -> Time
-useful_power = work / lift_time  # Energy / Time -> Power
+weight = load * gravity  # Mass * Acceleration -> Force.
+work = weight * height  # Force * Length -> Energy.
+lift_time = height / lift_speed  # Length / Velocity -> Time.
+useful_power = work / lift_time  # Energy / Time -> Power.
 
 # Electrics: what the supply delivers for the same lift.
-supply_power = supply * current  # Voltage * Current -> Power
-supply_energy = supply_power * lift_time  # Power * Time -> Energy
-efficiency = useful_power / supply_power  # Power / Power -> Proportion
+supply_power = supply * current  # Voltage * Current -> Power.
+supply_energy = supply_power * lift_time  # Power * Time -> Energy.
+efficiency = useful_power / supply_power  # Power / Power -> Proportion.
 
 # Rotation: the same power measured on the drum shaft.
 shaft_torque = Torque.from_force(weight, drum_radius)
-shaft_power = shaft_torque * drum_speed  # Torque * AngularVelocity -> Power
+shaft_power = shaft_torque * drum_speed  # Torque * AngularVelocity -> Power.
 
 # Heat: what the winding has to absorb.
-losses = supply_energy - work  # Energy - Energy -> Energy
-rise = losses / winding_heat_capacity  # Energy / HeatCapacity -> TemperatureDelta
+losses = supply_energy - work  # Energy - Energy -> Energy.
+rise = losses / winding_heat_capacity  # Energy / HeatCapacity -> TemperatureDelta.
 
 print(weight, work, lift_time)
 # 2451.6625 N 29419.95 J 24 s
@@ -693,7 +694,7 @@ from kuchka import Millisecond
 from kuchka import Second
 
 reading = Second(1_700_000_000).to_instant()
-reading + Millisecond(500)  # -> Instant, 500 ms later
+reading + Millisecond(500)  # -> Instant, 500 ms later.
 reading - Second(100).to_instant()  # -> Time(1_699_999_900)
 reading + reading  # rejected: `MeasurementError`.
 ```
@@ -721,9 +722,8 @@ from kuchka import Degree
 
 Degree(350) + Degree(20) == Degree(10)
 Degree(300).difference(Degree(350)) == Degree(-50)
-Degree(10) < Degree(
-    20
-)  # rejected: no total order on a circle (`TypeError`, naming `AngularDisplacement`).
+Degree(10) < Degree(20)
+# rejected: no total order on a circle (`TypeError`, naming `AngularDisplacement`).
 ```
 
 `+` and `-` use ordinary wraparound arithmetic.
@@ -1043,8 +1043,8 @@ Genuine reciprocal pairs remain reciprocal:
 ```python
 from kuchka import Second
 
-rate = 1 / Second(2).to_sampling_period()  # -> SampleRate
-period = 1 / rate  # -> SamplingPeriod
+rate = 1 / Second(2).to_sampling_period()  # -> SampleRate.
+period = 1 / rate  # -> SamplingPeriod.
 ```
 
 For APIs that can accept either a `Frequency` or a `SampleRate`, `ConvertibleToFrequency` provides an explicit common protocol:
@@ -1067,8 +1067,8 @@ from kuchka import MetrePerSecond
 from kuchka import Newton
 from kuchka import Second
 
-push = Newton(20) * Second(3)  # an Impulse
-cart = Kilogram(12) * MetrePerSecond(5)  # a Momentum
+push = Newton(20) * Second(3)  # an Impulse.
+cart = Kilogram(12) * MetrePerSecond(5)  # a Momentum.
 
 push + cart  # rejected: `IncompatibleDimensionError`.
 push.to_momentum() == cart  # True: the push brings the cart from rest to 5 m/s.
@@ -1208,7 +1208,7 @@ from kuchka import Hertz
 import kuchka.constants.codata_2022 as kc
 
 wifi_wavelength = kc.SPEED_OF_LIGHT_IN_VACUUM / Hertz(2_400_000_000)
-# Length: about 0.1249 m
+# Length: about 0.1249 m.
 ```
 
 Some constants are exact by definition; others are CODATA 2022 recommended values.
@@ -1224,7 +1224,7 @@ from kuchka import Milligray
 from kuchka.constants import icrp_103
 
 EquivalentDose.from_absorbed_dose(Milligray(3), icrp_103.ALPHA_PARTICLES)
-# EquivalentDose: 60 mSv
+# EquivalentDose: 60 mSv.
 ```
 
 ## Errors

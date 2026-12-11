@@ -64,6 +64,23 @@ def _owners_of(unit: object) -> str:
     return f" It is a unit of {', '.join(owners)}." if owners else ""
 
 
+class _RemovedMagnitude:
+    """Say what replaced `magnitude`, as the error of reading it.
+
+    A descriptor and not a `__getattr__`: a class with a `__getattr__` pays for it on
+    every attribute it has, and a measurement is read many times for each one built.
+    """
+
+    def __get__(self, instance: object, owner: type) -> NoReturn:
+        kind = owner.__name__
+        msg = (
+            f"{kind} has no `magnitude`: the number it stores is "
+            f"`value_in({kind}.canonical_unit)`, and `value_in(unit)` gives the value "
+            "in any unit of it."
+        )
+        raise AttributeError(msg)
+
+
 class ScalarQuantity(Generic[_UnitT]):
     """Any scalar quantity of any algebraic shape: the base of every measurement.
 
@@ -195,8 +212,10 @@ class ScalarQuantity(Generic[_UnitT]):
         This is what the library builds results with, and it is private because a
         number in a unit is what a caller has, which is `of`.
         """
+        cls._validate(magnitude, display_unit)
         made = cls.__new__(cls)
-        made._store(magnitude, display_unit)  # noqa: SLF001 -- the state of its own type
+        object.__setattr__(made, "_magnitude", magnitude)
+        object.__setattr__(made, "_display_unit", display_unit)
         return made
 
     @classmethod
@@ -346,20 +365,8 @@ class ScalarQuantity(Generic[_UnitT]):
         self._store(magnitude, display_unit)
 
     if not TYPE_CHECKING:
-        # Runtime only, so a type checker still rejects a misspelled attribute.
-
-        def __getattr__(self, name: str) -> NoReturn:
-            """Say what replaced `magnitude`, and otherwise refuse as Python does."""
-            kind = type(self).__name__
-            if name == "magnitude":
-                msg = (
-                    f"{kind} has no `magnitude`: the number it stores is "
-                    f"`value_in({kind}.canonical_unit)`, and `value_in(unit)` gives "
-                    "the value in any unit of it."
-                )
-            else:
-                msg = f"{kind!r} object has no attribute {name!r}"
-            raise AttributeError(msg)
+        # Runtime only, so that a type checker still rejects the attribute.
+        magnitude = _RemovedMagnitude()
 
     def value_in(self, unit: _UnitT) -> Fraction:
         """Exact magnitude expressed in `unit`, which has to be a unit of this type.
@@ -434,17 +441,14 @@ class ScalarQuantity(Generic[_UnitT]):
         Fraction(100, 1)
 
         """
-        if not cls._is_a_unit_of_this_kind(unit):
+        try:
+            magnitude = cls._magnitude_of(to_exact(value), unit)
+        except AttributeError:  # no scale or offset to read: it is no unit
             msg = (
                 f"{cls.__name__} is built in a {cls._unit_type.__name__}, got {unit!r}."
             )
-            raise InvalidMeasurementError(msg)
-        return cls._make(cls._magnitude_of(to_exact(value), unit), unit)
-
-    @classmethod
-    def _is_a_unit_of_this_kind(cls, unit: object) -> bool:
-        """Return whether `unit` is the kind of unit definition this type shows."""
-        return isinstance(unit, cls._unit_type)
+            raise InvalidMeasurementError(msg) from None
+        return cls._make(magnitude, unit)
 
     @classmethod
     def _magnitude_of(cls, value: Fraction, unit: _UnitT) -> Fraction:
