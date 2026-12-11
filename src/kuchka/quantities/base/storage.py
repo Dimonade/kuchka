@@ -450,7 +450,6 @@ class ScalarQuantity(Generic[_UnitT]):
             raise InvalidMeasurementError(msg) from None
         return cls._make(magnitude, unit)
 
-
     @classmethod
     def _magnitude_of(cls, value: Fraction, unit: _UnitT) -> Fraction:
         """Return the canonical magnitude of `value` in `unit`, which is checked.

@@ -44,4 +44,3 @@ def test_another_missing_attribute_is_refused_as_python_does() -> None:
 def test_the_hint_is_a_descriptor_so_that_no_attribute_pays_for_it() -> None:
     assert "magnitude" in vars(ScalarQuantity)
     assert "__getattr__" not in vars(ScalarQuantity)
-
