@@ -34,15 +34,15 @@ def test_a_type_declares_slots_and_its_instances_have_no_dictionary(cls: type) -
 def test_a_type_binds_a_canonical_unit_that_stores_the_magnitude_unscaled(
     cls: type,
 ) -> None:
-    assert "_canonical_unit" in vars(cls), (
+    assert "canonical_unit" in vars(cls), (
         f"{cls.__name__} has no canonical unit bound by its unit module"
     )
-    unit = cls._canonical_unit
+    unit = cls.canonical_unit
     assert isinstance(unit, cls._unit_type)
     if hasattr(unit, "dimension"):
         assert unit.dimension == cls.dimension
     assert unit.scale == Fraction(1)
     assert getattr(unit, "offset", Fraction(0)) == Fraction(0)
-    value = cls(Fraction(7, 3), unit)
+    value = cls._make(Fraction(7, 3), unit)
     assert value.value_in(unit) == Fraction(7, 3)
     assert value.unit is unit

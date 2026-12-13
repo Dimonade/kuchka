@@ -25,6 +25,7 @@ from kuchka.quantities.electromagnetics import specific_charge
 from kuchka.quantities.electromagnetics import specific_current
 from kuchka.quantities.electromagnetics import surface_charge_density
 from kuchka.quantities.electromagnetics import voltage
+from kuchka.quantities.electromagnetics import voltage_level
 from kuchka.quantities.electromagnetics import voltage_squared
 from kuchka.quantities.electromagnetics import volume_charge_density
 from kuchka.quantities.electromagnetics.ac_power import *
@@ -50,6 +51,7 @@ from kuchka.quantities.electromagnetics.specific_charge import *
 from kuchka.quantities.electromagnetics.specific_current import *
 from kuchka.quantities.electromagnetics.surface_charge_density import *
 from kuchka.quantities.electromagnetics.voltage import *
+from kuchka.quantities.electromagnetics.voltage_level import *
 from kuchka.quantities.electromagnetics.voltage_squared import *
 from kuchka.quantities.electromagnetics.volume_charge_density import *
 
@@ -76,6 +78,7 @@ __all__ += specific_current.__all__
 __all__ += surface_charge_density.__all__
 __all__ += voltage.__all__
 __all__ += electric_field_strength_squared.__all__
+__all__ += voltage_level.__all__
 __all__ += voltage_squared.__all__
 __all__ += current_squared.__all__
 __all__ += volume_charge_density.__all__

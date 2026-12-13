@@ -10,6 +10,7 @@ import pytest
 from kuchka.internal.constants import PI
 from kuchka.units import angular
 from tests.quantities.angle_radians.precision import TRUE_PI
+from tests.support.stored import stored
 
 
 def test_pi_is_correct_to_one_hundred_decimals() -> None:
@@ -54,4 +55,4 @@ def test_degree_family_values_never_involve_pi() -> None:
         angular.Gradian(100),
         angular.Turn(Fraction(1, 4)),
     ):
-        assert angle.magnitude.denominator <= angular.ARCSECOND.scale.denominator
+        assert stored(angle).denominator <= angular.ARCSECOND.scale.denominator

@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import Time
 
-SamplingPeriod._canonical_unit = SECOND  # noqa: SLF001 -- reused from Time's own SECOND
+SamplingPeriod.canonical_unit = SECOND
 
 
 def _via_time(

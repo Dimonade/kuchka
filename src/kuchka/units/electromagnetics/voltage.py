@@ -95,8 +95,18 @@ True
 
 hold exactly.
 
-`VOLTAGE_UNITS` maps symbols such as ``"µV"``, ``"mV"``, ``"V"``, and ``"kV"`` to their
-constructors.
+The centivolt, `Centivolt`, is 0.01 V.
+Engineering practice seldom quotes a voltage in it, but the wire protocol of some
+devices counts voltage in centivolts, such as that of the DPM8624, and it is exact too:
+
+>>> Centivolt(1250) == Volt(12.5)
+True
+
+A prefix that steps by a hundred is no step of a thousand, so the centivolt is on no
+ladder of `auto_scale`, and a voltage never scales to it by itself.
+
+`VOLTAGE_UNITS` maps symbols such as ``"µV"``, ``"mV"``, ``"cV"``, ``"V"``, and ``"kV"``
+to their constructors.
 This is intended for boundary code such as parsed configuration files, where the unit
 arrives as data.
 
@@ -121,14 +131,13 @@ from kuchka.dimensions import VOLTAGE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Voltage
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
     from kuchka.quantities import UnitDef
 
 VOLT_NAME = "volt"
@@ -137,6 +146,7 @@ VOLT_SYMBOL = "V"
 NANOVOLT = prefixed_unit(prefixes.NANO, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 MICROVOLT = prefixed_unit(prefixes.MICRO, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 MILLIVOLT = prefixed_unit(prefixes.MILLI, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
+CENTIVOLT = prefixed_unit(prefixes.CENTI, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 VOLT = prefixed_unit(prefixes.UNIT, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 KILOVOLT = prefixed_unit(prefixes.KILO, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 MEGAVOLT = prefixed_unit(prefixes.MEGA, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
@@ -145,7 +155,7 @@ TERAVOLT = prefixed_unit(prefixes.TERA, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 PETAVOLT = prefixed_unit(prefixes.PETA, VOLT_NAME, VOLT_SYMBOL, VOLTAGE)
 
 
-Voltage._canonical_unit = VOLT  # noqa: SLF001 -- this module owns Voltage's canonical unit
+Voltage.canonical_unit = VOLT
 
 
 def Nanovolt(value: Numeric) -> Voltage:
@@ -177,7 +187,7 @@ def Nanovolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * NANOVOLT.scale, NANOVOLT)
+    return Voltage.of(value, NANOVOLT)
 
 
 def Microvolt(value: Numeric) -> Voltage:
@@ -208,7 +218,7 @@ def Microvolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * MICROVOLT.scale, MICROVOLT)
+    return Voltage.of(value, MICROVOLT)
 
 
 def Millivolt(value: Numeric) -> Voltage:
@@ -245,7 +255,48 @@ def Millivolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * MILLIVOLT.scale, MILLIVOLT)
+    return Voltage.of(value, MILLIVOLT)
+
+
+def Centivolt(value: Numeric) -> Voltage:
+    """Construct a Voltage from a magnitude expressed in centivolts.
+
+    Parameters
+    ----------
+    value : Numeric
+        Voltage magnitude in centivolts.
+
+    Returns
+    -------
+    Voltage
+        Voltage represented in centivolts.
+
+    Notes
+    -----
+    A centivolt is 0.01 V, exactly ten millivolts.
+    It is on no `auto_scale` ladder, since it steps by a hundred from the volt.
+
+    Examples
+    --------
+    A device whose wire protocol counts voltage in whole centivolts, such as the
+    DPM8624, takes a setpoint of 12.5 V as 1250.
+    The value to send is the voltage in centivolts:
+
+    >>> from kuchka.units import CENTIVOLT
+    >>> setpoint = Volt(12.5)
+    >>> setpoint.value_in(CENTIVOLT)
+    Fraction(1250, 1)
+
+    The reply of the same device is read back as a voltage:
+
+    >>> reading = Centivolt(1234)
+    >>> reading
+    1234 cV
+    >>> reading == Volt(12.34)
+    True
+
+    """
+    return Voltage.of(value, CENTIVOLT)
 
 
 def Volt(value: Numeric) -> Voltage:
@@ -283,7 +334,7 @@ def Volt(value: Numeric) -> Voltage:
     -5 V
 
     """
-    return Voltage(to_exact(value) * VOLT.scale, VOLT)
+    return Voltage.of(value, VOLT)
 
 
 def Kilovolt(value: Numeric) -> Voltage:
@@ -321,7 +372,7 @@ def Kilovolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * KILOVOLT.scale, KILOVOLT)
+    return Voltage.of(value, KILOVOLT)
 
 
 def Megavolt(value: Numeric) -> Voltage:
@@ -352,7 +403,7 @@ def Megavolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * MEGAVOLT.scale, MEGAVOLT)
+    return Voltage.of(value, MEGAVOLT)
 
 
 def Gigavolt(value: Numeric) -> Voltage:
@@ -388,7 +439,7 @@ def Gigavolt(value: Numeric) -> Voltage:
     1 GeV
 
     """
-    return Voltage(to_exact(value) * GIGAVOLT.scale, GIGAVOLT)
+    return Voltage.of(value, GIGAVOLT)
 
 
 def Teravolt(value: Numeric) -> Voltage:
@@ -424,7 +475,7 @@ def Teravolt(value: Numeric) -> Voltage:
     True
 
     """
-    return Voltage(to_exact(value) * TERAVOLT.scale, TERAVOLT)
+    return Voltage.of(value, TERAVOLT)
 
 
 def Petavolt(value: Numeric) -> Voltage:
@@ -451,7 +502,7 @@ def Petavolt(value: Numeric) -> Voltage:
     7 PV
 
     """
-    return Voltage(to_exact(value) * PETAVOLT.scale, PETAVOLT)
+    return Voltage.of(value, PETAVOLT)
 
 
 VOLTAGE_UNITS: Mapping[str, Callable[[Numeric], Voltage]] = unit_table(
@@ -460,6 +511,7 @@ VOLTAGE_UNITS: Mapping[str, Callable[[Numeric], Voltage]] = unit_table(
         NANOVOLT: Nanovolt,
         MICROVOLT: Microvolt,
         MILLIVOLT: Millivolt,
+        CENTIVOLT: Centivolt,
         VOLT: Volt,
         KILOVOLT: Kilovolt,
         MEGAVOLT: Megavolt,
@@ -485,6 +537,7 @@ VOLTAGE_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a voltage along, smallest first."""
 
 __all__ = [
+    "CENTIVOLT",
     "GIGAVOLT",
     "KILOVOLT",
     "MEGAVOLT",
@@ -496,6 +549,7 @@ __all__ = [
     "VOLT",
     "VOLTAGE_LADDERS",
     "VOLTAGE_UNITS",
+    "Centivolt",
     "Gigavolt",
     "Kilovolt",
     "Megavolt",

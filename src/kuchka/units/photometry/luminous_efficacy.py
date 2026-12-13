@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LUMINOUS_EFFICACY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import LuminousEfficacy
 from kuchka.quantities import UnitDef
 
@@ -33,7 +32,7 @@ LUMEN_PER_WATT = UnitDef(
     aliases=("cd*sr/W",),
 )
 
-LuminousEfficacy._canonical_unit = LUMEN_PER_WATT  # noqa: SLF001 -- this module owns LuminousEfficacy's canonical unit
+LuminousEfficacy.canonical_unit = LUMEN_PER_WATT
 
 
 def LumenPerWatt(value: Numeric) -> LuminousEfficacy:
@@ -61,7 +60,7 @@ def LumenPerWatt(value: Numeric) -> LuminousEfficacy:
     100 lm/W
 
     """
-    return LuminousEfficacy(to_exact(value) * LUMEN_PER_WATT.scale, LUMEN_PER_WATT)
+    return LuminousEfficacy.of(value, LUMEN_PER_WATT)
 
 
 LUMINOUS_EFFICACY_UNITS: Mapping[str, Callable[[Numeric], LuminousEfficacy]] = (

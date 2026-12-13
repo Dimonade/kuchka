@@ -26,6 +26,7 @@ from kuchka.units.mechanics import energy
 from kuchka.units.mechanics import energy_density as ed
 from kuchka.units.mechanics import power
 from kuchka.units.mechanics import pressure
+from tests.support.stored import stored
 
 CELLS = 96
 CELL_ENERGY = energy.WattHour(875)
@@ -53,8 +54,8 @@ def test_the_pack_energy_density_is_an_energy_density_and_never_a_pressure() -> 
 
 def test_a_pressure_does_not_stand_in_for_an_energy_density() -> None:
     density = ed.WattHourPerLitre(1000)
-    assert density != pressure.Pascal(density.magnitude)
-    assert density.to(ed.JOULE_PER_CUBIC_METRE).magnitude == Fraction(3_600_000_000)
+    assert density != pressure.Pascal(stored(density))
+    assert stored(density.to(ed.JOULE_PER_CUBIC_METRE)) == Fraction(3_600_000_000)
 
 
 def test_runtime_at_a_constant_draw() -> None:

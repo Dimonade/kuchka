@@ -49,14 +49,14 @@ from kuchka.dimensions import SNAP
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Snap
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _FOUR = symbols.SUPERSCRIPT_FOUR
 
@@ -90,7 +90,7 @@ MILLIMETRE_PER_SECOND_FOURTH_POWER = UnitDef(
 METER_PER_SECOND_FOURTH_POWER = METRE_PER_SECOND_FOURTH_POWER
 MILLIMETER_PER_SECOND_FOURTH_POWER = MILLIMETRE_PER_SECOND_FOURTH_POWER
 
-Snap._canonical_unit = METRE_PER_SECOND_FOURTH_POWER  # noqa: SLF001 -- this module owns Snap's canonical unit
+Snap.canonical_unit = METRE_PER_SECOND_FOURTH_POWER
 
 
 def MetrePerSecondFourthPower(value: Numeric) -> Snap:
@@ -115,10 +115,7 @@ def MetrePerSecondFourthPower(value: Numeric) -> Snap:
     8 m/s³
 
     """
-    return Snap(
-        to_exact(value) * METRE_PER_SECOND_FOURTH_POWER.scale,
-        METRE_PER_SECOND_FOURTH_POWER,
-    )
+    return Snap.of(value, METRE_PER_SECOND_FOURTH_POWER)
 
 
 MeterPerSecondFourthPower = MetrePerSecondFourthPower
@@ -147,10 +144,7 @@ def MillimetrePerSecondFourthPower(value: Numeric) -> Snap:
     True
 
     """
-    return Snap(
-        to_exact(value) * MILLIMETRE_PER_SECOND_FOURTH_POWER.scale,
-        MILLIMETRE_PER_SECOND_FOURTH_POWER,
-    )
+    return Snap.of(value, MILLIMETRE_PER_SECOND_FOURTH_POWER)
 
 
 MillimeterPerSecondFourthPower = MillimetrePerSecondFourthPower

@@ -176,8 +176,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import AREA
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Area
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -193,6 +191,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from kuchka.internal.unit_table import SpelledUnit
+    from kuchka.numeric import Numeric
 
 
 _TWO = symbols.SUPERSCRIPT_TWO
@@ -589,7 +588,7 @@ BLACK_SOKHA = UnitDef(
 
 def _construct(value: Numeric, unit: UnitDef) -> Area:
     """Build an Area using the exact scale defined by ``unit``."""
-    return Area(to_exact(value) * unit.scale, unit)
+    return Area.of(value, unit)
 
 
 def RussianSquareMile(value: Numeric) -> Area:

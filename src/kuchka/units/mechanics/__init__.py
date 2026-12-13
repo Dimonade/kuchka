@@ -7,7 +7,8 @@ properties, and mechanical energy:
 - `Momentum` and `Impulse` describe motion and the effects of applied forces.
 - `Torque` describes rotational loading, and `MomentOfInertia`, `AngularMomentum`,
   and `FirstMomentOfMass` the rotating body and its unbalance.
-- `Energy` and `Power` describe mechanical work and its rate of transfer.
+- `Energy` and `Power` describe mechanical work and its rate of transfer, and
+  `PowerLevel` states a power against a reference, in dBW or dBm.
 - `MassFlowRate` and `VolumetricFlowRate` describe how much material passes a section
   per unit of time, of a liquid, a gas, or a solid.
 - `Density`, `EnergyDensity`, and `SpecificEnergy` describe material and energy
@@ -136,6 +137,7 @@ from kuchka.units.mechanics import mass_flow_rate
 from kuchka.units.mechanics import moment_of_inertia
 from kuchka.units.mechanics import momentum
 from kuchka.units.mechanics import power
+from kuchka.units.mechanics import power_level
 from kuchka.units.mechanics import pressure
 from kuchka.units.mechanics import specific_energy
 from kuchka.units.mechanics import specific_power
@@ -158,6 +160,7 @@ from kuchka.units.mechanics.mass_flow_rate import *
 from kuchka.units.mechanics.moment_of_inertia import *
 from kuchka.units.mechanics.momentum import *
 from kuchka.units.mechanics.power import *
+from kuchka.units.mechanics.power_level import *
 from kuchka.units.mechanics.pressure import *
 from kuchka.units.mechanics.specific_energy import *
 from kuchka.units.mechanics.specific_power import *
@@ -182,6 +185,7 @@ __all__ += mass_flow_rate.__all__
 __all__ += moment_of_inertia.__all__
 __all__ += momentum.__all__
 __all__ += power.__all__
+__all__ += power_level.__all__
 __all__ += pressure.__all__
 __all__ += specific_energy.__all__
 __all__ += specific_power.__all__

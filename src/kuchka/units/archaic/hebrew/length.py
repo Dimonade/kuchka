@@ -138,8 +138,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import LENGTH
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Length
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -147,6 +145,8 @@ from kuchka.quantities.base.units import extend_units
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _ETZBA_MID = Decimal("0.022")
 _ETZBA_NAEH = Decimal("0.02")
@@ -256,7 +256,7 @@ def Etzba(value: Numeric) -> Length:
     0.046464 m²
 
     """
-    return Length(to_exact(value) * ETZBA.scale, ETZBA)
+    return Length.of(value, ETZBA)
 
 
 def Tefach(value: Numeric) -> Length:
@@ -290,7 +290,7 @@ def Tefach(value: Numeric) -> Length:
     0.15488 m²
 
     """
-    return Length(to_exact(value) * TEFACH.scale, TEFACH)
+    return Length.of(value, TEFACH)
 
 
 def Zeret(value: Numeric) -> Length:
@@ -325,7 +325,7 @@ def Zeret(value: Numeric) -> Length:
     0.418176 m²
 
     """
-    return Length(to_exact(value) * ZERET.scale, ZERET)
+    return Length.of(value, ZERET)
 
 
 def Amah(value: Numeric) -> Length:
@@ -358,7 +358,7 @@ def Amah(value: Numeric) -> Length:
     2.112 m
 
     """
-    return Length(to_exact(value) * AMAH.scale, AMAH)
+    return Length.of(value, AMAH)
 
 
 def Mil(value: Numeric) -> Length:
@@ -391,7 +391,7 @@ def Mil(value: Numeric) -> Length:
     2.112 km
 
     """
-    return Length(to_exact(value) * MIL.scale, MIL)
+    return Length.of(value, MIL)
 
 
 def Parsa(value: Numeric) -> Length:
@@ -425,7 +425,7 @@ def Parsa(value: Numeric) -> Length:
     12.672 km
 
     """
-    return Length(to_exact(value) * PARSA.scale, PARSA)
+    return Length.of(value, PARSA)
 
 
 def EtzbaNaeh(value: Numeric) -> Length:
@@ -459,7 +459,7 @@ def EtzbaNaeh(value: Numeric) -> Length:
     22 cm
 
     """
-    return Length(to_exact(value) * ETZBA_NAEH.scale, ETZBA_NAEH)
+    return Length.of(value, ETZBA_NAEH)
 
 
 def TefachNaeh(value: Numeric) -> Length:
@@ -492,7 +492,7 @@ def TefachNaeh(value: Numeric) -> Length:
     0.096 m²
 
     """
-    return Length(to_exact(value) * TEFACH_NAEH.scale, TEFACH_NAEH)
+    return Length.of(value, TEFACH_NAEH)
 
 
 def ZeretNaeh(value: Numeric) -> Length:
@@ -526,7 +526,7 @@ def ZeretNaeh(value: Numeric) -> Length:
     60 cm
 
     """
-    return Length(to_exact(value) * ZERET_NAEH.scale, ZERET_NAEH)
+    return Length.of(value, ZERET_NAEH)
 
 
 def AmahNaeh(value: Numeric) -> Length:
@@ -560,7 +560,7 @@ def AmahNaeh(value: Numeric) -> Length:
     2.7648 m²
 
     """
-    return Length(to_exact(value) * AMAH_NAEH.scale, AMAH_NAEH)
+    return Length.of(value, AMAH_NAEH)
 
 
 def MilNaeh(value: Numeric) -> Length:
@@ -594,7 +594,7 @@ def MilNaeh(value: Numeric) -> Length:
     1.92 km
 
     """
-    return Length(to_exact(value) * MIL_NAEH.scale, MIL_NAEH)
+    return Length.of(value, MIL_NAEH)
 
 
 def ParsaNaeh(value: Numeric) -> Length:
@@ -627,7 +627,7 @@ def ParsaNaeh(value: Numeric) -> Length:
     11.52 km
 
     """
-    return Length(to_exact(value) * PARSA_NAEH.scale, PARSA_NAEH)
+    return Length.of(value, PARSA_NAEH)
 
 
 def EtzbaChazonIsh(value: Numeric) -> Length:
@@ -661,7 +661,7 @@ def EtzbaChazonIsh(value: Numeric) -> Length:
     23.8 cm
 
     """
-    return Length(to_exact(value) * ETZBA_CHAZON_ISH.scale, ETZBA_CHAZON_ISH)
+    return Length.of(value, ETZBA_CHAZON_ISH)
 
 
 def TefachChazonIsh(value: Numeric) -> Length:
@@ -694,7 +694,7 @@ def TefachChazonIsh(value: Numeric) -> Length:
     0.19032384 m²
 
     """
-    return Length(to_exact(value) * TEFACH_CHAZON_ISH.scale, TEFACH_CHAZON_ISH)
+    return Length.of(value, TEFACH_CHAZON_ISH)
 
 
 def ZeretChazonIsh(value: Numeric) -> Length:
@@ -728,7 +728,7 @@ def ZeretChazonIsh(value: Numeric) -> Length:
     0.714 m
 
     """
-    return Length(to_exact(value) * ZERET_CHAZON_ISH.scale, ZERET_CHAZON_ISH)
+    return Length.of(value, ZERET_CHAZON_ISH)
 
 
 def AmahChazonIsh(value: Numeric) -> Length:
@@ -761,7 +761,7 @@ def AmahChazonIsh(value: Numeric) -> Length:
     1.7136 m
 
     """
-    return Length(to_exact(value) * AMAH_CHAZON_ISH.scale, AMAH_CHAZON_ISH)
+    return Length.of(value, AMAH_CHAZON_ISH)
 
 
 def MilChazonIsh(value: Numeric) -> Length:
@@ -794,7 +794,7 @@ def MilChazonIsh(value: Numeric) -> Length:
     1.7136 km
 
     """
-    return Length(to_exact(value) * MIL_CHAZON_ISH.scale, MIL_CHAZON_ISH)
+    return Length.of(value, MIL_CHAZON_ISH)
 
 
 def ParsaChazonIsh(value: Numeric) -> Length:
@@ -827,7 +827,7 @@ def ParsaChazonIsh(value: Numeric) -> Length:
     9.1392 km
 
     """
-    return Length(to_exact(value) * PARSA_CHAZON_ISH.scale, PARSA_CHAZON_ISH)
+    return Length.of(value, PARSA_CHAZON_ISH)
 
 
 # Talmudic additions, and their Chazon Ish calibrations
@@ -862,7 +862,7 @@ def Hasit(value: Numeric) -> Length:
     0.185856 m²
 
     """
-    return Length(to_exact(value) * HASIT.scale, HASIT)
+    return Length.of(value, HASIT)
 
 
 def HasitNaeh(value: Numeric) -> Length:
@@ -895,7 +895,7 @@ def HasitNaeh(value: Numeric) -> Length:
     0.256 m²
 
     """
-    return Length(to_exact(value) * HASIT_NAEH.scale, HASIT_NAEH)
+    return Length.of(value, HASIT_NAEH)
 
 
 def HasitChazonIsh(value: Numeric) -> Length:
@@ -927,10 +927,7 @@ def HasitChazonIsh(value: Numeric) -> Length:
     0.10875648 m²
 
     """
-    return Length(
-        to_exact(value) * HASIT_CHAZON_ISH.scale,
-        HASIT_CHAZON_ISH,
-    )
+    return Length.of(value, HASIT_CHAZON_ISH)
 
 
 def Pesiah(value: Numeric) -> Length:
@@ -962,7 +959,7 @@ def Pesiah(value: Numeric) -> Length:
     20.072448 m²
 
     """
-    return Length(to_exact(value) * PESIAH.scale, PESIAH)
+    return Length.of(value, PESIAH)
 
 
 def PesiahNaeh(value: Numeric) -> Length:
@@ -993,7 +990,7 @@ def PesiahNaeh(value: Numeric) -> Length:
     3.456 m²
 
     """
-    return Length(to_exact(value) * PESIAH_NAEH.scale, PESIAH_NAEH)
+    return Length.of(value, PESIAH_NAEH)
 
 
 def PesiahChazonIsh(value: Numeric) -> Length:
@@ -1025,10 +1022,7 @@ def PesiahChazonIsh(value: Numeric) -> Length:
     1.30507776 m²
 
     """
-    return Length(
-        to_exact(value) * PESIAH_CHAZON_ISH.scale,
-        PESIAH_CHAZON_ISH,
-    )
+    return Length.of(value, PESIAH_CHAZON_ISH)
 
 
 def DerekhYom(value: Numeric) -> Length:
@@ -1061,7 +1055,7 @@ def DerekhYom(value: Numeric) -> Length:
     48.582336 km
 
     """
-    return Length(to_exact(value) * DEREKH_YOM.scale, DEREKH_YOM)
+    return Length.of(value, DEREKH_YOM)
 
 
 def DerekhYomNaeh(value: Numeric) -> Length:
@@ -1093,10 +1087,7 @@ def DerekhYomNaeh(value: Numeric) -> Length:
     43.2 km
 
     """
-    return Length(
-        to_exact(value) * DEREKH_YOM_NAEH.scale,
-        DEREKH_YOM_NAEH,
-    )
+    return Length.of(value, DEREKH_YOM_NAEH)
 
 
 def DerekhYomChazonIsh(value: Numeric) -> Length:
@@ -1128,10 +1119,7 @@ def DerekhYomChazonIsh(value: Numeric) -> Length:
     52.5504 km
 
     """
-    return Length(
-        to_exact(value) * DEREKH_YOM_CHAZON_ISH.scale,
-        DEREKH_YOM_CHAZON_ISH,
-    )
+    return Length.of(value, DEREKH_YOM_CHAZON_ISH)
 
 
 HEBREW_LENGTH_UNITS: Mapping[str, Callable[[Numeric], Length]] = unit_table(

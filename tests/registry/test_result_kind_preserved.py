@@ -13,14 +13,15 @@ from kuchka import SamplingPeriod
 from kuchka import Voltage
 from kuchka.units import proportion
 from kuchka.units.electromagnetics import voltage
+from tests.support.stored import stored
 
-SAMPLE_RATE = SampleRate(Fraction(8), SampleRate._canonical_unit)  # noqa: SLF001
-
-
-SAMPLING_PERIOD = SamplingPeriod(Fraction(1, 8), SamplingPeriod._canonical_unit)  # noqa: SLF001
+SAMPLE_RATE = SampleRate._make(Fraction(8), SampleRate.canonical_unit)
 
 
-BAUD_RATE = BaudRate(Fraction(9600), BaudRate._canonical_unit)  # noqa: SLF001
+SAMPLING_PERIOD = SamplingPeriod._make(Fraction(1, 8), SamplingPeriod.canonical_unit)
+
+
+BAUD_RATE = BaudRate._make(Fraction(9600), BaudRate.canonical_unit)
 
 
 @pytest.mark.parametrize(
@@ -46,7 +47,7 @@ def test_a_proportion_keeps_the_kind_of_the_other_operand(
 
 
 def test_a_scaled_role_keeps_its_own_unit_and_value() -> None:
-    assert (SAMPLE_RATE * proportion.Percent(50)).magnitude == Fraction(4)
+    assert stored(SAMPLE_RATE * proportion.Percent(50)) == Fraction(4)
     assert str(SAMPLE_RATE * proportion.Percent(50)) == "4 Sa/s"
     assert str(BAUD_RATE * proportion.Percent(50)) == "4800 Bd"
-    assert (SAMPLING_PERIOD / proportion.Percent(50)).magnitude == Fraction(1, 4)
+    assert stored(SAMPLING_PERIOD / proportion.Percent(50)) == Fraction(1, 4)

@@ -14,15 +14,16 @@ from kuchka import InvalidMeasurementError
 from kuchka.internal import symbols
 from kuchka.internal.constants import PI
 from kuchka.units import angular
+from tests.support.stored import stored
 
 
 def test_degree_construction_is_exact():
-    assert angular.Degree(90).magnitude == Fraction(1, 4)
+    assert stored(angular.Degree(90)) == Fraction(1, 4)
 
 
 def test_turn_is_canonical():
-    assert angular.Turn(1).magnitude == Fraction(1)
-    assert angular.Turn(Fraction(1, 3)).magnitude == Fraction(1, 3)
+    assert stored(angular.Turn(1)) == Fraction(1)
+    assert stored(angular.Turn(Fraction(1, 3))) == Fraction(1, 3)
 
 
 @pytest.mark.parametrize(
@@ -71,7 +72,7 @@ def test_cross_unit_equality_is_exact(a, b):
 
 
 def test_the_ratio_between_two_non_radian_angles_is_rational():
-    assert angular.Degree(180).magnitude / angular.Turn(1).magnitude == Fraction(1, 2)
+    assert stored(angular.Degree(180)) / stored(angular.Turn(1)) == Fraction(1, 2)
 
 
 def test_addition_wraps_exactly():
@@ -87,7 +88,7 @@ def test_difference_gives_shortest_signed_path():
 
 
 def test_construction_does_not_auto_normalize():
-    assert angular.Degree(370).magnitude == Fraction(370, 360)
+    assert stored(angular.Degree(370)) == Fraction(370, 360)
 
 
 def test_normalize_wraps():
@@ -140,6 +141,6 @@ def test_every_arithmetic_result_lies_within_one_turn() -> None:
         "negation": -a,
     }
     for name, result in results.items():
-        assert 0 <= result.magnitude < 1, name
-    assert (a + b).magnitude == Fraction(1, 36)
-    assert (b - a).magnitude == Fraction(1, 12)
+        assert 0 <= stored(result) < 1, name
+    assert stored(a + b) == Fraction(1, 36)
+    assert stored(b - a) == Fraction(1, 12)

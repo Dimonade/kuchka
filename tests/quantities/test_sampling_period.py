@@ -16,6 +16,7 @@ from kuchka.units.electromagnetics import voltage
 from kuchka.units.temporal import sample_rate
 from kuchka.units.temporal import sampling_period as sp
 from kuchka.units.temporal import time
+from tests.support.stored import stored
 
 
 def test_time_as_sampling_period_returns_a_sampling_period():
@@ -94,7 +95,7 @@ def test_every_time_unit_is_the_display_unit_of_its_sampling_period():
     for symbol, constructor in time.TIME_UNITS.items():
         period = constructor(2).to_sampling_period()
         assert period.unit is constructor(2).unit, symbol
-        assert period.magnitude == constructor(2).magnitude, symbol
+        assert stored(period) == stored(constructor(2)), symbol
 
 
 def test_the_sampling_period_table_displays_in_the_unit_it_is_named_for():

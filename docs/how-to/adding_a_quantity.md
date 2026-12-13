@@ -50,7 +50,7 @@ A specialisation records meaning and shape and converts no value.
 Moving between it and its principal kind is explicit, with named conversions in the `to_x` and `from_x` style (`Time.to_sampling_period()`, `SamplingPeriod.to_time()`).
 `SampleRate`, `BaudRate`, and `Activity` are specialisations of `Frequency`, `ApparentPower` and `ReactivePower` of `Power`, `Stress` of `Pressure`, `Fluence` of `SurfaceTension`, `AbsorbedDose` and `EquivalentDose` of `SpecificEnergy`, `Exposure` of `SpecificCharge`, and `Entropy`, `SpecificEntropy`, and `MolarEntropy` of `HeatCapacity`, `SpecificHeatCapacity`, and `MolarHeatCapacity`.
 A role may have no conversion out: a sievert times a kilogram is not an energy, so `EquivalentDose` has no `to_specific_energy()`, and the refusal says so.
-A role takes part in arithmetic only when it is scaled by a dimensionless value, divided by itself, multiplied by its reciprocal, or named by a rule.
+A role takes part in arithmetic only when it is scaled by a dimensionless value, divided by itself, multiplied by its reciprocal, multiplied by the duration it counts (`_register_count`), or named by a rule.
 Every other product goes through the conversion first, so `Stress * Area` is refused with a hint and `stress.to_pressure() * area` is a `Force`.
 A `_rule` may name a role as an operand or as the result, and then only that product changes: `_rule(AbsorbedDoseRate, "*", Time, AbsorbedDose)` makes a dose rate times a duration a dose, and `AbsorbedDoseRate * Mass` stays refused.
 Declare a rule for a role when the product is what the instrument or the formula means, and not for a product that only has the right dimension.
@@ -62,7 +62,7 @@ A second linear kind that states no relation is refused when the module is impor
 A type needs units before it can display anything:
 
 1. a module in `kuchka.units`, in the package [its dimension belongs to](adding_a_unit.md#where-the-module-goes), with the unit definitions, a `*_UNITS` table, and an `__all__`,
-2. the canonical unit, with scale 1, set in that module as `Absement._canonical_unit = METRE_SECOND`,
+2. the canonical unit, with scale 1, set in that module as `Absement.canonical_unit = METRE_SECOND`,
 3. an entry in the `_UNITS_OF` block of `kuchka/units/__init__.py`, which binds the table to the type,
 4. an entry in the `_LADDERS_OF` block beside it when the units come in prefixes, with a `*_LADDERS` constant in the unit module, and otherwise the reason for none in `NO_LADDER` in `tests/contract/test_ladder_coverage.py`.
 

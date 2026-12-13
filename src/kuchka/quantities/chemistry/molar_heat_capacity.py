@@ -103,7 +103,7 @@ class MolarHeatCapacity(LinearQuantity):
         quantities, so the conversion is a statement of meaning.
         The display unit carries through.
         """
-        return MolarEntropy(self._magnitude, self._display_unit)
+        return MolarEntropy._make(self._magnitude, self._display_unit)
 
 
 class MolarEntropy(LinearQuantity):
@@ -169,7 +169,7 @@ class MolarEntropy(LinearQuantity):
         Use it when the product is meant, and not to read a change of entropy as a heat.
         The display unit carries through.
         """
-        return MolarHeatCapacity(self._magnitude, self._display_unit)
+        return MolarHeatCapacity._make(self._magnitude, self._display_unit)
 
 
 _register(MOLAR_HEAT_CAPACITY, MolarHeatCapacity)

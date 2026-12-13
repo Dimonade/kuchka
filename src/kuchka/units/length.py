@@ -146,14 +146,14 @@ from kuchka.internal.constants import PI
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Length
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 METRE_NAME = "metre"
 METRE_SYMBOL = "m"
@@ -200,7 +200,7 @@ METER = METRE
 KILOMETER = KILOMETRE
 
 
-Length._canonical_unit = METRE  # noqa: SLF001 -- this module owns Length's canonical unit
+Length.canonical_unit = METRE
 
 
 def Picometre(value: Numeric) -> Length:
@@ -231,7 +231,7 @@ def Picometre(value: Numeric) -> Length:
     0.154 nm
 
     """
-    return Length(to_exact(value) * PICOMETRE.scale, PICOMETRE)
+    return Length.of(value, PICOMETRE)
 
 
 def Nanometre(value: Numeric) -> Length:
@@ -264,7 +264,7 @@ def Nanometre(value: Numeric) -> Length:
     '563.5 THz'
 
     """
-    return Length(to_exact(value) * NANOMETRE.scale, NANOMETRE)
+    return Length.of(value, NANOMETRE)
 
 
 def Micrometre(value: Numeric) -> Length:
@@ -291,11 +291,12 @@ def Micrometre(value: Numeric) -> Length:
     A red blood cell is about 7 µm across, so ten of them in a row span a hair:
 
     >>> red_blood_cell = Micrometre(7)
-    >>> round((hair / red_blood_cell).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> round((hair / red_blood_cell).value_in(RATIO))
     10
 
     """
-    return Length(to_exact(value) * MICROMETRE.scale, MICROMETRE)
+    return Length.of(value, MICROMETRE)
 
 
 def Millimetre(value: Numeric) -> Length:
@@ -332,7 +333,7 @@ def Millimetre(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * MILLIMETRE.scale, MILLIMETRE)
+    return Length.of(value, MILLIMETRE)
 
 
 def Centimetre(value: Numeric) -> Length:
@@ -363,7 +364,7 @@ def Centimetre(value: Numeric) -> Length:
     '5.91 in'
 
     """
-    return Length(to_exact(value) * CENTIMETRE.scale, CENTIMETRE)
+    return Length.of(value, CENTIMETRE)
 
 
 def Decimetre(value: Numeric) -> Length:
@@ -397,7 +398,7 @@ def Decimetre(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * DECIMETRE.scale, DECIMETRE)
+    return Length.of(value, DECIMETRE)
 
 
 def Metre(value: Numeric) -> Length:
@@ -430,7 +431,7 @@ def Metre(value: Numeric) -> Length:
     '37.6 km/h'
 
     """
-    return Length(to_exact(value) * METRE.scale, METRE)
+    return Length.of(value, METRE)
 
 
 def Kilometre(value: Numeric) -> Length:
@@ -461,7 +462,7 @@ def Kilometre(value: Numeric) -> Length:
     '26.219 mi'
 
     """
-    return Length(to_exact(value) * KILOMETRE.scale, KILOMETRE)
+    return Length.of(value, KILOMETRE)
 
 
 Picometer = Picometre
@@ -521,7 +522,7 @@ def Inch(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * INCH.scale, INCH)
+    return Length.of(value, INCH)
 
 
 FOOT = UnitDef(
@@ -565,7 +566,7 @@ def Foot(value: Numeric) -> Length:
     10.668 km
 
     """
-    return Length(to_exact(value) * FOOT.scale, FOOT)
+    return Length.of(value, FOOT)
 
 
 YARD = UnitDef("yard", "yd", Decimal("0.9144"), LENGTH)
@@ -603,7 +604,7 @@ def Yard(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * YARD.scale, YARD)
+    return Length.of(value, YARD)
 
 
 MILE = UnitDef("mile", "mi", Decimal("1_609.344"), LENGTH)
@@ -641,7 +642,7 @@ def Mile(value: Numeric) -> Length:
     1.609344 km
 
     """
-    return Length(to_exact(value) * MILE.scale, MILE)
+    return Length.of(value, MILE)
 
 
 NAUTICAL_MILE = UnitDef("nautical_mile", "M", 1_852, LENGTH, aliases=("nmi",))
@@ -683,7 +684,7 @@ def NauticalMile(value: Numeric) -> Length:
     1 kn
 
     """
-    return Length(to_exact(value) * NAUTICAL_MILE.scale, NAUTICAL_MILE)
+    return Length.of(value, NAUTICAL_MILE)
 
 
 # Astronomy and space.
@@ -749,7 +750,7 @@ def AstronomicalUnit(value: Numeric) -> Length:
     '8.32 min'
 
     """
-    return Length(to_exact(value) * ASTRONOMICAL_UNIT.scale, ASTRONOMICAL_UNIT)
+    return Length.of(value, ASTRONOMICAL_UNIT)
 
 
 def LightYear(value: Numeric) -> Length:
@@ -782,7 +783,7 @@ def LightYear(value: Numeric) -> Length:
     9460730472580.8 km
 
     """
-    return Length(to_exact(value) * LIGHT_YEAR.scale, LIGHT_YEAR)
+    return Length.of(value, LIGHT_YEAR)
 
 
 def Parsec(value: Numeric) -> Length:
@@ -829,7 +830,7 @@ def Parsec(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * PARSEC.scale, PARSEC)
+    return Length.of(value, PARSEC)
 
 
 def Kiloparsec(value: Numeric) -> Length:
@@ -860,7 +861,7 @@ def Kiloparsec(value: Numeric) -> Length:
     '2.674e+4 ly'
 
     """
-    return Length(to_exact(value) * KILOPARSEC.scale, KILOPARSEC)
+    return Length.of(value, KILOPARSEC)
 
 
 def Megaparsec(value: Numeric) -> Length:
@@ -895,7 +896,7 @@ def Megaparsec(value: Numeric) -> Length:
     True
 
     """
-    return Length(to_exact(value) * MEGAPARSEC.scale, MEGAPARSEC)
+    return Length.of(value, MEGAPARSEC)
 
 
 def Gigaparsec(value: Numeric) -> Length:
@@ -926,7 +927,7 @@ def Gigaparsec(value: Numeric) -> Length:
     '4.63e+10 ly'
 
     """
-    return Length(to_exact(value) * GIGAPARSEC.scale, GIGAPARSEC)
+    return Length.of(value, GIGAPARSEC)
 
 
 LENGTH_UNITS: Mapping[str, Callable[[Numeric], Length]] = unit_table(

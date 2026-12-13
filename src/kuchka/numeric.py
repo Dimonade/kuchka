@@ -1,6 +1,6 @@
 """Numeric coercion: boundary validation into Fraction, materialization into Decimal.
 
-Two functions, two directions:
+Three functions, three directions:
 
 - `to_exact`: raw input at a construction boundary -> `Fraction`.
     Every unit constructor (`Volt`, `Ampere`, `Celsius`, ...) routes through this.
@@ -14,11 +14,17 @@ Two functions, two directions:
     Display has its own path, `kuchka.internal.display.render`, which does not read
     the active context.
 
+- `to_float`: an exact magnitude -> `float`, for the boundary of code that takes plain
+    numbers (`time.sleep`, a vendor SDK, a plot).
+    The one lossy step of the library, so it is named and checked: a magnitude outside
+    the range of a `float`, or so small that a `float` would hold it as zero, raises
+    where `float(Fraction)` would raise a bare `OverflowError` or silently give zero.
+
 `int` and `Decimal` convert to `Fraction` exactly, with no rounding, in either
 direction.
 `float` is routed through `str()` before parsing: `Volt(4.2)` stores the digits typed
 (`Fraction(str(4.2)) == Fraction(21, 5)`), not float's binary representation of them.
-`Fraction` is stored as-is: `Litre(Fraction(5, 18)).magnitude == Fraction(5, 18)`.
+`Fraction` is stored as-is: `Litre(Fraction(5, 18)).value_in(LITRE) == Fraction(5, 18)`.
 """
 
 from __future__ import annotations
@@ -102,10 +108,10 @@ def to_exact(value: object) -> Fraction:
 
     type_name = type(value).__name__
     hint = ""
-    if hasattr(value, "magnitude") or hasattr(value, "dimension"):
+    if hasattr(value, "value_in") or hasattr(value, "dimension"):
         hint = (
             " It looks like you passed a measurement where a plain number "
-            "was expected -- did you mean to use its .magnitude, or is "
+            "was expected -- did you mean to use its value_in(unit), or is "
             "this a dimension mismatch?"
         )
     raise InvalidMeasurementError(
@@ -125,6 +131,27 @@ def exact_quotient(
     if not divisor:
         raise DivisionByZeroError(left, right)
     return dividend / divisor
+
+
+def to_float(magnitude: Fraction) -> float:
+    """Return `magnitude` as the nearest `float`, or raise `InvalidMeasurementError`.
+
+    Raises
+    ------
+    InvalidMeasurementError
+        If `magnitude` is beyond the range of a `float`, or is not zero and so small
+        that a `float` would hold it as zero.
+
+    """
+    try:
+        result = float(magnitude)
+    except OverflowError:
+        msg = f"{magnitude} is beyond the range of a float."
+        raise InvalidMeasurementError(msg) from None
+    if result == 0.0 and magnitude != 0:
+        msg = f"{magnitude} is so small that a float would write it as zero."
+        raise InvalidMeasurementError(msg)
+    return result
 
 
 def to_decimal(value: Fraction) -> Decimal:

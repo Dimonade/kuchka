@@ -20,7 +20,7 @@ from kuchka.errors import MeasurementError
 from kuchka.internal.typing import override
 from kuchka.quantities.base.linear import LinearQuantity
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import AffineUnitDef
 
 if TYPE_CHECKING:
@@ -39,7 +39,7 @@ Bound to `LinearQuantity` because a delta is always an ordinary vector quantity 
 
 
 class AffineQuantity(
-    _OrderedScalarMixin, _ScalarStorage[AffineUnitDef], Generic[_DeltaT]
+    _OrderedScalarMixin, ScalarQuantity[AffineUnitDef], Generic[_DeltaT]
 ):
     """Base class for quantities that are a point on a scale, not a vector.
 
@@ -66,7 +66,7 @@ class AffineQuantity(
 
     A concrete subclass (`Temperature`) is parametrized with its own delta type
     (``class Temperature(AffineQuantity[TemperatureDelta])``) and assigns two class
-    attributes once, and its owning unit module assigns `_canonical_unit`, the unit
+    attributes once, and its owning unit module assigns `canonical_unit`, the unit
     the magnitude is stored in, as for a `LinearQuantity` subclass:
 
     - `_delta_type`: the same type passed as the generic parameter, repeated as a
@@ -85,7 +85,7 @@ class AffineQuantity(
 
     dimension: ClassVar[Dimension]
     _delta_type: ClassVar[type[LinearQuantity]]
-    _canonical_unit: ClassVar[AffineUnitDef]
+    canonical_unit: ClassVar[AffineUnitDef]
     _conversion_target_hint: ClassVar[str] = "a matching affine unit"
     _unit_type: ClassVar[type] = AffineUnitDef
     _scales_by_size: ClassVar[bool] = True
@@ -114,7 +114,7 @@ class AffineQuantity(
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: AffineUnitDef) -> Fraction:
@@ -132,6 +132,11 @@ class AffineQuantity(
     @override
     def _magnitude_in(self, unit: AffineUnitDef) -> Fraction:
         return (self._magnitude - unit.offset) / unit.scale
+
+    @classmethod
+    @override
+    def _magnitude_of(cls, value: Fraction, unit: AffineUnitDef) -> Fraction:
+        return value * unit.scale + unit.offset
 
     def __add__(self, other: _DeltaT) -> Self:
         # NOTE: `other` is typed as `_DeltaT`, not `object`, so `Celsius(20) +
@@ -153,7 +158,9 @@ class AffineQuantity(
             )
             raise MeasurementError(msg)
         if isinstance(other, self._delta_type):
-            return type(self)(self._magnitude + other.magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude + other._magnitude, self._display_unit
+            )
         return NotImplemented
 
     def __radd__(self, other: _DeltaT) -> Self:
@@ -170,9 +177,13 @@ class AffineQuantity(
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
             delta_magnitude = self._magnitude - other._magnitude
-            return self._delta_type(delta_magnitude, self._delta_type._canonical_unit)
+            return self._delta_type._make(
+                delta_magnitude, self._delta_type.canonical_unit
+            )
         if isinstance(other, self._delta_type):
-            return type(self)(self._magnitude - other.magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude - other._magnitude, self._display_unit
+            )
         return NotImplemented
 
     def is_close(self, other: Self, *, tolerance: _DeltaT) -> bool:

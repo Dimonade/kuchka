@@ -21,17 +21,15 @@ exactly, since the result is an exact power of ten.
 
 from __future__ import annotations
 
-from decimal import Decimal
-from decimal import Overflow
 from fractions import Fraction
 from typing import TYPE_CHECKING
 from typing import ClassVar
 from typing import Self
 
 from kuchka.dimensions import DIMENSIONLESS
-from kuchka.errors import InvalidMeasurementError
-from kuchka.numeric import to_decimal
-from kuchka.numeric import to_exact
+from kuchka.internal.display import render
+from kuchka.internal.logarithm import log10_of
+from kuchka.internal.logarithm import power_of_ten
 from kuchka.quantities.base import PureLogarithmicQuantity
 from kuchka.quantities.base.registry import _register
 from kuchka.quantities.proportion import Proportion
@@ -45,18 +43,9 @@ _FIELD_DIVISOR = Fraction(20)
 
 def _linear_ratio(level: Fraction, divisor: Fraction) -> Proportion:
     """Evaluate ``10 ** (level / divisor)`` as a `Proportion`."""
-    exponent = to_decimal(level / divisor)
-    msg = (
-        f"cannot express a level of {float(level)} dB as a linear ratio: "
-        "the ratio is outside the range `Decimal` can represent."
-    )
-    try:
-        ratio = Decimal(10) ** exponent
-    except Overflow as exc:
-        raise InvalidMeasurementError(msg) from exc
-    if ratio == 0:
-        raise InvalidMeasurementError(msg)
-    return Proportion(to_exact(ratio), Proportion._canonical_unit)  # noqa: SLF001 -- Proportion's own canonical unit
+    what = f"a level of {render(level, '.6g')} dB as a linear ratio"
+    ratio = power_of_ten(level / divisor, what=what)
+    return Proportion._make(ratio, Proportion.canonical_unit)
 
 
 def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
@@ -67,14 +56,11 @@ def _level_of(ratio: Proportion, divisor: Fraction) -> Fraction:
             f"not {type(ratio).__name__} ({ratio!r})."
         )
         raise TypeError(msg)
-    value = ratio.magnitude
-    if value <= 0:
-        msg = (
-            f"cannot express a ratio of {float(value)} logarithmically: "
-            "only a positive ratio has a logarithm."
-        )
-        raise InvalidMeasurementError(msg)
-    return to_exact(to_decimal(value).log10()) * divisor
+    value = ratio._magnitude  # noqa: SLF001 -- the exact value of a Proportion
+    return (
+        log10_of(value, what=f"a ratio of {render(value, '.6g')}", kind="ratio")
+        * divisor
+    )
 
 
 class LogarithmicRatio(PureLogarithmicQuantity):
@@ -109,7 +95,7 @@ class LogarithmicRatio(PureLogarithmicQuantity):
         Raises `InvalidMeasurementError` unless the ratio is positive, and `TypeError`
         unless it is a `Proportion`.
         """
-        return cls(_level_of(ratio, _POWER_DIVISOR), cls._canonical_unit)
+        return cls._make(_level_of(ratio, _POWER_DIVISOR), cls.canonical_unit)
 
     @classmethod
     def from_field_ratio(cls, ratio: Proportion) -> Self:
@@ -119,7 +105,7 @@ class LogarithmicRatio(PureLogarithmicQuantity):
         Raises `InvalidMeasurementError` unless the ratio is positive, and `TypeError`
         unless it is a `Proportion`.
         """
-        return cls(_level_of(ratio, _FIELD_DIVISOR), cls._canonical_unit)
+        return cls._make(_level_of(ratio, _FIELD_DIVISOR), cls.canonical_unit)
 
 
 _register(DIMENSIONLESS, LogarithmicRatio)

@@ -25,6 +25,7 @@ from kuchka.units.mechanics import first_moment_of_mass as unbalance
 from kuchka.units.mechanics import moment_of_inertia as inertia
 from kuchka.units.mechanics import torque
 from kuchka.units.temporal import time
+from tests.support.stored import stored
 
 KG_M2 = f"kg{symbols.MIDDLE_DOT}m²"
 
@@ -177,7 +178,7 @@ def test_the_tables_list_the_units_by_symbol() -> None:
 
 
 def test_the_canonical_unit_is_what_magnitude_reads_in() -> None:
-    assert inertia.KilogramSquareMetrePerSquareTurn(3).magnitude == Fraction(3)
-    assert angular_momentum.JouleSecondPerTurn(3).magnitude == Fraction(3)
-    assert angacc.TurnPerSecondSquared(3).magnitude == Fraction(3)
-    assert unbalance.KilogramMetre(3).magnitude == Fraction(3)
+    assert stored(inertia.KilogramSquareMetrePerSquareTurn(3)) == Fraction(3)
+    assert stored(angular_momentum.JouleSecondPerTurn(3)) == Fraction(3)
+    assert stored(angacc.TurnPerSecondSquared(3)) == Fraction(3)
+    assert stored(unbalance.KilogramMetre(3)) == Fraction(3)

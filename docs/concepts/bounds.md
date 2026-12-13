@@ -42,7 +42,8 @@ A quantity with no ordering has no bounds: an `Angle` is a point on a circle, so
 The bounds are checked where they are written: no bound, `gt` with `ge` or `lt` with `le`, bounds of different quantity types, and a range that no value is in each raise when the `Bounds` is made, so a mistake in the program shows at the line that wrote it.
 
 The proportion is the quantity where a limit matters most.
-A number with no unit is a ratio, so a duty written `25` for twenty-five percent is a ratio of twenty-five, which is `2500 %`, and the bounds of a ratio between 0 and 1 refuse it with `25 is above 1, the most allowed.`
+A number with no unit is refused for a proportion by default, so a duty written `25` for twenty-five percent fails with a message that asks for the unit.
+Where a field reads a number as a ratio (`Quantity(require_unit=False)`), `25` is a ratio of twenty-five, which is `2500 %`, and the bounds of a ratio between 0 and 1 refuse it with `25 is above 1, the most allowed.`
 
 ## The error
 
@@ -66,7 +67,9 @@ from kuchka.pydantic import Quantity
 
 class PowerSupplyConfig(BaseModel):
     max_voltage: Annotated[Voltage, Quantity, FieldBounds(gt=Volt(0), le=Volt(60))]
-    duty: Annotated[Proportion, Quantity, FieldBounds(ge=Ratio(0), le=Ratio(1))]
+    duty: Annotated[
+        Proportion, Quantity(require_unit=False), FieldBounds(ge=Ratio(0), le=Ratio(1))
+    ]
 
 
 PowerSupplyConfig.model_validate({"max_voltage": "12 V", "duty": "25 %"}).duty  # 25 %

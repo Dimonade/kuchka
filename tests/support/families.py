@@ -38,7 +38,7 @@ class Family:
     @property
     def canonical_unit(self) -> UnitDef:
         """The unit the magnitude of this type is stored in."""
-        return self.quantity._canonical_unit  # noqa: SLF001 -- the type's own unit
+        return self.quantity.canonical_unit
 
     @property
     def canonical(self) -> Callable[[Numeric], LinearQuantity]:

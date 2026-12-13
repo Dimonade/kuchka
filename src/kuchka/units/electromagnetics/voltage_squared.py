@@ -49,6 +49,23 @@ of the voltage over the power:
 >>> Kilovolt(11) ** 2 / Megawatt(250)
 0.484 Ω
 
+The mean square of a signal is exact where its root is not.
+A sine wave of 2 V peak-to-peak has a mean square of half the square of its 1 V peak,
+and its effective (RMS) voltage is the root of that:
+
+>>> from kuchka import Ratio
+>>> peak = Volt(1)
+>>> mean_square = peak * peak * Ratio(0.5)
+>>> mean_square
+0.5 V²
+>>> f"{mean_square.sqrt():.4f}"
+'0.7071 V'
+
+The root of a perfect square is exact:
+
+>>> (Volt(3) ** 2).sqrt() == Volt(3)
+True
+
 A voltage and its square are different quantities, so the two refuse to add:
 
 >>> Volt(1) + SquareKilovolt(1)  # doctest: +ELLIPSIS
@@ -60,6 +77,8 @@ Notes
 -----
 A voltage that is a root mean square gives the mean square of a signal when squared,
 and its square over a resistance is the average power of a steady load.
+`VoltageSquared.sqrt()` returns the voltage; a root that is irrational is evaluated in
+`Decimal` at the active context precision.
 `VOLTAGE_SQUARED_UNITS` maps symbols such as ``"V²"``, ``"mV^2"``, and ``"kV**2"`` to
 their constructors, for boundary code that reads a unit as a string.
 
@@ -86,8 +105,6 @@ from kuchka.dimensions import VOLTAGE_SQUARED
 from kuchka.internal import symbols
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import UnitDef
 from kuchka.quantities import VoltageSquared
 from kuchka.units.electromagnetics.voltage import KILOVOLT
@@ -100,6 +117,8 @@ from kuchka.units.electromagnetics.voltage import VOLT
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _TWO = symbols.SUPERSCRIPT_TWO
 
@@ -152,7 +171,7 @@ SQUARE_MEGAVOLT = UnitDef(
     words=("square megavolt", "megavolt squared", "megavolts squared"),
 )
 
-VoltageSquared._canonical_unit = SQUARE_VOLT  # noqa: SLF001 -- this module owns VoltageSquared's canonical unit
+VoltageSquared.canonical_unit = SQUARE_VOLT
 
 
 def SquareNanovolt(value: Numeric) -> VoltageSquared:
@@ -183,7 +202,7 @@ def SquareNanovolt(value: Numeric) -> VoltageSquared:
     0.000009 µV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_NANOVOLT.scale, SQUARE_NANOVOLT)
+    return VoltageSquared.of(value, SQUARE_NANOVOLT)
 
 
 def SquareMicrovolt(value: Numeric) -> VoltageSquared:
@@ -215,7 +234,7 @@ def SquareMicrovolt(value: Numeric) -> VoltageSquared:
     0.0004 mV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_MICROVOLT.scale, SQUARE_MICROVOLT)
+    return VoltageSquared.of(value, SQUARE_MICROVOLT)
 
 
 def SquareMillivolt(value: Numeric) -> VoltageSquared:
@@ -247,7 +266,7 @@ def SquareMillivolt(value: Numeric) -> VoltageSquared:
     80 nW
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_MILLIVOLT.scale, SQUARE_MILLIVOLT)
+    return VoltageSquared.of(value, SQUARE_MILLIVOLT)
 
 
 def SquareVolt(value: Numeric) -> VoltageSquared:
@@ -294,7 +313,7 @@ def SquareVolt(value: Numeric) -> VoltageSquared:
     0.000001 kV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_VOLT.scale, SQUARE_VOLT)
+    return VoltageSquared.of(value, SQUARE_VOLT)
 
 
 def SquareKilovolt(value: Numeric) -> VoltageSquared:
@@ -327,7 +346,7 @@ def SquareKilovolt(value: Numeric) -> VoltageSquared:
     0.484 Ω
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_KILOVOLT.scale, SQUARE_KILOVOLT)
+    return VoltageSquared.of(value, SQUARE_KILOVOLT)
 
 
 def SquareMegavolt(value: Numeric) -> VoltageSquared:
@@ -360,7 +379,7 @@ def SquareMegavolt(value: Numeric) -> VoltageSquared:
     1000000 kV²
 
     """
-    return VoltageSquared(to_exact(value) * SQUARE_MEGAVOLT.scale, SQUARE_MEGAVOLT)
+    return VoltageSquared.of(value, SQUARE_MEGAVOLT)
 
 
 VOLTAGE_SQUARED_UNITS: Mapping[str, Callable[[Numeric], VoltageSquared]] = unit_table(

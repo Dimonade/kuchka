@@ -8,18 +8,18 @@ Every magnitude in `kuchka` is stored as an exact `Fraction`.
 ```python
 from fractions import Fraction
 from kuchka import Litre
+from kuchka.units import CUBIC_METRE
 from kuchka.units import LITRE
 
 q = Litre(Fraction(5, 18))
-q.magnitude
-# Fraction(1, 3600) -- Volume's canonical unit is `CubicMetre`, not `Litre`.
+q.value_in(CUBIC_METRE)
+# Fraction(1, 3600) -- the unit the value is stored in, which is Volume.canonical_unit.
 q.value_in(LITRE)
 # Fraction(5, 18) -- exact, recovered in the unit it was constructed with.
 ```
 
-`.magnitude` reads out in the canonical unit.
-`.value_in(unit)` reads out in any compatible unit.
-Both stay exact regardless of which one is summoned.
+`.value_in(unit)` reads out in any unit of the type, and names it, so the number is never read in the wrong unit by accident.
+It stays exact whichever unit is named.
 The scale factor between litres and cubic metres (`1/1000`) is itself an exact `Fraction`, so nothing is lost converting between them.
 
 `Decimal` is materialized for display:
@@ -28,6 +28,36 @@ The scale factor between litres and cubic metres (`1/1000`) is itself an exact `
 repr(q)
 # 0.2777777777777777777777777778 L
 ```
+
+## Reading out at a boundary
+
+A driver, a vendor SDK, `time.sleep`, or a plot takes plain numbers, and `value_in` returns an exact `Fraction`.
+Two methods read a value out for that boundary, and both name the unit, so the number never loses what it is in.
+
+`float_in(unit)` returns the value as the nearest `float`.
+It is the one place the exact value is rounded, and it raises instead of returning a number that is wrong: a value beyond the range of a `float`, or a nonzero value so small that a `float` would hold it as zero, is an `InvalidMeasurementError`, where `float(q.value_in(unit))` would be a bare `OverflowError` or a silent `0.0`.
+
+`int_in(unit)` returns the exact count of a unit, for a protocol field that counts in it, and raises when the value is not whole in that unit, so a command is never a rounded one.
+To ask whether a duration is a whole number of ticks, or how many whole steps fit in a span, divide one by the other with `//` and `%` ([Whole steps and what is left](dimensional_algebra.md)), which are exact as well.
+
+```python
+import time
+
+from kuchka import Millisecond
+from kuchka import Volt
+from kuchka.units import CENTIVOLT
+from kuchka.units import SECOND
+
+settle = Millisecond(250)
+time.sleep(settle.float_in(SECOND))  # sleeps 0.25 s.
+
+setpoint = Volt(12.5)
+f"VSET {setpoint.int_in(CENTIVOLT)}"  # 'VSET 1250'
+Volt(12.505).int_in(CENTIVOLT)  # rejected: `InvalidMeasurementError`.
+```
+
+The names follow `value_in`: `value_in` is the exact number in a unit, `float_in` and `int_in` the same number as a `float` and as an `int`.
+They do not copy or consume the measurement, which is immutable, and there is no `float(q)` or `int(q)`, since a number without a unit would not say what it is in.
 
 ## Angles and pi
 
@@ -75,7 +105,7 @@ What this means in practice:
 
 - Angles from configuration or a specification, in degrees, turns, gradians, or arcseconds, compare with `==`.
 - Radians from a sensor or from `math` compare with `is_close`.
-- `float(Degree(180).value_in(RADIAN)) == math.pi`, so an exact angle passes to `math` functions without loss.
+- `Degree(180).float_in(RADIAN) == math.pi`, so an exact angle passes to `math` functions without loss.
 
 ## Comparing with a tolerance
 

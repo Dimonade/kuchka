@@ -57,8 +57,10 @@ from typing import TypeVar
 from typing import cast
 
 from kuchka.errors import BoundsError
+from kuchka.internal.reading import unit_table_of
+from kuchka.quantities.base.modular import ModularQuantity
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
 
 _QuantityT = TypeVar("_QuantityT", bound=_OrderedScalarMixin)
@@ -125,7 +127,7 @@ class Bounds(Generic[_QuantityT]):
                 msg = f"{first} and {second} are both {_side(first)} bounds: give one."
                 raise ValueError(msg)
         for name, bound in given.items():
-            if not isinstance(bound, _ScalarStorage):
+            if not isinstance(bound, ScalarQuantity):
                 msg = f"{name} is {bound!r}, not a measurement."
                 raise TypeError(msg)
         types = {type(bound) for bound in given.values()}
@@ -139,6 +141,8 @@ class Bounds(Generic[_QuantityT]):
             operator.lt(sample, sample)  # asks whether the type is ordered
         except TypeError:
             msg = f"{quantity.__name__} has no ordering, so it has no bounds."
+            if issubclass(quantity, ModularQuantity):
+                msg = f"{msg} {quantity.ordering_advice()}"
             raise TypeError(msg) from None
         object.__setattr__(self, "quantity", quantity)
         self._require_a_range()
@@ -239,8 +243,17 @@ class Bounds(Generic[_QuantityT]):
 
 
 def _text(quantity: object) -> str:
-    """Write an ordered quantity in the wire form, for a message."""
-    return dump(cast("_ScalarStorage[Any]", quantity))
+    """Write an ordered quantity in the wire form, for a message.
+
+    A ratio is written as the number, since a message reads better as `25 is above 1`
+    than as `25 1 is above 1 1`, and the field a message is about says it is a ratio.
+    """
+    measurement = cast("ScalarQuantity[Any]", quantity)
+    text = dump(measurement)
+    bare = unit_table_of(type(measurement)).bare
+    if bare is not None and measurement.unit == bare[0]:
+        return text.removesuffix(f" {bare[0].symbol}")
+    return text
 
 
 def _side(name: str) -> str:

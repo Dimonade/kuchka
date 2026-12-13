@@ -1,0 +1,17 @@
+# One capture of a four-section RC filter, driven by a multisine and recorded at both ends.
+
+[acquisition]
+sample_rate = "48 kSa/s"
+record_length = 1024     # samples; a power of two for the FFT
+
+[filter]
+sections = 4           # identical RC low-pass sections, each followed by a buffer
+resistance = "1 kΩ"
+capacitance = "100 nF"
+
+[sweep]
+first_bin = 4  # 187.5 Hz
+last_bin = 200 # 9.375 kHz
+
+[limits]
+phase_lag = "-270 °" # the accumulated phase must stay above this

@@ -38,7 +38,6 @@ from kuchka.dimensions import SPECIFIC_CHARGE
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import Exposure
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.specific_charge import COULOMB_PER_KILOGRAM
@@ -54,7 +53,7 @@ ROENTGEN = UnitDef("roentgen", "R", Decimal("0.000258"), SPECIFIC_CHARGE)
 MILLIROENTGEN = with_prefix(prefixes.MILLI, ROENTGEN)
 MICROROENTGEN = with_prefix(prefixes.MICRO, ROENTGEN)
 
-Exposure._canonical_unit = COULOMB_PER_KILOGRAM  # noqa: SLF001 -- reused from SpecificCharge's own unit
+Exposure.canonical_unit = COULOMB_PER_KILOGRAM
 
 
 def _coulomb_per_kilogram(value: Numeric) -> Exposure:
@@ -76,7 +75,7 @@ def Roentgen(value: Numeric) -> Exposure:
         Exposure represented in roentgens.
 
     """
-    return Exposure(to_exact(value) * ROENTGEN.scale, ROENTGEN)
+    return Exposure.of(value, ROENTGEN)
 
 
 def Milliroentgen(value: Numeric) -> Exposure:
@@ -93,7 +92,7 @@ def Milliroentgen(value: Numeric) -> Exposure:
         Exposure represented in milliroentgens.
 
     """
-    return Exposure(to_exact(value) * MILLIROENTGEN.scale, MILLIROENTGEN)
+    return Exposure.of(value, MILLIROENTGEN)
 
 
 def Microroentgen(value: Numeric) -> Exposure:
@@ -110,7 +109,7 @@ def Microroentgen(value: Numeric) -> Exposure:
         Exposure represented in microroentgens.
 
     """
-    return Exposure(to_exact(value) * MICROROENTGEN.scale, MICROROENTGEN)
+    return Exposure.of(value, MICROROENTGEN)
 
 
 EXPOSURE_UNITS: Mapping[str, Callable[[Numeric], Exposure]] = unit_table(

@@ -90,7 +90,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import MagneticFieldStrength
 
-Magnetization._canonical_unit = AMPERE_PER_METRE  # noqa: SLF001 -- reused from MagneticFieldStrength's own AMPERE_PER_METRE
+Magnetization.canonical_unit = AMPERE_PER_METRE
 
 
 def _via_field_strength(

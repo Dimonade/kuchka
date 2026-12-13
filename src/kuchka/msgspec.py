@@ -88,9 +88,11 @@ except (
     raise ImportError(msg) from exc
 
 from kuchka.internal.reading import ArchaicPolicy
+from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
+from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.wire_schema import json_schema
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.wire import dump
 from kuchka.wire import load
 
@@ -98,13 +100,15 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-def _is_quantity_type(target: object) -> TypeGuard[type[_ScalarStorage[Any]]]:
+def _is_quantity_type(target: object) -> TypeGuard[type[ScalarQuantity[Any]]]:
     """Return whether `target` is a quantity type, the only kind these hooks serve."""
-    return isinstance(target, type) and issubclass(target, _ScalarStorage)
+    return isinstance(target, type) and issubclass(target, ScalarQuantity)
 
 
 def make_dec_hook(
-    *, allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny
+    *,
+    allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
+    require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
 ) -> Callable[[type, Any], Any]:
     """Return a decoding hook for `msgspec` that reads archaic units as asked.
 
@@ -112,6 +116,8 @@ def make_dec_hook(
     ----------
     allow_archaic : ArchaicPolicy or bool, optional
         Whether the hook reads archaic units, as `parse` does.
+    require_unit : UnitPresencePolicy or bool, optional
+        Whether a number with no unit is refused, as `parse` does.
 
     Returns
     -------
@@ -122,15 +128,16 @@ def make_dec_hook(
     Raises
     ------
     TypeError
-        `allow_archaic` is neither an `ArchaicPolicy` nor a `bool`.
+        `allow_archaic` or `require_unit` is neither its policy nor a `bool`.
 
     """
     policy = archaic_policy_of(allow_archaic)
+    presence = unit_presence_policy_of(require_unit)
 
     def dec_hook(target: type, obj: Any) -> Any:  # noqa: ANN401 -- msgspec's hook type
         if not _is_quantity_type(target):
             raise NotImplementedError
-        return load(obj, target, allow_archaic=policy)
+        return load(obj, target, allow_archaic=policy, require_unit=presence)
 
     return dec_hook
 
@@ -159,7 +166,7 @@ def kuchka_enc_hook(obj: object) -> Any:  # noqa: ANN401 -- msgspec's hook type
         `obj` is no quantity, which lets the hooks of an application take it.
 
     """
-    if isinstance(obj, _ScalarStorage):
+    if isinstance(obj, ScalarQuantity):
         return dump(obj)
     raise NotImplementedError
 

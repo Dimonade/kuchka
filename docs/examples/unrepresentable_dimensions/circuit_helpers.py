@@ -2,7 +2,7 @@
 
 `melts_fuse` compares a fault against the melting energy of a fuse, which a datasheet
 rates as I²t in A²·s. `Current * Current` is a `CurrentSquared`, but a current squared
-times a time has no registered kuchka type, so the product is formed from `.magnitude`
+times a time has no registered kuchka type, so the product is formed from `value_in`
 for that one step and only the decision leaves it.
 
 `parallel` and `series` combine resistors using ordinary typed arithmetic: `1 /
@@ -17,6 +17,8 @@ from kuchka import Current
 from kuchka import Ohm
 from kuchka import Resistance
 from kuchka import Time
+from kuchka.units import AMPERE
+from kuchka.units import SECOND
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -51,8 +53,10 @@ def melts_fuse(
     """Return whether a fault of `fault_current` for `clearing_time` melts the fuse.
 
     `melting_i2t` is the melting energy of the fuse in A²·s, as its datasheet gives it.
-    `fault_current.magnitude` and `clearing_time.magnitude` are always expressed in
-    kuchka's canonical units (amperes, seconds), regardless of the prefix each value
-    was constructed with, so no unit alignment is needed before the product.
+    Naming the unit in `value_in(AMPERE)` and `value_in(SECOND)` gives the numbers in
+    amperes and seconds regardless of the prefix each value was constructed with, so no
+    unit alignment is needed before the product.
     """
-    return fault_current.magnitude**2 * clearing_time.magnitude >= melting_i2t
+    return fault_current.value_in(AMPERE) ** 2 * clearing_time.value_in(SECOND) >= (
+        melting_i2t
+    )

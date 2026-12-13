@@ -20,6 +20,7 @@ REGISTRY_TABLES = (
     "_BRIDGES",
     "_RATIO_KIND",
     "_RECIPROCALS",
+    "_COUNTS",
 )
 """The registry tables a registration or a rule writes to."""
 

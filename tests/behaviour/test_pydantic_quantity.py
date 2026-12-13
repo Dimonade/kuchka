@@ -51,6 +51,12 @@ class PowerSupplyConfig(BaseModel):
     duty: Annotated[Proportion, Quantity] = Field(default="25 %", validate_default=True)
 
 
+class LenientConfig(BaseModel):
+    """The same, with a duty that may be written as a number with no unit."""
+
+    duty: Annotated[Proportion, Quantity(require_unit=False)]
+
+
 class Nested(BaseModel):
     """Fields of every shape a field can take."""
 
@@ -89,21 +95,41 @@ def test_a_field_keeps_the_unit_that_was_written() -> None:
     assert config.max_voltage.unit is voltage.MILLIVOLT
 
 
-@pytest.mark.parametrize(
-    "duty", [0.25, Decimal("0.25"), Fraction(1, 4), "0.25", "25 %"]
-)
-def test_a_proportion_field_reads_a_number_too(duty: object) -> None:
+@pytest.mark.parametrize("duty", ["25 %", "0.25 1", "0.25 ratio"])
+def test_a_proportion_field_reads_text_with_its_unit(duty: object) -> None:
     config = PowerSupplyConfig.model_validate({"max_voltage": "1 V", "duty": duty})
     assert config.duty == QUARTER
 
 
-def test_a_json_number_is_read_for_a_proportion_only() -> None:
-    config = PowerSupplyConfig.model_validate_json(
-        '{"max_voltage": "1 V", "duty": 0.1}'
-    )
+@pytest.mark.parametrize("duty", [0.25, Decimal("0.25"), Fraction(1, 4), "0.25", 40])
+def test_a_proportion_field_refuses_a_number_with_no_unit_by_default(
+    duty: object,
+) -> None:
+    with pytest.raises(ValidationError, match="has no unit"):
+        PowerSupplyConfig.model_validate({"max_voltage": "1 V", "duty": duty})
+
+
+@pytest.mark.parametrize(
+    "duty", [0.25, Decimal("0.25"), Fraction(1, 4), "0.25", "25 %"]
+)
+def test_a_proportion_field_reads_a_number_where_the_unit_is_optional(
+    duty: object,
+) -> None:
+    assert LenientConfig.model_validate({"duty": duty}).duty == QUARTER
+
+
+def test_a_json_number_is_read_for_a_proportion_only_where_it_is_optional() -> None:
+    config = LenientConfig.model_validate_json('{"duty": 0.1}')
     assert config.duty == proportion.Ratio(Fraction(1, 10))
     with pytest.raises(ValidationError, match="has no unit"):
+        PowerSupplyConfig.model_validate_json('{"max_voltage": "1 V", "duty": 0.1}')
+    with pytest.raises(ValidationError, match="has no unit"):
         PowerSupplyConfig.model_validate_json('{"max_voltage": 3.3}')
+
+
+def test_a_unit_presence_policy_that_is_no_policy_is_refused_at_definition() -> None:
+    with pytest.raises(TypeError, match="UnitPresencePolicy"):
+        Quantity(require_unit="no")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
 
 def test_a_default_is_read_when_validation_of_defaults_is_on() -> None:
@@ -152,8 +178,8 @@ def test_python_dumping_keeps_the_quantity_and_json_dumping_writes_text() -> Non
     value = voltage.Millivolt(Fraction(7, 3))
     config = PowerSupplyConfig(max_voltage=value, duty=QUARTER)
     assert config.model_dump()["max_voltage"] is value
-    assert config.model_dump(mode="json") == {"max_voltage": "7/3 mV", "duty": "0.25"}
-    assert config.model_dump_json() == '{"max_voltage":"7/3 mV","duty":"0.25"}'
+    assert config.model_dump(mode="json") == {"max_voltage": "7/3 mV", "duty": "0.25 1"}
+    assert config.model_dump_json() == '{"max_voltage":"7/3 mV","duty":"0.25 1"}'
 
 
 def test_json_round_trips_exactly() -> None:
@@ -214,10 +240,17 @@ def test_the_json_schema_of_a_quantity_is_a_string_that_names_it() -> None:
     }
 
 
-def test_the_json_schema_of_a_proportion_allows_a_number() -> None:
-    schema = PowerSupplyConfig.model_json_schema()["properties"]["duty"]
+def test_the_json_schema_of_an_optional_unit_allows_a_number() -> None:
+    schema = LenientConfig.model_json_schema()["properties"]["duty"]
     assert schema["anyOf"] == [{"type": "string"}, {"type": "number"}]
     assert "Proportion" in schema["description"]
+
+
+def test_the_json_schema_of_a_proportion_is_text_with_a_unit_by_default() -> None:
+    schema = PowerSupplyConfig.model_json_schema()["properties"]["duty"]
+    assert schema["type"] == "string"
+    assert schema["examples"] == ["25 %"]
+    assert "anyOf" not in schema
 
 
 def test_the_json_schema_carries_a_default_written_as_text() -> None:

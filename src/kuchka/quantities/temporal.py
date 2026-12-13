@@ -50,6 +50,7 @@ from kuchka.numeric import to_exact
 from kuchka.quantities.base import AffineQuantity
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.registry import _register
+from kuchka.quantities.base.registry import _register_count
 from kuchka.quantities.base.registry import _register_reciprocal
 
 if TYPE_CHECKING:
@@ -224,6 +225,8 @@ class Time(LinearQuantity):
     @overload
     def __mul__(self, other: AngularVelocity) -> AngularDisplacement: ...
     @overload
+    def __mul__(self, other: BaudRate) -> Fraction: ...
+    @overload
     def __mul__(self, other: Conductance) -> Capacitance: ...
     @overload
     def __mul__(self, other: Current) -> Charge: ...
@@ -275,6 +278,8 @@ class Time(LinearQuantity):
     def __mul__(self, other: Resistance) -> Inductance: ...
     @overload
     def __mul__(self, other: ResistancePerLength) -> Permeability: ...
+    @overload
+    def __mul__(self, other: SampleRate) -> Fraction: ...
     @overload
     def __mul__(self, other: Snap) -> Jerk: ...
     @overload
@@ -377,7 +382,7 @@ class Time(LinearQuantity):
         `SamplingPeriod` shares `Time`'s own coordinate units.
         Display unit carries through.
         """
-        return SamplingPeriod(self._magnitude, self._display_unit)
+        return SamplingPeriod._make(self._magnitude, self._display_unit)
 
     def to_instant(self) -> Instant:
         """View this span as an `Instant` that many seconds from wherever zero is.
@@ -390,7 +395,7 @@ class Time(LinearQuantity):
         as zero, the same way `Kelvin(0)` is a `Temperature` reading, not a unit of
         its own.
         """
-        return Instant(self._magnitude, Instant._canonical_unit)  # noqa: SLF001 -- Instant's own canonical unit
+        return Instant._make(self._magnitude, Instant.canonical_unit)
 
     # BEGIN GENERATED __pow__
     @overload
@@ -598,11 +603,11 @@ class Frequency(LinearQuantity):
         A rate that arrives as a `Frequency` but counts radians, such as a speed over a
         radius or a natural frequency `sqrt(k / m)`, reads two pi times too fast here:
         `AngularVelocity.from_tangential(velocity, radius)` builds the first, and
-        `RadianPerSecond(rate.magnitude)` the second.
+        `RadianPerSecond(rate.value_in(HERTZ))` the second.
         """
         from kuchka.quantities.kinematics.angular_velocity import AngularVelocity  # noqa: PLC0415
 
-        return AngularVelocity(self._magnitude, AngularVelocity._result_unit)  # noqa: SLF001 -- AngularVelocity's own units
+        return AngularVelocity._make(self._magnitude, AngularVelocity._result_unit)  # noqa: SLF001 -- AngularVelocity's own units
 
 
 @runtime_checkable
@@ -702,7 +707,7 @@ class SamplingPeriod(LinearQuantity):
         # specifically, so that conversion is spelled out here directly instead.
         if isinstance(other, Numeric):
             magnitude = to_exact(other) / self._magnitude
-            return SampleRate(magnitude, SampleRate._canonical_unit)
+            return SampleRate._make(magnitude, SampleRate.canonical_unit)
         return NotImplemented
 
     def to_time(self) -> Time:
@@ -713,7 +718,7 @@ class SamplingPeriod(LinearQuantity):
         The unit it displays in carries over, and `Time.to_sampling_period()` takes
         the value back.
         """
-        return Time(self._magnitude, self._display_unit)
+        return Time._make(self._magnitude, self._display_unit)
 
 
 class SampleRate(LinearQuantity):
@@ -722,6 +727,10 @@ class SampleRate(LinearQuantity):
     Dimensionally identical to `Frequency`, and convertible to and from
     `SamplingPeriod` directly, but never produced by generic arithmetic:
     see the `SamplingPeriod` docstring for why.
+
+    It is written in samples per second or in hertz, `48 kSa/s` or `48 kHz`, and reads
+    as a `SampleRate` in either, since the hertz units belong to it as well as to
+    `Frequency`; the sample per second belongs to it alone.
 
     It scales by a plain number or a `Proportion`, divides by another `SampleRate`
     into a `Proportion`, and multiplies with its reciprocal `SamplingPeriod`.
@@ -736,6 +745,8 @@ class SampleRate(LinearQuantity):
     def __mul__(self, other: Proportion) -> SampleRate: ...
     @overload
     def __mul__(self, other: SamplingPeriod) -> Fraction: ...
+    @overload
+    def __mul__(self, other: Time) -> Fraction: ...
     @overload
     def __mul__(self, other: Numeric) -> SampleRate: ...
     @overload
@@ -781,7 +792,7 @@ class SampleRate(LinearQuantity):
     ) -> LinearQuantity | Fraction:
         if isinstance(other, Numeric):
             magnitude = to_exact(other) / self._magnitude
-            return SamplingPeriod(magnitude, SamplingPeriod._canonical_unit)
+            return SamplingPeriod._make(magnitude, SamplingPeriod.canonical_unit)
         return NotImplemented
 
     def to_frequency(self) -> Frequency:
@@ -791,7 +802,7 @@ class SampleRate(LinearQuantity):
         `SampleRate`, since a bare frequency carries no information about which
         acquisition system it came from.
         """
-        return Frequency(self._magnitude, Frequency._canonical_unit)  # noqa: SLF001 -- Frequency's own canonical unit
+        return Frequency._make(self._magnitude, Frequency.canonical_unit)
 
 
 class BaudRate(LinearQuantity):
@@ -817,6 +828,8 @@ class BaudRate(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: Proportion) -> BaudRate: ...
+    @overload
+    def __mul__(self, other: Time) -> Fraction: ...
     @overload
     def __mul__(self, other: Numeric) -> BaudRate: ...
     @overload
@@ -853,6 +866,8 @@ _register(TIME, SamplingPeriod, specialisation_of=Time)
 _register(FREQUENCY, SampleRate, specialisation_of=Frequency)
 _register(FREQUENCY, BaudRate, specialisation_of=Frequency)
 _register_reciprocal(SamplingPeriod, SampleRate)
+_register_count(SampleRate, Time)
+_register_count(BaudRate, Time)
 _register(TIME, Instant)
 
 __all__ = [

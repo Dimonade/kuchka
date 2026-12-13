@@ -82,7 +82,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities import Pressure
 
-Stress._canonical_unit = PASCAL  # noqa: SLF001 -- reused from Pressure's own PASCAL
+Stress.canonical_unit = PASCAL
 
 
 def _via_pressure(

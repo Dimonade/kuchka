@@ -104,6 +104,6 @@ def test_the_tolerance_is_keyword_only(shape: Shape) -> None:
 
 @pytest.mark.parametrize("shape", READINGS, ids=READING_IDS)
 def test_a_zero_tolerance_accepts_only_equal_readings(shape: Shape) -> None:
-    zero = type(shape.tolerance)(Fraction(0), shape.tolerance.unit)
+    zero = type(shape.tolerance)._make(Fraction(0), shape.tolerance.unit)
     assert shape.reading.is_close(shape.reading, tolerance=zero)
     assert not shape.reading.is_close(shape.other, tolerance=zero)

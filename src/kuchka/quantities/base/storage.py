@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from typing import Any
 from typing import ClassVar
 from typing import Generic
+from typing import Never
 from typing import NoReturn
 from typing import Self
 from typing import TypeVar
@@ -26,6 +27,8 @@ from kuchka.errors import InvalidConversionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.display import render
 from kuchka.internal.typing import override
+from kuchka.numeric import to_exact
+from kuchka.numeric import to_float
 from kuchka.quantities.base.units import _DisplayUnit
 
 _UnitT = TypeVar("_UnitT", bound=_DisplayUnit)
@@ -38,11 +41,12 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
 
 
 def _concrete_types(base: type | None = None) -> Iterator[type]:
     """Yield every concrete quantity type: one that names its own `dimension`."""
-    parent: type = base or _ScalarStorage
+    parent: type = base or ScalarQuantity
     subclass: type
     for subclass in parent.__subclasses__():
         if "dimension" in vars(subclass):
@@ -60,8 +64,40 @@ def _owners_of(unit: object) -> str:
     return f" It is a unit of {', '.join(owners)}." if owners else ""
 
 
-class _ScalarStorage(Generic[_UnitT]):
-    """State every scalar quantity needs, independent of algebraic shape.
+class _RemovedMagnitude:
+    """Say what replaced `magnitude`, as the error of reading it.
+
+    A descriptor and not a `__getattr__`: a class with a `__getattr__` pays for it on
+    every attribute it has, and a measurement is read many times for each one built.
+    """
+
+    def __get__(self, instance: object, owner: type) -> NoReturn:
+        kind = owner.__name__
+        msg = (
+            f"{kind} has no `magnitude`: the number it stores is "
+            f"`value_in({kind}.canonical_unit)`, and `value_in(unit)` gives the value "
+            "in any unit of it."
+        )
+        raise AttributeError(msg)
+
+
+class ScalarQuantity(Generic[_UnitT]):
+    """Any scalar quantity of any algebraic shape: the base of every measurement.
+
+    `isinstance(x, ScalarQuantity)` is true for a `Voltage`, a `Temperature`, an
+    `Angle`, a `LogarithmicRatio` and a `PowerLevel` alike, which makes it the type of
+    code that handles a measurement without caring what it measures: a serializer, a
+    report, a log record.
+    It has no operator and no ordering, since what `+` or `<` means depends on the
+    shape; the shapes are `LinearQuantity`, `AffineQuantity`, `ModularQuantity`,
+    `PureLogarithmicQuantity` and `ReferencedLogarithmicQuantity`, and the parameter is
+    the kind of unit definition the shape displays in.
+
+    The class, like the shapes, is for reading and checking types.
+    It is not for subclassing outside kuchka: a quantity type has a dimension in the
+    registry, which closes when `kuchka` has been imported.
+
+    State every scalar quantity needs, independent of algebraic shape.
 
     A `Fraction` magnitude in this quantity's own canonical frame (volts for Voltage,
     kelvin for Temperature, ...), plus the unit it currently displays as.
@@ -80,8 +116,14 @@ class _ScalarStorage(Generic[_UnitT]):
     _magnitude: Fraction
     _display_unit: _UnitT
     dimension: ClassVar[Dimension]
-    _canonical_unit: ClassVar[Any]
-    """The unit the magnitude is stored in; each algebraic shape narrows its type."""
+    canonical_unit: ClassVar[Any]
+    """The unit the magnitude is stored in, on every concrete quantity type.
+
+    `Voltage.canonical_unit` is the volt and `Temperature.canonical_unit` the kelvin:
+    the unit in which `value_in` gives the stored number.
+    Each algebraic shape narrows its type, and the unit module of a type binds it once
+    when it is imported.
+    """
     _unit_type: ClassVar[type]
     """The kind of unit definition this algebraic shape displays in.
 
@@ -143,9 +185,38 @@ class _ScalarStorage(Generic[_UnitT]):
             )
             raise TypeError(msg)
 
-    def __init__(self, magnitude: Fraction, display_unit: _UnitT) -> None:
-        """Store `magnitude` (canonical unit) and `display_unit`, validating both."""
-        self._store(magnitude, display_unit)
+    def __init__(self, *args: Never, **kwargs: Never) -> None:  # noqa: ARG002 -- refused
+        """Refuse to be built by calling the class.
+
+        A measurement is built from a number in a unit: a unit constructor such as
+        `Volt(5)` or `Millivolt(5)`, or `Voltage.of(5, unit)` for a unit held as value.
+        A call of the class has no such number to read, and a magnitude in the canonical
+        unit given with a unit to display in would read as a number in that unit, a
+        thousand times out for millivolts, so the class does not take one.
+        """
+        name = type(self).__name__
+        msg = (
+            f"{name} is not built by calling the class, which would take a magnitude "
+            f"in the canonical unit and not a number in the unit. Use a unit "
+            f"constructor from `kuchka.units`, or `{name}.of(value, unit)` for a unit "
+            f"you hold."
+        )
+        raise TypeError(msg)
+
+    @classmethod
+    def _make(cls, magnitude: Fraction, display_unit: _UnitT) -> Self:
+        """Build a measurement from its stored state, validating both parts.
+
+        The magnitude is exact and in the canonical unit, and the display unit says only
+        how it shows.
+        This is what the library builds results with, and it is private because a
+        number in a unit is what a caller has, which is `of`.
+        """
+        cls._validate(magnitude, display_unit)
+        made = cls.__new__(cls)
+        object.__setattr__(made, "_magnitude", magnitude)
+        object.__setattr__(made, "_display_unit", display_unit)
+        return made
 
     @classmethod
     def _validate(cls, magnitude: object, display_unit: object) -> None:
@@ -159,7 +230,8 @@ class _ScalarStorage(Generic[_UnitT]):
                 f"{cls.__name__} takes an exact `Fraction` magnitude in its "
                 f"canonical unit, got {type(magnitude).__name__} ({magnitude!r}). "
                 "To build a measurement from a plain number, use one of the unit "
-                "constructors in `kuchka.units` instead."
+                "constructors in `kuchka.units`, or `of(value, unit)` for a unit you "
+                "hold."
             )
             raise InvalidMeasurementError(msg)
         if not isinstance(display_unit, cls._unit_type):
@@ -239,7 +311,7 @@ class _ScalarStorage(Generic[_UnitT]):
         if type(other) is not type(self):
             raise IncompatibleDimensionError("compare", self, other)
         if type(tolerance) is not tolerance_type or not isinstance(
-            tolerance, _ScalarStorage
+            tolerance, ScalarQuantity
         ):
             msg = (
                 f"the tolerance for comparing {type(self).__name__} values must be a "
@@ -292,6 +364,10 @@ class _ScalarStorage(Generic[_UnitT]):
         magnitude, display_unit = state
         self._store(magnitude, display_unit)
 
+    if not TYPE_CHECKING:
+        # Runtime only, so that a type checker still rejects the attribute.
+        magnitude = _RemovedMagnitude()
+
     def value_in(self, unit: _UnitT) -> Fraction:
         """Exact magnitude expressed in `unit`, which has to be a unit of this type.
 
@@ -300,6 +376,201 @@ class _ScalarStorage(Generic[_UnitT]):
         unit of its quantity.
         """
         raise NotImplementedError
+
+    @classmethod
+    def of(cls, value: Numeric, unit: _UnitT) -> Self:
+        """Build a measurement of `value` in `unit`, for a unit held as a value.
+
+        A unit constructor such as `Millivolt(5)` says the unit in its name, and a
+        driver or a configuration holds the unit as data: a table of channels with a
+        unit each, a unit read from a device.
+        `of` is the constructor for that, `Voltage.of(5, MILLIVOLT)`, and it is the
+        inverse of `value_in`: `Voltage.of(q.value_in(unit), unit) == q`.
+
+        The class is not called to build one from a number: `Voltage(5, MILLIVOLT)` is a
+        `TypeError`, since a number and a unit could be read as a magnitude in the
+        canonical unit shown in millivolts, a thousand times out.
+        `of` multiplies by the unit for you, for every shape: it adds the offset of a
+        temperature scale, and takes the reference of a level.
+
+        Parameters
+        ----------
+        value : Numeric
+            The number, in `unit`, as an `int`, a `float`, a `Decimal`, or a `Fraction`,
+            as a unit constructor takes it.
+        unit : UnitDef
+            A unit of this type, as in `value_in`.
+
+        Returns
+        -------
+        Self
+            The measurement, displayed in `unit`.
+
+        Raises
+        ------
+        InvalidMeasurementError
+            If `unit` is no unit of this kind, a unit of another quantity, or `value`
+            is no number (a `bool` included).
+
+        Examples
+        --------
+        A channel table holds a unit per channel, and a reading is in the unit of its
+        channel:
+
+        >>> from kuchka import Voltage
+        >>> from kuchka.units import MILLIVOLT
+        >>> from kuchka.units import VOLT
+        >>> Voltage.of(5, MILLIVOLT)
+        5 mV
+        >>> Voltage.of(5, MILLIVOLT) == Voltage.of(0.005, VOLT)
+        True
+
+        The class itself is refused:
+
+        >>> Voltage(5, MILLIVOLT)  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+        ...
+        TypeError: Voltage is not built by calling the class, ...
+
+        It works for every shape, offset scales included:
+
+        >>> from kuchka import Temperature
+        >>> from kuchka.units import CELSIUS
+        >>> from kuchka.units import FAHRENHEIT
+        >>> Temperature.of(212, FAHRENHEIT).value_in(CELSIUS)
+        Fraction(100, 1)
+
+        """
+        try:
+            magnitude = cls._magnitude_of(to_exact(value), unit)
+        except AttributeError:  # no scale or offset to read: it is no unit
+            msg = (
+                f"{cls.__name__} is built in a {cls._unit_type.__name__}, got {unit!r}."
+            )
+            raise InvalidMeasurementError(msg) from None
+        return cls._make(magnitude, unit)
+
+    @classmethod
+    def _magnitude_of(cls, value: Fraction, unit: _UnitT) -> Fraction:
+        """Return the canonical magnitude of `value` in `unit`, which is checked.
+
+        The inverse of `_magnitude_in`, per shape.
+        """
+        raise NotImplementedError
+
+    def float_in(self, unit: _UnitT) -> float:
+        """Value expressed in `unit` as a `float`, for code that takes plain numbers.
+
+        `value_in` is exact, and a driver, a vendor SDK, `time.sleep`, or a plot wants a
+        `float`.
+        This is the one place the exact value is rounded, to the nearest `float`,
+        and it is explicit at the call that needs it.
+        It raises instead of returning a number that is wrong: a value beyond the range
+        of a `float` would otherwise be an `OverflowError`, and a nonzero value so
+        small that a `float` holds it as zero would silently become zero.
+
+        Parameters
+        ----------
+        unit : UnitDef
+            A unit of this type, as in `value_in`.
+
+        Returns
+        -------
+        float
+            The value in `unit`, correctly rounded.
+
+        Raises
+        ------
+        InvalidConversionError
+            If `unit` is no unit of this type.
+        InvalidMeasurementError
+            If the value is beyond the range of a `float`, or is not zero and so small
+            that a `float` would hold it as zero.
+
+        Examples
+        --------
+        A timeout kept as a duration is handed to `time.sleep` in seconds:
+
+        >>> from kuchka import Millisecond
+        >>> from kuchka.units import SECOND
+        >>> Millisecond(250).float_in(SECOND)
+        0.25
+
+        A reading goes to a plot in the unit of its axis:
+
+        >>> from kuchka import Millivolt
+        >>> from kuchka.units import VOLT
+        >>> Millivolt(3300).float_in(VOLT)
+        3.3
+
+        Temperatures work in any scale, and the exact value is rounded once:
+
+        >>> from kuchka import Celsius
+        >>> from kuchka.units import FAHRENHEIT
+        >>> Celsius(37).float_in(FAHRENHEIT)
+        98.6
+
+        """
+        return to_float(self.value_in(unit))
+
+    def int_in(self, unit: _UnitT) -> int:
+        """Value expressed in `unit` as an `int`, when it is a whole number of them.
+
+        A protocol field that counts in a unit (a setpoint in centivolts, a delay in
+        milliseconds, a retry interval in whole seconds) takes an integer, and a value
+        that is not whole in that unit cannot be sent as it is.
+        This returns the exact count, or raises, and never rounds.
+
+        Parameters
+        ----------
+        unit : UnitDef
+            A unit of this type, as in `value_in`.
+
+        Returns
+        -------
+        int
+            The value in `unit`, which is whole.
+
+        Raises
+        ------
+        InvalidConversionError
+            If `unit` is no unit of this type.
+        InvalidMeasurementError
+            If the value in `unit` is not a whole number.
+
+        Examples
+        --------
+        A power supply that is set in centivolts takes a count of them:
+
+        >>> from kuchka import Volt
+        >>> from kuchka.units import CENTIVOLT
+        >>> Volt(12.5).int_in(CENTIVOLT)
+        1250
+
+        A value that does not fall on the step is refused, so the command is never a
+        rounded one:
+
+        >>> Volt(12.505).int_in(CENTIVOLT)  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+        ...
+        kuchka.errors.InvalidMeasurementError: 12.505 V is 2501/2 cV, which is not ...
+
+        Another kind: a wait written in minutes, sent to a device that counts seconds:
+
+        >>> from kuchka import Minute
+        >>> from kuchka.units import SECOND
+        >>> Minute(2).int_in(SECOND)
+        120
+
+        """
+        value = self.value_in(unit)
+        if value.denominator != 1:
+            msg = (
+                f"{self} is {value} {unit.symbol}, "
+                f"which is not a whole number of {unit.symbol}."
+            )
+            raise InvalidMeasurementError(msg)
+        return value.numerator
 
     def _magnitude_in(self, unit: _UnitT) -> Fraction:
         """Exact magnitude expressed in `unit`, which the caller knows is a unit of it.
@@ -385,7 +656,7 @@ class _ScalarStorage(Generic[_UnitT]):
         )
         if chosen == self._display_unit:
             return self
-        return type(self)(self._magnitude, chosen)
+        return type(self)._make(self._magnitude, chosen)
 
     def __bool__(self) -> NoReturn:
         """Raise: a quantity has no truth value.
@@ -408,7 +679,7 @@ class _ScalarStorage(Generic[_UnitT]):
         A plain `0` added to a quantity is what `sum()` starts from, so that case
         names the `start=` that `sum()` needs.
         """
-        unit_name = self._canonical_unit.name.capitalize()
+        unit_name = self.canonical_unit.name.capitalize()
         msg = (
             f"cannot {operation} a plain number ({other!r}) to a "
             f"{type(self).__name__}; wrap it in a unit constructor first, "
@@ -465,7 +736,7 @@ class _ScalarStorage(Generic[_UnitT]):
         return " ".join(self.format_parts(format_spec))
 
 
-__all__ = ["_ScalarStorage"]
+__all__ = ["ScalarQuantity"]
 
 
 def _published_name(cls: type) -> str | None:
@@ -475,19 +746,19 @@ def _published_name(cls: type) -> str | None:
     return name if name in package.__all__ and getattr(package, name) is cls else None
 
 
-def _new_instance(cls: type[_ScalarStorage[Any]]) -> _ScalarStorage[Any]:
+def _new_instance(cls: type[ScalarQuantity[Any]]) -> ScalarQuantity[Any]:
     """Return a blank instance of `cls`, to be restored from its pickled state."""
     return cls.__new__(cls)
 
 
-def _new_published(name: str) -> _ScalarStorage[Any]:
+def _new_published(name: str) -> ScalarQuantity[Any]:
     """Return a blank instance of the class `kuchka.quantities` publishes as `name`.
 
     Only names of published quantity types are accepted.
     """
     package = importlib.import_module("kuchka.quantities")
     cls = getattr(package, name, None) if name in package.__all__ else None
-    if not (isinstance(cls, type) and issubclass(cls, _ScalarStorage)):
+    if not (isinstance(cls, type) and issubclass(cls, ScalarQuantity)):
         msg = (
             f"cannot restore {name!r}: "
             "kuchka.quantities publishes no such quantity type."

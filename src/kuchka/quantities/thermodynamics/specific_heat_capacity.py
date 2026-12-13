@@ -113,7 +113,7 @@ class SpecificHeatCapacity(LinearQuantity):
         quantities, so the conversion is a statement of meaning.
         The display unit carries through.
         """
-        return SpecificEntropy(self._magnitude, self._display_unit)
+        return SpecificEntropy._make(self._magnitude, self._display_unit)
 
 
 class SpecificEntropy(LinearQuantity):
@@ -175,7 +175,7 @@ class SpecificEntropy(LinearQuantity):
         Use it when the product is meant, and not to read a change of entropy as a heat.
         The display unit carries through.
         """
-        return SpecificHeatCapacity(self._magnitude, self._display_unit)
+        return SpecificHeatCapacity._make(self._magnitude, self._display_unit)
 
 
 _register(SPECIFIC_HEAT_CAPACITY, SpecificHeatCapacity)

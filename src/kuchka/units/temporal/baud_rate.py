@@ -52,7 +52,8 @@ A serial instrument is upgraded from 9.6 kBd to 115.2 kBd:
 
 This is a much needed upgrade:
 
->>> int((new_link / old_link).magnitude)
+>>> from kuchka.units import RATIO
+>>> int((new_link / old_link).value_in(RATIO))
 12
 
 A communication system can also express the same configured symbol rate at a different
@@ -118,8 +119,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import FREQUENCY
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import BaudRate
 from kuchka.quantities import UnitDef
 
@@ -127,12 +126,14 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
+
 BAUD = UnitDef("baud", "Bd", Decimal(1), FREQUENCY)
 KILOBAUD = UnitDef("kilobaud", "kBd", Decimal(1000), FREQUENCY)
 MEGABAUD = UnitDef("megabaud", "MBd", Decimal(1_000_000), FREQUENCY)
 GIGABAUD = UnitDef("gigabaud", "GBd", Decimal(1_000_000_000), FREQUENCY)
 
-BaudRate._canonical_unit = BAUD  # noqa: SLF001 -- this module owns BaudRate's canonical unit
+BaudRate.canonical_unit = BAUD
 
 
 def Baud(value: Numeric) -> BaudRate:
@@ -158,7 +159,7 @@ def Baud(value: Numeric) -> BaudRate:
     115200 Bd
 
     """
-    return BaudRate(to_exact(value) * BAUD.scale, BAUD)
+    return BaudRate.of(value, BAUD)
 
 
 def Kilobaud(value: Numeric) -> BaudRate:
@@ -190,7 +191,7 @@ def Kilobaud(value: Numeric) -> BaudRate:
     1.6 1
 
     """
-    return BaudRate(to_exact(value) * KILOBAUD.scale, KILOBAUD)
+    return BaudRate.of(value, KILOBAUD)
 
 
 def Megabaud(value: Numeric) -> BaudRate:
@@ -215,7 +216,7 @@ def Megabaud(value: Numeric) -> BaudRate:
     2500 kBd
 
     """
-    return BaudRate(to_exact(value) * MEGABAUD.scale, MEGABAUD)
+    return BaudRate.of(value, MEGABAUD)
 
 
 def Gigabaud(value: Numeric) -> BaudRate:
@@ -242,7 +243,7 @@ def Gigabaud(value: Numeric) -> BaudRate:
     15 GBd
 
     """
-    return BaudRate(to_exact(value) * GIGABAUD.scale, GIGABAUD)
+    return BaudRate.of(value, GIGABAUD)
 
 
 BAUD_RATE_UNITS: Mapping[str, Callable[[Numeric], BaudRate]] = unit_table(

@@ -1,0 +1,10 @@
+# The output stage of the bench function generator, and how hard it may be driven.
+
+# The impedance the output stage presents to the cable.
+source_impedance = "50 Ω"
+
+# The most the output may reach, above or below zero and offset included, keyed by
+# the load the generator has been told about, since the display is defined into it.
+[maximum_voltage]
+"50 Ω" = "2.5 V"
+"High Z" = "5 V"

@@ -123,10 +123,11 @@ def test_frequency_as_frequency_is_identity():
     assert frequency.to_frequency() is frequency
 
 
-def test_baud_rate_reciprocal_raises_type_error():
+def test_baud_rate_reciprocal_is_refused_and_names_the_count():
     """BaudRate has no default reciprocal: baud is not Hz."""
-    with pytest.raises(TypeError):
+    with pytest.raises(IncompatibleDimensionError, match=r"BaudRate \* Time") as caught:
         1 / baud_rate.Baud(9600)
+    assert "divided by it" in str(caught.value)
 
 
 def test_baud_rate_has_no_as_frequency():

@@ -21,6 +21,7 @@ from kuchka.units.mechanics import force
 from kuchka.units.mechanics import torque
 from kuchka.units.temporal import frequency
 from kuchka.units.temporal import time
+from tests.support.stored import stored
 
 
 def test_a_torque_unit_is_not_an_energy_unit() -> None:
@@ -29,16 +30,16 @@ def test_a_torque_unit_is_not_an_energy_unit() -> None:
     with pytest.raises(InvalidConversionError):
         energy.Joule(1).to(torque.NEWTON_METRE)
     with pytest.raises(InvalidMeasurementError):
-        Energy(Fraction(1), torque.NEWTON_METRE)
+        Energy._make(Fraction(1), torque.NEWTON_METRE)
     with pytest.raises(InvalidMeasurementError):
-        Torque(Fraction(1), energy.JOULE)
+        Torque._make(Fraction(1), energy.JOULE)
 
 
 def test_hertz_is_not_an_angular_velocity_unit() -> None:
     with pytest.raises(InvalidConversionError):
         angvel.TurnPerSecond(1).to(frequency.HERTZ)
     with pytest.raises(InvalidMeasurementError):
-        AngularVelocity(Fraction(1), frequency.HERTZ)
+        AngularVelocity._make(Fraction(1), frequency.HERTZ)
 
 
 def test_angle_and_displacement_share_their_units() -> None:
@@ -79,9 +80,9 @@ def test_results_display_in_the_units_people_read() -> None:
 
 
 def test_the_canonical_unit_is_what_magnitude_reads_in() -> None:
-    assert torque.JoulePerTurn(3).magnitude == Fraction(3)
-    assert angvel.TurnPerSecond(3).magnitude == Fraction(3)
-    assert angular.TurnDisplacement(3).magnitude == Fraction(3)
+    assert stored(torque.JoulePerTurn(3)) == Fraction(3)
+    assert stored(angvel.TurnPerSecond(3)) == Fraction(3)
+    assert stored(angular.TurnDisplacement(3)) == Fraction(3)
 
 
 def test_an_angular_velocity_can_be_viewed_as_a_frequency() -> None:

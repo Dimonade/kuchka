@@ -94,8 +94,6 @@ from typing import TYPE_CHECKING
 
 from kuchka.dimensions import AREA
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Area
 from kuchka.quantities import UnitDef
 from kuchka.quantities.base.units import extend_units
@@ -103,6 +101,8 @@ from kuchka.quantities.base.units import extend_units
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 
 TSUBO = UnitDef(
@@ -193,7 +193,7 @@ def Shaku(value: Numeric) -> Area:
     2 tsubo
 
     """
-    return Area(to_exact(value) * SHAKU.scale, SHAKU)
+    return Area.of(value, SHAKU)
 
 
 def Go(value: Numeric) -> Area:
@@ -224,7 +224,7 @@ def Go(value: Numeric) -> Area:
     1 tsubo
 
     """
-    return Area(to_exact(value) * GO.scale, GO)
+    return Area.of(value, GO)
 
 
 def Jo(value: Numeric) -> Area:
@@ -256,7 +256,7 @@ def Jo(value: Numeric) -> Area:
     6.5 tsubo
 
     """
-    return Area(to_exact(value) * JO.scale, JO)
+    return Area.of(value, JO)
 
 
 def Tsubo(value: Numeric) -> Area:
@@ -291,7 +291,7 @@ def Tsubo(value: Numeric) -> Area:
     24 tsubo
 
     """
-    return Area(to_exact(value) * TSUBO.scale, TSUBO)
+    return Area.of(value, TSUBO)
 
 
 def Bu(value: Numeric) -> Area:
@@ -322,7 +322,7 @@ def Bu(value: Numeric) -> Area:
     7 se
 
     """
-    return Area(to_exact(value) * BU.scale, BU)
+    return Area.of(value, BU)
 
 
 def Se(value: Numeric) -> Area:
@@ -353,7 +353,7 @@ def Se(value: Numeric) -> Area:
     8 se
 
     """
-    return Area(to_exact(value) * SE.scale, SE)
+    return Area.of(value, SE)
 
 
 def Tan(value: Numeric) -> Area:
@@ -384,7 +384,7 @@ def Tan(value: Numeric) -> Area:
     17 se
 
     """
-    return Area(to_exact(value) * TAN.scale, TAN)
+    return Area.of(value, TAN)
 
 
 def Chobu(value: Numeric) -> Area:
@@ -415,7 +415,7 @@ def Chobu(value: Numeric) -> Area:
     19 tan
 
     """
-    return Area(to_exact(value) * CHOBU.scale, CHOBU)
+    return Area.of(value, CHOBU)
 
 
 JAPANESE_AREA_UNITS: Mapping[str, Callable[[Numeric], Area]] = unit_table(

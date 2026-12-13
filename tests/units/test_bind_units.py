@@ -64,7 +64,7 @@ def test_two_types_may_bind_the_same_unit() -> None:
 
 def test_a_type_that_is_not_yet_bound_checks_only_kind_and_dimension() -> None:
     fresh = _fresh_type()
-    assert fresh(Fraction(1), voltage.VOLT).magnitude == Fraction(1)
+    assert fresh._make(Fraction(1), voltage.VOLT)._magnitude == Fraction(1)  # noqa: SLF001
 
 
 def test_the_published_voltage_type_is_unchanged_by_the_throwaway_types() -> None:
@@ -77,10 +77,16 @@ def test_units_of_refuses_a_table_that_is_not_built_by_unit_table() -> None:
         units_of({"V": voltage.Volt})
 
 
-def test_sample_rate_and_frequency_do_not_exchange_units_through_to() -> None:
-    rate = SampleRate(Fraction(44100), sample_rate.SAMPLES_PER_SECOND)
+def test_a_sample_rate_is_displayed_in_hertz_and_a_frequency_is_not_in_samples() -> (
+    None
+):
+    rate = SampleRate._make(Fraction(44100), sample_rate.SAMPLES_PER_SECOND)
+    assert rate.to(frequency.KILOHERTZ).unit is frequency.KILOHERTZ
+    assert rate.to(frequency.KILOHERTZ).value_in(frequency.KILOHERTZ) == Fraction(
+        441, 10
+    )
     with pytest.raises(InvalidConversionError):
-        rate.to(frequency.HERTZ)
+        frequency.Hertz(44100).to(sample_rate.SAMPLES_PER_SECOND)
 
 
 def test_millisecond_constructor_still_builds_a_time() -> None:

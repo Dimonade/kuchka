@@ -3,6 +3,24 @@
 `kuchka` does not treat every physical quantity as an ordinary number.
 Each quantity belongs to an arithmetic shape that defines which operations are meaningful and what those operations return.
 
+## Any measurement
+
+The five shapes below share one base, `ScalarQuantity`, importable from `kuchka.quantities`.
+`isinstance(value, ScalarQuantity)` is true for a `Voltage`, a `Temperature`, an `Angle`, a `LogarithmicRatio` and a `PowerLevel` alike, and false for a number, a string or a unit, which makes it the check for code that handles a measurement without caring what it measures: a serializer, a report, a log record.
+The base has no operator and no ordering, since what `+` or `<` means depends on the shape, and it is not meant to be subclassed outside kuchka.
+
+Every concrete quantity type has a public `canonical_unit`, the unit in which `value_in` gives the stored number: the volt for `Voltage`, the kelvin for `Temperature`, the turn for `Angle`.
+
+```python
+from kuchka import Millivolt
+from kuchka import Voltage
+from kuchka.quantities import ScalarQuantity
+
+reading = Millivolt(5)
+isinstance(reading, ScalarQuantity)  # True
+reading.value_in(Voltage.canonical_unit)  # Fraction(1, 200), volts.
+```
+
 ## Linear
 
 Linear quantities have units related by a scale factor.
@@ -78,13 +96,14 @@ Modular quantities wrap around after a fixed period.
 
 ```python
 from kuchka import Degree
+from kuchka.units import TURN
 
 commanded = Degree(370)  # construction never wraps.
 commanded == Degree(10)
 # True -- equality already compares wrapped magnitude.
-commanded.magnitude == Degree(10).magnitude
+commanded.value_in(TURN) == Degree(10).value_in(TURN)
 # False -- the raw stored value is still 370 degrees worth.
-commanded.normalize().magnitude == Degree(10).magnitude
+commanded.normalize().value_in(TURN) == Degree(10).value_in(TURN)
 # True.
 ```
 
@@ -93,6 +112,7 @@ commanded.normalize().magnitude == Degree(10).magnitude
 Construction does **not** normalize: `Degree(370)` is stored as-is and stays distinct from `Degree(10)` until it's compared (equality normalizes both sides) or explicitly wrapped with `.normalize()`.
 
 There is deliberately no total order for modular quantities: a cyclic value has no universal `greater than` relationship without choosing a direction of travel.
+The `TypeError` of a comparison names `AngularDisplacement`, the linear angle that has an order, and [Angles and phase](angles.md) says which of the two a value is, where phase fits, and how `Angle.unwrapped` carries wrapped readings into one that keeps counting.
 
 `is_close(other, tolerance=...)` asks whether two readings are within a stated tolerance of each other, measured the short way round the circle.
 It exists on every shape; see [Comparing with a tolerance](exactness.md#comparing-with-a-tolerance).
@@ -148,7 +168,48 @@ The conversion is evaluated in `Decimal` at the active context precision, and th
 Whole multiples of 10 dB (power) or 20 dB (field) yield exact powers of ten and stay exact.
 "The 3 dB point is a factor of two" is a close approximation: `Decibel(3).to_power_ratio()` is `1.99526...`.
 
-### Reference levels
+### Levels against a reference
 
-`LogarithmicRatio` is the ratio of two quantities of the same kind.
-A level relative to a fixed reference, such as dBm (1 mW), dBW, dBV, dBu, or dBFS, is a separate family with its own semantics, planned for when a use case calls for it.
+A level relative to a fixed reference, such as a power in dBm (against 1 mW) or dBW (against 1 W), is a point on a logarithmic scale, as a temperature is a point on a linear one.
+`PowerLevel` and `VoltageLevel` are the examples, and `ReferencedLogarithmicQuantity` is their shape.
+Its units differ by an exact offset, since 0 dBm is -30 dBW, and the level is stored in the canonical unit, the decibel-watt.
+
+The arithmetic is that of a point and the difference between two points, and the difference is a `LogarithmicRatio`:
+
+```python
+from kuchka import Decibel
+from kuchka import DecibelMilliwatt
+from kuchka import DecibelWatt
+
+DecibelMilliwatt(-10) + Decibel(20) == DecibelMilliwatt(10)  # a gain shifts a level.
+Decibel(20) + DecibelMilliwatt(-10) == DecibelMilliwatt(10)
+DecibelMilliwatt(-72) - DecibelMilliwatt(-90) == Decibel(18)  # a difference is a gain.
+DecibelWatt(-30) == DecibelMilliwatt(0)  # the units differ by an exact offset.
+DecibelMilliwatt(-3) < DecibelMilliwatt(0)  # levels have a total order.
+```
+
+Two levels do not add, since adding the logarithms of two powers multiplies the powers, and a level is not scaled by a plain number, since twice a level is not twice the power.
+`is_close` takes a `LogarithmicRatio` tolerance, in line with the other shapes.
+Sums of powers go through the linear quantity, and the level of the sum is taken last:
+
+```python
+from kuchka import DecibelMilliwatt
+from kuchka import PowerLevel
+
+each = DecibelMilliwatt(-3).to_power()
+PowerLevel.from_power(each + each)  # about 0.01 dBm.
+```
+
+A level says how a quantity compares with a reference, so the quantity type of the reference fixes the number of decibels per factor of ten: 10 for a power, and 20 for a voltage, since the power a voltage delivers goes with its square.
+`PowerLevel.to_power()` and `PowerLevel.from_power()` convert, as do `VoltageLevel.to_voltage()` and `VoltageLevel.from_voltage()`, and the conversion is the one place a level leaves exact arithmetic: it is evaluated in `Decimal` at the active context precision and stored as the exact `Fraction` of that `Decimal`.
+A level that is a whole multiple of 10 dB from the reference converts exactly, and a power of zero or less has no level.
+
+A voltage level and a power level describe one signal differently, and what links them is the resistance it works into.
+The conversion takes it as an argument, and only its logarithm enters:
+
+```python
+from kuchka import DecibelUnloaded
+from kuchka import Ohm
+
+DecibelUnloaded(0).to_power_level(into=Ohm(600))  # 0 dBm, a milliwatt in 600 ohms.
+```

@@ -16,16 +16,16 @@ if TYPE_CHECKING:
 
 
 class _OrderedScalarMixin:
-    """Equality, hashing, and a total order over a `_ScalarStorage` magnitude.
+    """Equality, hashing, and a total order over a `ScalarQuantity` magnitude.
 
     Composed into `LinearQuantity` and `AffineQuantity`: both are exact-type,
     totally-ordered scalars, so "equal" and "less than" mean the same thing for
     either -- compare the stored magnitude, only against another instance of the
     exact same type.
 
-    Deliberately not part of `_ScalarStorage` itself: a modular/circular quantity
+    Deliberately not part of `ScalarQuantity` itself: a modular/circular quantity
     (a compass heading, a phase angle) shares the same storage shape but has no
-    well-defined, universal "greater than", so it composes `_ScalarStorage` directly
+    well-defined, universal "greater than", so it composes `ScalarQuantity` directly
     and leaves ordering out, rather than inheriting it here and having to
     un-implement it.
     """

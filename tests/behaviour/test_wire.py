@@ -23,6 +23,7 @@ from kuchka import Proportion
 from kuchka import SamplingPeriod
 from kuchka import Temperature
 from kuchka import Time
+from kuchka import UnitPresencePolicy
 from kuchka import UnknownUnitError
 from kuchka import Voltage
 from kuchka import wire
@@ -50,8 +51,8 @@ from kuchka.units.temporal import time
         (voltage.Millivolt(Fraction(7, 3)), "7/3 mV"),
         (thermal.Celsius(-40), "-40 \u00b0C"),
         (thermal.Fahrenheit(Fraction(1, 3)), "1/3 \u00b0F"),
-        (proportion.Ratio(0.25), "0.25"),
-        (proportion.Ratio(Fraction(1, 3)), "1/3"),
+        (proportion.Ratio(0.25), "0.25 1"),
+        (proportion.Ratio(Fraction(1, 3)), "1/3 1"),
         (proportion.Percent(25), "25 %"),
     ],
 )
@@ -122,24 +123,62 @@ def test_a_float_is_read_by_the_digits_it_shows() -> None:
     )
 
 
+OPTIONAL = UnitPresencePolicy.Optional
+THE_QUARTER = proportion.Ratio(Fraction(1, 4))
+
+
+@pytest.mark.parametrize("value", ["25 %", "0.25 1", "0.25 ratio", "1/4 ratio"])
+def test_a_proportion_reads_text_with_its_unit_by_default(value: object) -> None:
+    assert wire.load(value, Proportion) == THE_QUARTER
+
+
 @pytest.mark.parametrize(
     "value", [0.25, Decimal("0.25"), Fraction(1, 4), "0.25", "1/4", "25 %", "0.25 1"]
 )
-def test_a_proportion_reads_a_number_or_its_text(value: object) -> None:
-    assert wire.load(value, Proportion) == proportion.Ratio(Fraction(1, 4))
+def test_a_proportion_reads_a_number_or_its_text_where_the_unit_is_optional(
+    value: object,
+) -> None:
+    assert wire.load(value, Proportion, require_unit=OPTIONAL) == THE_QUARTER
 
 
-def test_a_proportion_reads_an_integer_as_a_ratio() -> None:
-    assert wire.load(1, Proportion) == proportion.Percent(100)
+@pytest.mark.parametrize("value", [0.25, Decimal("0.25"), Fraction(1, 4), "0.25", 1])
+def test_a_proportion_refuses_a_number_with_no_unit_by_default(value: object) -> None:
+    with pytest.raises(ParseError, match="has no unit") as raised:
+        wire.load(value, Proportion)
+    assert "require_unit=UnitPresencePolicy.Optional" in str(raised.value)
+    assert ' ratio"' in str(raised.value)
+    assert ' %"' in str(raised.value)
 
 
-def test_a_mapping_without_a_unit_reads_for_a_proportion_only() -> None:
-    assert wire.load({"value": "0.25"}, Proportion) == proportion.Ratio(Fraction(1, 4))
-    assert wire.load({"value": 0.25, "unit": None}, Proportion) == proportion.Ratio(
-        Fraction(1, 4)
+def test_a_proportion_reads_an_integer_as_a_ratio_where_the_unit_is_optional() -> None:
+    assert wire.load(1, Proportion, require_unit=False) == proportion.Percent(100)
+
+
+def test_a_mapping_without_a_unit_reads_only_where_the_unit_is_optional() -> None:
+    assert (
+        wire.load({"value": "0.25"}, Proportion, require_unit=OPTIONAL) == THE_QUARTER
     )
-    with pytest.raises(ParseError, match="no unit"):
-        wire.load({"value": "0.25"}, Voltage)
+    assert (
+        wire.load({"value": 0.25, "unit": None}, Proportion, require_unit=OPTIONAL)
+        == THE_QUARTER
+    )
+    for refused in ({"value": "0.25"}, {"value": 0.25, "unit": None}):
+        with pytest.raises(ParseError, match="has no unit"):
+            wire.load(refused, Proportion)
+    for policy in (True, False):
+        with pytest.raises(ParseError, match="no unit"):
+            wire.load({"value": "0.25"}, Voltage, require_unit=policy)
+
+
+def test_what_dump_writes_for_a_ratio_is_read_back_by_default() -> None:
+    for ratio in (proportion.Ratio(0.25), proportion.Ratio(Fraction(1, 3))):
+        assert wire.load(wire.dump(ratio), Proportion) == ratio
+        assert wire.load(wire.to_dict(ratio), Proportion) == ratio
+
+
+def test_a_policy_that_is_no_policy_is_refused() -> None:
+    with pytest.raises(TypeError, match="UnitPresencePolicy"):
+        wire.load("25 %", Proportion, require_unit="yes")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize("number", [2.8, 3, Decimal("2.8"), Fraction(14, 5)])

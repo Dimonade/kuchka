@@ -71,7 +71,7 @@ class SurfaceChargeDensity(LinearQuantity):
         The unit it displays in carries over, and
         `ElectricFluxDensity.to_surface_charge_density()` takes the value back.
         """
-        return ElectricFluxDensity(self._magnitude, self._display_unit)
+        return ElectricFluxDensity._make(self._magnitude, self._display_unit)
 
     # BEGIN GENERATED __mul__
     @overload
@@ -156,7 +156,7 @@ class ElectricFluxDensity(LinearQuantity):
         The unit it displays in carries over, and
         `SurfaceChargeDensity.to_electric_flux_density()` takes the value back.
         """
-        return SurfaceChargeDensity(self._magnitude, self._display_unit)
+        return SurfaceChargeDensity._make(self._magnitude, self._display_unit)
 
     # BEGIN GENERATED __mul__
     @overload

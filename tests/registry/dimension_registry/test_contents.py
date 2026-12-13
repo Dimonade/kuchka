@@ -39,7 +39,7 @@ def test_a_registered_type_is_a_complete_concrete_linear_type(
     quantity_type = REGISTERED[dimension]  # type: ignore[index]  # ty: ignore[invalid-argument-type]
     assert quantity_type in QUANTITY_TYPES
     assert issubclass(quantity_type, LinearQuantity)
-    assert quantity_type._canonical_unit.dimension == dimension  # noqa: SLF001
+    assert quantity_type.canonical_unit.dimension == dimension
 
 
 def test_no_planned_dimension_is_also_registered() -> None:

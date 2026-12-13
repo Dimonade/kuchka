@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from hypothesis import given
 from hypothesis import settings
 
+from tests.support.stored import stored
 from tests.support.strategies import FAMILY_STRATEGY
 from tests.support.strategies import FINITE_DECIMALS
 from tests.support.strategies import NONZERO_SCALARS
@@ -112,7 +113,7 @@ def test_a_negative_magnitude_is_a_quantity_and_signed_zero_is_zero(
     family: Family, a: Decimal
 ) -> None:
     negative = family.canonical(-abs(a) - 1)
-    assert negative.magnitude < 0
+    assert stored(negative) < 0
     assert negative == -family.canonical(abs(a) + 1)
     assert family.canonical(Decimal(0)) == family.canonical(Decimal("-0"))
 
@@ -126,7 +127,7 @@ def test_conversion_round_trips_and_never_changes_the_value(
     quantity = family.canonical(a)
     converted = quantity.to(case.unit)
     assert converted == quantity
-    assert converted.magnitude == quantity.magnitude
+    assert stored(converted) == stored(quantity)
     assert converted.to(family.canonical_unit) == quantity
 
 

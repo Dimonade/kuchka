@@ -54,7 +54,7 @@ REFUSED_IDS = [f"{cls.__name__}-{match}" for cls, _, match in REFUSED]
 @pytest.mark.parametrize(("cls", "units"), ACCEPTED_UNITS, ids=ACCEPTED_UNITS_UNIT_IDS)
 def test_a_type_accepts_the_units_of_its_shape(cls: type, units: tuple) -> None:
     for unit in units:
-        assert cls(Fraction(1), unit).unit is unit
+        assert cls._make(Fraction(1), unit).unit is unit
 
 
 @pytest.mark.parametrize(("cls", "units", "match"), REFUSED, ids=REFUSED_IDS)
@@ -63,21 +63,21 @@ def test_a_type_refuses_the_units_of_other_shapes_and_dimensions(
 ) -> None:
     for unit in units:
         with pytest.raises(InvalidMeasurementError, match=match):
-            cls(Fraction(1), unit)
+            cls._make(Fraction(1), unit)
 
 
 def test_a_linear_unit_that_is_a_ratio_is_not_a_level() -> None:
     with pytest.raises(InvalidMeasurementError, match="display unit"):
-        LogarithmicRatio(Fraction(1), proportion.RATIO)
+        LogarithmicRatio._make(Fraction(1), proportion.RATIO)
 
 
 def test_the_type_of_a_magnitude_is_checked_before_absolute_zero() -> None:
     with pytest.raises(InvalidMeasurementError, match="unit constructors"):
-        Temperature(-1, thermal.KELVIN)  # type: ignore[arg-type]
+        Temperature._make(-1, thermal.KELVIN)  # type: ignore[arg-type]
 
 
 def test_a_temperature_below_absolute_zero_is_rejected_by_both_constructors() -> None:
     with pytest.raises(InvalidMeasurementError, match="absolute zero"):
-        Temperature(Fraction(-1), thermal.KELVIN)
+        Temperature._make(Fraction(-1), thermal.KELVIN)
     with pytest.raises(InvalidMeasurementError, match="absolute zero"):
         thermal_units.Celsius(-300)

@@ -54,7 +54,7 @@ def test_a_type_binds_units_of_its_own_kind_and_dimension(cls: type) -> None:
         assert isinstance(unit, unit_type(cls))
         if hasattr(unit, "dimension"):
             assert unit.dimension == cls.dimension
-    canonical = getattr(cls, "_canonical_unit", None)
+    canonical = getattr(cls, "canonical_unit", None)
     if canonical is not None:
         assert canonical in bound
     assert sample_of(cls).unit in bound
@@ -82,7 +82,7 @@ def test_a_unit_only_the_other_type_displays_in_is_refused(
     ]
     for unit in only_second:
         with pytest.raises(InvalidMeasurementError, match="is not a unit of"):
-            first(Fraction(1), unit)
+            first._make(Fraction(1), unit)
 
 
 def test_the_types_sharing_a_dimension_are_found() -> None:

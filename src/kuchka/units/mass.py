@@ -28,7 +28,8 @@ You would need roughly six billion of them to reach the mass of a six-tonne elep
 
 >>> fruit_fly = Milligram(1)
 >>> elephant = Tonne(6)
->>> elephant_to_fly_equivalent = round((elephant / fruit_fly).magnitude)
+>>> from kuchka.units import RATIO
+>>> elephant_to_fly_equivalent = round((elephant / fruit_fly).value_in(RATIO))
 >>> elephant_to_fly_equivalent
 6000000000
 
@@ -58,7 +59,7 @@ that black hole with cars would require an utterly unreasonable fleet:
 
 >>> yaris = Kilogram(1_000)
 >>> sagittarius_a = SolarMass(4_300_000)
->>> yaris_per_sagittarius_a = round((sagittarius_a / yaris).magnitude)
+>>> yaris_per_sagittarius_a = round((sagittarius_a / yaris).value_in(RATIO))
 >>> yaris_per_sagittarius_a
 8550163000000000000000000000000000
 
@@ -121,14 +122,14 @@ from kuchka.internal import prefixes
 from kuchka.internal import symbols
 from kuchka.internal.prefixes import prefixed_unit
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Mass
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 GRAM_NAME = "gram"
 GRAM_SYMBOL = "g"
@@ -186,7 +187,7 @@ MEGAGRAM = prefixed_unit(
     words=("tonne", "metric ton", "metric tonne"),
 )
 
-Mass._canonical_unit = KILOGRAM  # noqa: SLF001 -- this module owns Mass's canonical unit
+Mass.canonical_unit = KILOGRAM
 
 
 def Picogram(value: Numeric) -> Mass:
@@ -218,7 +219,7 @@ def Picogram(value: Numeric) -> Mass:
     135 mg
 
     """
-    return Mass(to_exact(value) * PICOGRAM.scale, PICOGRAM)
+    return Mass.of(value, PICOGRAM)
 
 
 def Nanogram(value: Numeric) -> Mass:
@@ -254,7 +255,7 @@ def Nanogram(value: Numeric) -> Mass:
     85 ng
 
     """
-    return Mass(to_exact(value) * NANOGRAM.scale, NANOGRAM)
+    return Mass.of(value, NANOGRAM)
 
 
 def Microgram(value: Numeric) -> Mass:
@@ -286,7 +287,7 @@ def Microgram(value: Numeric) -> Mass:
     True
 
     """
-    return Mass(to_exact(value) * MICROGRAM.scale, MICROGRAM)
+    return Mass.of(value, MICROGRAM)
 
 
 def Milligram(value: Numeric) -> Mass:
@@ -314,12 +315,13 @@ def Milligram(value: Numeric) -> Mass:
 
     >>> from kuchka import Kilogram
     >>> dog = Kilogram(30)
-    >>> swarm = round((dog / fruit_fly).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> swarm = round((dog / fruit_fly).value_in(RATIO))
     >>> swarm
     30000000
 
     """
-    return Mass(to_exact(value) * MILLIGRAM.scale, MILLIGRAM)
+    return Mass.of(value, MILLIGRAM)
 
 
 def Gram(value: Numeric) -> Mass:
@@ -352,7 +354,7 @@ def Gram(value: Numeric) -> Mass:
     1000 kg/m³
 
     """
-    return Mass(to_exact(value) * GRAM.scale, GRAM)
+    return Mass.of(value, GRAM)
 
 
 def Kilogram(value: Numeric) -> Mass:
@@ -391,7 +393,7 @@ def Kilogram(value: Numeric) -> Mass:
     '71.2 N'
 
     """
-    return Mass(to_exact(value) * KILOGRAM.scale, KILOGRAM)
+    return Mass.of(value, KILOGRAM)
 
 
 def Megagram(value: Numeric) -> Mass:
@@ -428,7 +430,7 @@ def Megagram(value: Numeric) -> Mass:
     True
 
     """
-    return Mass(to_exact(value) * MEGAGRAM.scale, MEGAGRAM)
+    return Mass.of(value, MEGAGRAM)
 
 
 Tonne = Megagram
@@ -490,18 +492,19 @@ def Dalton(value: Numeric) -> Mass:
     A hemoglobin molecule is roughly 64.5 kDa:
 
     >>> hemoglobin = Dalton(64_500)
-    >>> round((hemoglobin / water).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> round((hemoglobin / water).value_in(RATIO))
     3583
 
     Eighteen grams of water hold about Avogadro's number of molecules, the mass over
     the dalton:
 
     >>> from kuchka import Gram
-    >>> f"{float((Gram(18) / water).magnitude):.4e}"
+    >>> f"{float((Gram(18) / water).value_in(RATIO)):.4e}"
     '6.0221e+23'
 
     """
-    return Mass(to_exact(value) * DALTON.scale, DALTON)
+    return Mass.of(value, DALTON)
 
 
 GRAIN = UnitDef("grain", "gr", Decimal("0.00006479891"), MASS)
@@ -539,7 +542,7 @@ def Grain(value: Numeric) -> Mass:
     '9.53 g'
 
     """
-    return Mass(to_exact(value) * GRAIN.scale, GRAIN)
+    return Mass.of(value, GRAIN)
 
 
 POUND = UnitDef("pound", "lb", Decimal("0.45359237"), MASS, aliases=("lbs",))
@@ -584,7 +587,7 @@ def Pound(value: Numeric) -> Mass:
     0.45359237 kg
 
     """
-    return Mass(to_exact(value) * POUND.scale, POUND)
+    return Mass.of(value, POUND)
 
 
 OUNCE = UnitDef("ounce", "oz", Decimal("0.028349523125"), MASS)
@@ -624,7 +627,7 @@ def Ounce(value: Numeric) -> Mass:
     True
 
     """
-    return Mass(to_exact(value) * OUNCE.scale, OUNCE)
+    return Mass.of(value, OUNCE)
 
 
 SOLAR_MASS = UnitDef(
@@ -678,7 +681,7 @@ def SolarMass(value: Numeric) -> Mass:
     '1.988410e+30 kg'
 
     """
-    return Mass(to_exact(value) * SOLAR_MASS.scale, SOLAR_MASS)
+    return Mass.of(value, SOLAR_MASS)
 
 
 EARTH_MASS = UnitDef(
@@ -726,7 +729,7 @@ def EarthMass(value: Numeric) -> Mass:
     '9.551e-4 1'
 
     """
-    return Mass(to_exact(value) * EARTH_MASS.scale, EARTH_MASS)
+    return Mass.of(value, EARTH_MASS)
 
 
 MASS_UNITS: Mapping[str, Callable[[Numeric], Mass]] = unit_table(

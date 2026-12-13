@@ -26,7 +26,9 @@ A quantity type displays in the units of its own `*_UNITS` table, and in no unit
 `Frequency`, `BaudRate`, `SampleRate`, and `Activity` share the dimension T⁻¹, and each has its own units: the hertz, the baud, the sample per second, and the becquerel.
 `AbsorbedDose` and `EquivalentDose` share L²T⁻² with `SpecificEnergy`, with the gray and the sievert as their units and the rad and the rem as their older ones.
 `Hertz(1).to(BAUD)` raises `InvalidConversionError`, and `Frequency(Fraction(1), BAUD)` raises `InvalidMeasurementError`, and both name the type the unit belongs to.
-A unit can belong to several types: the second is a unit of `Time` and of `SamplingPeriod`.
+A unit can belong to several types: the second is a unit of `Time` and of `SamplingPeriod`, and the hertz family is a unit of `Frequency` and of `SampleRate`, since a datasheet writes a converter's rate as `48 kSa/s` and as `48 kHz`.
+The sample per second belongs to `SampleRate` alone, so `parse("48 kHz", SampleRate)` and `parse("48 kSa/s", SampleRate)` read the same rate, and `parse("48 kSa/s", Frequency)` is an `UnknownUnitError`.
+The type that is asked for decides the result, so a field that holds an acquisition rate is a `SampleRate` whichever it was written in.
 
 Moving a value between quantity types is a separate, explicit step, such as `SampleRate.to_frequency()`.
 
@@ -117,19 +119,28 @@ The type of a product or quotient is decided in this order:
 5. Otherwise the principal kind of the dimension is the result, and a contested dimension raises `AmbiguousKindError`.
 
 A specialisation is checked before any of those.
-It combines with a plain number, with a `Proportion`, with itself in a quotient, and with its reciprocal: `SampleRate` times `SamplingPeriod` is a `Fraction`.
+It combines with a plain number, with a `Proportion`, with itself in a quotient, with its reciprocal, and with the duration it counts: `SampleRate` times `SamplingPeriod` is a `Fraction`, and so is `SampleRate` times `Time`, the samples in it.
 Any other operand is refused, and the error names the conversion that leaves the role:
 
 ```python
 from kuchka import Baud
 from kuchka import Metre
+from kuchka import Millisecond
 from kuchka import SamplesPerSecond
 from kuchka import Second
 
 Baud(9600) * Metre(1)  # rejected: `IncompatibleDimensionError`.
-SamplesPerSecond(48_000) * Second(2)  # rejected: `IncompatibleDimensionError`.
+SamplesPerSecond(48_000) * Second(2) == 96_000
+# the samples in two seconds, a plain number.
 SamplesPerSecond(48_000).to_frequency() * Second(2) == 96_000
+Baud(115_200) * Millisecond(10)
+# 1152 symbols fit in 10 ms, which is 115 bytes of 10 bits.
+1 / Baud(9600)
+# rejected: `IncompatibleDimensionError`, which says what a baud rate counts.
 ```
+
+A `SampleRate` or a `BaudRate` times a `Time`, in either order, is how many samples or symbols fit in it, an exact `Fraction`: a count is a plain number, and it makes no kind of the frequency dimension, so no concept is mixed.
+The time of one symbol, `1 / Baud(9600)`, is a duration the library does not model as a kind, as the period of a sampling clock is, so it is refused with the count named; that time is the duration divided by the count of symbols in it.
 
 ## Powers
 
@@ -201,6 +212,7 @@ from kuchka import Percent
 from kuchka import Ratio
 from kuchka import Second
 from kuchka import Volt
+from kuchka.units import RATIO
 
 Percent(50) * Volt(2) == Volt(1)
 Volt(2) / Percent(50) == Volt(4)
@@ -208,14 +220,40 @@ Ratio(2) / Second(4) == Hertz(0.5)
 ```
 
 A `Proportion` compares with a `Proportion`, and a quantity is not built from one.
-`.magnitude` is the exact `Fraction` when a plain number is what is wanted:
+`.value_in(RATIO)` is the exact `Fraction` when a plain number is what is wanted:
 
 ```python
 gain > Ratio(2)
 gain > 2  # rejected: `IncompatibleDimensionError`.
 Volt(gain)  # rejected: `InvalidMeasurementError`.
-Volt(gain.magnitude) == Volt(2.5)
+Volt(gain.value_in(RATIO)) == Volt(2.5)
 ```
+
+## Whole steps and what is left
+
+`//`, `%`, and `divmod` between two quantities of one type count whole steps, exactly.
+`a // b` is how many whole `b` fit in `a`, an `int`, and `a % b` is what is left: of the type of `a`, in its unit, with the sign of `b`, as Python has it, so that `a == (a // b) * b + a % b`.
+
+```python
+from kuchka import Metre
+from kuchka import Millisecond
+from kuchka import Millivolt
+from kuchka import Second
+from kuchka import Volt
+
+Second(1.6) // Millisecond(250)  # 6
+Second(1.6) % Millisecond(250)  # 0.1 s
+divmod(Volt(12.505), Millivolt(10))  # (1250, 0.005 V)
+Second(1.5) % Millisecond(250) == Second(
+    0
+)  # True: a whole number of steps leaves exactly zero.
+```
+
+The exact quotient is what makes this the way to ask whether a duration is a whole number of ticks, or how many steps of a supply a setpoint is: a float quotient says `0.3 // 0.1 == 2.0` for what is three steps, and a float remainder says almost zero for what is exactly zero.
+A zero divisor is a `DivisionByZeroError`, as it is for `/`.
+
+Two quantities of one type, and nothing else: a plain number is not a step (`Second(1) // 2` has no reading), a quantity of another type, or of another type with the same dimension, is an `IncompatibleDimensionError`, as it is for `+`, and a temperature on a scale or an angle on a circle has no steps, since a position is not a length to be counted.
+For the number of cycles in a time, `Hertz(50) * Second(1)` is already a count, and the whole of it is `//` of that.
 
 ## Converting between types
 
@@ -230,6 +268,27 @@ The runtime engine can derive arbitrary dimensions, but static type checkers can
 `kuchka` therefore declares explicit overloads for registered derived quantities, generated from the same registry the runtime uses.
 
 This keeps arithmetic visible to mypy and ty while retaining a general runtime model.
+
+Scaling by a number types the same in either order for every concrete type: `0.5 * m * v ** 2` and `m * 0.5 * v ** 2` are both an `Energy`, and so are `v * 0.5 * d ** 2` and `0.5 * v * d ** 2` a `VolumetricFlowRate`.
+Only code that is generic over the quantity type, with a type variable bound to `LinearQuantity`, sees a difference, since the overloads of a product belong to the concrete types and the base class has none: `number * q` keeps the type of `q`, and `q * number` and `q / number` are typed `LinearQuantity | Fraction`.
+In generic code, scale from the left, and divide by writing the reciprocal: `Fraction(1, n) * q`.
+
+```python
+from fractions import Fraction
+from typing import TypeVar
+
+from kuchka import Volt
+from kuchka.quantities import LinearQuantity
+
+_QuantityT = TypeVar("_QuantityT", bound=LinearQuantity)
+
+
+def third(quantity: _QuantityT) -> _QuantityT:
+    return Fraction(1, 3) * quantity
+
+
+third(Volt(6))  # 2 V
+```
 
 ## Unrepresentable dimensions
 
@@ -267,7 +326,7 @@ isinstance(rate, Frequency)
 # False
 ```
 
-`BaudRate` has no automatic reciprocal relationship because baud counts symbols per second, not bits or cycles.
+`BaudRate` has no automatic reciprocal relationship because baud counts symbols per second, not bits or cycles, and `1 / BaudRate`, the time of one symbol, is refused with the count named: `BaudRate` times `Time` is how many symbols fit in it.
 
 ## When a name earns a kind
 

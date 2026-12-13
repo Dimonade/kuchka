@@ -4,14 +4,16 @@ This is a package that is split by responsibility so it can keep growing
 (more algebraic shapes: modular/circular, logarithmic, ...) by organically
 extracting new features into modules:
 
-- `units.py` -- the unit-definition types (`UnitDef`, `AffineUnitDef`) and the
-  structural `_DisplayUnit` protocol tying them together.
-- `storage.py` -- `_ScalarStorage`, the immutable state, pickling, and text
-  rendering every scalar-valued quantity needs regardless of its arithmetic shape.
+- `units.py` -- the unit-definition types (`UnitDef`, `AffineUnitDef`,
+  `LogarithmicUnitDef`, `ReferencedLogarithmicUnitDef`) and the structural
+  `_DisplayUnit` protocol tying them together.
+- `storage.py` -- `ScalarQuantity`, the base of every quantity of every shape: the
+  immutable state, pickling, and text rendering every scalar-valued quantity needs
+  regardless of its arithmetic shape, and the public type of "any measurement".
   Implements no operator at all.
 - `ordering.py` -- `_OrderedScalarMixin`, equality/hashing/total-order for shapes
   where "greater than" is unambiguous.
-  Deliberately not part of `_ScalarStorage`, so a shape with no total order, like
+  Deliberately not part of `ScalarQuantity`, so a shape with no total order, like
   modular/circular quantity, can build on the same storage without inheriting
   comparisons it would have to un-implement.
 - `registry.py` -- the dimension-to-type registry (`_register`, `_promote`) that
@@ -24,6 +26,8 @@ extracting new features into modules:
 - `logarithmic.py` -- `PureLogarithmicQuantity`: the quantity is the logarithm of a
   ratio, so combining two of them multiplies the ratios they describe
   (`LogarithmicRatio`).
+- `referenced.py` -- `ReferencedLogarithmicQuantity`: the level of a quantity against
+  a fixed reference, a point on a logarithmic scale (`PowerLevel`).
 
 Every name below is re-exported here so existing imports
 (``from kuchka.quantities.base import LinearQuantity``) keep working exactly as
@@ -37,8 +41,11 @@ from kuchka.quantities.base.affine import AffineQuantity
 from kuchka.quantities.base.linear import LinearQuantity
 from kuchka.quantities.base.logarithmic import PureLogarithmicQuantity
 from kuchka.quantities.base.modular import ModularQuantity
+from kuchka.quantities.base.referenced import ReferencedLogarithmicQuantity
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import AffineUnitDef
 from kuchka.quantities.base.units import LogarithmicUnitDef
+from kuchka.quantities.base.units import ReferencedLogarithmicUnitDef
 from kuchka.quantities.base.units import UnitDef
 
 __all__ = [
@@ -48,5 +55,8 @@ __all__ = [
     "LogarithmicUnitDef",
     "ModularQuantity",
     "PureLogarithmicQuantity",
+    "ReferencedLogarithmicQuantity",
+    "ReferencedLogarithmicUnitDef",
+    "ScalarQuantity",
     "UnitDef",
 ]

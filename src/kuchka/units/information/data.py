@@ -45,7 +45,8 @@ the unused payload capacity in the last one:
 >>> from math import ceil
 >>> firmware = Mebibyte(3)
 >>> payload = Byte(1460)
->>> chunks = ceil((firmware / payload).magnitude)
+>>> from kuchka.units import RATIO
+>>> chunks = ceil((firmware / payload).value_in(RATIO))
 >>> chunks
 2155
 >>> (payload * chunks - firmware).to(BYTE)
@@ -96,14 +97,14 @@ from kuchka.dimensions import DATA
 from kuchka.internal import prefixes
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import Data
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 BIT = UnitDef("bit", "bit", 1, DATA, aliases=("b",))
 BYTE = UnitDef("byte", "B", 8, DATA, words=("octet",))
@@ -128,7 +129,7 @@ GIBIBYTE = with_prefix(prefixes.GIBI, BYTE)
 TEBIBYTE = with_prefix(prefixes.TEBI, BYTE)
 PEBIBYTE = with_prefix(prefixes.PEBI, BYTE)
 
-Data._canonical_unit = BIT  # noqa: SLF001 -- this module owns Data's canonical unit
+Data.canonical_unit = BIT
 
 
 def Bit(value: Numeric) -> Data:
@@ -152,7 +153,7 @@ def Bit(value: Numeric) -> Data:
     3 B
 
     """
-    return Data(to_exact(value) * BIT.scale, BIT)
+    return Data.of(value, BIT)
 
 
 def Kilobit(value: Numeric) -> Data:
@@ -176,7 +177,7 @@ def Kilobit(value: Numeric) -> Data:
     1500 B
 
     """
-    return Data(to_exact(value) * KILOBIT.scale, KILOBIT)
+    return Data.of(value, KILOBIT)
 
 
 def Megabit(value: Numeric) -> Data:
@@ -200,7 +201,7 @@ def Megabit(value: Numeric) -> Data:
     3 MB
 
     """
-    return Data(to_exact(value) * MEGABIT.scale, MEGABIT)
+    return Data.of(value, MEGABIT)
 
 
 def Gigabit(value: Numeric) -> Data:
@@ -224,7 +225,7 @@ def Gigabit(value: Numeric) -> Data:
     1 GB
 
     """
-    return Data(to_exact(value) * GIGABIT.scale, GIGABIT)
+    return Data.of(value, GIGABIT)
 
 
 def Terabit(value: Numeric) -> Data:
@@ -248,7 +249,7 @@ def Terabit(value: Numeric) -> Data:
     16 Tbit
 
     """
-    return Data(to_exact(value) * TERABIT.scale, TERABIT)
+    return Data.of(value, TERABIT)
 
 
 def Petabit(value: Numeric) -> Data:
@@ -272,7 +273,7 @@ def Petabit(value: Numeric) -> Data:
     8 Pbit
 
     """
-    return Data(to_exact(value) * PETABIT.scale, PETABIT)
+    return Data.of(value, PETABIT)
 
 
 def Kibibit(value: Numeric) -> Data:
@@ -296,7 +297,7 @@ def Kibibit(value: Numeric) -> Data:
     4 KiB
 
     """
-    return Data(to_exact(value) * KIBIBIT.scale, KIBIBIT)
+    return Data.of(value, KIBIBIT)
 
 
 def Mebibit(value: Numeric) -> Data:
@@ -320,7 +321,7 @@ def Mebibit(value: Numeric) -> Data:
     1 MiB
 
     """
-    return Data(to_exact(value) * MEBIBIT.scale, MEBIBIT)
+    return Data.of(value, MEBIBIT)
 
 
 def Gibibit(value: Numeric) -> Data:
@@ -344,7 +345,7 @@ def Gibibit(value: Numeric) -> Data:
     32 Gibit
 
     """
-    return Data(to_exact(value) * GIBIBIT.scale, GIBIBIT)
+    return Data.of(value, GIBIBIT)
 
 
 def Tebibit(value: Numeric) -> Data:
@@ -368,7 +369,7 @@ def Tebibit(value: Numeric) -> Data:
     8 Tibit
 
     """
-    return Data(to_exact(value) * TEBIBIT.scale, TEBIBIT)
+    return Data.of(value, TEBIBIT)
 
 
 def Pebibit(value: Numeric) -> Data:
@@ -392,7 +393,7 @@ def Pebibit(value: Numeric) -> Data:
     8 Pibit
 
     """
-    return Data(to_exact(value) * PEBIBIT.scale, PEBIBIT)
+    return Data.of(value, PEBIBIT)
 
 
 def Byte(value: Numeric) -> Data:
@@ -416,7 +417,7 @@ def Byte(value: Numeric) -> Data:
     12000 bit
 
     """
-    return Data(to_exact(value) * BYTE.scale, BYTE)
+    return Data.of(value, BYTE)
 
 
 def Kilobyte(value: Numeric) -> Data:
@@ -441,7 +442,7 @@ def Kilobyte(value: Numeric) -> Data:
     55000 B
 
     """
-    return Data(to_exact(value) * KILOBYTE.scale, KILOBYTE)
+    return Data.of(value, KILOBYTE)
 
 
 def Megabyte(value: Numeric) -> Data:
@@ -461,11 +462,12 @@ def Megabyte(value: Numeric) -> Data:
     --------
     Split a 25 MB upload into five-megabyte transfer jobs:
 
-    >>> int((Megabyte(25) / Megabyte(5)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Megabyte(25) / Megabyte(5)).value_in(RATIO))
     5
 
     """
-    return Data(to_exact(value) * MEGABYTE.scale, MEGABYTE)
+    return Data.of(value, MEGABYTE)
 
 
 def Gigabyte(value: Numeric) -> Data:
@@ -490,7 +492,7 @@ def Gigabyte(value: Numeric) -> Data:
     1250 MB
 
     """
-    return Data(to_exact(value) * GIGABYTE.scale, GIGABYTE)
+    return Data.of(value, GIGABYTE)
 
 
 def Terabyte(value: Numeric) -> Data:
@@ -510,11 +512,12 @@ def Terabyte(value: Numeric) -> Data:
     --------
     Split a 2 TB backup into 250 GB archive shards:
 
-    >>> int((Terabyte(2) / Gigabyte(250)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Terabyte(2) / Gigabyte(250)).value_in(RATIO))
     8
 
     """
-    return Data(to_exact(value) * TERABYTE.scale, TERABYTE)
+    return Data.of(value, TERABYTE)
 
 
 def Petabyte(value: Numeric) -> Data:
@@ -534,11 +537,12 @@ def Petabyte(value: Numeric) -> Data:
     --------
     A 2 PB data lake partitioned into 250 TB archive tiers needs eight tiers:
 
-    >>> int((Petabyte(2) / Terabyte(250)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Petabyte(2) / Terabyte(250)).value_in(RATIO))
     8
 
     """
-    return Data(to_exact(value) * PETABYTE.scale, PETABYTE)
+    return Data.of(value, PETABYTE)
 
 
 def Kibibyte(value: Numeric) -> Data:
@@ -558,11 +562,12 @@ def Kibibyte(value: Numeric) -> Data:
     --------
     A 64 KiB buffer accommodates sixteen 4 KiB flash pages:
 
-    >>> int((Kibibyte(64) / Kibibyte(4)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Kibibyte(64) / Kibibyte(4)).value_in(RATIO))
     16
 
     """
-    return Data(to_exact(value) * KIBIBYTE.scale, KIBIBYTE)
+    return Data.of(value, KIBIBYTE)
 
 
 def Mebibyte(value: Numeric) -> Data:
@@ -582,11 +587,12 @@ def Mebibyte(value: Numeric) -> Data:
     --------
     A 128 MiB model bundle split into 8 MiB assets requires sixteen assets:
 
-    >>> int((Mebibyte(128) / Mebibyte(8)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Mebibyte(128) / Mebibyte(8)).value_in(RATIO))
     16
 
     """
-    return Data(to_exact(value) * MEBIBYTE.scale, MEBIBYTE)
+    return Data.of(value, MEBIBYTE)
 
 
 def Gibibyte(value: Numeric) -> Data:
@@ -606,11 +612,12 @@ def Gibibyte(value: Numeric) -> Data:
     --------
     A 6 GiB cache divided into 256 MiB slots has room for twenty-four slots:
 
-    >>> int((Gibibyte(6) / Mebibyte(256)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Gibibyte(6) / Mebibyte(256)).value_in(RATIO))
     24
 
     """
-    return Data(to_exact(value) * GIBIBYTE.scale, GIBIBYTE)
+    return Data.of(value, GIBIBYTE)
 
 
 def Tebibyte(value: Numeric) -> Data:
@@ -630,11 +637,12 @@ def Tebibyte(value: Numeric) -> Data:
     --------
     One TiB of storage can be split into four 256 GiB volumes:
 
-    >>> int((Tebibyte(1) / Gibibyte(256)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Tebibyte(1) / Gibibyte(256)).value_in(RATIO))
     4
 
     """
-    return Data(to_exact(value) * TEBIBYTE.scale, TEBIBYTE)
+    return Data.of(value, TEBIBYTE)
 
 
 def Pebibyte(value: Numeric) -> Data:
@@ -654,11 +662,12 @@ def Pebibyte(value: Numeric) -> Data:
     --------
     Split a 3 PiB archive into 24 TiB shards for independent processing:
 
-    >>> int((Pebibyte(3) / Tebibyte(24)).magnitude)
+    >>> from kuchka.units import RATIO
+    >>> int((Pebibyte(3) / Tebibyte(24)).value_in(RATIO))
     128
 
     """
-    return Data(to_exact(value) * PEBIBYTE.scale, PEBIBYTE)
+    return Data.of(value, PEBIBYTE)
 
 
 DATA_UNITS: Mapping[str, Callable[[Numeric], Data]] = unit_table(

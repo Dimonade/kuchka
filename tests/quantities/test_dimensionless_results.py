@@ -19,6 +19,7 @@ from kuchka.units.temporal import frequency
 from kuchka.units.temporal import time
 from tests.support.families import FAMILIES
 from tests.support.families import FAMILY_IDS
+from tests.support.stored import stored
 
 
 @pytest.mark.parametrize("family", FAMILIES, ids=FAMILY_IDS)
@@ -43,12 +44,12 @@ def test_a_quantity_built_from_a_ratio_of_like_quantities_is_refused() -> None:
     ratio = voltage.Volt(5) / voltage.Volt(2)
     with pytest.raises(InvalidMeasurementError):
         voltage.Volt(ratio)
-    assert voltage.Volt(ratio.magnitude) == voltage.Volt(Fraction(5, 2))
+    assert voltage.Volt(stored(ratio)) == voltage.Volt(Fraction(5, 2))
 
 
 def test_the_ratio_of_like_quantities_is_exact() -> None:
     ratio = voltage.Volt(1) / voltage.Volt(3)
-    assert ratio.magnitude == Fraction(1, 3)
+    assert stored(ratio) == Fraction(1, 3)
 
 
 def test_a_product_of_two_proportions_is_a_proportion() -> None:

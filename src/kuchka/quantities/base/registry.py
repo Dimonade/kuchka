@@ -29,10 +29,10 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.quantities.base.linear import LinearQuantity
-    from kuchka.quantities.base.storage import _ScalarStorage
+    from kuchka.quantities.base.storage import ScalarQuantity
     from kuchka.quantities.base.units import UnitDef
 
-    _Kind = type[_ScalarStorage[Any]]
+    _Kind = type[ScalarQuantity[Any]]
 
 _KINDS_BY_DIMENSION: dict[Dimension, tuple[_Kind, ...]] = {}
 """Maps a dimension to every quantity kind registered for it, in registration order.
@@ -113,6 +113,8 @@ A product is entered in both operand orders.
 """
 
 _RECIPROCALS: dict[_Kind, _Kind] = {}
+_COUNTS: dict[_Kind, _Kind] = {}
+"""A rate specialisation, and the principal kind whose duration it counts."""
 """Maps a specialisation to the specialisation it is the reciprocal of, in both ways.
 
 A specialisation combines with a plain number, a dimensionless quantity, and itself in
@@ -174,18 +176,20 @@ def _shape_of(quantity_type: _Kind) -> type:
     from kuchka.quantities.base import LinearQuantity  # noqa: PLC0415 -- same cycle
     from kuchka.quantities.base import ModularQuantity  # noqa: PLC0415 -- same cycle
     from kuchka.quantities.base import PureLogarithmicQuantity  # noqa: PLC0415
+    from kuchka.quantities.base import ReferencedLogarithmicQuantity  # noqa: PLC0415
 
     for shape in (
         LinearQuantity,
         AffineQuantity,
         ModularQuantity,
         PureLogarithmicQuantity,
+        ReferencedLogarithmicQuantity,
     ):
         if issubclass(quantity_type, shape):
             return shape
     msg = (
         f"{quantity_type.__name__} is not a linear, affine, modular, or logarithmic "
-        "type."
+        "type, pure or referenced."
     )
     raise TypeError(msg)
 
@@ -380,7 +384,7 @@ def _check_contested(quantity_type: _Kind, target: _Kind) -> None:
 def _result_unit(kind: type[LinearQuantity]) -> UnitDef:
     """Return the unit the results of arithmetic of `kind` display in."""
     own = "_result_unit" in vars(kind)
-    return kind._result_unit if own else kind._canonical_unit  # noqa: SLF001 -- the kind's own units
+    return kind._result_unit if own else kind.canonical_unit  # noqa: SLF001 -- the kind's own units
 
 
 def _rule(
@@ -574,6 +578,64 @@ def _register_reciprocal(first: _Kind, second: _Kind) -> None:
     _RECIPROCALS[second] = first
 
 
+def _register_count(rate: _Kind, duration: _Kind) -> None:
+    """Declare that `rate * duration` counts how many fit: a plain `Fraction`.
+
+    `SampleRate * Time` is the number of samples in a duration, and
+    `BaudRate * Time` the number of symbols, in either order.
+    The rate is a specialisation, which is otherwise refused a product with a kind of
+    another dimension, and the duration is a registered principal kind whose dimension
+    makes the product dimensionless; a specialisation of it is a reciprocal instead.
+
+    Raises `TypeError` for a pair that does not fit and `RuntimeError` once the
+    registry is closed.
+    """
+    if _closed:
+        msg = (
+            f"cannot make {rate.__name__} * {duration.__name__} a count: the "
+            "dimension registry is closed once `kuchka` has finished importing."
+        )
+        raise RuntimeError(msg)
+    if (
+        rate not in _SPECIALISATIONS
+        or duration in _SPECIALISATIONS
+        or not (_is_registered(duration) and _is_arithmetic_kind(duration))
+        or rate.dimension * duration.dimension != DIMENSIONLESS
+    ):
+        msg = (
+            f"{rate.__name__} * {duration.__name__} cannot be a count: the rate is a "
+            "specialisation, and the other is a registered principal linear kind whose "
+            "dimension makes the product dimensionless."
+        )
+        raise TypeError(msg)
+    _COUNTS[rate] = duration
+
+
+def _count_hint(rate: _Kind) -> str:
+    """Return what `rate` counts, when it counts anything, for what refuses it."""
+    duration = _COUNTS.get(rate)
+    if duration is None:
+        return ""
+    return (
+        f" `{rate.__name__} * {duration.__name__}` is how many fit in the duration, "
+        f"a plain number, and the {duration.__name__.lower()} of one is that duration "
+        "divided by it."
+    )
+
+
+def _refuse_a_missing_reciprocal(numerator: object, divisor: LinearQuantity) -> None:
+    """Raise for a plain number over a specialisation that has no reciprocal kind.
+
+    `1 / BaudRate` is the time of one symbol, a kind the library does not model, so
+    the refusal says what a rate does count.
+    """
+    kind = type(divisor)
+    if kind not in _SPECIALISATIONS or kind in _RECIPROCALS:
+        return
+    hint = _conversion_hint(kind) + _count_hint(kind)
+    raise IncompatibleDimensionError("divide", numerator, divisor, hint=hint)
+
+
 def _conversion_hint(role: _Kind) -> str:
     """Return how to leave a specialisation: its conversion, or that it has none."""
     kind = _SPECIALISATIONS[role]
@@ -621,6 +683,10 @@ def _refuse_a_role(
         return
     if operation == "*" and _RECIPROCALS.get(left_kind) is right_kind:
         return
+    if operation == "*" and (
+        _COUNTS.get(left_kind) is right_kind or _COUNTS.get(right_kind) is left_kind
+    ):
+        return
     if (left_kind, operation, right_kind) in _RULES:
         return
     hint = " ".join(_conversion_hint(role) for role in dict.fromkeys(roles))
@@ -660,7 +726,7 @@ def _register_ratio(quantity_type: _Kind) -> None:
 def _ratio(magnitude: Fraction) -> LinearQuantity:
     """Return `magnitude` as the ratio kind, displayed in its coherent unit."""
     ratio_type = cast("type[LinearQuantity]", _RATIO_KIND[DIMENSIONLESS])
-    return ratio_type(magnitude, _result_unit(ratio_type))
+    return ratio_type._make(magnitude, _result_unit(ratio_type))
 
 
 def _is_ratio(
@@ -708,7 +774,7 @@ def _combine(
     if operation == "/" and left.dimension == DIMENSIONLESS:
         reciprocal = _reciprocal_role(left, right)
         if reciprocal is not None:
-            return reciprocal(magnitude, _result_unit(reciprocal))
+            return reciprocal._make(magnitude, _result_unit(reciprocal))
     dimension = (
         left.dimension * right.dimension
         if operation == "*"
@@ -723,12 +789,12 @@ def _combine(
     if bridged is not None:
         bridge_kind, factor = bridged
         result_type = cast("type[LinearQuantity]", bridge_kind)
-        return result_type(magnitude * factor, _result_unit(result_type))
+        return result_type._make(magnitude * factor, _result_unit(result_type))
     kind = _result_kind(operation, type(left), type(right))
     if kind is None:
         return _promote(dimension, magnitude)
     result_kind = cast("type[LinearQuantity]", kind)
-    return result_kind(magnitude, _result_unit(result_kind))
+    return result_kind._make(magnitude, _result_unit(result_kind))
 
 
 def _concrete_kinds() -> list[_Kind]:
@@ -780,7 +846,7 @@ def _promote(dimension: Dimension, magnitude: Fraction) -> LinearQuantity | Frac
         if planned_name is not None:
             raise PlannedDimensionError(dimension, planned_name) from None
         raise UnrepresentableDimensionError(dimension) from None
-    return quantity_type(magnitude, _result_unit(quantity_type))
+    return quantity_type._make(magnitude, _result_unit(quantity_type))
 
 
 __all__: list[str] = []

@@ -42,14 +42,14 @@ from kuchka.internal import symbols
 from kuchka.internal.constants import PI
 from kuchka.internal.spelling import powered
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import AngularMomentum
 from kuchka.quantities import UnitDef
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
+
+    from kuchka.numeric import Numeric
 
 _PER_RADIAN = 2 * PI
 
@@ -86,7 +86,7 @@ NEWTON_METRE_SECOND = UnitDef(
 KILOGRAM_SQUARE_METER_PER_SECOND = KILOGRAM_SQUARE_METRE_PER_SECOND
 NEWTON_METER_SECOND = NEWTON_METRE_SECOND
 
-AngularMomentum._canonical_unit = JOULE_SECOND_PER_TURN  # noqa: SLF001 -- this module owns AngularMomentum's canonical unit
+AngularMomentum.canonical_unit = JOULE_SECOND_PER_TURN
 AngularMomentum._result_unit = KILOGRAM_SQUARE_METRE_PER_SECOND  # noqa: SLF001 -- and the unit its arithmetic results display in
 
 
@@ -105,15 +105,14 @@ def JouleSecondPerTurn(value: Numeric) -> AngularMomentum:
 
     Examples
     --------
-    The canonical unit is what `magnitude` reads in:
+    The value reads back exactly in the unit it was built in:
 
-    >>> JouleSecondPerTurn(3).magnitude
+    >>> from kuchka.units import JOULE_SECOND_PER_TURN
+    >>> JouleSecondPerTurn(3).value_in(JOULE_SECOND_PER_TURN)
     Fraction(3, 1)
 
     """
-    return AngularMomentum(
-        to_exact(value) * JOULE_SECOND_PER_TURN.scale, JOULE_SECOND_PER_TURN
-    )
+    return AngularMomentum.of(value, JOULE_SECOND_PER_TURN)
 
 
 def KilogramSquareMetrePerSecond(value: Numeric) -> AngularMomentum:
@@ -138,10 +137,7 @@ def KilogramSquareMetrePerSecond(value: Numeric) -> AngularMomentum:
     300 rad/s
 
     """
-    return AngularMomentum(
-        to_exact(value) * KILOGRAM_SQUARE_METRE_PER_SECOND.scale,
-        KILOGRAM_SQUARE_METRE_PER_SECOND,
-    )
+    return AngularMomentum.of(value, KILOGRAM_SQUARE_METRE_PER_SECOND)
 
 
 def NewtonMetreSecond(value: Numeric) -> AngularMomentum:
@@ -167,9 +163,7 @@ def NewtonMetreSecond(value: Numeric) -> AngularMomentum:
     True
 
     """
-    return AngularMomentum(
-        to_exact(value) * NEWTON_METRE_SECOND.scale, NEWTON_METRE_SECOND
-    )
+    return AngularMomentum.of(value, NEWTON_METRE_SECOND)
 
 
 KilogramSquareMeterPerSecond = KilogramSquareMetrePerSecond

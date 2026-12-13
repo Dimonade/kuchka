@@ -29,7 +29,7 @@ from kuchka.numeric import exact_quotient
 from kuchka.numeric import to_exact
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.registry import _ratio
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.base.units import LogarithmicUnitDef
 
 if TYPE_CHECKING:
@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
 
 
-class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUnitDef]):
+class PureLogarithmicQuantity(_OrderedScalarMixin, ScalarQuantity[LogarithmicUnitDef]):
     """Base class for a ratio expressed as a logarithm, with no reference level.
 
     Stores its magnitude in the canonical unit (decibels) plus the unit most recently
@@ -60,18 +60,13 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
 
     A concrete subclass assigns:
     - `dimension`: the dimension of the ratio's underlying quantity.
-    - `_canonical_unit`: the unit the magnitude is stored in.
+    - `canonical_unit`: the unit the magnitude is stored in.
     """
 
     dimension: ClassVar[Dimension]
-    _canonical_unit: ClassVar[LogarithmicUnitDef]
+    canonical_unit: ClassVar[LogarithmicUnitDef]
     _unit_type: ClassVar[type] = LogarithmicUnitDef
     __slots__ = ()
-
-    @property
-    def magnitude(self) -> Fraction:
-        """Magnitude in this quantity's canonical unit."""
-        return self._magnitude
 
     def _require_unit(self, unit: object) -> None:
         """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
@@ -97,7 +92,7 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
 
         """
         self._require_unit(unit)
-        return type(self)(self._magnitude, unit)
+        return type(self)._make(self._magnitude, unit)
 
     @override
     def value_in(self, unit: LogarithmicUnitDef) -> Fraction:
@@ -116,6 +111,11 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
     def _magnitude_in(self, unit: LogarithmicUnitDef) -> Fraction:
         return self._magnitude / unit.scale
 
+    @classmethod
+    @override
+    def _magnitude_of(cls, value: Fraction, unit: LogarithmicUnitDef) -> Fraction:
+        return value * unit.scale
+
     def __add__(self, other: Self) -> Self:
         # NOTE: `other` is typed as `Self` so that `Decibel(3) + Ratio(2)` and
         # `Decibel(3) + 3` are both rejected by type checkers, the same way
@@ -125,7 +125,9 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
         if isinstance(other, PureLogarithmicQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("add", self, other)
-            return type(self)(self._magnitude + other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude + other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("add", other)
         return NotImplemented
@@ -137,7 +139,9 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
         if isinstance(other, PureLogarithmicQuantity):
             if type(self) is not type(other):
                 raise IncompatibleDimensionError("subtract", self, other)
-            return type(self)(self._magnitude - other._magnitude, self._display_unit)
+            return type(self)._make(
+                self._magnitude - other._magnitude, self._display_unit
+            )
         if isinstance(other, Numeric):
             self._reject_naked_number("subtract", other)
         return NotImplemented
@@ -153,7 +157,9 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
 
     def __mul__(self, other: Numeric) -> Self:
         if isinstance(other, Numeric):
-            return type(self)(self._magnitude * to_exact(other), self._display_unit)
+            return type(self)._make(
+                self._magnitude * to_exact(other), self._display_unit
+            )
         return NotImplemented
 
     def __rmul__(self, other: Numeric) -> Self:
@@ -176,14 +182,14 @@ class PureLogarithmicQuantity(_OrderedScalarMixin, _ScalarStorage[LogarithmicUni
             magnitude = exact_quotient(
                 self._magnitude, to_exact(other), left=self, right=other
             )
-            return type(self)(magnitude, self._display_unit)
+            return type(self)._make(magnitude, self._display_unit)
         return NotImplemented
 
     def __neg__(self) -> Self:
-        return type(self)(-self._magnitude, self._display_unit)
+        return type(self)._make(-self._magnitude, self._display_unit)
 
     def __abs__(self) -> Self:
-        return type(self)(abs(self._magnitude), self._display_unit)
+        return type(self)._make(abs(self._magnitude), self._display_unit)
 
 
 __all__ = ["PureLogarithmicQuantity"]

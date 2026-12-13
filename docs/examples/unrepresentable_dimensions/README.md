@@ -21,13 +21,16 @@ parallel resistance is most naturally computed through `Conductance`, because `1
 ## The pattern
 
 Keep the public API fully typed.
-Drop to `.magnitude` only for the single unrepresentable intermediate, then immediately leave it with a typed quantity or a decision.
+Drop to `.value_in(unit)` only for the single unrepresentable intermediate, then immediately leave it with a typed quantity or a decision.
 
 ```python
 def melts_fuse(
     fault_current: Current, clearing_time: Time, melting_i2t: Decimal
 ) -> bool:
-    return fault_current.magnitude**2 * clearing_time.magnitude >= melting_i2t
+    return (
+        fault_current.value_in(AMPERE) ** 2 * clearing_time.value_in(SECOND)
+        >= melting_i2t
+    )
 ```
 
 The function accepts a `Current` and a `Time`, and exposes raw numbers only for the intermediate value that has no registered dimension: the datasheet's A²·s.
@@ -58,4 +61,4 @@ pytest
 ## Takeaway
 
 Use typed quantities everywhere they are representable.
-When a formula genuinely requires an unregistered intermediate dimension, unwrap `.magnitude` for that step alone and immediately return to a typed quantity or a decision.
+When a formula genuinely requires an unregistered intermediate dimension, read the values out with `value_in(unit)` for that step alone and immediately return to a typed quantity or a decision.

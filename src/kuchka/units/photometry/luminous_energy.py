@@ -16,7 +16,6 @@ from typing import TYPE_CHECKING
 from kuchka.dimensions import LUMINOUS_ENERGY
 from kuchka.internal import symbols
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import to_exact
 from kuchka.quantities import LuminousEnergy
 from kuchka.quantities import UnitDef
 from kuchka.units.temporal.time import HOUR
@@ -43,7 +42,7 @@ LUMEN_HOUR = UnitDef(
     aliases=("lm*h", "lm h"),
 )
 
-LuminousEnergy._canonical_unit = LUMEN_SECOND  # noqa: SLF001 -- this module owns LuminousEnergy's canonical unit
+LuminousEnergy.canonical_unit = LUMEN_SECOND
 
 
 def LumenSecond(value: Numeric) -> LuminousEnergy:
@@ -69,7 +68,7 @@ def LumenSecond(value: Numeric) -> LuminousEnergy:
     2 lm·s
 
     """
-    return LuminousEnergy(to_exact(value) * LUMEN_SECOND.scale, LUMEN_SECOND)
+    return LuminousEnergy.of(value, LUMEN_SECOND)
 
 
 def LumenHour(value: Numeric) -> LuminousEnergy:
@@ -95,7 +94,7 @@ def LumenHour(value: Numeric) -> LuminousEnergy:
     1600 lm·h
 
     """
-    return LuminousEnergy(to_exact(value) * LUMEN_HOUR.scale, LUMEN_HOUR)
+    return LuminousEnergy.of(value, LUMEN_HOUR)
 
 
 LUMINOUS_ENERGY_UNITS: Mapping[str, Callable[[Numeric], LuminousEnergy]] = unit_table(

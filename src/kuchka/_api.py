@@ -89,6 +89,7 @@ from kuchka.quantities import Momentum
 from kuchka.quantities import Permeability
 from kuchka.quantities import Permittivity
 from kuchka.quantities import Power
+from kuchka.quantities import PowerLevel
 from kuchka.quantities import Pressure
 from kuchka.quantities import Proportion
 from kuchka.quantities import Reactance
@@ -122,6 +123,7 @@ from kuchka.quantities import Torque
 from kuchka.quantities import Velocity
 from kuchka.quantities import VelocitySquared
 from kuchka.quantities import Voltage
+from kuchka.quantities import VoltageLevel
 from kuchka.quantities import VoltageSquared
 from kuchka.quantities import Volume
 from kuchka.quantities import VolumeChargeDensity
@@ -174,6 +176,7 @@ from kuchka.units import Centimeter
 from kuchka.units import Centimetre
 from kuchka.units import Centipoise
 from kuchka.units import Centistokes
+from kuchka.units import Centivolt
 from kuchka.units import Coulomb
 from kuchka.units import CoulombPerCubicCentimetre
 from kuchka.units import CoulombPerCubicMetre
@@ -206,6 +209,12 @@ from kuchka.units import CuriePerSquareKilometre
 from kuchka.units import Dalton
 from kuchka.units import Day
 from kuchka.units import Decibel
+from kuchka.units import DecibelMicrovolt
+from kuchka.units import DecibelMillivolt
+from kuchka.units import DecibelMilliwatt
+from kuchka.units import DecibelUnloaded
+from kuchka.units import DecibelVolt
+from kuchka.units import DecibelWatt
 from kuchka.units import Decimeter
 from kuchka.units import Decimetre
 from kuchka.units import Degree
@@ -959,6 +968,7 @@ __all__ = [
     "Centimetre",
     "Centipoise",
     "Centistokes",
+    "Centivolt",
     "Charge",
     "Conductance",
     "ConvertibleToFrequency",
@@ -999,6 +1009,12 @@ __all__ = [
     "DataRate",
     "Day",
     "Decibel",
+    "DecibelMicrovolt",
+    "DecibelMillivolt",
+    "DecibelMilliwatt",
+    "DecibelUnloaded",
+    "DecibelVolt",
+    "DecibelWatt",
     "Decimeter",
     "Decimetre",
     "Degree",
@@ -1618,6 +1634,7 @@ __all__ = [
     "PoundSquareFoot",
     "PoundSquareInch",
     "Power",
+    "PowerLevel",
     "Pressure",
     "Proportion",
     "Rad",
@@ -1760,6 +1777,7 @@ __all__ = [
     "VoltPerMetre",
     "VoltPerMillimetre",
     "Voltage",
+    "VoltageLevel",
     "VoltageSquared",
     "Volume",
     "VolumeChargeDensity",

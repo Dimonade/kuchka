@@ -90,7 +90,7 @@ A role of a quantity moves along the ladders of that quantity: `Impedance` and `
 ### Units on no ladder
 
 A unit that is on no ladder keeps its measurement.
-The centimetre and the hectopascal step by a hundred, so they are on none, and neither are the inch, the minute, or the calorie.
+The centimetre, the centivolt, and the hectopascal step by a hundred, so they are on none, and neither are the inch, the minute, or the calorie.
 
 ```python
 from kuchka import Centimetre

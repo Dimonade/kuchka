@@ -5,6 +5,77 @@ All notable changes to kuchka are documented here.
 The format tries to follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 See the `Stability` section in `README.md` for what versioning means.
 
+## [0.3.0] - 2026-12-12
+
+### Added
+
+- **How many fit in a duration:**
+  `SampleRate * Time` and `BaudRate * Time`, in either order, are how many samples or symbols fit in the duration, an exact `Fraction`: `SampleRate.of(48, KILOHERTZ) * Millisecond(250)` is `12000` and `BaudRate.of(115200, BAUD) * Millisecond(10)` is `1152`.
+  A count is a plain number and makes no kind of the frequency dimension, so the other products and quotients of the two kinds stay refused, and `1 / BaudRate`, the time of one symbol, is refused with the count named instead of Python's generic `TypeError`.
+- **A sample rate written in hertz:**
+  The hertz family is a unit of `SampleRate` as well as of `Frequency`, so `parse("48 kHz", SampleRate)`, `wire.load`, and each bridge read an acquisition rate written in hertz or in samples per second as a `SampleRate`, a `SampleRate` displays in hertz (`rate.to(KILOHERTZ)`), and `auto_scale` keeps to the family it was written in.
+  The sample per second stays `SampleRate`'s alone, `Frequency` reads no `kSa/s`, and nothing on a `Frequency` turns into a `SampleRate`.
+- **Whole steps and what is left:**
+  `//`, `%`, and `divmod` between two quantities of one type give how many whole `b` fit in `a` as an exact `int` and what is left as a quantity of the type of `a`, with the sign of `b` as Python has it, so `Second(1.6) // Millisecond(250)` is `6` and `Second(1.6) % Millisecond(250)` is `0.1 s`, where a float quotient says `2.9999999` for three steps; a zero divisor, a plain number, and a quantity of another type are refused.
+- **Building a measurement from a unit you hold:**
+  `Voltage.of(5, MILLIVOLT)` builds a measurement of a number in a unit given as a value, for every shape, the inverse of `value_in`, where `Voltage(Fraction(5), MILLIVOLT)` takes the canonical magnitude and shows `5000 mV`.
+- **Carrying wrapped readings into an accumulated angle:**
+  `Angle.unwrapped(previous)` returns the `AngularDisplacement` that is the reading to within whole turns and nearest the angle accumulated so far, the short way round in either direction, so an encoder, a lock-in amplifier, or an FFT bin gives a phase that keeps counting.
+  A phase is no kind of its own: it is an `Angle` when it wraps and an `AngularDisplacement` when it accumulates, which [Angles and phase](docs/concepts/angles.md) sets out, with a worked example that measures the phase and the group delay of a filter with an FFT.
+- **Reading out as plain numbers:**
+  `float_in(unit)` returns the value in a unit as the nearest `float` and raises `InvalidMeasurementError` for a value a `float` cannot hold, and `int_in(unit)` returns the exact count of a unit and raises when the value is not whole in it, for the boundary of drivers, SDKs, and plots.
+- **Any measurement:**
+  `ScalarQuantity`, in `kuchka.quantities`, is the base of every quantity of every shape, so `isinstance(value, ScalarQuantity)` tells a measurement from anything else, and every quantity type has a public `canonical_unit`, the unit in which `value_in` gives the stored number (`Voltage.canonical_unit` is the volt).
+- **Centivolt:**
+  `Centivolt` (`cV`) is a unit of `Voltage`, for devices whose wire protocol counts voltage in centivolts.
+  It is exact (`Centivolt(1250) == Volt(12.5)`), is read by `parse`, and, like the centimetre, is on no `auto_scale` ladder, so a voltage never scales to it by itself.
+- **Power levels:**
+  `PowerLevel` (dBW, dBm) is the level of a power against a reference, the first quantity of a new shape, `ReferencedLogarithmicQuantity`.
+  A level against a reference is a point on a logarithmic scale: `DecibelMilliwatt(-10) + Decibel(20)` is `10 dBm`, the difference of two levels is a `LogarithmicRatio`, and two levels do not add.
+  `DecibelWatt(-30) == DecibelMilliwatt(0)` exactly, and `PowerLevel.to_power()` and `PowerLevel.from_power()` convert to and from the `Power` a level describes, exactly for whole decades, so `DecibelMilliwatt(30).to_power() == Watt(1)`.
+  `dBm`, `dBW`, and their spelled-out forms are read by `parse`.
+- **Square root of a voltage squared:**
+  `VoltageSquared.sqrt()` returns the `Voltage` it is the square of, exactly for a perfect square (`(Volt(3) ** 2).sqrt() == Volt(3)`) and to the precision of the active `decimal` context otherwise.
+- **Voltage levels:**
+  `VoltageLevel` (dBV, dBmV, dBµV, dBu) is the level of an effective voltage against a reference, with 20 decibels per factor of ten.
+  `DecibelVolt(20).to_voltage() == Volt(10)`, and the units of one reference differ by exact offsets; the offset of the decibel-unloaded, whose reference is irrational, is held to 100 decimal places.
+  `VoltageLevel.to_power_level(into=Ohm(75))` and `VoltageLevel.from_power_level()` convert to and from a power level through the resistance the signal works into, so `DecibelMillivolt(0)` is -48.75 dBm in 75 Ω.
+  `dBv` is not read, since it has meant both `dBV` and `dBu`; the other refused spellings of levels are in `docs/concepts/unit_spellings.md`.
+- **Function generator example:**
+  `docs/examples/function_generator` follows one amplitude setting through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset, and checks it against one limit whichever way it is written.
+- **Scaling by a number in generic code:**
+  Scaling by a number types the same in either order for every concrete type, and in code generic over the quantity type `number * q` keeps the type of `q` where `q * number` and `q / number` are typed `LinearQuantity | Fraction`; the page on type-checker support says to scale from the left there, and a typing fixture records the difference.
+
+### Changed
+
+- **A number with no unit is refused for a `Proportion` too:**
+  `parse("40", Proportion)` and `wire.load(40, Proportion)` read `40` as a ratio, which is `4000 %`, and a configuration written for percent passed with a forgotten `%`.
+  `parse`, `wire.load`, `Quantity`, `parse_field` and `make_dec_hook` take `require_unit`, a `UnitPresencePolicy` (`Mandatory`, the default, or `Optional`) or a `bool`, and `require_unit=False` reads a number as a ratio as before.
+  `wire.dump` writes the unit of a ratio (`0.25 1`) so that what it writes reads back, the JSON Schema of a `Proportion` field is text unless the field is optional, and the refusal says what to write.
+- **Ordering an `Angle` says what to use:**
+  `Degree(350) < Degree(10)` and `Bounds` of an `Angle` raise the `TypeError` as before, and the message now names `AngularDisplacement`, the angle that has an order, and `difference()`; a type checker still rejects the comparison.
+
+### Removed
+
+- **Building a measurement by calling the class:**
+  `Voltage(Fraction(5), MILLIVOLT)` took the magnitude in the canonical unit and showed it in the unit given, so a number that reads as 5 mV was 5 volts and printed `5000 mV`, a thousand times out for millivolts and a million for microvolts, with no error.
+  A quantity class is not called any more and a call is a `TypeError` that says what to use, which is a unit constructor such as `Millivolt(5)`, or `Voltage.of(5, MILLIVOLT)` for a unit that is held as a value; a type checker rejects the call as well.
+  The library builds its results through a private constructor, and the unit constructors are `of` underneath.
+
+- **`magnitude`:**
+  The property read the number a quantity stores in the canonical unit of its type, which is not the number in the unit it displays in (`Milliampere(10).magnitude` was `1/100`, `Minute(1).magnitude` was `60`), and a `Temperature` had none.
+  `value_in(unit)` names the unit and works on every shape, `Voltage.canonical_unit` is the unit that was read, and a plain number from a same-kind quotient is `ratio.value_in(RATIO)`, so `round((mass / other).magnitude)` is now `round((mass / other).value_in(RATIO))`.
+  The attribute error names the replacement.
+
+### Fixed
+
+- **Generic Pydantic models:**
+  `Annotated[Q, Quantity]` and `Bounds` in a model generic over the quantity type raised `TypeError` when the class was defined.
+  The type is now read when the model is parametrized, so `Range[Voltage](minimum="1 V", maximum="5 V")` reads text as `Voltage`; the unparametrized `Range` holds built quantities and refuses text and numbers.
+- **Very large values in levels:**
+  A power, a ratio, a resistance, or a level beyond the range of a `float` raised `OverflowError` while an error message was being written, instead of converting or raising `InvalidMeasurementError`.
+  `LogarithmicRatio.from_power_ratio(Ratio(10 ** 400))` is now `4000 dB`.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

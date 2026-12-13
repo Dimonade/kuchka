@@ -7,6 +7,7 @@ not just a runtime one.
 
 from decimal import Decimal
 from fractions import Fraction
+from typing import TypeVar
 
 from kuchka import Ampere
 from kuchka import AngularVelocity
@@ -21,6 +22,10 @@ from kuchka import ConvertibleToFrequency
 from kuchka import CubicMetre
 from kuchka import Current
 from kuchka import Decibel
+from kuchka import DecibelMilliwatt
+from kuchka import DecibelVolt
+from kuchka import DecibelWatt
+from kuchka import Degree
 from kuchka import DegreeDisplacement
 from kuchka import Energy
 from kuchka import EnergyDensity
@@ -29,17 +34,21 @@ from kuchka import Frequency
 from kuchka import Gibibyte
 from kuchka import Hertz
 from kuchka import Joule
+from kuchka import Kilogram
 from kuchka import KilovoltAmpere
 from kuchka import Length
 from kuchka import LogarithmicRatio
 from kuchka import MegabitPerSecond
 from kuchka import Meter
+from kuchka import MetrePerSecond
+from kuchka import Millisecond
 from kuchka import Newton
 from kuchka import NewtonMetre
 from kuchka import Ohm
 from kuchka import Pascal
 from kuchka import Percent
 from kuchka import Power
+from kuchka import PowerLevel
 from kuchka import Pressure
 from kuchka import Proportion
 from kuchka import RadianDisplacement
@@ -63,6 +72,10 @@ from kuchka import Volume
 from kuchka import Watt
 from kuchka import parse
 from kuchka import wire
+from kuchka.quantities import LinearQuantity
+from kuchka.units import BAUD
+from kuchka.units import MILLIVOLT
+from kuchka.units import SAMPLES_PER_SECOND
 
 
 def analyse_voltage(_voltage: Voltage) -> None: ...
@@ -206,6 +219,22 @@ scaled_down: LogarithmicRatio = Decibel(6) / 3  # OK: level over a number is a l
 linear: Proportion = Decibel(3).to_power_ratio()  # OK: a linear ratio.
 wrong_steps: LogarithmicRatio = Decibel(6) / Decibel(3)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 
+# A level against a reference is a point on a scale: two of them do not add, and
+# neither scales; a gain shifts one and a difference of two is a gain.
+_bad_power_level_add = DecibelMilliwatt(-3) + DecibelMilliwatt(-3)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_power_level_scale = DecibelMilliwatt(-3) * 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_power_level_number = DecibelMilliwatt(-3) + 3  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_gain_minus_level = Decibel(3) - DecibelMilliwatt(-3)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+_bad_voltage_level_add = DecibelVolt(0) + DecibelVolt(0)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+output: PowerLevel = DecibelMilliwatt(20) + Decibel(-3.5)  # OK: a gain shifts a level.
+margin: LogarithmicRatio = DecibelWatt(-60) - DecibelMilliwatt(-90)  # OK: a gain.
+effective: Voltage = (Volt(1) ** 2).sqrt()  # OK: a root of a square is a voltage.
+bridge: PowerLevel = DecibelVolt(0).to_power_level(into=Ohm(50))  # OK
+_bad_bridge_load = DecibelVolt(0).to_power_level(into=Volt(50))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+wrong_margin: PowerLevel = DecibelMilliwatt(3) - DecibelMilliwatt(1)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
 # With the angle axis counted, torque is energy per angle and angular velocity is angle
 # per time; the overloads tell them apart from energy and from the hertz.
 torque_of_work: Torque = Joule(5) / RadianDisplacement(1)  # OK: a Torque.
@@ -260,3 +289,56 @@ wrong_scaled: Voltage = Ampere(0.000045).auto_scale()  # type: ignore[assignment
 # `clock_parts` returns parts of the type it is called on.
 clock: tuple[Time, ...] = Second(90).clock_parts()  # OK
 wrong_clock: tuple[Frequency, ...] = Second(90).clock_parts()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# `magnitude` is gone: a number is read out in a unit that is named.
+_stored_number = Volt(1).magnitude  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+
+# An `Angle` is a position on a circle and has no order, so it is not compared.
+_ordered_angle = Degree(350) < Degree(10)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+# `of` builds the type it is called on, from a unit given as a value.
+from_a_held_unit: Voltage = Voltage.of(5, MILLIVOLT)  # OK
+wrong_from_a_held_unit: Current = Voltage.of(5, MILLIVOLT)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# A class is not called to build a measurement: a magnitude and a unit read as a number
+# in that unit would be a thousand times out for millivolts.
+_called_class = Voltage(5, MILLIVOLT)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+# Whole steps and what is left: a count is an `int`, the rest is of the dividend's type.
+whole_steps: int = Second(1.6) // Millisecond(250)  # OK
+leftover: Time = Second(1.6) % Millisecond(250)  # OK
+whole, rest = divmod(Second(1.6), Millisecond(250))  # OK
+wrong_leftover: Frequency = Second(1.6) % Millisecond(250)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+_steps_of_another_type = Second(1.6) // Volt(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_steps_of_a_number = Second(1.6) // 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+# A rate times a duration is how many fit in it, a plain number.
+symbols_in_a_window: Fraction = BaudRate.of(115200, BAUD) * Millisecond(10)  # OK
+samples_in_a_window: Fraction = Millisecond(250) * SampleRate.of(
+    48, SAMPLES_PER_SECOND
+)  # OK
+wrong_count: Frequency = BaudRate.of(115200, BAUD) * Millisecond(10)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+# Scaling by a number types the same in either order for every concrete type.
+kinetic_energy: Energy = 0.5 * Kilogram(2) * MetrePerSecond(3) ** 2  # OK
+kinetic_energy_scaled_second: Energy = Kilogram(2) * 0.5 * MetrePerSecond(3) ** 2  # OK
+
+
+# Code generic over the quantity type keeps the type of `number * q`, and the
+# spellings `q * number` and `q / number` are typed `LinearQuantity | Fraction`:
+# mypy rejects a signature of the operator in a subclass that takes wider arguments
+# than its base, and every concrete type ends with a catch-all overload, so the base
+# cannot be narrowed. When this changes, the two ignores below are reported as unused.
+_LinearT = TypeVar("_LinearT", bound=LinearQuantity)
+
+
+def generic_scaled_from_the_left(quantity: _LinearT) -> _LinearT:
+    return Fraction(1, 2) * quantity  # OK
+
+
+def generic_scaled_from_the_right(quantity: _LinearT) -> _LinearT:
+    return quantity * Fraction(1, 2)  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
+
+
+def generic_divided(quantity: _LinearT) -> _LinearT:
+    return quantity / 2  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]

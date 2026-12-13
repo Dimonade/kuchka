@@ -55,7 +55,8 @@ The much-quoted "3 dB is a factor of two" is a close approximation:
 
 >>> Decibel(3).to_power_ratio() == Ratio(2)
 False
->>> float(Decibel(3).to_power_ratio().magnitude)
+>>> from kuchka.units import RATIO
+>>> float(Decibel(3).to_power_ratio().value_in(RATIO))
 1.9952623149688795
 
 The reverse direction is a classmethod on `LogarithmicRatio`:
@@ -106,8 +107,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from kuchka.internal.unit_table import unit_table
-from kuchka.numeric import Numeric
-from kuchka.numeric import to_exact
 from kuchka.quantities import LogarithmicRatio
 from kuchka.quantities import LogarithmicUnitDef
 
@@ -115,10 +114,12 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Mapping
 
+    from kuchka.numeric import Numeric
+
 DECIBEL = LogarithmicUnitDef("decibel", "dB", 1)
 BEL = LogarithmicUnitDef("bel", "B", 10)
 
-LogarithmicRatio._canonical_unit = DECIBEL  # noqa: SLF001 -- this module owns LogarithmicRatio's canonical unit
+LogarithmicRatio.canonical_unit = DECIBEL
 
 
 def Decibel(value: Numeric) -> LogarithmicRatio:
@@ -156,11 +157,12 @@ def Decibel(value: Numeric) -> LogarithmicRatio:
     of the power:
 
     >>> half_power = Decibel(-3).to_power_ratio()
-    >>> f"{float(half_power.magnitude):.3f}"
+    >>> from kuchka.units import RATIO
+    >>> f"{float(half_power.value_in(RATIO)):.3f}"
     '0.501'
 
     """
-    return LogarithmicRatio(to_exact(value) * DECIBEL.scale, DECIBEL)
+    return LogarithmicRatio.of(value, DECIBEL)
 
 
 def Bel(value: Numeric) -> LogarithmicRatio:
@@ -201,7 +203,7 @@ def Bel(value: Numeric) -> LogarithmicRatio:
     3.5 B
 
     """
-    return LogarithmicRatio(to_exact(value) * BEL.scale, BEL)
+    return LogarithmicRatio.of(value, BEL)
 
 
 LOGARITHMIC_RATIO_UNITS: Mapping[str, Callable[[Numeric], LogarithmicRatio]] = (

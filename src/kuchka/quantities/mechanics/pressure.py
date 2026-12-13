@@ -163,7 +163,7 @@ class Pressure(LinearQuantity):
         `Stress` shares the units of `Pressure`, and the unit this value displays in
         carries over.
         """
-        return Stress(self._magnitude, self._display_unit)
+        return Stress._make(self._magnitude, self._display_unit)
 
 
 class Stress(LinearQuantity):
@@ -229,7 +229,7 @@ class Stress(LinearQuantity):
         The unit it displays in carries over, and `Pressure.to_stress()` takes the
         value back.
         """
-        return Pressure(self._magnitude, self._display_unit)
+        return Pressure._make(self._magnitude, self._display_unit)
 
 
 _register(PRESSURE, Pressure)
