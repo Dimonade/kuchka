@@ -10,6 +10,14 @@ format-all:
     taplo fmt
     prettier --write '**/*.md'
 
+alias bn := bench
+# Print the benchmark tables, to paste into benchmarks/README.md, against the release before this one.
+bench previous:
+    uv run python benchmarks/construction.py
+    uv run python benchmarks/matrix.py 3.11 3.12 3.13 3.14 3.15
+    uv run python benchmarks/matrix.py 3.11 --against {{previous}}
+    uv run python benchmarks/matrix.py 3.15 --against {{previous}}
+
 alias ck := check
 # Check the repository against the current code standards.
 check:
