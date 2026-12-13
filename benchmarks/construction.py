@@ -20,6 +20,8 @@ import statistics
 import sys
 import timeit
 from dataclasses import dataclass
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version
 from importlib.util import find_spec
 
 import kuchka
@@ -227,6 +229,14 @@ def loop_overhead() -> float:
     return min(timer.repeat(repeat=REPEATS, number=number)) / number
 
 
+def _kuchka_version() -> str:
+    """Return the version of the installed `kuchka`, or say that none is installed."""
+    try:
+        return version("kuchka")
+    except PackageNotFoundError:
+        return "not installed, imported from a path"
+
+
 def environment() -> dict[str, str]:
     """Return the interpreter, platform, and tree the numbers need to be comparable."""
     return {
@@ -234,6 +244,7 @@ def environment() -> dict[str, str]:
         "platform": platform.platform(),
         "machine": platform.machine(),
         "decimal": "C (_decimal)" if find_spec("_decimal") else "pure Python",
+        "version": _kuchka_version(),
         "kuchka": str(kuchka.__file__),
         "method": f"best of {REPEATS} repeats, each at least 0.2 s",
         "loop": f"{loop_overhead() * 1e9:.1f} ns per empty iteration",
