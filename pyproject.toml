@@ -1,6 +1,6 @@
 [project]
 name = "kuchka"
-version = "0.2.0"
+version = "0.3.0"
 description = "Type-checked physical quantities and units for Python -- dimensional arithmetic, exact conversions, strict parsing, and Pydantic, attrs, and msgspec bridges."
 readme = "README.md"
 keywords = [
