@@ -85,8 +85,8 @@ A contract test discovers the quantity types from the class hierarchy, so a type
 | Referenced logarithmic level | `LogarithmicRatio` | point and ratio arithmetic only, no scaling |
 
 `abs(Uncertain[Q])` is deliberately absent.
-Python's static model cannot expose a special method conditionally on `Q`: mypy accepts `abs(Uncertain[Angle])` whenever the generic class has `__abs__`, even when generated overloads omit `Angle`, while a descriptor that closes that hole makes pyright reject a valid `abs(Uncertain[Voltage])`.
-Supporting it would therefore create a known static/runtime disagreement, against the library's typing policy.
+While `ty` (1.x) and `pyright` enforce constrained or overloaded `self` on `__abs__`, `mypy` (through 2.4) still accepts `abs(Uncertain[Angle])` whenever the generic class defines a `__abs__` method, and a callable generic descriptor that closes that hole on `mypy` 2.4, `pyright`, and `ty` is still bypassed by `mypy` 1.11 (the `typing-min` floor), which ignores descriptor `__get__` during `SupportsAbs` protocol matching.
+Supporting it while `mypy` 1.11 is supported would therefore create a known static/runtime disagreement, against the library's typing policy.
 
 ## Static typing
 
