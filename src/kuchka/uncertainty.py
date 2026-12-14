@@ -35,8 +35,23 @@ uncertainties.
 For a normal distribution, `k=1` covers about 68% and `k=2` about 95%, so a check that
 a value passes or fails chooses its `k`.
 
+Propagation
+-----------
+Arithmetic propagates the standard uncertainty to first order, taking every operand as
+independent of every other -- including two uses of the same variable, so `x - x` has
+`sqrt(2)` times the uncertainty of `x`, and `x * x` has `sqrt(2)` times the relative
+uncertainty where `x ** 2` has twice.
+An exact quantity or number mixed with an `Uncertain` counts as having zero uncertainty.
+Every operation that `Q` refuses is refused for `Uncertain[Q]` as well, as is a product
+whose dimensions cancel to a plain number (`Frequency * Time`), since an `Uncertain`
+always holds a quantity.
+`abs` is omitted because Python's static model cannot expose `SupportsAbs` only for the
+quantity shapes that have an absolute value across every supported type checker.
+
 Examples
 --------
+>>> from kuchka import Ampere
+>>> from kuchka import Milliampere
 >>> from kuchka import Millivolt
 >>> from kuchka import Volt
 >>> from kuchka.uncertainty import plus_minus
@@ -51,6 +66,8 @@ Examples
 4.99 V
 >>> reading.upper_bound(k=2)
 5.02 V
+>>> plus_minus(Volt(4), Millivolt(30)) * plus_minus(Ampere(1), Milliampere(10))
+4 W ± 0.05 W
 
 The uncertainty of a point is a difference:
 
@@ -71,9 +88,11 @@ kuchka.errors.InvalidMeasurementError: the uncertainty must not be negative, ...
 from __future__ import annotations
 
 import operator
+from fractions import Fraction
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Generic
+from typing import Literal
 from typing import Never
 from typing import NoReturn
 from typing import Protocol
@@ -88,14 +107,13 @@ from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
 from kuchka.numeric import to_exact
-from kuchka.quantities.base.storage import _ScalarStorage
+from kuchka.quantities.base import ScalarQuantity
 
 if TYPE_CHECKING:
-    from fractions import Fraction
-
     from kuchka.quantities.amount import AmountOfSubstance
     from kuchka.quantities.angular import Angle
     from kuchka.quantities.angular import AngularDisplacement
+    from kuchka.quantities.base import LinearQuantity
     from kuchka.quantities.chemistry.catalytic_activity import CatalyticActivity
     from kuchka.quantities.chemistry.entities_per_amount import EntitiesPerAmount
     from kuchka.quantities.chemistry.molality import Molality
@@ -247,7 +265,7 @@ if TYPE_CHECKING:
     )
 
 
-_Q = TypeVar("_Q", bound="_ScalarStorage[Any]")
+_Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
 """The quantity type of the value an `Uncertain` holds."""
 
 # BEGIN GENERATED uncertainty types
@@ -378,7 +396,7 @@ _S = TypeVar(
 
 def _check(nominal: object, uncertainty: object) -> None:
     """Raise `InvalidMeasurementError` unless this is a value and its uncertainty."""
-    if not isinstance(nominal, _ScalarStorage):
+    if not isinstance(nominal, ScalarQuantity):
         hint = ""
         if isinstance(nominal, Numeric):
             hint = (
@@ -401,8 +419,8 @@ def _check(nominal: object, uncertainty: object) -> None:
         if isinstance(uncertainty, Numeric):
             msg += " A plain number has no unit to say what it measures."
         raise InvalidMeasurementError(msg)
-    assert isinstance(uncertainty, _ScalarStorage)  # noqa: S101 -- narrows for typing
-    if uncertainty._magnitude < 0:  # noqa: SLF001 -- same class family
+    assert isinstance(uncertainty, ScalarQuantity)  # noqa: S101 -- narrows for typing
+    if _as_propagation_quantity(uncertainty)._canonical_magnitude() < 0:  # noqa: SLF001 -- protocol operation
         msg = f"the uncertainty must not be negative, got {uncertainty!r}."
         raise InvalidMeasurementError(msg)
 
@@ -410,15 +428,20 @@ def _check(nominal: object, uncertainty: object) -> None:
 class _PropagationQuantity(Protocol):
     """The quantity operations the uncertainty engine needs."""
 
+    def _canonical_magnitude(self) -> Fraction: ...
+    def _uncertainty_with_magnitude(self, magnitude: Fraction) -> Self: ...
+
+
+class _UncertainLinear(Protocol):
+    """Covariant view of an `Uncertain` holding a `LinearQuantity`."""
+
     @property
-    def magnitude(self) -> Fraction:
-        """Magnitude in the canonical unit."""
-
-    def _uncertainty_with_magnitude(self, magnitude: Fraction) -> Self:
-        """Return the same type and display unit with `magnitude`."""
+    def _nominal(self) -> LinearQuantity: ...
+    @property
+    def nominal(self) -> LinearQuantity: ...
 
 
-def _as_propagation_quantity(value: _ScalarStorage[Any]) -> _PropagationQuantity:
+def _as_propagation_quantity(value: ScalarQuantity[Any]) -> _PropagationQuantity:
     """Return `value` as an uncertainty-engine value.
 
     Validation guarantees that an uncertainty is a linear, modular, or pure
@@ -428,50 +451,65 @@ def _as_propagation_quantity(value: _ScalarStorage[Any]) -> _PropagationQuantity
 
 
 def _quadrature(
-    first: _ScalarStorage[Any], second: _ScalarStorage[Any]
-) -> _ScalarStorage[Any]:
+    first: ScalarQuantity[Any], second: ScalarQuantity[Any]
+) -> ScalarQuantity[Any]:
     """Return the root-sum-of-squares of two independent uncertainties."""
     left = _as_propagation_quantity(first)
     right = _as_propagation_quantity(second)
     magnitude = square_root(
-        left.magnitude**2 + right.magnitude**2,
+        left._canonical_magnitude() ** 2 + right._canonical_magnitude() ** 2,  # noqa: SLF001 -- protocol operation
         what=f"the quadrature of {first!r} and {second!r}",
     )
     return cast(
-        "_ScalarStorage[Any]",
+        "ScalarQuantity[Any]",
         left._uncertainty_with_magnitude(magnitude),  # noqa: SLF001 -- protocol operation
     )
 
 
 def _scaled_uncertainty(
-    uncertainty: _ScalarStorage[Any], factor: Fraction
-) -> _ScalarStorage[Any]:
+    uncertainty: ScalarQuantity[Any], factor: Fraction
+) -> ScalarQuantity[Any]:
     """Return `uncertainty` scaled by the absolute size of `factor`."""
     value = _as_propagation_quantity(uncertainty)
     return cast(
-        "_ScalarStorage[Any]",
+        "ScalarQuantity[Any]",
         value._uncertainty_with_magnitude(  # noqa: SLF001 -- protocol operation
-            value.magnitude * abs(factor)
+            value._canonical_magnitude() * abs(factor)  # noqa: SLF001 -- protocol operation
         ),
     )
 
 
 def _construct(
-    nominal: _ScalarStorage[Any], uncertainty: _ScalarStorage[Any]
+    nominal: ScalarQuantity[Any], uncertainty: ScalarQuantity[Any]
 ) -> Uncertain[Any]:
     """Construct after propagation without exposing broad constructor overloads."""
     constructor = cast("Any", Uncertain)
     return cast("Uncertain[Any]", constructor(nominal, uncertainty))
 
 
+def _require_quantity(
+    result: object, operation: str, left: object, right: object
+) -> ScalarQuantity[Any]:
+    """Return `result` if it is a quantity, or raise `InvalidMeasurementError`."""
+    if isinstance(result, ScalarQuantity):
+        return result
+    msg = (
+        f"cannot {operation} {type(left).__name__} and {type(right).__name__} with an "
+        f"uncertainty: the result is {type(result).__name__}, not a quantity."
+    )
+    raise InvalidMeasurementError(msg)
+
+
 def _binary(operation: Any, left: object, right: object) -> Uncertain[Any]:  # noqa: ANN401 -- operator functions have heterogeneous types
-    """Apply a quantity operation and propagate independent uncertainty."""
+    """Apply an additive quantity operation and propagate independent uncertainty."""
     left_nominal = left.nominal if isinstance(left, Uncertain) else left
     right_nominal = right.nominal if isinstance(right, Uncertain) else right
-    nominal = operation(left_nominal, right_nominal)
-    if not isinstance(nominal, _ScalarStorage):
-        msg = f"uncertainty propagation produced no quantity, got {nominal!r}"
-        raise TypeError(msg)
+    nominal = _require_quantity(
+        operation(left_nominal, right_nominal),
+        operation.__name__,
+        left_nominal,
+        right_nominal,
+    )
     if isinstance(left, Uncertain) and isinstance(right, Uncertain):
         uncertainty = _quadrature(left._uncertainty, right._uncertainty)  # noqa: SLF001
     elif isinstance(left, Uncertain):
@@ -481,6 +519,59 @@ def _binary(operation: Any, left: object, right: object) -> Uncertain[Any]:  # n
     else:  # pragma: no cover - private helper always receives one uncertain operand
         msg = "uncertainty propagation needs at least one uncertain operand"
         raise TypeError(msg)
+    return _construct(nominal, uncertainty)
+
+
+def _product(
+    left: ScalarQuantity[Any],
+    left_uncertainty: ScalarQuantity[Any] | None,
+    right: ScalarQuantity[Any],
+    right_uncertainty: ScalarQuantity[Any] | None,
+) -> Uncertain[Any]:
+    """Multiply two quantities and propagate independent uncertainties."""
+    left_any: Any = left
+    right_any: Any = right
+    nominal = _require_quantity(left_any * right_any, "multiply", left, right)
+    first: ScalarQuantity[Any] | None = None
+    second: ScalarQuantity[Any] | None = None
+    if left_uncertainty is not None:
+        ua: Any = left_uncertainty
+        first = _require_quantity(ua * abs(right_any), "multiply", left, right)
+    if right_uncertainty is not None:
+        ub: Any = right_uncertainty
+        second = _require_quantity(abs(left_any) * ub, "multiply", left, right)
+    if first is not None and second is not None:
+        return _construct(nominal, _quadrature(first, second))
+    uncertainty = first if first is not None else second
+    assert uncertainty is not None  # noqa: S101 -- one operand is always uncertain
+    return _construct(nominal, uncertainty)
+
+
+def _quotient(
+    left: ScalarQuantity[Any] | Numeric,
+    left_uncertainty: ScalarQuantity[Any] | None,
+    right: ScalarQuantity[Any],
+    right_uncertainty: ScalarQuantity[Any] | None,
+) -> Uncertain[Any]:
+    """Divide `left` by `right` and propagate independent uncertainties."""
+    left_any: Any = left
+    right_any: Any = right
+    nominal = _require_quantity(left_any / right_any, "divide", left, right)
+    first: ScalarQuantity[Any] | None = None
+    second: ScalarQuantity[Any] | None = None
+    if left_uncertainty is not None:
+        ua: Any = left_uncertainty
+        first = _require_quantity(ua / abs(right_any), "divide", left, right)
+    if right_uncertainty is not None:
+        ub: Any = right_uncertainty
+        nominal_any: Any = nominal
+        second = _require_quantity(
+            abs(nominal_any) * (ub / abs(right_any)), "divide", left, right
+        )
+    if first is not None and second is not None:
+        return _construct(nominal, _quadrature(first, second))
+    uncertainty = first if first is not None else second
+    assert uncertainty is not None  # noqa: S101 -- one operand is always uncertain
     return _construct(nominal, uncertainty)
 
 
@@ -507,6 +598,10 @@ class _UncertaintyOf:
     def __get__(
         self, obj: Uncertain[VoltageLevel], owner: type[Any] | None = None
     ) -> LogarithmicRatio: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[LinearQuantity], owner: type[Any] | None = None
+    ) -> LinearQuantity: ...
     @overload
     def __get__(self, obj: Uncertain[_S], owner: type[Any] | None = None) -> _S: ...
 
@@ -559,7 +654,7 @@ class Uncertain(Generic[_Q]):
 
     __slots__ = ("_nominal", "_uncertainty")
     _nominal: _Q
-    _uncertainty: _ScalarStorage[Any]
+    _uncertainty: ScalarQuantity[Any]
 
     uncertainty = _UncertaintyOf()
     """The standard uncertainty, as it was given.
@@ -589,7 +684,7 @@ class Uncertain(Generic[_Q]):
     def __new__(cls, nominal: _S, uncertainty: _S) -> Uncertain[_S]: ...
 
     def __new__(
-        cls, nominal: _ScalarStorage[Any], uncertainty: _ScalarStorage[Any]
+        cls, nominal: ScalarQuantity[Any], uncertainty: ScalarQuantity[Any]
     ) -> Uncertain[Any]:
         """Hold `nominal` and its `uncertainty`, after checking both."""
         _check(nominal, uncertainty)
@@ -674,8 +769,537 @@ class Uncertain(Generic[_Q]):
         bound: _Q = nominal + uncertainty * _coverage(k)
         return bound
 
+    # BEGIN GENERATED uncertainty __add__
     @overload
-    def __add__(self: Uncertain[_S], other: Uncertain[_S] | _S) -> Uncertain[_S]: ...
+    def __add__(
+        self: Uncertain[AbsorbedDose], other: Uncertain[AbsorbedDose] | AbsorbedDose
+    ) -> Uncertain[AbsorbedDose]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AbsorbedDoseRate],
+        other: Uncertain[AbsorbedDoseRate] | AbsorbedDoseRate,
+    ) -> Uncertain[AbsorbedDoseRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Acceleration], other: Uncertain[Acceleration] | Acceleration
+    ) -> Uncertain[Acceleration]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Activity], other: Uncertain[Activity] | Activity
+    ) -> Uncertain[Activity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ActivityConcentration],
+        other: Uncertain[ActivityConcentration] | ActivityConcentration,
+    ) -> Uncertain[ActivityConcentration]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AmountOfSubstance],
+        other: Uncertain[AmountOfSubstance] | AmountOfSubstance,
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Angle], other: Uncertain[Angle] | Angle
+    ) -> Uncertain[Angle]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AngularAcceleration],
+        other: Uncertain[AngularAcceleration] | AngularAcceleration,
+    ) -> Uncertain[AngularAcceleration]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AngularDisplacement],
+        other: Uncertain[AngularDisplacement] | AngularDisplacement,
+    ) -> Uncertain[AngularDisplacement]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AngularJerk], other: Uncertain[AngularJerk] | AngularJerk
+    ) -> Uncertain[AngularJerk]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AngularMomentum],
+        other: Uncertain[AngularMomentum] | AngularMomentum,
+    ) -> Uncertain[AngularMomentum]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AngularVelocity],
+        other: Uncertain[AngularVelocity] | AngularVelocity,
+    ) -> Uncertain[AngularVelocity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[AngularVelocitySquared],
+        other: Uncertain[AngularVelocitySquared] | AngularVelocitySquared,
+    ) -> Uncertain[AngularVelocitySquared]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ApparentPower], other: Uncertain[ApparentPower] | ApparentPower
+    ) -> Uncertain[ApparentPower]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Area], other: Uncertain[Area] | Area
+    ) -> Uncertain[Area]: ...
+    @overload
+    def __add__(
+        self: Uncertain[BaudRate], other: Uncertain[BaudRate] | BaudRate
+    ) -> Uncertain[BaudRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Capacitance], other: Uncertain[Capacitance] | Capacitance
+    ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[CatalyticActivity],
+        other: Uncertain[CatalyticActivity] | CatalyticActivity,
+    ) -> Uncertain[CatalyticActivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Charge], other: Uncertain[Charge] | Charge
+    ) -> Uncertain[Charge]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Conductance], other: Uncertain[Conductance] | Conductance
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Current], other: Uncertain[Current] | Current
+    ) -> Uncertain[Current]: ...
+    @overload
+    def __add__(
+        self: Uncertain[CurrentDensity],
+        other: Uncertain[CurrentDensity] | CurrentDensity,
+    ) -> Uncertain[CurrentDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[CurrentSquared],
+        other: Uncertain[CurrentSquared] | CurrentSquared,
+    ) -> Uncertain[CurrentSquared]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Data], other: Uncertain[Data] | Data
+    ) -> Uncertain[Data]: ...
+    @overload
+    def __add__(
+        self: Uncertain[DataRate], other: Uncertain[DataRate] | DataRate
+    ) -> Uncertain[DataRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Density], other: Uncertain[Density] | Density
+    ) -> Uncertain[Density]: ...
+    @overload
+    def __add__(
+        self: Uncertain[DynamicViscosity],
+        other: Uncertain[DynamicViscosity] | DynamicViscosity,
+    ) -> Uncertain[DynamicViscosity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ElectricFieldStrength],
+        other: Uncertain[ElectricFieldStrength] | ElectricFieldStrength,
+    ) -> Uncertain[ElectricFieldStrength]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ElectricFieldStrengthSquared],
+        other: Uncertain[ElectricFieldStrengthSquared] | ElectricFieldStrengthSquared,
+    ) -> Uncertain[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ElectricFluxDensity],
+        other: Uncertain[ElectricFluxDensity] | ElectricFluxDensity,
+    ) -> Uncertain[ElectricFluxDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ElectricalConductivity],
+        other: Uncertain[ElectricalConductivity] | ElectricalConductivity,
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ElectricalResistivity],
+        other: Uncertain[ElectricalResistivity] | ElectricalResistivity,
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Energy], other: Uncertain[Energy] | Energy
+    ) -> Uncertain[Energy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[EnergyDensity], other: Uncertain[EnergyDensity] | EnergyDensity
+    ) -> Uncertain[EnergyDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[EntitiesPerAmount],
+        other: Uncertain[EntitiesPerAmount] | EntitiesPerAmount,
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Entropy], other: Uncertain[Entropy] | Entropy
+    ) -> Uncertain[Entropy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[EquivalentDose],
+        other: Uncertain[EquivalentDose] | EquivalentDose,
+    ) -> Uncertain[EquivalentDose]: ...
+    @overload
+    def __add__(
+        self: Uncertain[EquivalentDoseRate],
+        other: Uncertain[EquivalentDoseRate] | EquivalentDoseRate,
+    ) -> Uncertain[EquivalentDoseRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Exposure], other: Uncertain[Exposure] | Exposure
+    ) -> Uncertain[Exposure]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ExposureRate], other: Uncertain[ExposureRate] | ExposureRate
+    ) -> Uncertain[ExposureRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[FirstMomentOfMass],
+        other: Uncertain[FirstMomentOfMass] | FirstMomentOfMass,
+    ) -> Uncertain[FirstMomentOfMass]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Fluence], other: Uncertain[Fluence] | Fluence
+    ) -> Uncertain[Fluence]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Force], other: Uncertain[Force] | Force
+    ) -> Uncertain[Force]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Frequency], other: Uncertain[Frequency] | Frequency
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __add__(
+        self: Uncertain[HeatCapacity], other: Uncertain[HeatCapacity] | HeatCapacity
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[HeatFlux], other: Uncertain[HeatFlux] | HeatFlux
+    ) -> Uncertain[HeatFlux]: ...
+    @overload
+    def __add__(
+        self: Uncertain[HeatingRate], other: Uncertain[HeatingRate] | HeatingRate
+    ) -> Uncertain[HeatingRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Illuminance], other: Uncertain[Illuminance] | Illuminance
+    ) -> Uncertain[Illuminance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Impedance], other: Uncertain[Impedance] | Impedance
+    ) -> Uncertain[Impedance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Impulse], other: Uncertain[Impulse] | Impulse
+    ) -> Uncertain[Impulse]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Inductance], other: Uncertain[Inductance] | Inductance
+    ) -> Uncertain[Inductance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Jerk], other: Uncertain[Jerk] | Jerk
+    ) -> Uncertain[Jerk]: ...
+    @overload
+    def __add__(
+        self: Uncertain[KinematicViscosity],
+        other: Uncertain[KinematicViscosity] | KinematicViscosity,
+    ) -> Uncertain[KinematicViscosity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Length], other: Uncertain[Length] | Length
+    ) -> Uncertain[Length]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LinearChargeDensity],
+        other: Uncertain[LinearChargeDensity] | LinearChargeDensity,
+    ) -> Uncertain[LinearChargeDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LogarithmicRatio],
+        other: Uncertain[LogarithmicRatio] | LogarithmicRatio,
+    ) -> Uncertain[LogarithmicRatio]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Luminance], other: Uncertain[Luminance] | Luminance
+    ) -> Uncertain[Luminance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LuminousEfficacy],
+        other: Uncertain[LuminousEfficacy] | LuminousEfficacy,
+    ) -> Uncertain[LuminousEfficacy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LuminousEnergy],
+        other: Uncertain[LuminousEnergy] | LuminousEnergy,
+    ) -> Uncertain[LuminousEnergy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LuminousExposure],
+        other: Uncertain[LuminousExposure] | LuminousExposure,
+    ) -> Uncertain[LuminousExposure]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LuminousFlux], other: Uncertain[LuminousFlux] | LuminousFlux
+    ) -> Uncertain[LuminousFlux]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LuminousIntensity],
+        other: Uncertain[LuminousIntensity] | LuminousIntensity,
+    ) -> Uncertain[LuminousIntensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MagneticFieldStrength],
+        other: Uncertain[MagneticFieldStrength] | MagneticFieldStrength,
+    ) -> Uncertain[MagneticFieldStrength]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MagneticFlux], other: Uncertain[MagneticFlux] | MagneticFlux
+    ) -> Uncertain[MagneticFlux]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MagneticFluxDensity],
+        other: Uncertain[MagneticFluxDensity] | MagneticFluxDensity,
+    ) -> Uncertain[MagneticFluxDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Magnetization], other: Uncertain[Magnetization] | Magnetization
+    ) -> Uncertain[Magnetization]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Mass], other: Uncertain[Mass] | Mass
+    ) -> Uncertain[Mass]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MassFlowRate], other: Uncertain[MassFlowRate] | MassFlowRate
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Molality], other: Uncertain[Molality] | Molality
+    ) -> Uncertain[Molality]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarCharge], other: Uncertain[MolarCharge] | MolarCharge
+    ) -> Uncertain[MolarCharge]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarConcentration],
+        other: Uncertain[MolarConcentration] | MolarConcentration,
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarEnergy], other: Uncertain[MolarEnergy] | MolarEnergy
+    ) -> Uncertain[MolarEnergy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarEntropy], other: Uncertain[MolarEntropy] | MolarEntropy
+    ) -> Uncertain[MolarEntropy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarFlowRate], other: Uncertain[MolarFlowRate] | MolarFlowRate
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarHeatCapacity],
+        other: Uncertain[MolarHeatCapacity] | MolarHeatCapacity,
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarMass], other: Uncertain[MolarMass] | MolarMass
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MolarVolume], other: Uncertain[MolarVolume] | MolarVolume
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __add__(
+        self: Uncertain[MomentOfInertia],
+        other: Uncertain[MomentOfInertia] | MomentOfInertia,
+    ) -> Uncertain[MomentOfInertia]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Momentum], other: Uncertain[Momentum] | Momentum
+    ) -> Uncertain[Momentum]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Permeability], other: Uncertain[Permeability] | Permeability
+    ) -> Uncertain[Permeability]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Permittivity], other: Uncertain[Permittivity] | Permittivity
+    ) -> Uncertain[Permittivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Power], other: Uncertain[Power] | Power
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Pressure], other: Uncertain[Pressure] | Pressure
+    ) -> Uncertain[Pressure]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Proportion], other: Uncertain[Proportion] | Proportion
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Reactance], other: Uncertain[Reactance] | Reactance
+    ) -> Uncertain[Reactance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ReactivePower], other: Uncertain[ReactivePower] | ReactivePower
+    ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Resistance], other: Uncertain[Resistance] | Resistance
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ResistancePerLength],
+        other: Uncertain[ResistancePerLength] | ResistancePerLength,
+    ) -> Uncertain[ResistancePerLength]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SampleRate], other: Uncertain[SampleRate] | SampleRate
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SamplingPeriod],
+        other: Uncertain[SamplingPeriod] | SamplingPeriod,
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Snap], other: Uncertain[Snap] | Snap
+    ) -> Uncertain[Snap]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SolidAngle], other: Uncertain[SolidAngle] | SolidAngle
+    ) -> Uncertain[SolidAngle]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificActivity],
+        other: Uncertain[SpecificActivity] | SpecificActivity,
+    ) -> Uncertain[SpecificActivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificCharge],
+        other: Uncertain[SpecificCharge] | SpecificCharge,
+    ) -> Uncertain[SpecificCharge]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificCurrent],
+        other: Uncertain[SpecificCurrent] | SpecificCurrent,
+    ) -> Uncertain[SpecificCurrent]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificEnergy],
+        other: Uncertain[SpecificEnergy] | SpecificEnergy,
+    ) -> Uncertain[SpecificEnergy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificEntropy],
+        other: Uncertain[SpecificEntropy] | SpecificEntropy,
+    ) -> Uncertain[SpecificEntropy]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificHeatCapacity],
+        other: Uncertain[SpecificHeatCapacity] | SpecificHeatCapacity,
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SpecificPower], other: Uncertain[SpecificPower] | SpecificPower
+    ) -> Uncertain[SpecificPower]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Stress], other: Uncertain[Stress] | Stress
+    ) -> Uncertain[Stress]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SurfaceActivity],
+        other: Uncertain[SurfaceActivity] | SurfaceActivity,
+    ) -> Uncertain[SurfaceActivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SurfaceChargeDensity],
+        other: Uncertain[SurfaceChargeDensity] | SurfaceChargeDensity,
+    ) -> Uncertain[SurfaceChargeDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[SurfaceTension],
+        other: Uncertain[SurfaceTension] | SurfaceTension,
+    ) -> Uncertain[SurfaceTension]: ...
+    @overload
+    def __add__(
+        self: Uncertain[TemperatureDelta],
+        other: Uncertain[TemperatureDelta] | TemperatureDelta,
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __add__(
+        self: Uncertain[TemperatureGradient],
+        other: Uncertain[TemperatureGradient] | TemperatureGradient,
+    ) -> Uncertain[TemperatureGradient]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ThermalConductivity],
+        other: Uncertain[ThermalConductivity] | ThermalConductivity,
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Time], other: Uncertain[Time] | Time
+    ) -> Uncertain[Time]: ...
+    @overload
+    def __add__(
+        self: Uncertain[TimeCubed], other: Uncertain[TimeCubed] | TimeCubed
+    ) -> Uncertain[TimeCubed]: ...
+    @overload
+    def __add__(
+        self: Uncertain[TimeFourthPower],
+        other: Uncertain[TimeFourthPower] | TimeFourthPower,
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __add__(
+        self: Uncertain[TimeSquared], other: Uncertain[TimeSquared] | TimeSquared
+    ) -> Uncertain[TimeSquared]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Torque], other: Uncertain[Torque] | Torque
+    ) -> Uncertain[Torque]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Velocity], other: Uncertain[Velocity] | Velocity
+    ) -> Uncertain[Velocity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[VelocitySquared],
+        other: Uncertain[VelocitySquared] | VelocitySquared,
+    ) -> Uncertain[VelocitySquared]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Voltage], other: Uncertain[Voltage] | Voltage
+    ) -> Uncertain[Voltage]: ...
+    @overload
+    def __add__(
+        self: Uncertain[VoltageSquared],
+        other: Uncertain[VoltageSquared] | VoltageSquared,
+    ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __add__(
+        self: Uncertain[Volume], other: Uncertain[Volume] | Volume
+    ) -> Uncertain[Volume]: ...
+    @overload
+    def __add__(
+        self: Uncertain[VolumeChargeDensity],
+        other: Uncertain[VolumeChargeDensity] | VolumeChargeDensity,
+    ) -> Uncertain[VolumeChargeDensity]: ...
+    @overload
+    def __add__(
+        self: Uncertain[VolumetricFlowRate],
+        other: Uncertain[VolumetricFlowRate] | VolumetricFlowRate,
+    ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __add__(
+        self: Uncertain[LinearQuantity],
+        other: Uncertain[LinearQuantity] | LinearQuantity,
+    ) -> Uncertain[LinearQuantity]: ...
+    # END GENERATED
     @overload
     def __add__(
         self: Uncertain[Temperature],
@@ -717,55 +1341,995 @@ class Uncertain(Generic[_Q]):
 
     def __add__(self, other: object) -> Uncertain[Any]:
         """Add values and combine independent uncertainties in quadrature."""
+        if not isinstance(other, (Uncertain, ScalarQuantity, Numeric)):
+            return NotImplemented
         return _binary(operator.add, self, other)
 
-    @overload
-    def __radd__(self: Uncertain[_S], other: Uncertain[_S] | _S) -> Uncertain[_S]: ...
+    # BEGIN GENERATED uncertainty __radd__
     @overload
     def __radd__(
-        self: Uncertain[Temperature],
-        other: Uncertain[TemperatureDelta] | TemperatureDelta,
+        self: Uncertain[AbsorbedDose], other: AbsorbedDose
+    ) -> Uncertain[AbsorbedDose]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AbsorbedDoseRate], other: AbsorbedDoseRate
+    ) -> Uncertain[AbsorbedDoseRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Acceleration], other: Acceleration
+    ) -> Uncertain[Acceleration]: ...
+    @overload
+    def __radd__(self: Uncertain[Activity], other: Activity) -> Uncertain[Activity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ActivityConcentration], other: ActivityConcentration
+    ) -> Uncertain[ActivityConcentration]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AmountOfSubstance], other: AmountOfSubstance
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __radd__(self: Uncertain[Angle], other: Angle) -> Uncertain[Angle]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AngularAcceleration], other: AngularAcceleration
+    ) -> Uncertain[AngularAcceleration]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AngularDisplacement], other: AngularDisplacement
+    ) -> Uncertain[AngularDisplacement]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AngularJerk], other: AngularJerk
+    ) -> Uncertain[AngularJerk]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AngularMomentum], other: AngularMomentum
+    ) -> Uncertain[AngularMomentum]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AngularVelocity], other: AngularVelocity
+    ) -> Uncertain[AngularVelocity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[AngularVelocitySquared], other: AngularVelocitySquared
+    ) -> Uncertain[AngularVelocitySquared]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ApparentPower], other: ApparentPower
+    ) -> Uncertain[ApparentPower]: ...
+    @overload
+    def __radd__(self: Uncertain[Area], other: Area) -> Uncertain[Area]: ...
+    @overload
+    def __radd__(self: Uncertain[BaudRate], other: BaudRate) -> Uncertain[BaudRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Capacitance], other: Capacitance
+    ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[CatalyticActivity], other: CatalyticActivity
+    ) -> Uncertain[CatalyticActivity]: ...
+    @overload
+    def __radd__(self: Uncertain[Charge], other: Charge) -> Uncertain[Charge]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Conductance], other: Conductance
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __radd__(self: Uncertain[Current], other: Current) -> Uncertain[Current]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[CurrentDensity], other: CurrentDensity
+    ) -> Uncertain[CurrentDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[CurrentSquared], other: CurrentSquared
+    ) -> Uncertain[CurrentSquared]: ...
+    @overload
+    def __radd__(self: Uncertain[Data], other: Data) -> Uncertain[Data]: ...
+    @overload
+    def __radd__(self: Uncertain[DataRate], other: DataRate) -> Uncertain[DataRate]: ...
+    @overload
+    def __radd__(self: Uncertain[Density], other: Density) -> Uncertain[Density]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[DynamicViscosity], other: DynamicViscosity
+    ) -> Uncertain[DynamicViscosity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ElectricFieldStrength], other: ElectricFieldStrength
+    ) -> Uncertain[ElectricFieldStrength]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ElectricFieldStrengthSquared],
+        other: ElectricFieldStrengthSquared,
+    ) -> Uncertain[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ElectricFluxDensity], other: ElectricFluxDensity
+    ) -> Uncertain[ElectricFluxDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ElectricalConductivity], other: ElectricalConductivity
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ElectricalResistivity], other: ElectricalResistivity
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __radd__(self: Uncertain[Energy], other: Energy) -> Uncertain[Energy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[EnergyDensity], other: EnergyDensity
+    ) -> Uncertain[EnergyDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[EntitiesPerAmount], other: EntitiesPerAmount
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __radd__(self: Uncertain[Entropy], other: Entropy) -> Uncertain[Entropy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[EquivalentDose], other: EquivalentDose
+    ) -> Uncertain[EquivalentDose]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[EquivalentDoseRate], other: EquivalentDoseRate
+    ) -> Uncertain[EquivalentDoseRate]: ...
+    @overload
+    def __radd__(self: Uncertain[Exposure], other: Exposure) -> Uncertain[Exposure]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ExposureRate], other: ExposureRate
+    ) -> Uncertain[ExposureRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[FirstMomentOfMass], other: FirstMomentOfMass
+    ) -> Uncertain[FirstMomentOfMass]: ...
+    @overload
+    def __radd__(self: Uncertain[Fluence], other: Fluence) -> Uncertain[Fluence]: ...
+    @overload
+    def __radd__(self: Uncertain[Force], other: Force) -> Uncertain[Force]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Frequency], other: Frequency
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[HeatCapacity], other: HeatCapacity
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __radd__(self: Uncertain[HeatFlux], other: HeatFlux) -> Uncertain[HeatFlux]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[HeatingRate], other: HeatingRate
+    ) -> Uncertain[HeatingRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Illuminance], other: Illuminance
+    ) -> Uncertain[Illuminance]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Impedance], other: Impedance
+    ) -> Uncertain[Impedance]: ...
+    @overload
+    def __radd__(self: Uncertain[Impulse], other: Impulse) -> Uncertain[Impulse]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Inductance], other: Inductance
+    ) -> Uncertain[Inductance]: ...
+    @overload
+    def __radd__(self: Uncertain[Jerk], other: Jerk) -> Uncertain[Jerk]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[KinematicViscosity], other: KinematicViscosity
+    ) -> Uncertain[KinematicViscosity]: ...
+    @overload
+    def __radd__(self: Uncertain[Length], other: Length) -> Uncertain[Length]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LinearChargeDensity], other: LinearChargeDensity
+    ) -> Uncertain[LinearChargeDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LogarithmicRatio], other: LogarithmicRatio
+    ) -> Uncertain[LogarithmicRatio]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Luminance], other: Luminance
+    ) -> Uncertain[Luminance]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LuminousEfficacy], other: LuminousEfficacy
+    ) -> Uncertain[LuminousEfficacy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LuminousEnergy], other: LuminousEnergy
+    ) -> Uncertain[LuminousEnergy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LuminousExposure], other: LuminousExposure
+    ) -> Uncertain[LuminousExposure]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LuminousFlux], other: LuminousFlux
+    ) -> Uncertain[LuminousFlux]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LuminousIntensity], other: LuminousIntensity
+    ) -> Uncertain[LuminousIntensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MagneticFieldStrength], other: MagneticFieldStrength
+    ) -> Uncertain[MagneticFieldStrength]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MagneticFlux], other: MagneticFlux
+    ) -> Uncertain[MagneticFlux]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MagneticFluxDensity], other: MagneticFluxDensity
+    ) -> Uncertain[MagneticFluxDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Magnetization], other: Magnetization
+    ) -> Uncertain[Magnetization]: ...
+    @overload
+    def __radd__(self: Uncertain[Mass], other: Mass) -> Uncertain[Mass]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MassFlowRate], other: MassFlowRate
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __radd__(self: Uncertain[Molality], other: Molality) -> Uncertain[Molality]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarCharge], other: MolarCharge
+    ) -> Uncertain[MolarCharge]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarConcentration], other: MolarConcentration
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarEnergy], other: MolarEnergy
+    ) -> Uncertain[MolarEnergy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarEntropy], other: MolarEntropy
+    ) -> Uncertain[MolarEntropy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarFlowRate], other: MolarFlowRate
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarHeatCapacity], other: MolarHeatCapacity
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarMass], other: MolarMass
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MolarVolume], other: MolarVolume
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[MomentOfInertia], other: MomentOfInertia
+    ) -> Uncertain[MomentOfInertia]: ...
+    @overload
+    def __radd__(self: Uncertain[Momentum], other: Momentum) -> Uncertain[Momentum]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Permeability], other: Permeability
+    ) -> Uncertain[Permeability]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Permittivity], other: Permittivity
+    ) -> Uncertain[Permittivity]: ...
+    @overload
+    def __radd__(self: Uncertain[Power], other: Power) -> Uncertain[Power]: ...
+    @overload
+    def __radd__(self: Uncertain[Pressure], other: Pressure) -> Uncertain[Pressure]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Proportion], other: Proportion
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Reactance], other: Reactance
+    ) -> Uncertain[Reactance]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ReactivePower], other: ReactivePower
+    ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[Resistance], other: Resistance
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ResistancePerLength], other: ResistancePerLength
+    ) -> Uncertain[ResistancePerLength]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SampleRate], other: SampleRate
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SamplingPeriod], other: SamplingPeriod
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __radd__(self: Uncertain[Snap], other: Snap) -> Uncertain[Snap]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SolidAngle], other: SolidAngle
+    ) -> Uncertain[SolidAngle]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificActivity], other: SpecificActivity
+    ) -> Uncertain[SpecificActivity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificCharge], other: SpecificCharge
+    ) -> Uncertain[SpecificCharge]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificCurrent], other: SpecificCurrent
+    ) -> Uncertain[SpecificCurrent]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificEnergy], other: SpecificEnergy
+    ) -> Uncertain[SpecificEnergy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificEntropy], other: SpecificEntropy
+    ) -> Uncertain[SpecificEntropy]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificHeatCapacity], other: SpecificHeatCapacity
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SpecificPower], other: SpecificPower
+    ) -> Uncertain[SpecificPower]: ...
+    @overload
+    def __radd__(self: Uncertain[Stress], other: Stress) -> Uncertain[Stress]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SurfaceActivity], other: SurfaceActivity
+    ) -> Uncertain[SurfaceActivity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SurfaceChargeDensity], other: SurfaceChargeDensity
+    ) -> Uncertain[SurfaceChargeDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[SurfaceTension], other: SurfaceTension
+    ) -> Uncertain[SurfaceTension]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[TemperatureDelta], other: TemperatureDelta
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[TemperatureGradient], other: TemperatureGradient
+    ) -> Uncertain[TemperatureGradient]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ThermalConductivity], other: ThermalConductivity
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __radd__(self: Uncertain[Time], other: Time) -> Uncertain[Time]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[TimeCubed], other: TimeCubed
+    ) -> Uncertain[TimeCubed]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[TimeFourthPower], other: TimeFourthPower
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[TimeSquared], other: TimeSquared
+    ) -> Uncertain[TimeSquared]: ...
+    @overload
+    def __radd__(self: Uncertain[Torque], other: Torque) -> Uncertain[Torque]: ...
+    @overload
+    def __radd__(self: Uncertain[Velocity], other: Velocity) -> Uncertain[Velocity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[VelocitySquared], other: VelocitySquared
+    ) -> Uncertain[VelocitySquared]: ...
+    @overload
+    def __radd__(self: Uncertain[Voltage], other: Voltage) -> Uncertain[Voltage]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[VoltageSquared], other: VoltageSquared
+    ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __radd__(self: Uncertain[Volume], other: Volume) -> Uncertain[Volume]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[VolumeChargeDensity], other: VolumeChargeDensity
+    ) -> Uncertain[VolumeChargeDensity]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[VolumetricFlowRate], other: VolumetricFlowRate
+    ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[LinearQuantity], other: LinearQuantity
+    ) -> Uncertain[LinearQuantity]: ...
+    # END GENERATED
+    @overload
+    def __radd__(
+        self: Uncertain[Temperature], other: TemperatureDelta
     ) -> Uncertain[Temperature]: ...
     @overload
-    def __radd__(
-        self: Uncertain[Instant], other: Uncertain[Time] | Time
-    ) -> Uncertain[Instant]: ...
+    def __radd__(self: Uncertain[Instant], other: Time) -> Uncertain[Instant]: ...
     @overload
     def __radd__(
-        self: Uncertain[PowerLevel],
-        other: Uncertain[LogarithmicRatio] | LogarithmicRatio,
+        self: Uncertain[PowerLevel], other: LogarithmicRatio
     ) -> Uncertain[PowerLevel]: ...
     @overload
     def __radd__(
-        self: Uncertain[VoltageLevel],
-        other: Uncertain[LogarithmicRatio] | LogarithmicRatio,
+        self: Uncertain[VoltageLevel], other: LogarithmicRatio
     ) -> Uncertain[VoltageLevel]: ...
     @overload
     def __radd__(
-        self: Uncertain[TemperatureDelta],
-        other: Uncertain[Temperature] | Temperature,
+        self: Uncertain[TemperatureDelta], other: Temperature
     ) -> Uncertain[Temperature]: ...
     @overload
-    def __radd__(
-        self: Uncertain[Time], other: Uncertain[Instant] | Instant
-    ) -> Uncertain[Instant]: ...
+    def __radd__(self: Uncertain[Time], other: Instant) -> Uncertain[Instant]: ...
     @overload
     def __radd__(
-        self: Uncertain[LogarithmicRatio],
-        other: Uncertain[PowerLevel] | PowerLevel,
+        self: Uncertain[LogarithmicRatio], other: PowerLevel
     ) -> Uncertain[PowerLevel]: ...
     @overload
     def __radd__(
-        self: Uncertain[LogarithmicRatio],
-        other: Uncertain[VoltageLevel] | VoltageLevel,
+        self: Uncertain[LogarithmicRatio], other: VoltageLevel
     ) -> Uncertain[VoltageLevel]: ...
 
     def __radd__(self, other: object) -> Uncertain[Any]:
         """Add an exact value on the left to this uncertain value."""
+        if not isinstance(other, (Uncertain, ScalarQuantity, Numeric)):
+            return NotImplemented
         return _binary(operator.add, other, self)
 
+    # BEGIN GENERATED uncertainty __sub__
     @overload
-    def __sub__(self: Uncertain[_S], other: Uncertain[_S] | _S) -> Uncertain[_S]: ...
+    def __sub__(
+        self: Uncertain[AbsorbedDose], other: Uncertain[AbsorbedDose] | AbsorbedDose
+    ) -> Uncertain[AbsorbedDose]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AbsorbedDoseRate],
+        other: Uncertain[AbsorbedDoseRate] | AbsorbedDoseRate,
+    ) -> Uncertain[AbsorbedDoseRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Acceleration], other: Uncertain[Acceleration] | Acceleration
+    ) -> Uncertain[Acceleration]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Activity], other: Uncertain[Activity] | Activity
+    ) -> Uncertain[Activity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ActivityConcentration],
+        other: Uncertain[ActivityConcentration] | ActivityConcentration,
+    ) -> Uncertain[ActivityConcentration]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AmountOfSubstance],
+        other: Uncertain[AmountOfSubstance] | AmountOfSubstance,
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Angle], other: Uncertain[Angle] | Angle
+    ) -> Uncertain[Angle]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AngularAcceleration],
+        other: Uncertain[AngularAcceleration] | AngularAcceleration,
+    ) -> Uncertain[AngularAcceleration]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AngularDisplacement],
+        other: Uncertain[AngularDisplacement] | AngularDisplacement,
+    ) -> Uncertain[AngularDisplacement]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AngularJerk], other: Uncertain[AngularJerk] | AngularJerk
+    ) -> Uncertain[AngularJerk]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AngularMomentum],
+        other: Uncertain[AngularMomentum] | AngularMomentum,
+    ) -> Uncertain[AngularMomentum]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AngularVelocity],
+        other: Uncertain[AngularVelocity] | AngularVelocity,
+    ) -> Uncertain[AngularVelocity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[AngularVelocitySquared],
+        other: Uncertain[AngularVelocitySquared] | AngularVelocitySquared,
+    ) -> Uncertain[AngularVelocitySquared]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ApparentPower], other: Uncertain[ApparentPower] | ApparentPower
+    ) -> Uncertain[ApparentPower]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Area], other: Uncertain[Area] | Area
+    ) -> Uncertain[Area]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[BaudRate], other: Uncertain[BaudRate] | BaudRate
+    ) -> Uncertain[BaudRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Capacitance], other: Uncertain[Capacitance] | Capacitance
+    ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[CatalyticActivity],
+        other: Uncertain[CatalyticActivity] | CatalyticActivity,
+    ) -> Uncertain[CatalyticActivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Charge], other: Uncertain[Charge] | Charge
+    ) -> Uncertain[Charge]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Conductance], other: Uncertain[Conductance] | Conductance
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Current], other: Uncertain[Current] | Current
+    ) -> Uncertain[Current]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[CurrentDensity],
+        other: Uncertain[CurrentDensity] | CurrentDensity,
+    ) -> Uncertain[CurrentDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[CurrentSquared],
+        other: Uncertain[CurrentSquared] | CurrentSquared,
+    ) -> Uncertain[CurrentSquared]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Data], other: Uncertain[Data] | Data
+    ) -> Uncertain[Data]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[DataRate], other: Uncertain[DataRate] | DataRate
+    ) -> Uncertain[DataRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Density], other: Uncertain[Density] | Density
+    ) -> Uncertain[Density]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[DynamicViscosity],
+        other: Uncertain[DynamicViscosity] | DynamicViscosity,
+    ) -> Uncertain[DynamicViscosity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ElectricFieldStrength],
+        other: Uncertain[ElectricFieldStrength] | ElectricFieldStrength,
+    ) -> Uncertain[ElectricFieldStrength]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ElectricFieldStrengthSquared],
+        other: Uncertain[ElectricFieldStrengthSquared] | ElectricFieldStrengthSquared,
+    ) -> Uncertain[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ElectricFluxDensity],
+        other: Uncertain[ElectricFluxDensity] | ElectricFluxDensity,
+    ) -> Uncertain[ElectricFluxDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ElectricalConductivity],
+        other: Uncertain[ElectricalConductivity] | ElectricalConductivity,
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ElectricalResistivity],
+        other: Uncertain[ElectricalResistivity] | ElectricalResistivity,
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Energy], other: Uncertain[Energy] | Energy
+    ) -> Uncertain[Energy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[EnergyDensity], other: Uncertain[EnergyDensity] | EnergyDensity
+    ) -> Uncertain[EnergyDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[EntitiesPerAmount],
+        other: Uncertain[EntitiesPerAmount] | EntitiesPerAmount,
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Entropy], other: Uncertain[Entropy] | Entropy
+    ) -> Uncertain[Entropy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[EquivalentDose],
+        other: Uncertain[EquivalentDose] | EquivalentDose,
+    ) -> Uncertain[EquivalentDose]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[EquivalentDoseRate],
+        other: Uncertain[EquivalentDoseRate] | EquivalentDoseRate,
+    ) -> Uncertain[EquivalentDoseRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Exposure], other: Uncertain[Exposure] | Exposure
+    ) -> Uncertain[Exposure]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ExposureRate], other: Uncertain[ExposureRate] | ExposureRate
+    ) -> Uncertain[ExposureRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[FirstMomentOfMass],
+        other: Uncertain[FirstMomentOfMass] | FirstMomentOfMass,
+    ) -> Uncertain[FirstMomentOfMass]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Fluence], other: Uncertain[Fluence] | Fluence
+    ) -> Uncertain[Fluence]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Force], other: Uncertain[Force] | Force
+    ) -> Uncertain[Force]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Frequency], other: Uncertain[Frequency] | Frequency
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[HeatCapacity], other: Uncertain[HeatCapacity] | HeatCapacity
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[HeatFlux], other: Uncertain[HeatFlux] | HeatFlux
+    ) -> Uncertain[HeatFlux]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[HeatingRate], other: Uncertain[HeatingRate] | HeatingRate
+    ) -> Uncertain[HeatingRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Illuminance], other: Uncertain[Illuminance] | Illuminance
+    ) -> Uncertain[Illuminance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Impedance], other: Uncertain[Impedance] | Impedance
+    ) -> Uncertain[Impedance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Impulse], other: Uncertain[Impulse] | Impulse
+    ) -> Uncertain[Impulse]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Inductance], other: Uncertain[Inductance] | Inductance
+    ) -> Uncertain[Inductance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Jerk], other: Uncertain[Jerk] | Jerk
+    ) -> Uncertain[Jerk]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[KinematicViscosity],
+        other: Uncertain[KinematicViscosity] | KinematicViscosity,
+    ) -> Uncertain[KinematicViscosity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Length], other: Uncertain[Length] | Length
+    ) -> Uncertain[Length]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LinearChargeDensity],
+        other: Uncertain[LinearChargeDensity] | LinearChargeDensity,
+    ) -> Uncertain[LinearChargeDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LogarithmicRatio],
+        other: Uncertain[LogarithmicRatio] | LogarithmicRatio,
+    ) -> Uncertain[LogarithmicRatio]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Luminance], other: Uncertain[Luminance] | Luminance
+    ) -> Uncertain[Luminance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LuminousEfficacy],
+        other: Uncertain[LuminousEfficacy] | LuminousEfficacy,
+    ) -> Uncertain[LuminousEfficacy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LuminousEnergy],
+        other: Uncertain[LuminousEnergy] | LuminousEnergy,
+    ) -> Uncertain[LuminousEnergy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LuminousExposure],
+        other: Uncertain[LuminousExposure] | LuminousExposure,
+    ) -> Uncertain[LuminousExposure]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LuminousFlux], other: Uncertain[LuminousFlux] | LuminousFlux
+    ) -> Uncertain[LuminousFlux]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LuminousIntensity],
+        other: Uncertain[LuminousIntensity] | LuminousIntensity,
+    ) -> Uncertain[LuminousIntensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MagneticFieldStrength],
+        other: Uncertain[MagneticFieldStrength] | MagneticFieldStrength,
+    ) -> Uncertain[MagneticFieldStrength]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MagneticFlux], other: Uncertain[MagneticFlux] | MagneticFlux
+    ) -> Uncertain[MagneticFlux]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MagneticFluxDensity],
+        other: Uncertain[MagneticFluxDensity] | MagneticFluxDensity,
+    ) -> Uncertain[MagneticFluxDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Magnetization], other: Uncertain[Magnetization] | Magnetization
+    ) -> Uncertain[Magnetization]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Mass], other: Uncertain[Mass] | Mass
+    ) -> Uncertain[Mass]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MassFlowRate], other: Uncertain[MassFlowRate] | MassFlowRate
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Molality], other: Uncertain[Molality] | Molality
+    ) -> Uncertain[Molality]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarCharge], other: Uncertain[MolarCharge] | MolarCharge
+    ) -> Uncertain[MolarCharge]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarConcentration],
+        other: Uncertain[MolarConcentration] | MolarConcentration,
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarEnergy], other: Uncertain[MolarEnergy] | MolarEnergy
+    ) -> Uncertain[MolarEnergy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarEntropy], other: Uncertain[MolarEntropy] | MolarEntropy
+    ) -> Uncertain[MolarEntropy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarFlowRate], other: Uncertain[MolarFlowRate] | MolarFlowRate
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarHeatCapacity],
+        other: Uncertain[MolarHeatCapacity] | MolarHeatCapacity,
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarMass], other: Uncertain[MolarMass] | MolarMass
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MolarVolume], other: Uncertain[MolarVolume] | MolarVolume
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[MomentOfInertia],
+        other: Uncertain[MomentOfInertia] | MomentOfInertia,
+    ) -> Uncertain[MomentOfInertia]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Momentum], other: Uncertain[Momentum] | Momentum
+    ) -> Uncertain[Momentum]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Permeability], other: Uncertain[Permeability] | Permeability
+    ) -> Uncertain[Permeability]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Permittivity], other: Uncertain[Permittivity] | Permittivity
+    ) -> Uncertain[Permittivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Power], other: Uncertain[Power] | Power
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Pressure], other: Uncertain[Pressure] | Pressure
+    ) -> Uncertain[Pressure]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Proportion], other: Uncertain[Proportion] | Proportion
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Reactance], other: Uncertain[Reactance] | Reactance
+    ) -> Uncertain[Reactance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ReactivePower], other: Uncertain[ReactivePower] | ReactivePower
+    ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Resistance], other: Uncertain[Resistance] | Resistance
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ResistancePerLength],
+        other: Uncertain[ResistancePerLength] | ResistancePerLength,
+    ) -> Uncertain[ResistancePerLength]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SampleRate], other: Uncertain[SampleRate] | SampleRate
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SamplingPeriod],
+        other: Uncertain[SamplingPeriod] | SamplingPeriod,
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Snap], other: Uncertain[Snap] | Snap
+    ) -> Uncertain[Snap]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SolidAngle], other: Uncertain[SolidAngle] | SolidAngle
+    ) -> Uncertain[SolidAngle]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificActivity],
+        other: Uncertain[SpecificActivity] | SpecificActivity,
+    ) -> Uncertain[SpecificActivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificCharge],
+        other: Uncertain[SpecificCharge] | SpecificCharge,
+    ) -> Uncertain[SpecificCharge]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificCurrent],
+        other: Uncertain[SpecificCurrent] | SpecificCurrent,
+    ) -> Uncertain[SpecificCurrent]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificEnergy],
+        other: Uncertain[SpecificEnergy] | SpecificEnergy,
+    ) -> Uncertain[SpecificEnergy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificEntropy],
+        other: Uncertain[SpecificEntropy] | SpecificEntropy,
+    ) -> Uncertain[SpecificEntropy]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificHeatCapacity],
+        other: Uncertain[SpecificHeatCapacity] | SpecificHeatCapacity,
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SpecificPower], other: Uncertain[SpecificPower] | SpecificPower
+    ) -> Uncertain[SpecificPower]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Stress], other: Uncertain[Stress] | Stress
+    ) -> Uncertain[Stress]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SurfaceActivity],
+        other: Uncertain[SurfaceActivity] | SurfaceActivity,
+    ) -> Uncertain[SurfaceActivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SurfaceChargeDensity],
+        other: Uncertain[SurfaceChargeDensity] | SurfaceChargeDensity,
+    ) -> Uncertain[SurfaceChargeDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[SurfaceTension],
+        other: Uncertain[SurfaceTension] | SurfaceTension,
+    ) -> Uncertain[SurfaceTension]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[TemperatureDelta],
+        other: Uncertain[TemperatureDelta] | TemperatureDelta,
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[TemperatureGradient],
+        other: Uncertain[TemperatureGradient] | TemperatureGradient,
+    ) -> Uncertain[TemperatureGradient]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ThermalConductivity],
+        other: Uncertain[ThermalConductivity] | ThermalConductivity,
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Time], other: Uncertain[Time] | Time
+    ) -> Uncertain[Time]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[TimeCubed], other: Uncertain[TimeCubed] | TimeCubed
+    ) -> Uncertain[TimeCubed]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[TimeFourthPower],
+        other: Uncertain[TimeFourthPower] | TimeFourthPower,
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[TimeSquared], other: Uncertain[TimeSquared] | TimeSquared
+    ) -> Uncertain[TimeSquared]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Torque], other: Uncertain[Torque] | Torque
+    ) -> Uncertain[Torque]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Velocity], other: Uncertain[Velocity] | Velocity
+    ) -> Uncertain[Velocity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[VelocitySquared],
+        other: Uncertain[VelocitySquared] | VelocitySquared,
+    ) -> Uncertain[VelocitySquared]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Voltage], other: Uncertain[Voltage] | Voltage
+    ) -> Uncertain[Voltage]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[VoltageSquared],
+        other: Uncertain[VoltageSquared] | VoltageSquared,
+    ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[Volume], other: Uncertain[Volume] | Volume
+    ) -> Uncertain[Volume]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[VolumeChargeDensity],
+        other: Uncertain[VolumeChargeDensity] | VolumeChargeDensity,
+    ) -> Uncertain[VolumeChargeDensity]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[VolumetricFlowRate],
+        other: Uncertain[VolumetricFlowRate] | VolumetricFlowRate,
+    ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[LinearQuantity],
+        other: Uncertain[LinearQuantity] | LinearQuantity,
+    ) -> Uncertain[LinearQuantity]: ...
+    # END GENERATED
     @overload
     def __sub__(
         self: Uncertain[Temperature],
@@ -807,51 +2371,462 @@ class Uncertain(Generic[_Q]):
 
     def __sub__(self, other: object) -> Uncertain[Any]:
         """Subtract values and combine independent uncertainties in quadrature."""
+        if not isinstance(other, (Uncertain, ScalarQuantity, Numeric)):
+            return NotImplemented
         return _binary(operator.sub, self, other)
 
-    @overload
-    def __rsub__(self: Uncertain[_S], other: Uncertain[_S] | _S) -> Uncertain[_S]: ...
-    @overload
-    def __rsub__(
-        self: Uncertain[TemperatureDelta],
-        other: Uncertain[Temperature] | Temperature,
-    ) -> Uncertain[Temperature]: ...
+    # BEGIN GENERATED uncertainty __rsub__
     @overload
     def __rsub__(
-        self: Uncertain[Temperature],
-        other: Uncertain[Temperature] | Temperature,
-    ) -> Uncertain[TemperatureDelta]: ...
+        self: Uncertain[AbsorbedDose], other: AbsorbedDose
+    ) -> Uncertain[AbsorbedDose]: ...
     @overload
     def __rsub__(
-        self: Uncertain[Time], other: Uncertain[Instant] | Instant
-    ) -> Uncertain[Instant]: ...
+        self: Uncertain[AbsorbedDoseRate], other: AbsorbedDoseRate
+    ) -> Uncertain[AbsorbedDoseRate]: ...
     @overload
     def __rsub__(
-        self: Uncertain[Instant], other: Uncertain[Instant] | Instant
-    ) -> Uncertain[Time]: ...
+        self: Uncertain[Acceleration], other: Acceleration
+    ) -> Uncertain[Acceleration]: ...
+    @overload
+    def __rsub__(self: Uncertain[Activity], other: Activity) -> Uncertain[Activity]: ...
     @overload
     def __rsub__(
-        self: Uncertain[LogarithmicRatio],
-        other: Uncertain[PowerLevel] | PowerLevel,
-    ) -> Uncertain[PowerLevel]: ...
+        self: Uncertain[ActivityConcentration], other: ActivityConcentration
+    ) -> Uncertain[ActivityConcentration]: ...
     @overload
     def __rsub__(
-        self: Uncertain[PowerLevel],
-        other: Uncertain[PowerLevel] | PowerLevel,
+        self: Uncertain[AmountOfSubstance], other: AmountOfSubstance
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __rsub__(self: Uncertain[Angle], other: Angle) -> Uncertain[Angle]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[AngularAcceleration], other: AngularAcceleration
+    ) -> Uncertain[AngularAcceleration]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[AngularDisplacement], other: AngularDisplacement
+    ) -> Uncertain[AngularDisplacement]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[AngularJerk], other: AngularJerk
+    ) -> Uncertain[AngularJerk]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[AngularMomentum], other: AngularMomentum
+    ) -> Uncertain[AngularMomentum]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[AngularVelocity], other: AngularVelocity
+    ) -> Uncertain[AngularVelocity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[AngularVelocitySquared], other: AngularVelocitySquared
+    ) -> Uncertain[AngularVelocitySquared]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ApparentPower], other: ApparentPower
+    ) -> Uncertain[ApparentPower]: ...
+    @overload
+    def __rsub__(self: Uncertain[Area], other: Area) -> Uncertain[Area]: ...
+    @overload
+    def __rsub__(self: Uncertain[BaudRate], other: BaudRate) -> Uncertain[BaudRate]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Capacitance], other: Capacitance
+    ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[CatalyticActivity], other: CatalyticActivity
+    ) -> Uncertain[CatalyticActivity]: ...
+    @overload
+    def __rsub__(self: Uncertain[Charge], other: Charge) -> Uncertain[Charge]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Conductance], other: Conductance
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __rsub__(self: Uncertain[Current], other: Current) -> Uncertain[Current]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[CurrentDensity], other: CurrentDensity
+    ) -> Uncertain[CurrentDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[CurrentSquared], other: CurrentSquared
+    ) -> Uncertain[CurrentSquared]: ...
+    @overload
+    def __rsub__(self: Uncertain[Data], other: Data) -> Uncertain[Data]: ...
+    @overload
+    def __rsub__(self: Uncertain[DataRate], other: DataRate) -> Uncertain[DataRate]: ...
+    @overload
+    def __rsub__(self: Uncertain[Density], other: Density) -> Uncertain[Density]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[DynamicViscosity], other: DynamicViscosity
+    ) -> Uncertain[DynamicViscosity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ElectricFieldStrength], other: ElectricFieldStrength
+    ) -> Uncertain[ElectricFieldStrength]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ElectricFieldStrengthSquared],
+        other: ElectricFieldStrengthSquared,
+    ) -> Uncertain[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ElectricFluxDensity], other: ElectricFluxDensity
+    ) -> Uncertain[ElectricFluxDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ElectricalConductivity], other: ElectricalConductivity
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ElectricalResistivity], other: ElectricalResistivity
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __rsub__(self: Uncertain[Energy], other: Energy) -> Uncertain[Energy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[EnergyDensity], other: EnergyDensity
+    ) -> Uncertain[EnergyDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[EntitiesPerAmount], other: EntitiesPerAmount
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __rsub__(self: Uncertain[Entropy], other: Entropy) -> Uncertain[Entropy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[EquivalentDose], other: EquivalentDose
+    ) -> Uncertain[EquivalentDose]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[EquivalentDoseRate], other: EquivalentDoseRate
+    ) -> Uncertain[EquivalentDoseRate]: ...
+    @overload
+    def __rsub__(self: Uncertain[Exposure], other: Exposure) -> Uncertain[Exposure]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ExposureRate], other: ExposureRate
+    ) -> Uncertain[ExposureRate]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[FirstMomentOfMass], other: FirstMomentOfMass
+    ) -> Uncertain[FirstMomentOfMass]: ...
+    @overload
+    def __rsub__(self: Uncertain[Fluence], other: Fluence) -> Uncertain[Fluence]: ...
+    @overload
+    def __rsub__(self: Uncertain[Force], other: Force) -> Uncertain[Force]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Frequency], other: Frequency
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[HeatCapacity], other: HeatCapacity
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __rsub__(self: Uncertain[HeatFlux], other: HeatFlux) -> Uncertain[HeatFlux]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[HeatingRate], other: HeatingRate
+    ) -> Uncertain[HeatingRate]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Illuminance], other: Illuminance
+    ) -> Uncertain[Illuminance]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Impedance], other: Impedance
+    ) -> Uncertain[Impedance]: ...
+    @overload
+    def __rsub__(self: Uncertain[Impulse], other: Impulse) -> Uncertain[Impulse]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Inductance], other: Inductance
+    ) -> Uncertain[Inductance]: ...
+    @overload
+    def __rsub__(self: Uncertain[Jerk], other: Jerk) -> Uncertain[Jerk]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[KinematicViscosity], other: KinematicViscosity
+    ) -> Uncertain[KinematicViscosity]: ...
+    @overload
+    def __rsub__(self: Uncertain[Length], other: Length) -> Uncertain[Length]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LinearChargeDensity], other: LinearChargeDensity
+    ) -> Uncertain[LinearChargeDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LogarithmicRatio], other: LogarithmicRatio
     ) -> Uncertain[LogarithmicRatio]: ...
     @overload
     def __rsub__(
-        self: Uncertain[LogarithmicRatio],
-        other: Uncertain[VoltageLevel] | VoltageLevel,
+        self: Uncertain[Luminance], other: Luminance
+    ) -> Uncertain[Luminance]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LuminousEfficacy], other: LuminousEfficacy
+    ) -> Uncertain[LuminousEfficacy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LuminousEnergy], other: LuminousEnergy
+    ) -> Uncertain[LuminousEnergy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LuminousExposure], other: LuminousExposure
+    ) -> Uncertain[LuminousExposure]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LuminousFlux], other: LuminousFlux
+    ) -> Uncertain[LuminousFlux]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LuminousIntensity], other: LuminousIntensity
+    ) -> Uncertain[LuminousIntensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MagneticFieldStrength], other: MagneticFieldStrength
+    ) -> Uncertain[MagneticFieldStrength]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MagneticFlux], other: MagneticFlux
+    ) -> Uncertain[MagneticFlux]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MagneticFluxDensity], other: MagneticFluxDensity
+    ) -> Uncertain[MagneticFluxDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Magnetization], other: Magnetization
+    ) -> Uncertain[Magnetization]: ...
+    @overload
+    def __rsub__(self: Uncertain[Mass], other: Mass) -> Uncertain[Mass]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MassFlowRate], other: MassFlowRate
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __rsub__(self: Uncertain[Molality], other: Molality) -> Uncertain[Molality]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarCharge], other: MolarCharge
+    ) -> Uncertain[MolarCharge]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarConcentration], other: MolarConcentration
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarEnergy], other: MolarEnergy
+    ) -> Uncertain[MolarEnergy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarEntropy], other: MolarEntropy
+    ) -> Uncertain[MolarEntropy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarFlowRate], other: MolarFlowRate
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarHeatCapacity], other: MolarHeatCapacity
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarMass], other: MolarMass
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MolarVolume], other: MolarVolume
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[MomentOfInertia], other: MomentOfInertia
+    ) -> Uncertain[MomentOfInertia]: ...
+    @overload
+    def __rsub__(self: Uncertain[Momentum], other: Momentum) -> Uncertain[Momentum]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Permeability], other: Permeability
+    ) -> Uncertain[Permeability]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Permittivity], other: Permittivity
+    ) -> Uncertain[Permittivity]: ...
+    @overload
+    def __rsub__(self: Uncertain[Power], other: Power) -> Uncertain[Power]: ...
+    @overload
+    def __rsub__(self: Uncertain[Pressure], other: Pressure) -> Uncertain[Pressure]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Proportion], other: Proportion
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Reactance], other: Reactance
+    ) -> Uncertain[Reactance]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ReactivePower], other: ReactivePower
+    ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Resistance], other: Resistance
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ResistancePerLength], other: ResistancePerLength
+    ) -> Uncertain[ResistancePerLength]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SampleRate], other: SampleRate
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SamplingPeriod], other: SamplingPeriod
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __rsub__(self: Uncertain[Snap], other: Snap) -> Uncertain[Snap]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SolidAngle], other: SolidAngle
+    ) -> Uncertain[SolidAngle]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificActivity], other: SpecificActivity
+    ) -> Uncertain[SpecificActivity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificCharge], other: SpecificCharge
+    ) -> Uncertain[SpecificCharge]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificCurrent], other: SpecificCurrent
+    ) -> Uncertain[SpecificCurrent]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificEnergy], other: SpecificEnergy
+    ) -> Uncertain[SpecificEnergy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificEntropy], other: SpecificEntropy
+    ) -> Uncertain[SpecificEntropy]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificHeatCapacity], other: SpecificHeatCapacity
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SpecificPower], other: SpecificPower
+    ) -> Uncertain[SpecificPower]: ...
+    @overload
+    def __rsub__(self: Uncertain[Stress], other: Stress) -> Uncertain[Stress]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SurfaceActivity], other: SurfaceActivity
+    ) -> Uncertain[SurfaceActivity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SurfaceChargeDensity], other: SurfaceChargeDensity
+    ) -> Uncertain[SurfaceChargeDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[SurfaceTension], other: SurfaceTension
+    ) -> Uncertain[SurfaceTension]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[TemperatureDelta], other: TemperatureDelta
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[TemperatureGradient], other: TemperatureGradient
+    ) -> Uncertain[TemperatureGradient]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ThermalConductivity], other: ThermalConductivity
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __rsub__(self: Uncertain[Time], other: Time) -> Uncertain[Time]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[TimeCubed], other: TimeCubed
+    ) -> Uncertain[TimeCubed]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[TimeFourthPower], other: TimeFourthPower
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[TimeSquared], other: TimeSquared
+    ) -> Uncertain[TimeSquared]: ...
+    @overload
+    def __rsub__(self: Uncertain[Torque], other: Torque) -> Uncertain[Torque]: ...
+    @overload
+    def __rsub__(self: Uncertain[Velocity], other: Velocity) -> Uncertain[Velocity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[VelocitySquared], other: VelocitySquared
+    ) -> Uncertain[VelocitySquared]: ...
+    @overload
+    def __rsub__(self: Uncertain[Voltage], other: Voltage) -> Uncertain[Voltage]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[VoltageSquared], other: VoltageSquared
+    ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __rsub__(self: Uncertain[Volume], other: Volume) -> Uncertain[Volume]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[VolumeChargeDensity], other: VolumeChargeDensity
+    ) -> Uncertain[VolumeChargeDensity]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[VolumetricFlowRate], other: VolumetricFlowRate
+    ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LinearQuantity], other: LinearQuantity
+    ) -> Uncertain[LinearQuantity]: ...
+    # END GENERATED
+    @overload
+    def __rsub__(
+        self: Uncertain[TemperatureDelta], other: Temperature
+    ) -> Uncertain[Temperature]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[Temperature], other: Temperature
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __rsub__(self: Uncertain[Time], other: Instant) -> Uncertain[Instant]: ...
+    @overload
+    def __rsub__(self: Uncertain[Instant], other: Instant) -> Uncertain[Time]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LogarithmicRatio], other: PowerLevel
+    ) -> Uncertain[PowerLevel]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[PowerLevel], other: PowerLevel
+    ) -> Uncertain[LogarithmicRatio]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[LogarithmicRatio], other: VoltageLevel
     ) -> Uncertain[VoltageLevel]: ...
     @overload
     def __rsub__(
-        self: Uncertain[VoltageLevel],
-        other: Uncertain[VoltageLevel] | VoltageLevel,
+        self: Uncertain[VoltageLevel], other: VoltageLevel
     ) -> Uncertain[LogarithmicRatio]: ...
 
     def __rsub__(self, other: object) -> Uncertain[Any]:
         """Subtract this uncertain value from an exact value."""
+        if not isinstance(other, (Uncertain, ScalarQuantity, Numeric)):
+            return NotImplemented
         return _binary(operator.sub, other, self)
 
     # BEGIN GENERATED uncertainty __neg__
@@ -1135,6 +3110,8 @@ class Uncertain(Generic[_Q]):
     def __neg__(
         self: Uncertain[VolumetricFlowRate],
     ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __neg__(self: Uncertain[LinearQuantity]) -> Uncertain[LinearQuantity]: ...
 
     # END GENERATED
 
@@ -1544,19 +3521,36 @@ class Uncertain(Generic[_Q]):
     def __mul__(
         self: Uncertain[VolumetricFlowRate], other: Numeric
     ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __mul__(
+        self: Uncertain[LinearQuantity], other: Numeric
+    ) -> Uncertain[LinearQuantity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainLinear, other: _UncertainLinear | LinearQuantity
+    ) -> Uncertain[LinearQuantity]: ...
 
     # END GENERATED
 
-    def __mul__(self, other: Numeric) -> Any:
-        """Scale the value and its uncertainty by a plain number."""
-        if not isinstance(other, Numeric):
-            return NotImplemented
-        factor = to_exact(other)
-        nominal: Any = self._nominal
-        return _construct(
-            nominal * factor,
-            _scaled_uncertainty(self._uncertainty, factor),
-        )
+    def __mul__(self, other: object) -> Uncertain[Any]:
+        """Multiply by a plain number, an exact quantity, or another `Uncertain`."""
+        if isinstance(other, Numeric):
+            nominal_any: Any = self._nominal
+            nominal = _require_quantity(
+                nominal_any * other, "multiply", self._nominal, other
+            )
+            factor = to_exact(other)
+            return _construct(nominal, _scaled_uncertainty(self._uncertainty, factor))
+        if isinstance(other, Uncertain):
+            return _product(
+                self._nominal,
+                self._uncertainty,
+                other._nominal,
+                other._uncertainty,
+            )
+        if isinstance(other, ScalarQuantity):
+            return _product(self._nominal, self._uncertainty, other, None)
+        return NotImplemented
 
     # BEGIN GENERATED uncertainty __rmul__
     @overload
@@ -1971,19 +3965,29 @@ class Uncertain(Generic[_Q]):
     def __rmul__(
         self: Uncertain[VolumetricFlowRate], other: Numeric
     ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: Uncertain[LinearQuantity], other: Numeric
+    ) -> Uncertain[LinearQuantity]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainLinear, other: LinearQuantity
+    ) -> Uncertain[LinearQuantity]: ...
 
     # END GENERATED
 
-    def __rmul__(self, other: Numeric) -> Any:
-        """Scale the value and its uncertainty by a plain number on the left."""
-        if not isinstance(other, Numeric):
-            return NotImplemented
-        factor = to_exact(other)
-        nominal: Any = self._nominal
-        return _construct(
-            nominal * factor,
-            _scaled_uncertainty(self._uncertainty, factor),
-        )
+    def __rmul__(self, other: object) -> Uncertain[Any]:
+        """Multiply an exact number or quantity on the left by this `Uncertain`."""
+        if isinstance(other, Numeric):
+            nominal_any: Any = self._nominal
+            nominal = _require_quantity(
+                other * nominal_any, "multiply", other, self._nominal
+            )
+            factor = to_exact(other)
+            return _construct(nominal, _scaled_uncertainty(self._uncertainty, factor))
+        if isinstance(other, ScalarQuantity):
+            return _product(other, None, self._nominal, self._uncertainty)
+        return NotImplemented
 
     # BEGIN GENERATED uncertainty __truediv__
     @overload
@@ -2416,19 +4420,689 @@ class Uncertain(Generic[_Q]):
     def __truediv__(
         self: Uncertain[VolumetricFlowRate], other: Numeric
     ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: Uncertain[LogarithmicRatio],
+        other: Uncertain[LogarithmicRatio] | LogarithmicRatio,
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: Uncertain[LinearQuantity], other: Numeric
+    ) -> Uncertain[LinearQuantity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainLinear, other: _UncertainLinear | LinearQuantity
+    ) -> Uncertain[LinearQuantity]: ...
 
     # END GENERATED
 
-    def __truediv__(self, other: Numeric) -> Any:
-        """Divide the value and its uncertainty by a plain number."""
-        if not isinstance(other, Numeric):
+    def __truediv__(self, other: object) -> Uncertain[Any]:
+        """Divide by a plain number, an exact quantity, or another `Uncertain`."""
+        if isinstance(other, Numeric):
+            nominal_any: Any = self._nominal
+            nominal = _require_quantity(
+                nominal_any / other, "divide", self._nominal, other
+            )
+            factor = to_exact(other)
+            return _construct(
+                nominal,
+                _scaled_uncertainty(self._uncertainty, Fraction(1) / factor),
+            )
+        if isinstance(other, Uncertain):
+            return _quotient(
+                self._nominal,
+                self._uncertainty,
+                other._nominal,
+                other._uncertainty,
+            )
+        if isinstance(other, ScalarQuantity):
+            return _quotient(self._nominal, self._uncertainty, other, None)
+        return NotImplemented
+
+    # BEGIN GENERATED uncertainty __rtruediv__
+    @overload
+    def __rtruediv__(
+        self: Uncertain[AmountOfSubstance], other: Numeric
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[Conductance], other: Numeric
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[ElectricalConductivity], other: Numeric
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[ElectricalResistivity], other: Numeric
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[EntitiesPerAmount], other: Numeric
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __rtruediv__(self: Uncertain[Frequency], other: Numeric) -> Uncertain[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[Molality], other: Numeric
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[MolarConcentration], other: Numeric
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[MolarMass], other: Numeric
+    ) -> Uncertain[Molality]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[MolarVolume], other: Numeric
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[Resistance], other: Numeric
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[SampleRate], other: Numeric
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[SamplingPeriod], other: Numeric
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __rtruediv__(self: Uncertain[Time], other: Numeric) -> Uncertain[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[LogarithmicRatio], other: LogarithmicRatio
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainLinear, other: LinearQuantity
+    ) -> Uncertain[LinearQuantity]: ...
+
+    # END GENERATED
+
+    def __rtruediv__(self, other: object) -> Uncertain[Any]:
+        """Divide an exact number or quantity on the left by this `Uncertain`."""
+        if isinstance(other, Numeric):
+            return _quotient(other, None, self._nominal, self._uncertainty)
+        if isinstance(other, ScalarQuantity):
+            return _quotient(other, None, self._nominal, self._uncertainty)
+        return NotImplemented
+
+    # BEGIN GENERATED uncertainty __pow__
+    @overload
+    def __pow__(
+        self: Uncertain[AbsorbedDose], exponent: Literal[1]
+    ) -> Uncertain[AbsorbedDose]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AbsorbedDoseRate], exponent: Literal[1]
+    ) -> Uncertain[AbsorbedDoseRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Acceleration], exponent: Literal[1]
+    ) -> Uncertain[Acceleration]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Activity], exponent: Literal[1]
+    ) -> Uncertain[Activity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ActivityConcentration], exponent: Literal[1]
+    ) -> Uncertain[ActivityConcentration]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AmountOfSubstance], exponent: Literal[1]
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AmountOfSubstance], exponent: Literal[-1]
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularAcceleration], exponent: Literal[1]
+    ) -> Uncertain[AngularAcceleration]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularDisplacement], exponent: Literal[1]
+    ) -> Uncertain[AngularDisplacement]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularJerk], exponent: Literal[1]
+    ) -> Uncertain[AngularJerk]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularMomentum], exponent: Literal[1]
+    ) -> Uncertain[AngularMomentum]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularVelocity], exponent: Literal[1]
+    ) -> Uncertain[AngularVelocity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularVelocity], exponent: Literal[2]
+    ) -> Uncertain[AngularVelocitySquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[AngularVelocitySquared], exponent: Literal[1]
+    ) -> Uncertain[AngularVelocitySquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ApparentPower], exponent: Literal[1]
+    ) -> Uncertain[ApparentPower]: ...
+    @overload
+    def __pow__(self: Uncertain[Area], exponent: Literal[1]) -> Uncertain[Area]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[BaudRate], exponent: Literal[1]
+    ) -> Uncertain[BaudRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Capacitance], exponent: Literal[1]
+    ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[CatalyticActivity], exponent: Literal[1]
+    ) -> Uncertain[CatalyticActivity]: ...
+    @overload
+    def __pow__(self: Uncertain[Charge], exponent: Literal[1]) -> Uncertain[Charge]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Conductance], exponent: Literal[1]
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Conductance], exponent: Literal[-1]
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Current], exponent: Literal[1]
+    ) -> Uncertain[Current]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Current], exponent: Literal[2]
+    ) -> Uncertain[CurrentSquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[CurrentDensity], exponent: Literal[1]
+    ) -> Uncertain[CurrentDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[CurrentSquared], exponent: Literal[1]
+    ) -> Uncertain[CurrentSquared]: ...
+    @overload
+    def __pow__(self: Uncertain[Data], exponent: Literal[1]) -> Uncertain[Data]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[DataRate], exponent: Literal[1]
+    ) -> Uncertain[DataRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Density], exponent: Literal[1]
+    ) -> Uncertain[Density]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[DynamicViscosity], exponent: Literal[1]
+    ) -> Uncertain[DynamicViscosity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricFieldStrength], exponent: Literal[1]
+    ) -> Uncertain[ElectricFieldStrength]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricFieldStrength], exponent: Literal[2]
+    ) -> Uncertain[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricFieldStrengthSquared], exponent: Literal[1]
+    ) -> Uncertain[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricFluxDensity], exponent: Literal[1]
+    ) -> Uncertain[ElectricFluxDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricalConductivity], exponent: Literal[1]
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricalConductivity], exponent: Literal[-1]
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricalResistivity], exponent: Literal[1]
+    ) -> Uncertain[ElectricalResistivity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ElectricalResistivity], exponent: Literal[-1]
+    ) -> Uncertain[ElectricalConductivity]: ...
+    @overload
+    def __pow__(self: Uncertain[Energy], exponent: Literal[1]) -> Uncertain[Energy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[EnergyDensity], exponent: Literal[1]
+    ) -> Uncertain[EnergyDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[EntitiesPerAmount], exponent: Literal[1]
+    ) -> Uncertain[EntitiesPerAmount]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[EntitiesPerAmount], exponent: Literal[-1]
+    ) -> Uncertain[AmountOfSubstance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Entropy], exponent: Literal[1]
+    ) -> Uncertain[Entropy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[EquivalentDose], exponent: Literal[1]
+    ) -> Uncertain[EquivalentDose]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[EquivalentDoseRate], exponent: Literal[1]
+    ) -> Uncertain[EquivalentDoseRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Exposure], exponent: Literal[1]
+    ) -> Uncertain[Exposure]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ExposureRate], exponent: Literal[1]
+    ) -> Uncertain[ExposureRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[FirstMomentOfMass], exponent: Literal[1]
+    ) -> Uncertain[FirstMomentOfMass]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Fluence], exponent: Literal[1]
+    ) -> Uncertain[Fluence]: ...
+    @overload
+    def __pow__(self: Uncertain[Force], exponent: Literal[1]) -> Uncertain[Force]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Frequency], exponent: Literal[1]
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Frequency], exponent: Literal[-1]
+    ) -> Uncertain[Time]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[HeatCapacity], exponent: Literal[1]
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[HeatFlux], exponent: Literal[1]
+    ) -> Uncertain[HeatFlux]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[HeatingRate], exponent: Literal[1]
+    ) -> Uncertain[HeatingRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Illuminance], exponent: Literal[1]
+    ) -> Uncertain[Illuminance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Impedance], exponent: Literal[1]
+    ) -> Uncertain[Impedance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Impulse], exponent: Literal[1]
+    ) -> Uncertain[Impulse]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Inductance], exponent: Literal[1]
+    ) -> Uncertain[Inductance]: ...
+    @overload
+    def __pow__(self: Uncertain[Jerk], exponent: Literal[1]) -> Uncertain[Jerk]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[KinematicViscosity], exponent: Literal[1]
+    ) -> Uncertain[KinematicViscosity]: ...
+    @overload
+    def __pow__(self: Uncertain[Length], exponent: Literal[1]) -> Uncertain[Length]: ...
+    @overload
+    def __pow__(self: Uncertain[Length], exponent: Literal[2]) -> Uncertain[Area]: ...
+    @overload
+    def __pow__(self: Uncertain[Length], exponent: Literal[3]) -> Uncertain[Volume]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LinearChargeDensity], exponent: Literal[1]
+    ) -> Uncertain[LinearChargeDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Luminance], exponent: Literal[1]
+    ) -> Uncertain[Luminance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LuminousEfficacy], exponent: Literal[1]
+    ) -> Uncertain[LuminousEfficacy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LuminousEnergy], exponent: Literal[1]
+    ) -> Uncertain[LuminousEnergy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LuminousExposure], exponent: Literal[1]
+    ) -> Uncertain[LuminousExposure]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LuminousFlux], exponent: Literal[1]
+    ) -> Uncertain[LuminousFlux]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LuminousIntensity], exponent: Literal[1]
+    ) -> Uncertain[LuminousIntensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MagneticFieldStrength], exponent: Literal[1]
+    ) -> Uncertain[MagneticFieldStrength]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MagneticFlux], exponent: Literal[1]
+    ) -> Uncertain[MagneticFlux]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MagneticFluxDensity], exponent: Literal[1]
+    ) -> Uncertain[MagneticFluxDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Magnetization], exponent: Literal[1]
+    ) -> Uncertain[Magnetization]: ...
+    @overload
+    def __pow__(self: Uncertain[Mass], exponent: Literal[1]) -> Uncertain[Mass]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MassFlowRate], exponent: Literal[1]
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Molality], exponent: Literal[1]
+    ) -> Uncertain[Molality]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Molality], exponent: Literal[-1]
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarCharge], exponent: Literal[1]
+    ) -> Uncertain[MolarCharge]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarConcentration], exponent: Literal[1]
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarConcentration], exponent: Literal[-1]
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarEnergy], exponent: Literal[1]
+    ) -> Uncertain[MolarEnergy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarEntropy], exponent: Literal[1]
+    ) -> Uncertain[MolarEntropy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarFlowRate], exponent: Literal[1]
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarHeatCapacity], exponent: Literal[1]
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarMass], exponent: Literal[1]
+    ) -> Uncertain[MolarMass]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarMass], exponent: Literal[-1]
+    ) -> Uncertain[Molality]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarVolume], exponent: Literal[1]
+    ) -> Uncertain[MolarVolume]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MolarVolume], exponent: Literal[-1]
+    ) -> Uncertain[MolarConcentration]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[MomentOfInertia], exponent: Literal[1]
+    ) -> Uncertain[MomentOfInertia]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Momentum], exponent: Literal[1]
+    ) -> Uncertain[Momentum]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Permeability], exponent: Literal[1]
+    ) -> Uncertain[Permeability]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Permittivity], exponent: Literal[1]
+    ) -> Uncertain[Permittivity]: ...
+    @overload
+    def __pow__(self: Uncertain[Power], exponent: Literal[1]) -> Uncertain[Power]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Pressure], exponent: Literal[1]
+    ) -> Uncertain[Pressure]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Proportion], exponent: int
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Reactance], exponent: Literal[1]
+    ) -> Uncertain[Reactance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ReactivePower], exponent: Literal[1]
+    ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Resistance], exponent: Literal[1]
+    ) -> Uncertain[Resistance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Resistance], exponent: Literal[-1]
+    ) -> Uncertain[Conductance]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ResistancePerLength], exponent: Literal[1]
+    ) -> Uncertain[ResistancePerLength]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SampleRate], exponent: Literal[1]
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SampleRate], exponent: Literal[-1]
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SamplingPeriod], exponent: Literal[1]
+    ) -> Uncertain[SamplingPeriod]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SamplingPeriod], exponent: Literal[-1]
+    ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __pow__(self: Uncertain[Snap], exponent: Literal[1]) -> Uncertain[Snap]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SolidAngle], exponent: Literal[1]
+    ) -> Uncertain[SolidAngle]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificActivity], exponent: Literal[1]
+    ) -> Uncertain[SpecificActivity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificCharge], exponent: Literal[1]
+    ) -> Uncertain[SpecificCharge]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificCurrent], exponent: Literal[1]
+    ) -> Uncertain[SpecificCurrent]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificEnergy], exponent: Literal[1]
+    ) -> Uncertain[SpecificEnergy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificEntropy], exponent: Literal[1]
+    ) -> Uncertain[SpecificEntropy]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificHeatCapacity], exponent: Literal[1]
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SpecificPower], exponent: Literal[1]
+    ) -> Uncertain[SpecificPower]: ...
+    @overload
+    def __pow__(self: Uncertain[Stress], exponent: Literal[1]) -> Uncertain[Stress]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SurfaceActivity], exponent: Literal[1]
+    ) -> Uncertain[SurfaceActivity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SurfaceChargeDensity], exponent: Literal[1]
+    ) -> Uncertain[SurfaceChargeDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[SurfaceTension], exponent: Literal[1]
+    ) -> Uncertain[SurfaceTension]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TemperatureDelta], exponent: Literal[1]
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TemperatureGradient], exponent: Literal[1]
+    ) -> Uncertain[TemperatureGradient]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ThermalConductivity], exponent: Literal[1]
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __pow__(self: Uncertain[Time], exponent: Literal[1]) -> Uncertain[Time]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Time], exponent: Literal[-1]
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Time], exponent: Literal[2]
+    ) -> Uncertain[TimeSquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Time], exponent: Literal[3]
+    ) -> Uncertain[TimeCubed]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Time], exponent: Literal[4]
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TimeCubed], exponent: Literal[1]
+    ) -> Uncertain[TimeCubed]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TimeFourthPower], exponent: Literal[1]
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TimeSquared], exponent: Literal[1]
+    ) -> Uncertain[TimeSquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TimeSquared], exponent: Literal[2]
+    ) -> Uncertain[TimeFourthPower]: ...
+    @overload
+    def __pow__(self: Uncertain[Torque], exponent: Literal[1]) -> Uncertain[Torque]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Velocity], exponent: Literal[1]
+    ) -> Uncertain[Velocity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Velocity], exponent: Literal[2]
+    ) -> Uncertain[VelocitySquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[VelocitySquared], exponent: Literal[1]
+    ) -> Uncertain[VelocitySquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Voltage], exponent: Literal[1]
+    ) -> Uncertain[Voltage]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[Voltage], exponent: Literal[2]
+    ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[VoltageSquared], exponent: Literal[1]
+    ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __pow__(self: Uncertain[Volume], exponent: Literal[1]) -> Uncertain[Volume]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[VolumeChargeDensity], exponent: Literal[1]
+    ) -> Uncertain[VolumeChargeDensity]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[VolumetricFlowRate], exponent: Literal[1]
+    ) -> Uncertain[VolumetricFlowRate]: ...
+    @overload
+    def __pow__(
+        self: _UncertainLinear, exponent: Literal[0]
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[LinearQuantity], exponent: Literal[1]
+    ) -> Uncertain[LinearQuantity]: ...
+
+    # END GENERATED
+
+    def __pow__(self, exponent: int) -> Uncertain[Any]:
+        """Raise the value to an integer power and propagate its uncertainty."""
+        if isinstance(exponent, bool) or not isinstance(exponent, int):
             return NotImplemented
-        factor = to_exact(other)
-        nominal: Any = self._nominal
-        return _construct(
-            nominal / factor,
-            _scaled_uncertainty(self._uncertainty, 1 / factor),
+        nominal_any: Any = self._nominal
+        nominal = _require_quantity(
+            nominal_any**exponent, "raise to a power", self._nominal, exponent
         )
+        if exponent == 1:
+            return self
+        zero = cast(
+            "ScalarQuantity[Any]",
+            _as_propagation_quantity(nominal)._uncertainty_with_magnitude(Fraction(0)),
+        )
+        if (
+            exponent == 0
+            or _as_propagation_quantity(self._nominal)._canonical_magnitude() == 0
+        ):
+            return _construct(nominal, zero)
+        ua: Any = self._uncertainty
+        result_any: Any = nominal
+        uncertainty = _require_quantity(
+            abs(exponent) * (abs(result_any) * (ua / abs(nominal_any))),
+            "raise to a power",
+            self._nominal,
+            exponent,
+        )
+        return _construct(nominal, uncertainty)
 
     @override
     def __eq__(self, other: object) -> bool:
