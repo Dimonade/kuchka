@@ -5,6 +5,8 @@ All notable changes to kuchka are documented here.
 The format tries to follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 See the `Stability` section in `README.md` for what versioning means.
 
+## [develop]
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
