@@ -21,6 +21,7 @@ from kuchka import Volt
 from kuchka.uncertainty import plus_minus
 from kuchka.units import thermal
 from kuchka.units.temporal import time
+from tests.support.stored import stored
 
 NEGATIVE_FACTORS = (-1, -0.5, Decimal(-2), Fraction(-1, 3))
 
@@ -62,7 +63,7 @@ def test_the_bounds_are_exact() -> None:
     reading = plus_minus(Volt(1) / 3, Millivolt(1) / 7)
 
     assert reading.upper_bound() - reading.lower_bound() == Millivolt(2) / 7
-    assert reading.upper_bound().magnitude == Fraction(1, 3) + Fraction(1, 7000)
+    assert stored(reading.upper_bound()) == Fraction(1, 3) + Fraction(1, 7000)
 
 
 def test_the_bounds_are_quantities_of_the_value_in_its_display_unit() -> None:
@@ -142,5 +143,5 @@ def test_the_bounds_are_symmetric_about_the_value(
 
     low, high = reading.lower_bound(factor), reading.upper_bound(factor)
     assert value - low == high - value
-    assert (high - low).magnitude == 2 * spread * factor
+    assert stored(high - low) == 2 * spread * factor
     assert low.unit == value.unit

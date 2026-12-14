@@ -10,26 +10,29 @@ from typing import get_overloads
 
 import pytest
 
+from kuchka import InvalidMeasurementError
 from kuchka import MeasurementError
+from kuchka.quantities import ScalarQuantity
 from kuchka.uncertainty import Uncertain
 from tests.support.kinds import QUANTITY_TYPES
 from tests.support.kinds import TYPE_IDS
 from tests.support.kinds import sample_of
+from tests.support.stored import stored
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from kuchka.quantities.base.storage import _ScalarStorage
+
+def _uncertainty_of(cls: type, magnitude: int | Fraction) -> ScalarQuantity[Any]:
+    kind = cls._uncertainty_type()  # type: ignore[attr-defined]
+    return kind._make(Fraction(magnitude), kind.canonical_unit)  # type: ignore[no-any-return]
 
 
-def _uncertainty_of(cls: type, magnitude: int | Fraction) -> _ScalarStorage[Any]:
-    kind = cls._uncertainty_type()
-    return kind(Fraction(magnitude), kind._canonical_unit)  # type: ignore[no-any-return]  # noqa: SLF001
-
-
-def _reading(cls: type, nominal: int, uncertainty: int) -> Uncertain[Any]:
+def _reading(
+    cls: type, nominal: int | Fraction, uncertainty: int | Fraction
+) -> Uncertain[Any]:
     value = sample_of(cls)
-    nominal_value = type(value)(Fraction(nominal), value.unit)
+    nominal_value = type(value)._make(Fraction(nominal), value.unit)
     return Uncertain(nominal_value, _uncertainty_of(cls, uncertainty))
 
 
@@ -187,3 +190,124 @@ def test_every_point_type_is_written_in_every_additive_overload_set(
     }
 
     assert expected <= declared
+
+
+def _canonical_reading(
+    cls: type, nominal: int | Fraction, uncertainty: int | Fraction
+) -> Uncertain[Any]:
+    nominal_value = cls._make(Fraction(nominal), cls.canonical_unit)  # type: ignore[attr-defined]
+    return Uncertain(nominal_value, _uncertainty_of(cls, uncertainty))
+
+
+@pytest.mark.parametrize("left_cls", QUANTITY_TYPES, ids=TYPE_IDS)
+def test_multiplication_follows_the_quantity_for_every_pair_of_types(
+    left_cls: type,
+) -> None:
+    left = _canonical_reading(left_cls, 4, 3)
+    for right_cls in QUANTITY_TYPES:
+        right = _canonical_reading(right_cls, 1, 1)
+        try:
+            expected = left.nominal * right.nominal
+        except Exception as expected_error:  # noqa: BLE001 -- compares public outcome
+            for call in (
+                lambda r=right: left * r,
+                lambda r=right: left * r.nominal,
+                lambda r=right: left.nominal * r,
+            ):
+                with pytest.raises(type(expected_error)):
+                    call()
+            continue
+
+        if not isinstance(expected, ScalarQuantity):
+            for call in (
+                lambda r=right: left * r,
+                lambda r=right: left * r.nominal,
+                lambda r=right: left.nominal * r,
+            ):
+                with pytest.raises(InvalidMeasurementError):
+                    call()
+            continue
+
+        both = left * right
+        left_exact = left.nominal * right
+        right_exact = left * right.nominal
+        assert both.nominal == expected
+        assert left_exact.nominal == expected
+        assert right_exact.nominal == expected
+        assert stored(both.uncertainty) == Fraction(5, 4) * abs(stored(expected))
+        assert stored(left_exact.uncertainty) == abs(stored(expected))
+        assert stored(right_exact.uncertainty) == Fraction(3, 4) * abs(stored(expected))
+
+
+@pytest.mark.parametrize("left_cls", QUANTITY_TYPES, ids=TYPE_IDS)
+def test_division_follows_the_quantity_for_every_pair_of_types(
+    left_cls: type,
+) -> None:
+    left = _canonical_reading(left_cls, 12, 3)
+    for right_cls in QUANTITY_TYPES:
+        right = _canonical_reading(right_cls, 2, Fraction(2, 3))
+        try:
+            expected = left.nominal / right.nominal
+        except Exception as expected_error:  # noqa: BLE001 -- compares public outcome
+            for call in (
+                lambda r=right: left / r,
+                lambda r=right: left / r.nominal,
+                lambda r=right: left.nominal / r,
+            ):
+                with pytest.raises(type(expected_error)):
+                    call()
+            continue
+
+        assert isinstance(expected, ScalarQuantity)
+        both = left / right
+        left_exact = left.nominal / right
+        right_exact = left / right.nominal
+        assert both.nominal == expected
+        assert left_exact.nominal == expected
+        assert right_exact.nominal == expected
+        assert stored(both.uncertainty) == Fraction(5, 12) * abs(stored(expected))
+        assert stored(left_exact.uncertainty) == Fraction(1, 3) * abs(stored(expected))
+        assert stored(right_exact.uncertainty) == Fraction(1, 4) * abs(stored(expected))
+
+
+@pytest.mark.parametrize("cls", QUANTITY_TYPES, ids=TYPE_IDS)
+def test_reciprocal_division_follows_the_quantity_for_every_type(cls: type) -> None:
+    reading = _canonical_reading(cls, 2, Fraction(1, 5))
+
+    _assert_same_outcome(
+        lambda: 6 / reading.nominal,
+        lambda: 6 / reading,
+    )
+    try:
+        result = 6 / reading
+    except (TypeError, MeasurementError):
+        return
+    assert stored(result.uncertainty) == Fraction(1, 10) * abs(stored(result.nominal))
+
+
+@pytest.mark.parametrize("cls", QUANTITY_TYPES, ids=TYPE_IDS)
+@pytest.mark.parametrize("exponent", [-2, -1, 0, 1, 2, 3, 4])
+def test_integer_powers_follow_the_quantity_for_every_type(
+    cls: type, exponent: int
+) -> None:
+    reading = _canonical_reading(cls, 2, Fraction(1, 5))
+
+    _assert_same_outcome(
+        lambda: reading.nominal**exponent,
+        lambda: reading**exponent,
+    )
+    try:
+        result = reading**exponent
+    except (TypeError, MeasurementError):
+        return
+    expected_ratio = abs(exponent) * Fraction(1, 10)
+    assert stored(result.uncertainty) == expected_ratio * abs(stored(result.nominal))
+
+    zero_reading = _canonical_reading(cls, 0, Fraction(1, 5))
+    _assert_same_outcome(
+        lambda: zero_reading.nominal**exponent,
+        lambda: zero_reading**exponent,
+    )
+    zero_slope_exponent = 2
+    if exponent >= zero_slope_exponent:
+        assert stored((zero_reading**exponent).uncertainty) == 0
