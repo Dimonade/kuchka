@@ -26,8 +26,8 @@ POINT_TYPES = tuple(cls for cls in QUANTITY_TYPES if cls._uncertainty_type() is 
 
 
 def _uncertainty_of(cls: type, magnitude: int) -> object:
-    kind = cls._uncertainty_type()
-    return kind(Fraction(magnitude), kind._canonical_unit)  # type: ignore[attr-defined]  # noqa: SLF001
+    kind = cls._uncertainty_type()  # type: ignore[attr-defined]
+    return kind._make(Fraction(magnitude), kind.canonical_unit)
 
 
 @pytest.mark.parametrize("cls", QUANTITY_TYPES, ids=TYPE_IDS)
@@ -127,6 +127,7 @@ def test_every_point_type_has_its_own_overload_on_the_uncertainty_descriptor() -
         - {
             "None",
             "Uncertain[_S]",
+            "Uncertain[LinearQuantity]",
         }
         == expected
     )
