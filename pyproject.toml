@@ -60,26 +60,26 @@ Changelog = "https://github.com/Dimonade/kuchka/blob/HEAD/CHANGELOG.md"
 Issues = "https://github.com/Dimonade/kuchka/issues"
 
 [build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
+requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 # The libraries the integrations are tested and type-checked against.
-integrations = ["attrs>=26.1.0", "msgspec>=0.18.5", "pydantic>=2.9"]
+integrations = ["attrs>=26.1.0", "msgspec>=0.23.0", "pydantic>=2.14.4"]
 
 test = [
   { include-group = "integrations" },
-  "coverage>=7.17.4",
-  "hypothesis>=6.170.17",
-  "pytest>=9.1.1",
+  "coverage>=7.18.0",
+  "hypothesis>=6.173.3",
+  "pytest>=9.2.0",
 ]
 
-typing = ["mypy>=2.4.0"]
+typing = ["mypy>=2.4.1"]
 
 pyright = ["pyright>=1.1.414"]
 
 # The overload generator formats what it writes with ruff, and a test runs it.
-ruff = ["ruff>=0.17.6"]
+ruff = ["ruff>=0.17.7"]
 
 lint = [
   { include-group = "ruff" },
@@ -88,10 +88,10 @@ lint = [
   "mccabe>=0.7.0",
   "pylsp-mypy>=0.8.2",
   "python-lsp-server>=1.15.0",
-  "ty>=0.0.107",
+  "ty>=1.4.0",
 ]
 
-dev = [{ include-group = "test" }, { include-group = "lint" }, "tox>=4.67.15"]
+dev = [{ include-group = "test" }, { include-group = "lint" }, "tox>=4.69.0"]
 
 [tool.coverage.run]
 branch = true
