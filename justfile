@@ -58,7 +58,7 @@ generate-api:
     uv run ruff format src/kuchka/_api.py
 
 alias go := generate-overloads
-# Regenerate the `*` and `/` overloads of the linear quantity types, after adding or changing a type.
+# Regenerate the `*` and `/` overloads of the linear quantity types and of the generic containers, after adding or changing a type.
 generate-overloads:
     uv run python tools/generate_overloads.py
 
