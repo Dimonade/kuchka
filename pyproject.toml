@@ -13,6 +13,7 @@ keywords = [
   "static-typing",
   "mypy",
   "pyright",
+  "ty",
   "pydantic",
   "exact-arithmetic",
   "engineering",
@@ -78,6 +79,8 @@ typing = ["mypy>=2.4.1"]
 
 pyright = ["pyright>=1.1.414"]
 
+ty = ["ty>=1.4.0"]
+
 # The overload generator formats what it writes with ruff, and a test runs it.
 ruff = ["ruff>=0.17.7"]
 
@@ -88,7 +91,7 @@ lint = [
   "mccabe>=0.7.0",
   "pylsp-mypy>=0.8.2",
   "python-lsp-server>=1.15.0",
-  "ty>=1.4.0",
+  { include-group = "ty" },
 ]
 
 dev = [{ include-group = "test" }, { include-group = "lint" }, "tox>=4.69.0"]
@@ -224,6 +227,7 @@ env_list = [
   "3.15",
   "lint",
   "typing-min",
+  "ty",
   "pyright",
 ]
 
@@ -315,7 +319,7 @@ commands = [
 [tool.tox.env.pyright]
 description = "check the consumer-side types on pyright"
 base_python = ["3.11"]
-dependency_groups = ["test", "pyright"]
+dependency_groups = ["test", "pyright", "ruff"]
 set_env = { KUCHKA_CHECKERS = "pyright", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
 commands = [
   [
@@ -323,6 +327,22 @@ commands = [
     "-q",
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
+    "tests/api/test_generated_container_overloads.py",
+  ],
+]
+
+[tool.tox.env.ty]
+description = "check the consumer-side types on ty"
+base_python = ["3.11"]
+# The container tests run the overload generator, which formats what it writes with ruff.
+dependency_groups = ["test", "ty", "ruff"]
+set_env = { KUCHKA_CHECKERS = "ty", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+commands = [
+  [
+    "pytest",
+    "-q",
+    "tests/contract/test_static_types_agree_with_runtime.py",
+    "tests/api/test_generated_container_overloads.py",
   ],
 ]
 

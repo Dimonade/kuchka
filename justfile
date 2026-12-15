@@ -44,7 +44,7 @@ alias wt := watch-tools
 # Run the checks on the newest tool versions the dependency floors allow, as a scheduled job would.
 # `uv run` uses `uv.lock` while tox resolves fresh, so a failure here with `just check` green means a tool moved.
 watch-tools:
-    uv run tox -e lint,pyright,3.15
+    uv run tox -e lint,ty,pyright,3.15
 
 alias pf := preflight
 # Run the machine part of the release checklist (tox covers `watch-tools`), then check the version, the lock and the changelog.

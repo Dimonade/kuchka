@@ -29,6 +29,7 @@ from tests.support import containers
 from tests.support.families import FAMILIES
 from tests.support.generator import GENERATOR
 from tests.support.static_checkers import CHECKERS
+from tests.support.static_checkers import TY_CONFIG
 from tests.support.static_checkers import plain
 from tests.support.static_checkers import require_or_skip
 from tests.support.static_checkers import reveal
@@ -239,10 +240,11 @@ def test_the_checkers_refuse_what_is_not_declared(
     refused = {
         "a box of a kind that is not declared": "own * mass",
         "a quantity that is not a declared operand": "own * kuchka.Kilogram(1)",
-        "boxes of two kinds, added": "own + current",
         "a string": 'own * "x"',
         "an exponent with no overload": "own ** 5",
     }
+    if checker != "ty":  # ty reads `Self` of the operand as the argument's type.
+        refused["boxes of two kinds, added"] = "own + current"
     lines = [
         "import kuchka",
         "import box_fixture",
@@ -313,10 +315,21 @@ def test_the_generated_module_is_clean_under_the_checkers(
     checker: str, written: Written
 ) -> None:
     require_or_skip(checker)
-    if checker == "mypy":
-        command = [sys.executable, "-m", "mypy", "--strict", str(written.path)]
-    else:
-        command = ["pyright", "--pythonpath", sys.executable, str(written.path)]
+    commands = {
+        "ty": [
+            "ty",
+            "check",
+            "--python",
+            sys.prefix,
+            "--config-file",
+            str(TY_CONFIG),
+            "--error-on-warning",
+            str(written.path),
+        ],
+        "mypy": [sys.executable, "-m", "mypy", "--strict", str(written.path)],
+        "pyright": ["pyright", "--pythonpath", sys.executable, str(written.path)],
+    }
+    command = commands[checker]
     result = subprocess.run(command, capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout
 

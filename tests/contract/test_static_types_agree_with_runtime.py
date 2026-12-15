@@ -49,6 +49,9 @@ OPERATORS = {
     ">=": operator.ge,
 }
 WEAK = {"LinearQuantity", "Fraction"}
+TY_ACCEPTS = {"+", "-", "<", ">="}
+"""The operators whose operand is typed `Self`, which ty reads as the type of the
+argument, so it accepts a mixed pair that mypy and pyright refuse."""
 
 
 def _annotation(name: str) -> str:
@@ -103,8 +106,9 @@ def test_the_checker_and_the_runtime_agree_on_every_operand_pair(
             operands[right], sized
         )
         weak = static is not None and set(static.split("|")) == WEAK
+        known_gap = checker == "ty" and symbol in TY_ACCEPTS
         if runtime is None:
-            ok = static is None or (weak and both_sized)
+            ok = static is None or (weak and both_sized) or known_gap
         else:
             ok = static is not None and (weak or static == runtime)
         if not ok:
@@ -112,3 +116,22 @@ def test_the_checker_and_the_runtime_agree_on_every_operand_pair(
                 f"{left} {symbol} {right}: {checker} {static}, runtime {runtime}"
             )
     assert not mismatches, "\n".join(mismatches[:20])
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "ty infers `Self` in a parameter from the argument, so `v + c` for a `Voltage`"
+        " and a `Current` is a `Voltage | Current` and not an error"
+    ),
+)
+def test_ty_refuses_the_sum_of_two_dimensions(tmp_path: Path) -> None:
+    require_or_skip("ty")
+    path = tmp_path / "sum.py"
+    path.write_text(
+        "import kuchka\n"
+        "def f(v: kuchka.Voltage, c: kuchka.Current) -> None:\n"
+        "    reveal_type(v + c)\n",
+        encoding="utf-8",
+    )
+    assert reveal("ty", path) == {3: None}

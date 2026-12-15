@@ -16,22 +16,27 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from pathlib import Path
 
-CHECKERS = ("mypy", "pyright")
+CHECKERS = ("ty", "mypy", "pyright")
+"""The type checkers every static claim of the library is held against."""
+
+TY_CONFIG = Path(__file__).with_name("ty.toml")
+"""An empty configuration: the rules of the project are for its own source, and a
+file of a test is asked what the checker reports by default."""
 
 
 def available(checker: str) -> bool:
-    """Return whether `checker` can run here: mypy as a module, pyright as a program."""
+    """Return whether `checker` can run: mypy as a module, the others as programs."""
     if checker == "mypy":
         return importlib.util.find_spec("mypy") is not None
-    return shutil.which("pyright") is not None
+    return shutil.which(checker) is not None
 
 
 def required(checker: str) -> bool:
@@ -71,6 +76,8 @@ def reveal(
     """Return per line the revealed type reduced by `reduce`, `None` where refused."""
     if checker == "mypy":
         return _reveal_with_mypy(path, reduce)
+    if checker == "ty":
+        return _reveal_with_ty(path, reduce)
     return _reveal_with_pyright(path, reduce)
 
 
@@ -116,4 +123,39 @@ def _reveal_with_pyright(
             verdicts[number] = None
         elif number not in verdicts and diagnostic["message"].startswith("Type of"):
             verdicts[number] = reduce(diagnostic["message"].rsplit('"', 2)[-2])
+    return verdicts
+
+
+def _reveal_with_ty(path: Path, reduce: Callable[[str], str]) -> dict[int, str | None]:
+    result = subprocess.run(
+        [
+            "ty",
+            "check",
+            "--python",
+            sys.prefix,
+            "--config-file",
+            str(TY_CONFIG),
+            "--extra-search-path",
+            str(path.parent),
+            "--output-format",
+            "concise",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    refused: set[int] = set()
+    revealed: dict[int, str] = {}
+    for line in result.stdout.splitlines():
+        match = re.match(r".*?:(\d+):\d+: (error|warning|info)\[[\w-]+\] (.*)", line)
+        if match is None:
+            continue
+        number, kind, message = int(match.group(1)), match.group(2), match.group(3)
+        if kind == "error":
+            refused.add(number)
+        elif message.startswith("Revealed type:"):
+            revealed.setdefault(number, reduce(message.split("`")[1]))
+    verdicts: dict[int, str | None] = dict(revealed)
+    verdicts.update(dict.fromkeys(refused))
     return verdicts

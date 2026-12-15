@@ -11,11 +11,11 @@
 
 `kuchka` is a library of strongly-typed engineering quantities and units for Python.
 `Volt(5)` is a `Voltage`, `Kilogram(1000)` is a `Mass`, and the physics between them is built in: `Voltage / Resistance` is a `Current`, and `Mass * Acceleration` is a `Force`.
-A `Current` passed where a `Voltage` is expected is an error that `mypy` and `pyright` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
+A `Current` passed where a `Voltage` is expected is an error that `ty`, `mypy`, and `pyright` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
 It can be adopted one function signature at a time.
 Key features are:
 
-- **Checked before it runs**: a wrong dimension is a static type error in `mypy` and `pyright`, on ordinary Python types.
+- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, and `pyright`, on ordinary Python types (`ty` does not yet refuse a sum or a comparison of two dimensions, see [Compatibility](#compatibility)).
 - **Physics in the arithmetic**: over 120 quantities in 5 quantity families and more than 770 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
 - **Exact**: magnitudes are rational numbers, so `Volt(0.1) + Volt(0.2) == Volt(0.3)`, and a conversion never rounds.
 - **Strict at the boundary**: `parse("2800 mV", Voltage)` reads text, a bare number is refused, no unit spelling can mean two units, and `Bounds` limits a range in any unit.
@@ -1347,14 +1347,15 @@ A patch release keeps existing code working.
 
 The types are written for code that other type checkers read, and what is promised is what is tested:
 
-| Checker | Checked against                                                                              |
-| ------- | -------------------------------------------------------------------------------------------- |
-| mypy    | the oldest supported release, 1.11, and the newest                                           |
-| pyright | the newest release                                                                           |
-| ty      | the library's own source only: `ty` is `0.0.x`, so its results on user code are not promised |
+| Checker | Checked against                                                                                                                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ty      | the newest release, on the library's own source and on consumer code, with one known gap: it accepts a sum or a comparison of two different quantities |
+| mypy    | the oldest supported release, 1.11, and the newest                                                                                                     |
+| pyright | the newest release                                                                                                                                     |
 
-On every change, mypy and pyright are each asked about a representative set of operand pairs and every operator, and must agree with the runtime: it infers the type the runtime returns, and it refuses what the runtime refuses, such as a quantity of another dimension, a plain number, or a comparison across types.
-A fixture of lines that must be accepted and lines that must be rejected is held to the same rule.
+On every change, ty, mypy, and pyright are each asked about a representative set of operand pairs and every operator, and must agree with the runtime: it infers the type the runtime returns, and it refuses what the runtime refuses, such as a quantity of another dimension, a plain number, or a comparison across types.
+The one exception is ty, which reads the `Self` of an operand as the type of the argument, so `Volt(5) + Ampere(2)` is a `Voltage | Current` and not an error; the exception is held as an expected failure that turns into a failing test when ty refuses the sum.
+A fixture of lines that must be accepted and lines that must be rejected is held to the same rule on mypy and pyright.
 The library's own source passes `mypy --strict` from 1.11 on.
 Earlier mypy releases, back to 1.5, gave the same answers on consumer code when they were tried, but they are not tested on every change, and they cannot check the library's own source.
 
@@ -1375,10 +1376,10 @@ uv run coverage run -m pytest && uv run coverage report
 ```
 
 `just test` runs the doctests and the test suite, `just check` runs the generated-file checks (the API, the overloads, and the contents above), `ruff`, `mypy --strict`, and `ty`, and `just ct` (or `just covtest`) runs the full testbench with coverage after `check` passes, so a lint or type error fails before the slower run.
-`just tox` runs the doctests and the test suite on every supported Python version, plus a `lint` environment with the same checks as `just check`, a `typing-min` environment that checks the library and its consumer-side types on the oldest supported mypy, and a `pyright` environment that checks the same consumer-side types on pyright.
+`just tox` runs the doctests and the test suite on every supported Python version, plus a `lint` environment with the same checks as `just check`, a `typing-min` environment that checks the library and its consumer-side types on the oldest supported mypy, and a `ty` and a `pyright` environment that check the same consumer-side types on ty and on pyright.
 
 `uv run` resolves the tools from `uv.lock`, while tox installs the newest versions the floors in `pyproject.toml` allow.
-`just watch-tools` runs the `lint`, `pyright`, and newest-Python environments that way, as an early warning for a new `ruff`, `mypy`, `ty`, or `pyright`: when it fails and `just check` passes, a tool moved, and the fix is a small change followed by `uv lock --upgrade-package <tool>`.
+`just watch-tools` runs the `lint`, `ty`, `pyright`, and newest-Python environments that way, as an early warning for a new `ruff`, `mypy`, `ty`, or `pyright`: when it fails and `just check` passes, a tool moved, and the fix is a small change followed by `uv lock --upgrade-package <tool>`.
 Run it on a schedule, for example weekly.
 
 `tests/api/test_typing.py` exercises negative typing fixtures under `--strict` on mypy and on pyright, and `tests/contract/test_static_types_agree_with_runtime.py` compares what each checker infers with what the runtime returns.
