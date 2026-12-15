@@ -15,6 +15,7 @@ from fractions import Fraction
 from typing import TYPE_CHECKING
 from typing import ClassVar
 from typing import Self
+from typing import TypeVar
 
 from kuchka.dimensions import DIMENSIONLESS
 from kuchka.dimensions import Dimension
@@ -420,5 +421,13 @@ class LinearQuantity(_OrderedScalarMixin, ScalarQuantity[UnitDef]):
     def __abs__(self) -> Self:
         return type(self)._make(abs(self._magnitude), self._display_unit)
 
+
+_LinearT = TypeVar("_LinearT", bound=LinearQuantity)  # noqa: PYI018 -- used by the containers.
+"""The bound of a container of linear quantities, such as a vector or an array.
+
+A container is generic over this variable, so one definition decides which quantities
+a container can hold, statically and, through the same bound, in the check it makes at
+construction.
+"""
 
 __all__ = ["LinearQuantity"]

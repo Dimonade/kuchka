@@ -15,6 +15,18 @@ recomputed from the names the module uses.
 Everything else in a module, including the implementation each list is followed by, is
 hand-written.
 
+The same tool writes the overloads of the generic containers of linear quantities (a
+vector, an array) declared in `CONTAINERS`, with the quantity type in the type of
+`self`:
+
+    def __mul__(self: Array[Voltage], other: Array[Current]) -> Array[Power]: ...
+
+A container names the quantity types it is declared for, because mypy compares the
+overloads of one method pairwise, so the cost of a method grows with the square of its
+overloads (see `MAX_OVERLOADS_PER_SET`), and the tool refuses a method over the limit.
+The implementation of every method a container declares is written by hand and stays
+after its overloads.
+
     uv run python tools/generate_overloads.py          # rewrite the modules
     uv run python tools/generate_overloads.py --check  # exit 1 if one is out of date
 """
@@ -23,16 +35,19 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib
 import inspect
 import operator
 import subprocess
 import sys
+from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from collections.abc import Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -168,6 +183,260 @@ def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
     return lines
 
 
+MAX_OVERLOADS_PER_SET = 200
+"""The most overloads one generated method may declare.
+
+mypy compares the overloads of a method pairwise when it checks the module that defines
+them, so the time it takes grows with the square of their number: about 0.3 seconds for
+150 overloads, about a second for 250, and about 15 seconds for 1000 (cold cache).
+The registry has about 1900 products and quotients, so a container declares the quantity
+types it is used with and not all of them.
+"""
+
+REFLECTED = {"__mul__": "__rmul__", "__truediv__": "__rtruediv__"}
+"""The method Python calls on the right operand for each operator."""
+
+
+@dataclass(frozen=True)
+class Table:
+    """A method of a container whose pairs are written down, not read from the registry.
+
+    A cross product is one: `Length` crossed with `Force` is a `Torque`, which the
+    product of the two is not.
+    """
+
+    method: str
+    entries: tuple[tuple[str, str, str], ...]
+    """The `(left, right, result)` type names, each a quantity type."""
+    wrapped: bool = True
+    """Whether the result is a container of the result type, or the type itself."""
+
+
+@dataclass(frozen=True)
+class Container:
+    """A generic container of linear quantities and the overloads written on it.
+
+    The container is `module.name`, a class generic over one quantity type, and it has
+    a hand-written implementation of every method it is declared for.
+    Where a form below reads pairs from the registry, the result of each pair is what
+    the operator returns at run time, so the declaration cannot disagree with it.
+    """
+
+    module: str
+    name: str
+    kinds: tuple[str, ...] | None = None
+    """The quantity types the container is declared for, or all of them if `None`."""
+    operands: tuple[str, ...] | None = None
+    """The quantity types of a plain quantity operand, or all of them if `None`."""
+    with_containers: bool = False
+    """`container * container` and `container / container`, element by element."""
+    with_quantities: bool = False
+    """A container and a quantity, in either order, with `*` and `/`."""
+    with_numbers: bool = True
+    """A container and a plain number: `*`, `/` and `number / container`."""
+    powers: bool = False
+    """`container ** 2`, `** 3` and `** 4`, for the types that have them."""
+    dot: bool = False
+    """`dot(container)`, the product of the two kinds, summed to a quantity."""
+    tables: tuple[Table, ...] = ()
+    """The methods whose pairs are listed."""
+    dimensionless: str | None = None
+    """What a container of a dimensionless result is written as, or `None` if the pair
+    is not declared (and a type checker refuses it)."""
+
+
+CONTAINERS: tuple[Container, ...] = ()
+"""The containers this tool writes overloads for, each added with the container."""
+
+
+def _named(
+    spec: Container,
+    what: str,
+    names: tuple[str, ...] | None,
+    types: list[type[LinearQuantity]],
+) -> list[type[LinearQuantity]]:
+    """Return the types of `names`, or every type if `names` is `None`."""
+    if names is None:
+        return types
+    by_name = {cls.__name__: cls for cls in types}
+    unknown = [name for name in names if name not in by_name]
+    if unknown:
+        msg = f"{spec.name}.{what} names {unknown}, which are no linear quantity types"
+        raise SystemExit(msg)
+    return [by_name[name] for name in sorted(set(names))]
+
+
+class _Declarer:
+    """The overloads of every method of one container, in canonical order."""
+
+    def __init__(self, spec: Container, types: list[type[LinearQuantity]]) -> None:
+        self.spec = spec
+        self.known = {cls.__name__ for cls in types}
+        self.kinds = _named(spec, "kinds", spec.kinds, types)
+        self.operands = _named(spec, "operands", spec.operands, types)
+        self.types = types
+        self.entries: dict[str, list[tuple[tuple[int, str, str], list[str]]]] = {}
+
+    def add(
+        self,
+        method: str,
+        key: tuple[int, str, str],
+        signature: tuple[str | None, str],
+        result: str | None,
+    ) -> None:
+        """Add `method(self: Container[kind], other: operand) -> result`.
+
+        The key sorts the overloads: container operands (0) come before quantity
+        operands (1) and plain numbers (2), then by the names of the types.
+        A pair with no result is not declared, so a type checker refuses it.
+        """
+        if result is None:
+            return
+        kind, operand = signature
+        first = "self" if kind is None else f"self: {self.spec.name}[{kind}]"
+        parameter = PARAMETERS.get(method, "other")
+        self.entries.setdefault(method, []).append(
+            (
+                key,
+                [
+                    f"{INDENT}@overload",
+                    (
+                        f"{INDENT}def {method}({first}, {parameter}: {operand})"
+                        f" -> {result}: ..."
+                    ),
+                ],
+            )
+        )
+
+    def container_of(self, result: str | None) -> str | None:
+        """Return the container of the type `result`, or what a dimensionless one is."""
+        if result is None:
+            return None
+        if result == "Fraction":
+            return self.spec.dimensionless
+        if result not in self.known:
+            msg = f"{self.spec.name}: {result} is no linear quantity type"
+            raise SystemExit(msg)
+        return f"{self.spec.name}[{result}]"
+
+    def operators(self) -> None:
+        """Declare `*` and `/` between containers and with quantities, both ways."""
+        name = self.spec.name
+        for method, operation in OPERATIONS.items():
+            for left in self.kinds:
+                if self.spec.with_containers:
+                    for right in self.kinds:
+                        self.add(
+                            method,
+                            (0, left.__name__, right.__name__),
+                            (left.__name__, f"{name}[{right.__name__}]"),
+                            self.container_of(combined(operation, left, right)),
+                        )
+                if not self.spec.with_quantities:
+                    continue
+                for other in self.operands:
+                    self.add(
+                        method,
+                        (1, left.__name__, other.__name__),
+                        (left.__name__, other.__name__),
+                        self.container_of(combined(operation, left, other)),
+                    )
+                    # `other <operation> container`: the quantity is the left operand.
+                    self.add(
+                        REFLECTED[method],
+                        (1, left.__name__, other.__name__),
+                        (left.__name__, other.__name__),
+                        self.container_of(combined(operation, other, left)),
+                    )
+
+    def numbers(self) -> None:
+        """Declare a container with a plain number: scaling and the reciprocal."""
+        for method in (*OPERATIONS, "__rmul__"):
+            self.add(method, (2, "", ""), (None, "Numeric"), "Self")
+        for kind in self.kinds:
+            self.add(
+                RECIPROCAL,
+                (2, kind.__name__, ""),
+                (kind.__name__, "Numeric"),
+                self.container_of(reciprocal_of(kind)),
+            )
+
+    def powers(self) -> None:
+        """Declare the powers a type has a result for."""
+        for kind in self.kinds:
+            for exponent in POWERS:
+                self.add(
+                    POWER,
+                    (0, kind.__name__, str(exponent)),
+                    (kind.__name__, f"Literal[{exponent}]"),
+                    self.container_of(power_of(kind, exponent)),
+                )
+
+    def dot(self) -> None:
+        """Declare `dot`: the product of the two kinds, as a quantity."""
+        for left in self.kinds:
+            for right in self.kinds:
+                self.add(
+                    "dot",
+                    (0, left.__name__, right.__name__),
+                    (left.__name__, f"{self.spec.name}[{right.__name__}]"),
+                    combined(operator.mul, left, right),
+                )
+
+    def table(self, table: Table) -> None:
+        """Declare the listed pairs of a method."""
+        for left, right, result in table.entries:
+            _named(self.spec, table.method, (left, right), self.types)
+            self.add(
+                table.method,
+                (0, left, right),
+                (left, f"{self.spec.name}[{right}]"),
+                f"{self.spec.name}[{result}]" if table.wrapped else result,
+            )
+
+    def lines(self) -> dict[str, list[str]]:
+        """Return the lines of every method, refusing one with too many overloads."""
+        out = {}
+        for method, entries in self.entries.items():
+            if len(entries) > MAX_OVERLOADS_PER_SET:
+                msg = (
+                    f"{self.spec.name}.{method} would declare {len(entries)}"
+                    f" overloads, more than the {MAX_OVERLOADS_PER_SET} that a type"
+                    " checker compares in reasonable time: narrow `kinds` or"
+                    " `operands`"
+                )
+                raise SystemExit(msg)
+            out[method] = [
+                line
+                for _, lines in sorted(entries, key=lambda e: e[0])
+                for line in lines
+            ]
+        return out
+
+
+def container_declarations(
+    spec: Container, types: list[type[LinearQuantity]]
+) -> dict[str, list[str]]:
+    """Return, per method, the lines of the overloads `spec` declares for it.
+
+    The overloads of a method are in canonical order: the container operands, then the
+    quantity operands, then the plain number, each sorted by the names of the types.
+    No operand type is a subclass of another, so the order never changes what a type
+    checker infers.
+    """
+    declarer = _Declarer(spec, types)
+    declarer.operators()
+    if spec.with_numbers:
+        declarer.numbers()
+    if spec.powers:
+        declarer.powers()
+    if spec.dot:
+        declarer.dot()
+    for table in spec.tables:
+        declarer.table(table)
+    return declarer.lines()
+
+
 def _is_overload(node: ast.stmt, method: str) -> bool:
     return (
         isinstance(node, ast.FunctionDef)
@@ -192,9 +461,20 @@ def _region(method: str, overloads: list[str]) -> list[str]:
 
 
 def place(
-    lines: list[str], cls_name: str, method: str, overloads: list[str]
+    lines: list[str],
+    cls_name: str,
+    method: str,
+    overloads: list[str],
+    *,
+    implementation: Callable[[str], list[str]] | None = _standard_implementation,
 ) -> list[str]:
-    """Return `lines` with the overloads of `method` in `cls_name` written out."""
+    """Return `lines` with the overloads of `method` in `cls_name` written out.
+
+    A method with no overloads yet gets `implementation`, which is the standard
+    delegation to the base class for a quantity type.
+    A container has no base class to delegate to, so it passes `None` and its own
+    implementation has to exist: the region is then written in front of it.
+    """
     tree = ast.parse("\n".join(lines))
     node = next(
         n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == cls_name
@@ -214,7 +494,24 @@ def place(
         first_line = min([first.lineno, *(d.lineno for d in first.decorator_list)])
         last = node.body[positions[-1]]
         return [*lines[: first_line - 1], *region, *lines[last.end_lineno :]]
-    addition = ["", *region, "", *_standard_implementation(method)]
+    if implementation is None:
+        written = next(
+            (
+                n
+                for n in node.body
+                if isinstance(n, ast.FunctionDef) and n.name == method
+            ),
+            None,
+        )
+        if written is None:
+            msg = (
+                f"{cls_name}.{method}: write the implementation first,"
+                " the tool writes only the overloads"
+            )
+            raise SystemExit(msg)
+        first_line = min([written.lineno, *(d.lineno for d in written.decorator_list)])
+        return [*lines[: first_line - 1], *region, "", *lines[first_line - 1 :]]
+    addition = ["", *region, "", *implementation(method)]
     return [*lines[: node.end_lineno], *addition, *lines[node.end_lineno :]]
 
 
@@ -250,10 +547,16 @@ def fix_imports(text: str, homes: dict[str, str]) -> str:
     lines = text.splitlines()
     owned = _quantity_imports(tree)
     block = next(
-        n
-        for n in tree.body
-        if isinstance(n, ast.If) and "TYPE_CHECKING" in ast.unparse(n.test)
+        (
+            n
+            for n in tree.body
+            if isinstance(n, ast.If) and "TYPE_CHECKING" in ast.unparse(n.test)
+        ),
+        None,
     )
+    if block is None:
+        msg = "a module with generated overloads needs an `if TYPE_CHECKING:` block"
+        raise SystemExit(msg)
     wanted = _needed_type_imports(tree, homes)
     drop = {i for n in owned for i in range(n.lineno - 1, n.end_lineno or n.lineno)}
     anchor = block.body[0].lineno - 1
@@ -311,8 +614,12 @@ def tidy(text: str, path: Path) -> str:
     return text
 
 
-def generate() -> dict[Path, str]:
-    """Return the new text of every module whose text the tool changes."""
+def generate(containers: Sequence[Container] | None = None) -> dict[Path, str]:
+    """Return the new text of every module whose text the tool changes.
+
+    The containers are `CONTAINERS` unless a caller names others.
+    """
+    containers = CONTAINERS if containers is None else containers
     types = linear_types()
     wanted = declarations(types)
     homes = {
@@ -329,6 +636,13 @@ def generate() -> dict[Path, str]:
         lines = text.splitlines()
         for method, overloads in wanted[cls.__name__].items():
             lines = place(lines, cls.__name__, method, overloads)
+        changed[path] = "\n".join(lines) + "\n"
+    for container in containers:
+        cls = getattr(importlib.import_module(container.module), container.name)
+        path = Path(inspect.getsourcefile(cls) or "")
+        lines = changed.get(path, path.read_text(encoding="utf-8")).splitlines()
+        for method, overloads in container_declarations(container, types).items():
+            lines = place(lines, container.name, method, overloads, implementation=None)
         changed[path] = "\n".join(lines) + "\n"
     result = {}
     for path, text in changed.items():
