@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
 CHECKERS = ("mypy", "pyright")
@@ -55,14 +56,31 @@ def _names(revealed: str) -> str:
     return "|".join(sorted({part.strip().split(".")[-1] for part in parts}))
 
 
-def reveal(checker: str, path: Path) -> dict[int, str | None]:
-    """Return per line the revealed type's names, or `None` where it refused."""
+def plain(revealed: str) -> str:
+    """Return `revealed` as written, without the module path of any name in it.
+
+    `box.Box[kuchka.quantities.mechanics.power.Power]` reads `Box[Power]`, which both
+    checkers agree on and which keeps the type arguments of a generic type.
+    """
+    return re.sub(r"\b(?:\w+\.)+", "", revealed)
+
+
+def reveal(
+    checker: str, path: Path, reduce: Callable[[str], str] = _names
+) -> dict[int, str | None]:
+    """Return per line the revealed type reduced by `reduce`, `None` where refused."""
     if checker == "mypy":
-        return _reveal_with_mypy(path)
-    return _reveal_with_pyright(path)
+        return _reveal_with_mypy(path, reduce)
+    return _reveal_with_pyright(path, reduce)
 
 
-def _reveal_with_mypy(path: Path) -> dict[int, str | None]:
+REFUSALS = ("[operator]", "[call-overload]")
+"""The mypy error codes of an operator or a method call that has no overload."""
+
+
+def _reveal_with_mypy(
+    path: Path, reduce: Callable[[str], str]
+) -> dict[int, str | None]:
     result = subprocess.run(
         [sys.executable, "-m", "mypy", "--strict", "--no-error-summary", str(path)],
         capture_output=True,
@@ -75,14 +93,16 @@ def _reveal_with_mypy(path: Path) -> dict[int, str | None]:
         if match is None:
             continue
         number, kind, message = int(match.group(1)), match.group(2), match.group(3)
-        if kind == "error" and "[operator]" in message:
+        if kind == "error" and any(code in message for code in REFUSALS):
             verdicts[number] = None
         elif number not in verdicts and "Revealed type is" in message:
-            verdicts[number] = _names(message.split('"')[1])
+            verdicts[number] = reduce(message.split('"')[1])
     return verdicts
 
 
-def _reveal_with_pyright(path: Path) -> dict[int, str | None]:
+def _reveal_with_pyright(
+    path: Path, reduce: Callable[[str], str]
+) -> dict[int, str | None]:
     result = subprocess.run(
         ["pyright", "--outputjson", "--pythonpath", sys.executable, str(path)],
         capture_output=True,
@@ -95,5 +115,5 @@ def _reveal_with_pyright(path: Path) -> dict[int, str | None]:
         if diagnostic["severity"] == "error":
             verdicts[number] = None
         elif number not in verdicts and diagnostic["message"].startswith("Type of"):
-            verdicts[number] = _names(diagnostic["message"].rsplit('"', 2)[-2])
+            verdicts[number] = reduce(diagnostic["message"].rsplit('"', 2)[-2])
     return verdicts

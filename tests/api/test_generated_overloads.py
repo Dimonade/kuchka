@@ -8,29 +8,16 @@ the rest exercise the generator on small modules of its own.
 
 from __future__ import annotations
 
-import importlib.util
 import textwrap
-from pathlib import Path
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from types import ModuleType
+from tests.support.generator import GENERATOR
+from tests.support.generator import GENERATOR_PATH
 
+if TYPE_CHECKING:
     import pytest
 
-GENERATOR_PATH = Path(__file__).resolve().parents[2] / "tools" / "generate_overloads.py"
-
-
-def _load_generator() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("generate_overloads", GENERATOR_PATH)
-    assert spec is not None
-    assert spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-generator = _load_generator()
+generator = GENERATOR
 
 CLASS = textwrap.dedent(
     """\
