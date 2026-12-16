@@ -1,18 +1,21 @@
-"""Type-checker cost of the overloads generated on a container.
+"""Type-checker cost of the operators generated for a container.
 
-mypy compares the overloads of one method pairwise, so the time to check the module
-that defines them grows with the square of their number; pyright and ty do not.
-`tools/generate_overloads.py` therefore refuses a method with more than
-`MAX_OVERLOADS_PER_SET` overloads, and this script measures what that limit stands for.
+The generated module holds thousands of overloads, and mypy compares the overloads of a
+method pairwise, so checking it grows with the square of their number, where ty and
+pyright do not slow down much.
+The project's own mypy run therefore leaves the module out (`ignore_errors`), which
+still lets the hand-written container be checked against its types.
 
-For each size it writes the box container of the tests with that many quantity types
-declared, runs each checker on the module from a cold cache, and prints the number of
-overloads of the largest method and the time of the run, best of a few.
+For each size the script writes the box container of the tests with that many quantity
+types declared, runs each checker on the generated module and the box from a cold
+cache, and prints the number of overloads and the seconds of the run, best of a few.
+The `mypy, module left out` column is mypy with that configuration.
 The first row declares a single type, so it is the cost of loading `kuchka` and
 nothing else, which every other row contains.
+The last row has every linear type declared, and mypy takes minutes on it.
 
     uv run python benchmarks/typecheck.py
-    uv run python benchmarks/typecheck.py --kinds 5 10 20 40 --repeats 3
+    uv run python benchmarks/typecheck.py --kinds 1 24 48 --repeats 1
 """
 
 from __future__ import annotations
@@ -41,47 +44,54 @@ from tests.support.static_checkers import TY_CONFIG
 GENERATOR.MAX_OVERLOADS_PER_SET = sys.maxsize
 """The measurement goes past the limit the tool keeps, which is what it is for."""
 
-DEFAULT_KINDS = (1, 8, 16, 24, 32, 48)
-DEFAULT_REPEATS = 3
+DEFAULT_KINDS = (1, 24, 48, 80, 116)
+DEFAULT_REPEATS = 2
 
 
 def declare(kinds: int, directory: Path) -> tuple[Path, int]:
-    """Write the box declared for `kinds` types; return its path and its largest set."""
+    """Write the box declared for `kinds` types; return its mixin and the overloads."""
     names = tuple(cls.__name__ for cls in GENERATOR.linear_types())[:kinds]
     spec = GENERATOR.Container(
         module=containers.MODULE,
         name="Box",
+        operators=containers.OPERATORS_MODULE,
         kinds=names,
         operands=names,
         with_containers=True,
         with_quantities=True,
     )
-    types = GENERATOR.linear_types()
-    largest = max(
-        (
-            len(lines)
-            for lines in GENERATOR.container_declarations(spec, types).values()
-        ),
-        default=0,
-    )
-    path = containers.write(directory)
-    changed = GENERATOR.generate([spec])
-    path.write_text(changed[path], encoding="utf-8")
-    return path, largest // 2
+    declared = GENERATOR.container_declarations(spec, GENERATOR.linear_types())
+    overloads = sum(len(lines) for lines in declared.values()) // 2
+    operators, _, _ = containers.build(directory, spec)
+    return operators, overloads
 
 
-def run(checker: str, path: Path, directory: Path) -> float:
+LEFT_OUT = """[mypy]
+strict = True
+
+[mypy-box_operators]
+ignore_errors = True
+"""
+"""The configuration that leaves the generated module out of a mypy run."""
+
+
+def run(checker: str, path: Path, directory: Path, *, left_out: bool = False) -> float:
     """Return the seconds one cold run of `checker` on `path` takes."""
+    config = directory / "left_out.ini"
+    config.write_text(LEFT_OUT, encoding="utf-8")
+    mypy = [sys.executable, "-m", "mypy", "--no-incremental"]
     commands = {
         "ty": ["ty", "check", "--python", sys.prefix, "--config-file", str(TY_CONFIG)],
-        "mypy": [sys.executable, "-m", "mypy", "--strict", "--no-incremental"],
+        "mypy": [*mypy, "--strict"],
         "pyright": ["pyright", "--pythonpath", sys.executable],
     }
     command = commands[checker]
+    if left_out:
+        command = [*mypy, "--config-file", str(config)]
     environment = {**os.environ, "PYTHONPATH": str(directory)}
     start = time.perf_counter()
     subprocess.run(  # noqa: S603
-        [*command, str(path)],
+        [*command, str(path), str(directory / f"{containers.MODULE}.py")],
         capture_output=True,
         env=environment,
         check=False,
@@ -117,19 +127,28 @@ def main() -> None:
     print(f"  pyright:  {release('pyright')}")
     print(f"  method:   best of {arguments.repeats} cold runs")
     print()
-    header = "| Types declared | Overloads in the largest method |"
-    rows = [header + "".join(f" {name} (s) |" for name in checkers)]
-    rows.append("| ---: | ---: |" + " ---: |" * len(checkers))
+    columns = [(name, False) for name in checkers]
+    if "mypy" in checkers:
+        columns.insert(checkers.index("mypy") + 1, ("mypy", True))
+    heads = [
+        f"{name} (s)" if not out else "mypy, module left out (s)"
+        for name, out in columns
+    ]
+    rows = ["| Types declared | Overloads |" + "".join(f" {head} |" for head in heads)]
+    rows.append("| ---: | ---: |" + " ---: |" * len(columns))
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         for kinds in arguments.kinds:
-            path, largest = declare(kinds, directory)
+            path, overloads = declare(kinds, directory)
             times = [
-                min(run(checker, path, directory) for _ in range(arguments.repeats))
-                for checker in checkers
+                min(
+                    run(name, path, directory, left_out=out)
+                    for _ in range(arguments.repeats)
+                )
+                for name, out in columns
             ]
             rows.append(
-                f"| {kinds} | {largest} |" + "".join(f" {t:.2f} |" for t in times)
+                f"| {kinds} | {overloads} |" + "".join(f" {t:.2f} |" for t in times)
             )
     print("\n".join(rows))
 

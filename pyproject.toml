@@ -117,6 +117,15 @@ warn_unused_ignores = true
 module = "tests.*"
 disallow_untyped_defs = false
 
+# The operators of a generic container are generated, and mypy compares the overloads of
+# a method pairwise, which takes minutes for the thousands a container has. The module is
+# still analysed, so the hand-written container stays under `--strict`, and ty and pyright
+# check it. Each generated module is listed here, and a test holds the list to
+# `CONTAINERS` in `tools/generate_overloads.py`.
+[[tool.mypy.overrides]]
+module = []
+ignore_errors = true
+
 [tool.ruff]
 exclude = [
   "build",
@@ -296,7 +305,8 @@ commands = [
 [tool.tox.env.typing-min]
 description = "type-check the library and the consumer-side types on the oldest supported mypy"
 base_python = ["3.11"]
-dependency_groups = ["test"]
+# The container tests run the overload generator, which formats what it writes with ruff.
+dependency_groups = ["test", "ruff"]
 # The floor of the type-checker policy in `README.md`: the oldest mypy that checks the library's own source cleanly.
 deps = ["mypy==1.11.2"]
 set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
@@ -313,6 +323,7 @@ commands = [
     "-q",
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
+    "tests/api/test_generated_container_overloads.py",
   ],
 ]
 

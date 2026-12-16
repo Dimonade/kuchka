@@ -15,7 +15,7 @@ A `Current` passed where a `Voltage` is expected is an error that `ty`, `mypy`, 
 It can be adopted one function signature at a time.
 Key features are:
 
-- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, and `pyright`, on ordinary Python types (`ty` does not yet refuse a sum or a comparison of two dimensions, see [Compatibility](#compatibility)).
+- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, and `pyright`, on ordinary Python types (see [Compatibility](#compatibility) for the tools).
 - **Physics in the arithmetic**: over 120 quantities in 5 quantity families and more than 770 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
 - **Exact**: magnitudes are rational numbers, so `Volt(0.1) + Volt(0.2) == Volt(0.3)`, and a conversion never rounds.
 - **Strict at the boundary**: `parse("2800 mV", Voltage)` reads text, a bare number is refused, no unit spelling can mean two units, and `Bounds` limits a range in any unit.
@@ -1347,17 +1347,15 @@ A patch release keeps existing code working.
 
 The types are written for code that other type checkers read, and what is promised is what is tested:
 
-| Checker | Checked against                                                                                                                                        |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ty      | the newest release, on the library's own source and on consumer code, with one known gap: it accepts a sum or a comparison of two different quantities |
-| mypy    | the oldest supported release, 1.11, and the newest                                                                                                     |
-| pyright | the newest release                                                                                                                                     |
+| Checker | Checked against                                    |
+| ------- | -------------------------------------------------- |
+| ty      | the newest release                                 |
+| mypy    | the oldest supported release, 1.11, and the newest |
+| pyright | the newest release                                 |
 
-On every change, ty, mypy, and pyright are each asked about a representative set of operand pairs and every operator, and must agree with the runtime: it infers the type the runtime returns, and it refuses what the runtime refuses, such as a quantity of another dimension, a plain number, or a comparison across types.
-The one exception is ty, which reads the `Self` of an operand as the type of the argument, so `Volt(5) + Ampere(2)` is a `Voltage | Current` and not an error; the exception is held as an expected failure that turns into a failing test when ty refuses the sum.
-A fixture of lines that must be accepted and lines that must be rejected is held to the same rule on mypy and pyright.
+On every change, each checker is asked about a representative set of operand pairs and every operator, and must infer the type the runtime returns and refuse what the runtime refuses, such as a quantity of another dimension, a plain number, or a comparison across types.
+An older checker may be weaker than the newest ones and is never wrong, and [Tooling guarantees][docs/concepts/tooling_guarantees.md] says what each tier is promised and where a checker is weaker today.
 The library's own source passes `mypy --strict` from 1.11 on.
-Earlier mypy releases, back to 1.5, gave the same answers on consumer code when they were tried, but they are not tested on every change, and they cannot check the library's own source.
 
 Raising the oldest supported checker is recorded in the changelog.
 
@@ -1416,6 +1414,7 @@ Deeper design material is kept separately:
 [docs/concepts/exactness.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/exactness.md
 [docs/concepts/persistence.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/persistence.md
 [docs/concepts/quantity_shapes.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/quantity_shapes.md
+[docs/concepts/tooling_guarantees.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/tooling_guarantees.md
 [docs/concepts/unit_spellings.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md
 [docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md

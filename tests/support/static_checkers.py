@@ -9,6 +9,7 @@ compare equal.
 
 from __future__ import annotations
 
+import importlib.metadata
 import importlib.util
 import json
 import os
@@ -159,3 +160,26 @@ def _reveal_with_ty(path: Path, reduce: Callable[[str], str]) -> dict[int, str |
     verdicts: dict[int, str | None] = dict(revealed)
     verdicts.update(dict.fromkeys(refused))
     return verdicts
+
+
+def version(checker: str) -> tuple[int, ...]:
+    """Return the release of `checker` that is installed, such as `(2, 4, 1)`."""
+    if checker == "mypy":
+        text = importlib.metadata.version("mypy")
+    else:
+        text = subprocess.run(
+            [checker, "--version"], capture_output=True, text=True, check=True
+        ).stdout
+    found = re.search(r"\d+(?:\.\d+)+", text)
+    assert found is not None, f"{checker} gave no version: {text!r}"
+    return tuple(int(part) for part in found.group().split(".")[:3])
+
+
+def weaker_than(checker: str, release: tuple[int, ...]) -> bool:
+    """Return whether `checker` is older than `release`, where it may be weaker.
+
+    A checker below the release that handles a feature may accept what the runtime
+    refuses, and never refuses what the runtime accepts: a test of a refusal skips the
+    expectation for such a checker, and a test of an acceptance keeps it.
+    """
+    return version(checker) < release

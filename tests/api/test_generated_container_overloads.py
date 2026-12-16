@@ -60,6 +60,7 @@ SELF_OF_A_NUMBER = "Voltage"
 """The kind of the box a number form is run on: those overloads name no kind."""
 generator = GENERATOR
 BOX = re.compile(r"Box\[(\w+)\]")
+MIXIN = re.compile(r"_BoxOperators\[(\w+)\]")
 LEAST_DECLARED = 100
 """A box declared for a handful of types still has this many overloads."""
 
@@ -69,6 +70,7 @@ class Written:
     """The temporary module the generator wrote the overloads of `Box` into."""
 
     path: Path
+    operators: Path
     module: ModuleType
 
 
@@ -99,22 +101,21 @@ class Declared:
 @pytest.fixture(scope="module")
 def written(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Written]:
     directory = tmp_path_factory.mktemp("box")
-    path = containers.write(directory)
-    changed = generator.generate([containers.spec()])
-    path.write_text(changed[path], encoding="utf-8")
+    operators, path, module = containers.build(directory)
     with pytest.MonkeyPatch.context() as patch:
         # The checkers find the module of the box through the interpreter's path.
         patch.setenv("PYTHONPATH", str(directory))
-        yield Written(path, containers.load(path))
+        yield Written(path, operators, module)
 
 
 def _declared(module: ModuleType) -> list[Declared]:
+    mixin = module.Box.__mro__[1]
     found = []
     for method in METHODS:
-        for function in typing.get_overloads(vars(module.Box)[method]):
+        for function in typing.get_overloads(vars(mixin)[method]):
             notes = function.__annotations__
             parameter = next(n for n in notes if n not in {"self", "return"})
-            kind = BOX.fullmatch(notes.get("self", ""))
+            kind = MIXIN.fullmatch(notes.get("self", ""))
             found.append(
                 Declared(
                     method,
@@ -167,8 +168,7 @@ def _is_what_is_declared(
 
 
 def test_a_second_run_changes_nothing(written: Written) -> None:
-    assert written.path.exists()
-    assert generator.generate([containers.spec()]) == {}
+    assert generator.generate([containers.spec()], root=written.path.parent) == {}
 
 
 def test_every_declared_overload_is_what_the_operator_returns(
@@ -311,10 +311,11 @@ def test_each_line_of_misuse_is_an_error_mypy_reports(written: Written) -> None:
 
 
 @pytest.mark.parametrize("checker", CHECKERS)
-def test_the_generated_module_is_clean_under_the_checkers(
+def test_the_generated_module_and_the_box_are_clean_under_the_checkers(
     checker: str, written: Written
 ) -> None:
     require_or_skip(checker)
+    paths = [str(written.operators), str(written.path)]
     commands = {
         "ty": [
             "ty",
@@ -324,13 +325,14 @@ def test_the_generated_module_is_clean_under_the_checkers(
             "--config-file",
             str(TY_CONFIG),
             "--error-on-warning",
-            str(written.path),
+            *paths,
         ],
-        "mypy": [sys.executable, "-m", "mypy", "--strict", str(written.path)],
-        "pyright": ["pyright", "--pythonpath", sys.executable, str(written.path)],
+        "mypy": [sys.executable, "-m", "mypy", "--strict", *paths],
+        "pyright": ["pyright", "--pythonpath", sys.executable, *paths],
     }
-    command = commands[checker]
-    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    result = subprocess.run(
+        commands[checker], capture_output=True, text=True, check=False
+    )
     assert result.returncode == 0, result.stdout
 
 
@@ -342,7 +344,12 @@ def test_the_container_bound_is_the_linear_quantity() -> None:
 
 
 def _spec(**changes: object) -> object:
-    base = {"module": "x", "name": "Box", "kinds": ("Voltage", "Current", "Time")}
+    base = {
+        "module": "x",
+        "name": "Box",
+        "operators": "x_operators",
+        "kinds": ("Voltage", "Current", "Time"),
+    }
     return generator.Container(**{**base, **changes})
 
 
@@ -353,8 +360,8 @@ def _declarations(spec: object) -> dict[str, list[str]]:
 def test_declarations_name_the_kind_in_the_type_of_self() -> None:
     text = "\n".join(_declarations(_spec(with_containers=True))["__mul__"])
     assert (
-        "def __mul__(self: Box[Voltage], other: Box[Current]) -> Box[Power]: ..."
-        in text
+        "def __mul__(self: _BoxOperators[Voltage], other: Box[Current])"
+        " -> Box[Power]: ..." in text
     )
 
 
@@ -373,8 +380,8 @@ def test_a_plain_number_scales_and_returns_the_same_container() -> None:
             f"    def {method}(self, other: Numeric) -> Self: ...",
         ]
     assert (
-        "def __rtruediv__(self: Box[Time], other: Numeric) -> Box[Frequency]: ..."
-        in "\n".join(declared["__rtruediv__"])
+        "def __rtruediv__(self: _BoxOperators[Time], other: Numeric)"
+        " -> Box[Frequency]: ..." in "\n".join(declared["__rtruediv__"])
     )
 
 
@@ -384,7 +391,7 @@ def test_a_dimensionless_result_is_declared_only_when_the_container_names_it() -
     named = _declarations(
         _spec(kinds=kinds, with_containers=True, dimensionless="Count")
     )["__mul__"]
-    pair = "self: Box[Frequency], other: Box[Time]"
+    pair = "self: _BoxOperators[Frequency], other: Box[Time]"
     assert pair not in "\n".join(without)
     assert f"def __mul__({pair}) -> Count: ..." in "\n".join(named)
 
@@ -393,47 +400,38 @@ def test_a_listed_pair_is_declared_as_written() -> None:
     table = generator.Table("cross", (("Voltage", "Current", "Power"),))
     lines = _declarations(_spec(tables=(table,)))["cross"]
     assert lines[1] == (
-        "    def cross(self: Box[Voltage], other: Box[Current]) -> Box[Power]: ..."
+        "    def cross(self: _BoxOperators[Voltage], other: Box[Current])"
+        " -> Box[Power]: ..."
     )
 
 
 def test_a_dot_is_the_quantity_the_two_kinds_multiply_into() -> None:
     lines = _declarations(_spec(dot=True))["dot"]
-    assert "    def dot(self: Box[Voltage], other: Box[Current]) -> Power: ..." in lines
+    assert (
+        "    def dot(self: _BoxOperators[Voltage], other: Box[Current]) -> Power: ..."
+        in lines
+    )
 
 
-def test_a_method_over_the_limit_is_refused_with_the_way_out() -> None:
-    spec = generator.Container(module="x", name="Box", with_containers=True)
+def test_a_container_over_the_ceiling_is_refused_with_the_way_out(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(generator, "MAX_OVERLOADS", 100)
+    spec = _spec(kinds=None, operands=None, with_containers=True)
     with pytest.raises(SystemExit, match="narrow `kinds` or `operands`"):
         _declarations(spec)
+
+
+def test_the_mixin_module_holds_the_overloads_and_one_delegation_each() -> None:
+    text = generator.render_operators(
+        _spec(with_quantities=True), generator.linear_types()
+    )
+    assert "class _BoxOperators(Generic[_LinearT]):" in text
+    assert "from x import Box" in text
+    assert 'return self._operate("__mul__", other)' in text
+    assert 'return self._operate("__pow__", exponent)' not in text  # powers are off
 
 
 def test_an_unknown_type_name_is_refused() -> None:
     with pytest.raises(SystemExit, match="Voltge"):
         _declarations(_spec(kinds=("Voltge",)))
-
-
-def test_a_container_without_the_implementation_is_refused() -> None:
-    lines = ["class Box:", "    value = 1"]
-    with pytest.raises(SystemExit, match="write the implementation first"):
-        generator.place(lines, "Box", "__mul__", ["    x"], implementation=None)
-
-
-def test_the_region_is_written_in_front_of_the_implementation() -> None:
-    lines = [
-        "class Box:",
-        "    @override",
-        "    def __mul__(self, other: Any) -> Any:",
-        "        return other",
-    ]
-    new = generator.place(lines, "Box", "__mul__", ["    x"], implementation=None)
-    assert new == [
-        "class Box:",
-        "    # BEGIN GENERATED __mul__",
-        "    x",
-        "    # END GENERATED",
-        "",
-        "    @override",
-        "    def __mul__(self, other: Any) -> Any:",
-        "        return other",
-    ]

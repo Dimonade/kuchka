@@ -2,14 +2,14 @@
 
 `Box[Q]` holds one linear quantity and forwards every operator to it, so what a box
 operation returns at run time is what the same operation on the quantities returns.
-Its source is written to a temporary module, the generator writes the overloads of its
-operators into it, and a test compares what the type checkers infer for each of them
-with what the operators do.
+The generator writes the operators of the box into a module of their own, which the box
+derives from, and a test compares what the type checkers infer for each of them with
+what the operators do.
 """
 
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import sys
 from typing import TYPE_CHECKING
 
@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from types import ModuleType
 
 MODULE = "box_fixture"
+OPERATORS_MODULE = "box_operators"
 
 KINDS = (
     "Current",
@@ -42,18 +43,23 @@ from __future__ import annotations
 import operator
 from typing import TYPE_CHECKING
 from typing import Any
-from typing import Generic
-from typing import Literal
 from typing import Self
-from typing import overload
+
+from box_operators import _BoxOperators
 
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.linear import _LinearT
 
 if TYPE_CHECKING:
-    from fractions import Fraction
+    from collections.abc import Callable
 
-    from kuchka.numeric import Numeric
+OPERATORS: dict[str, Callable[[Any, Any], Any]] = {
+    "__mul__": operator.mul,
+    "__truediv__": operator.truediv,
+    "__rmul__": operator.mul,
+    "__rtruediv__": operator.truediv,
+    "__pow__": operator.pow,
+}
 
 
 def _lift(result: object) -> Box[Any]:
@@ -62,7 +68,7 @@ def _lift(result: object) -> Box[Any]:
     raise TypeError("a dimensionless result has no box")
 
 
-class Box(Generic[_LinearT]):
+class Box(_BoxOperators[_LinearT]):
     __slots__ = ("value",)
 
     def __init__(self, value: _LinearT) -> None:
@@ -71,26 +77,15 @@ class Box(Generic[_LinearT]):
     def __add__(self, other: Self) -> Self:
         return type(self)(self.value + other.value)
 
-    def __mul__(self, other: Any) -> Any:
-        return _lift(self.value * (other.value if isinstance(other, Box) else other))
-
-    def __truediv__(self, other: Any) -> Any:
-        return _lift(self.value / (other.value if isinstance(other, Box) else other))
-
-    def __rmul__(self, other: Any) -> Any:
-        return _lift(other * self.value)
-
-    def __rtruediv__(self, other: Any) -> Any:
-        return _lift(other / self.value)
-
-    def __pow__(self, exponent: Any) -> Any:
-        return _lift(self.value**exponent)
-
-    def dot(self, other: Any) -> Any:
-        return operator.mul(self.value, other.value)
-
-    def cross(self, other: Any) -> Any:
-        return _lift(self.value * other.value)
+    def _operate(self, method: str, other: object) -> Any:
+        operand: Any = other.value if isinstance(other, Box) else other
+        if method == "dot":
+            return operator.mul(self.value, operand)
+        if method == "cross":
+            return _lift(operator.mul(self.value, operand))
+        if method in {"__rmul__", "__rtruediv__"}:
+            return _lift(OPERATORS[method](operand, self.value))
+        return _lift(OPERATORS[method](self.value, operand))
 """
 
 
@@ -99,6 +94,7 @@ def spec() -> object:
     return GENERATOR.Container(
         module=MODULE,
         name="Box",
+        operators=OPERATORS_MODULE,
         kinds=KINDS,
         operands=OPERANDS,
         with_containers=True,
@@ -115,22 +111,21 @@ def spec() -> object:
     )
 
 
-def write(directory: Path, text: str = SOURCE) -> Path:
-    """Write the module of `Box` into `directory`, which then imports it."""
+def build(
+    directory: Path, declared: object | None = None
+) -> tuple[Path, Path, ModuleType]:
+    """Write the mixin and the box into `directory`, and import the box.
+
+    `declared` is the specification to write, `spec()` unless a caller names another.
+    Return the path of each module and the module of the box.
+    """
+    changed = GENERATOR.generate([declared or spec()], root=directory)
+    (operators,) = changed
+    operators.write_text(changed[operators], encoding="utf-8")
     path = directory / f"{MODULE}.py"
-    path.write_text(text, encoding="utf-8")
+    path.write_text(SOURCE, encoding="utf-8")
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
-    sys.modules.pop(MODULE, None)
-    return path
-
-
-def load(path: Path) -> ModuleType:
-    """Import the module at `path` under the name of the fixture."""
-    found = importlib.util.spec_from_file_location(MODULE, path)
-    assert found is not None
-    assert found.loader is not None
-    module = importlib.util.module_from_spec(found)
-    sys.modules[MODULE] = module
-    found.loader.exec_module(module)
-    return module
+    for name in (MODULE, OPERATORS_MODULE):
+        sys.modules.pop(name, None)
+    return operators, path, importlib.import_module(MODULE)
