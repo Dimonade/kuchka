@@ -82,8 +82,8 @@ def reveal(
     return _reveal_with_pyright(path, reduce)
 
 
-REFUSALS = ("[operator]", "[call-overload]")
-"""The mypy error codes of an operator or a method call that has no overload."""
+REFUSALS = ("[operator]", "[call-overload]", "[arg-type]")
+"""The mypy error codes of a refused operator, method call, or incompatible argument."""
 
 
 def _reveal_with_mypy(
