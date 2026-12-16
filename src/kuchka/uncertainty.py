@@ -39,14 +39,19 @@ Propagation
 -----------
 Arithmetic propagates the standard uncertainty to first order, taking every operand as
 independent of every other -- including two uses of the same variable, so `x - x` has
-`sqrt(2)` times the uncertainty of `x`, and `x * x` has `sqrt(2)` times the relative
-uncertainty where `x ** 2` has twice.
+`sqrt(2)` times the uncertainty of `x` (and is never zero), and `x * x` has `sqrt(2)`
+times the relative uncertainty where `x ** 2` has twice.
+First-order linearisation assumes small uncertainties relative to curvature: for `a / b`
+it becomes unreliable as the uncertainty of `b` approaches `abs(b)`, and for `abs(x)` or
+even powers near zero (`abs(x)` not large compared with its uncertainty) the output is
+no longer approximately Gaussian.
 An exact quantity or number mixed with an `Uncertain` counts as having zero uncertainty.
-Every operation that `Q` refuses is refused for `Uncertain[Q]` as well, as is a product
-whose dimensions cancel to a plain number (`Frequency * Time`), since an `Uncertain`
-always holds a quantity.
-`abs` is omitted because Python's static model cannot expose `SupportsAbs` only for the
-quantity shapes that have an absolute value across every supported type checker.
+Every operation that `Q` refuses (such as `abs`, `*`, `/`, and `**` on `Angle` or a
+point on a scale) is refused for `Uncertain[Q]` as well, as is a product whose
+dimensions cancel to a plain number (`Frequency * Time`), since an `Uncertain` always
+holds a quantity.
+Equality (`==`) and hashing are exact on the canonical `(nominal, uncertainty)`
+`Fraction`s, while irrational square roots round at the active `Decimal` precision.
 
 Examples
 --------
@@ -114,6 +119,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.angular import Angle
     from kuchka.quantities.angular import AngularDisplacement
     from kuchka.quantities.base import LinearQuantity
+    from kuchka.quantities.base import PureLogarithmicQuantity
     from kuchka.quantities.chemistry.catalytic_activity import CatalyticActivity
     from kuchka.quantities.chemistry.entities_per_amount import EntitiesPerAmount
     from kuchka.quantities.chemistry.molality import Molality
@@ -267,6 +273,9 @@ if TYPE_CHECKING:
 
 _Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
 """The quantity type of the value an `Uncertain` holds."""
+
+_A = TypeVar("_A", bound="LinearQuantity | PureLogarithmicQuantity")
+"""A quantity type that has an absolute value: the linear and pure logarithmic ones."""
 
 # BEGIN GENERATED uncertainty types
 _S = TypeVar(
@@ -578,7 +587,7 @@ def _quotient(
 class _UncertaintyOf:
     """Types `Uncertain.uncertainty`: a difference for a point, else the quantity."""
 
-    # NOTE: written by hand for the two quantities that are points on a scale; a test
+    # NOTE: written by hand for the four quantities that are points on a scale; a test
     # checks that every such type has an overload here and on the constructors.
     @overload
     def __get__(self, obj: None, owner: type[Any] | None = None) -> _UncertaintyOf: ...
@@ -659,8 +668,8 @@ class Uncertain(Generic[_Q]):
     uncertainty = _UncertaintyOf()
     """The standard uncertainty, as it was given.
 
-    A `Temperature` has a `TemperatureDelta`, an `Instant` a `Time`, and every other
-    quantity has its own type.
+    A `Temperature` has a `TemperatureDelta`, an `Instant` a `Time`, a referenced
+    logarithmic level a `LogarithmicRatio`, and every other quantity has its own type.
     """
 
     # NOTE: see `_UncertaintyOf` for why the point types are written out, and why the
@@ -3119,6 +3128,11 @@ class Uncertain(Generic[_Q]):
         """Negate the value and keep its standard uncertainty."""
         nominal: Any = self._nominal
         return _construct(operator.neg(nominal), self._uncertainty)
+
+    def __abs__(self: Uncertain[_A]) -> Uncertain[_A]:
+        """Take the absolute value of the value and keep its standard uncertainty."""
+        nominal: Any = self._nominal
+        return cast("Uncertain[_A]", _construct(abs(nominal), self._uncertainty))
 
     # BEGIN GENERATED uncertainty __mul__
     @overload

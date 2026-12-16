@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from decimal import localcontext
 from fractions import Fraction
+from typing import Any
 
 import pytest
 
@@ -70,6 +71,20 @@ def test_negation_does_not_change_uncertainty() -> None:
 
     assert (-reading).nominal == Volt(10)
     assert (-reading).uncertainty is reading.uncertainty
+
+
+def test_absolute_value_turns_nominal_non_negative_and_keeps_uncertainty() -> None:
+    negative = plus_minus(Millivolt(-10), Millivolt(3))
+    positive = plus_minus(Volt(10), Millivolt(3))
+    at_zero = plus_minus(Volt(0), Millivolt(3))
+    ratio = plus_minus(Decibel(-3), Decibel(1))
+
+    assert abs(negative) == plus_minus(Millivolt(10), Millivolt(3))
+    assert abs(negative).nominal.unit is negative.nominal.unit
+    assert abs(negative).uncertainty is negative.uncertainty
+    assert abs(positive) == positive
+    assert abs(at_zero) == plus_minus(Volt(0), Millivolt(3))
+    assert abs(ratio) == plus_minus(Decibel(3), Decibel(1))
 
 
 @pytest.mark.parametrize(
@@ -161,15 +176,16 @@ def square_root_at(value: Fraction, *, precision: int) -> Fraction:
 
 def test_operations_are_refused_where_the_quantity_refuses_them() -> None:
     temperature = plus_minus(Celsius(20), DeltaCelsius(1))
+    instant = plus_minus(Second(5).to_instant(), Millisecond(1))
+    level = plus_minus(DecibelWatt(10), Decibel(1))
     angle = plus_minus(Degree(20), Degree(1))
-    voltage = plus_minus(Volt(20), Volt(1))
 
     with pytest.raises(MeasurementError, match="Cannot add two `Temperature`"):
         temperature + temperature  # type: ignore[operator]
-    with pytest.raises(TypeError):
-        abs(angle)  # type: ignore[arg-type]
-    with pytest.raises(TypeError):
-        abs(voltage)  # type: ignore[arg-type]
+    without_abs_readings: tuple[Any, ...] = (angle, temperature, instant, level)
+    for without_abs in without_abs_readings:
+        with pytest.raises(TypeError):
+            abs(without_abs)
     with pytest.raises(TypeError):
         temperature * 2  # type: ignore[operator]
 

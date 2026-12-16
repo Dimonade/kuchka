@@ -12,15 +12,22 @@ import pytest
 
 from kuchka import InvalidMeasurementError
 from kuchka import MeasurementError
+from kuchka.quantities import LinearQuantity
+from kuchka.quantities import PureLogarithmicQuantity
 from kuchka.quantities import ScalarQuantity
 from kuchka.uncertainty import Uncertain
 from tests.support.kinds import QUANTITY_TYPES
 from tests.support.kinds import TYPE_IDS
 from tests.support.kinds import sample_of
+from tests.support.static_checkers import CHECKERS
+from tests.support.static_checkers import plain
+from tests.support.static_checkers import require_or_skip
+from tests.support.static_checkers import reveal
 from tests.support.stored import stored
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from pathlib import Path
 
 
 def _uncertainty_of(cls: type, magnitude: int | Fraction) -> ScalarQuantity[Any]:
@@ -105,8 +112,107 @@ def test_unary_operations_follow_the_quantity_for_every_type(cls: type) -> None:
     reading = _reading(cls, 12, 3)
 
     _assert_same_outcome(lambda: -reading.nominal, lambda: -reading)
-    with pytest.raises(TypeError):
-        abs(reading)
+    _assert_same_outcome(lambda: abs(reading.nominal), lambda: abs(reading))
+    try:
+        negated = -reading
+    except TypeError:
+        return
+    assert negated.uncertainty is reading.uncertainty
+    _assert_same_outcome(lambda: abs(negated.nominal), lambda: abs(negated))
+    try:
+        magnitude = abs(negated)
+    except TypeError:
+        return
+    assert magnitude.nominal == reading.nominal
+    assert magnitude.uncertainty is reading.uncertainty
+
+
+def _has_abs(cls: type) -> bool:
+    try:
+        abs(sample_of(cls))  # type: ignore[arg-type]
+    except TypeError:
+        return False
+    return True
+
+
+def test_the_abs_bound_covers_every_quantity_type_with_an_absolute_value() -> None:
+    with_abs = {cls for cls in QUANTITY_TYPES if _has_abs(cls)}
+    declared = {
+        cls
+        for cls in QUANTITY_TYPES
+        if issubclass(cls, (LinearQuantity, PureLogarithmicQuantity))
+    }
+
+    assert with_abs == declared
+
+
+@pytest.mark.parametrize("checker", CHECKERS)
+def test_the_checkers_infer_abs_where_the_quantity_has_one(
+    checker: str, tmp_path: Path
+) -> None:
+    require_or_skip(checker)
+    path = tmp_path / "abs_valid.py"
+    path.write_text(
+        "import kuchka\n"
+        "from kuchka.uncertainty import Uncertain\n"
+        "def f(\n"
+        "    v: Uncertain[kuchka.Voltage],\n"
+        "    r: Uncertain[kuchka.LogarithmicRatio],\n"
+        ") -> None:\n"
+        "    reveal_type(abs(v))\n"
+        "    reveal_type(abs(r))\n",
+        encoding="utf-8",
+    )
+
+    assert reveal(checker, path, plain) == {
+        7: "Uncertain[Voltage]",
+        8: "Uncertain[LogarithmicRatio]",
+    }
+
+
+ABS_REFUSED_SOURCE = (
+    "import kuchka\n"
+    "from kuchka.uncertainty import Uncertain\n"
+    "def f(\n"
+    "    a: Uncertain[kuchka.Angle],\n"
+    "    t: Uncertain[kuchka.Temperature],\n"
+    "    i: Uncertain[kuchka.Instant],\n"
+    "    p: Uncertain[kuchka.PowerLevel],\n"
+    "    v: Uncertain[kuchka.VoltageLevel],\n"
+    ") -> None:\n"
+    "    reveal_type(abs(a))\n"
+    "    reveal_type(abs(t))\n"
+    "    reveal_type(abs(i))\n"
+    "    reveal_type(abs(p))\n"
+    "    reveal_type(abs(v))\n"
+)
+
+
+@pytest.mark.parametrize("checker", ["ty", "pyright"])
+def test_ty_and_pyright_refuse_abs_where_the_quantity_has_none(
+    checker: str, tmp_path: Path
+) -> None:
+    require_or_skip(checker)
+    path = tmp_path / "abs_refused.py"
+    path.write_text(ABS_REFUSED_SOURCE, encoding="utf-8")
+
+    assert reveal(checker, path, plain) == dict.fromkeys(range(10, 15))
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "mypy 1.11 to 2.4 does not enforce a constrained `self` on `__abs__`; see "
+        "docs/concepts/tooling_guarantees.md. When this passes, remove the xfail and "
+        "update tooling_guarantees.md."
+    ),
+)
+def test_mypy_refuses_abs_where_the_quantity_has_none(tmp_path: Path) -> None:
+    require_or_skip("mypy")
+    path = tmp_path / "abs_refused_mypy.py"
+    path.write_text(ABS_REFUSED_SOURCE, encoding="utf-8")
+
+    assert reveal("mypy", path, plain) == dict.fromkeys(range(10, 15))
 
 
 @pytest.mark.parametrize("cls", QUANTITY_TYPES, ids=TYPE_IDS)

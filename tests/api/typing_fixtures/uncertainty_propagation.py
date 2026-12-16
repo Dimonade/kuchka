@@ -40,6 +40,7 @@ assert_type(Volt(2) + voltage, Uncertain[Voltage])
 assert_type(voltage - Volt(2), Uncertain[Voltage])
 assert_type(Volt(2) - voltage, Uncertain[Voltage])
 assert_type(-voltage, Uncertain[Voltage])
+assert_type(abs(voltage), Uncertain[Voltage])
 assert_type(voltage * 2, Uncertain[Voltage])
 assert_type(2 * voltage, Uncertain[Voltage])
 assert_type(voltage / 2, Uncertain[Voltage])
@@ -56,6 +57,7 @@ assert_type(voltage / current, Uncertain[LinearQuantity])
 assert_type(voltage / Ampere(2), Uncertain[LinearQuantity])
 assert_type(Volt(2) / current, Uncertain[LinearQuantity])
 assert_type(product * period, Uncertain[LinearQuantity])
+assert_type(abs(product), Uncertain[LinearQuantity])
 assert_type(product.nominal, LinearQuantity)
 assert_type(product.uncertainty, LinearQuantity)
 assert_type(1 / period, Uncertain[Frequency])
@@ -85,6 +87,7 @@ assert_type(level + ratio, Uncertain[PowerLevel])
 assert_type(ratio + level, Uncertain[PowerLevel])
 assert_type(level - ratio, Uncertain[PowerLevel])
 assert_type(level - level, Uncertain[LogarithmicRatio])
+assert_type(abs(ratio), Uncertain[LogarithmicRatio])
 assert_type(ratio / ratio, Uncertain[Proportion])
 assert_type(ratio / Decibel(2), Uncertain[Proportion])
 assert_type(Decibel(6) / ratio, Uncertain[Proportion])
@@ -97,8 +100,6 @@ _different_types = voltage + current  # type: ignore[operator]  # ty: ignore[uns
 _point_plus_point = temperature + temperature  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _delta_minus_point = difference - temperature  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _scale_point = temperature * 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
-_absolute_voltage: object = abs(voltage)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-_absolute_angle: object = abs(angle)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _scale_level = level * 2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _negate_point = -temperature  # type: ignore[misc]  # ty: ignore[unsupported-operator]
 _multiply_angles = angle * angle  # type: ignore[operator]  # ty: ignore[unsupported-operator]
