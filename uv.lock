@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -497,6 +497,9 @@ test = [
     { name = "pydantic" },
     { name = "pytest" },
 ]
+ty = [
+    { name = "ty" },
+]
 typing = [
     { name = "mypy" },
 ]
@@ -551,6 +554,7 @@ test = [
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pytest", specifier = ">=9.2.0" },
 ]
+ty = [{ name = "ty", specifier = ">=1.4.0" }]
 typing = [{ name = "mypy", specifier = ">=2.4.1" }]
 
 [[package]]

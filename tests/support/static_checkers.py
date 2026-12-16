@@ -9,6 +9,7 @@ compare equal.
 
 from __future__ import annotations
 
+import importlib.metadata
 import importlib.util
 import json
 import os
@@ -16,21 +17,27 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
 
 if TYPE_CHECKING:
-    from pathlib import Path
+    from collections.abc import Callable
 
-CHECKERS = ("mypy", "pyright")
+CHECKERS = ("ty", "mypy", "pyright")
+"""The type checkers every static claim of the library is held against."""
+
+TY_CONFIG = Path(__file__).with_name("ty.toml")
+"""An empty configuration: the rules of the project are for its own source, and a
+file of a test is asked what the checker reports by default."""
 
 
 def available(checker: str) -> bool:
-    """Return whether `checker` can run here: mypy as a module, pyright as a program."""
+    """Return whether `checker` can run: mypy as a module, the others as programs."""
     if checker == "mypy":
         return importlib.util.find_spec("mypy") is not None
-    return shutil.which("pyright") is not None
+    return shutil.which(checker) is not None
 
 
 def required(checker: str) -> bool:
@@ -55,14 +62,33 @@ def _names(revealed: str) -> str:
     return "|".join(sorted({part.strip().split(".")[-1] for part in parts}))
 
 
-def reveal(checker: str, path: Path) -> dict[int, str | None]:
-    """Return per line the revealed type's names, or `None` where it refused."""
+def plain(revealed: str) -> str:
+    """Return `revealed` as written, without the module path of any name in it.
+
+    `box.Box[kuchka.quantities.mechanics.power.Power]` reads `Box[Power]`, which both
+    checkers agree on and which keeps the type arguments of a generic type.
+    """
+    return re.sub(r"\b(?:\w+\.)+", "", revealed)
+
+
+def reveal(
+    checker: str, path: Path, reduce: Callable[[str], str] = _names
+) -> dict[int, str | None]:
+    """Return per line the revealed type reduced by `reduce`, `None` where refused."""
     if checker == "mypy":
-        return _reveal_with_mypy(path)
-    return _reveal_with_pyright(path)
+        return _reveal_with_mypy(path, reduce)
+    if checker == "ty":
+        return _reveal_with_ty(path, reduce)
+    return _reveal_with_pyright(path, reduce)
 
 
-def _reveal_with_mypy(path: Path) -> dict[int, str | None]:
+REFUSALS = ("[operator]", "[call-overload]")
+"""The mypy error codes of an operator or a method call that has no overload."""
+
+
+def _reveal_with_mypy(
+    path: Path, reduce: Callable[[str], str]
+) -> dict[int, str | None]:
     result = subprocess.run(
         [sys.executable, "-m", "mypy", "--strict", "--no-error-summary", str(path)],
         capture_output=True,
@@ -75,14 +101,16 @@ def _reveal_with_mypy(path: Path) -> dict[int, str | None]:
         if match is None:
             continue
         number, kind, message = int(match.group(1)), match.group(2), match.group(3)
-        if kind == "error" and "[operator]" in message:
+        if kind == "error" and any(code in message for code in REFUSALS):
             verdicts[number] = None
         elif number not in verdicts and "Revealed type is" in message:
-            verdicts[number] = _names(message.split('"')[1])
+            verdicts[number] = reduce(message.split('"')[1])
     return verdicts
 
 
-def _reveal_with_pyright(path: Path) -> dict[int, str | None]:
+def _reveal_with_pyright(
+    path: Path, reduce: Callable[[str], str]
+) -> dict[int, str | None]:
     result = subprocess.run(
         ["pyright", "--outputjson", "--pythonpath", sys.executable, str(path)],
         capture_output=True,
@@ -95,5 +123,63 @@ def _reveal_with_pyright(path: Path) -> dict[int, str | None]:
         if diagnostic["severity"] == "error":
             verdicts[number] = None
         elif number not in verdicts and diagnostic["message"].startswith("Type of"):
-            verdicts[number] = _names(diagnostic["message"].rsplit('"', 2)[-2])
+            verdicts[number] = reduce(diagnostic["message"].rsplit('"', 2)[-2])
     return verdicts
+
+
+def _reveal_with_ty(path: Path, reduce: Callable[[str], str]) -> dict[int, str | None]:
+    result = subprocess.run(
+        [
+            "ty",
+            "check",
+            "--python",
+            sys.prefix,
+            "--config-file",
+            str(TY_CONFIG),
+            "--extra-search-path",
+            str(path.parent),
+            "--output-format",
+            "concise",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    refused: set[int] = set()
+    revealed: dict[int, str] = {}
+    for line in result.stdout.splitlines():
+        match = re.match(r".*?:(\d+):\d+: (error|warning|info)\[[\w-]+\] (.*)", line)
+        if match is None:
+            continue
+        number, kind, message = int(match.group(1)), match.group(2), match.group(3)
+        if kind == "error":
+            refused.add(number)
+        elif message.startswith("Revealed type:"):
+            revealed.setdefault(number, reduce(message.split("`")[1]))
+    verdicts: dict[int, str | None] = dict(revealed)
+    verdicts.update(dict.fromkeys(refused))
+    return verdicts
+
+
+def version(checker: str) -> tuple[int, ...]:
+    """Return the release of `checker` that is installed, such as `(2, 4, 1)`."""
+    if checker == "mypy":
+        text = importlib.metadata.version("mypy")
+    else:
+        text = subprocess.run(
+            [checker, "--version"], capture_output=True, text=True, check=True
+        ).stdout
+    found = re.search(r"\d+(?:\.\d+)+", text)
+    assert found is not None, f"{checker} gave no version: {text!r}"
+    return tuple(int(part) for part in found.group().split(".")[:3])
+
+
+def weaker_than(checker: str, release: tuple[int, ...]) -> bool:
+    """Return whether `checker` is older than `release`, where it may be weaker.
+
+    A checker below the release that handles a feature may accept what the runtime
+    refuses, and never refuses what the runtime accepts: a test of a refusal skips the
+    expectation for such a checker, and a test of an acceptance keeps it.
+    """
+    return version(checker) < release
