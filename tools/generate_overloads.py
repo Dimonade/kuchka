@@ -44,6 +44,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING
+from typing import Any
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -56,6 +57,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from kuchka import quantities
 from kuchka.errors import MeasurementError
 from kuchka.quantities.base import LinearQuantity
+from kuchka.quantities.base import ScalarQuantity
 
 BEGIN = "# BEGIN GENERATED"
 END = "# END GENERATED"
@@ -64,6 +66,14 @@ FALLBACK = "other: LinearQuantity | Numeric) -> LinearQuantity | Fraction"
 OPERATIONS: dict[str, Callable[[LinearQuantity, LinearQuantity], object]] = {
     "__mul__": operator.mul,
     "__truediv__": operator.truediv,
+}
+UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty.py"
+UNCERTAINTY_REGION = f"{BEGIN} uncertainty types"
+UNCERTAINTY_METHODS: dict[str, Callable[[object], object]] = {
+    "__neg__": operator.neg,
+    "__mul__": lambda value: operator.mul(value, 2),
+    "__rmul__": lambda value: operator.mul(2, value),
+    "__truediv__": lambda value: operator.truediv(value, 2),
 }
 RECIPROCAL = "__rtruediv__"
 POWER = "__pow__"
@@ -88,6 +98,255 @@ def linear_types() -> list[type[LinearQuantity]]:
         ):
             found.append(cls)
     return sorted(found, key=lambda cls: cls.__name__)
+
+
+def uncertainty_types() -> list[type[ScalarQuantity[Any]]]:
+    """Return every concrete quantity type that is its own uncertainty type."""
+    found = []
+    for name in quantities.__all__:
+        cls = getattr(quantities, name)
+        if (
+            isinstance(cls, type)
+            and issubclass(cls, ScalarQuantity)
+            and "dimension" in vars(cls)
+            and cls._uncertainty_type() is cls
+        ):
+            found.append(cls)
+    types = sorted(found, key=lambda cls: cls.__name__)
+    for first in types:
+        for second in types:
+            if first is not second and issubclass(first, second):
+                msg = f"{first.__name__} is a subclass of {second.__name__}"
+                raise SystemExit(f"constraints would overlap: {msg}")
+    return types
+
+
+def uncertainty_region(types: list[type[ScalarQuantity[Any]]]) -> list[str]:
+    """Return the lines of the type variable constrained to `types`."""
+    own = ", ".join(f'"{cls.__name__}"' for cls in types)
+    return [
+        UNCERTAINTY_REGION,
+        f'_S = TypeVar("_S", {own})',
+        '"""A quantity type that is its own uncertainty type: all but the points."""',
+        END,
+    ]
+
+
+def _raw_overload_line(
+    method: str, receiver_type: str, parameter: str, result: str
+) -> list[str]:
+    suffix = f", {parameter}" if parameter else ""
+    signature = f"def {method}(self: {receiver_type}{suffix}) -> Uncertain[{result}]:"
+    return [f"{INDENT}@overload", f"{INDENT}{signature} ..."]
+
+
+def _overload_line(
+    method: str, receiver: str, parameter: str, result: str
+) -> list[str]:
+    return _raw_overload_line(method, f"Uncertain[{receiver}]", parameter, result)
+
+
+def uncertainty_operation_types(
+    types: list[type[ScalarQuantity[Any]]],
+    operation: Callable[[object], object],
+) -> list[type[ScalarQuantity[Any]]]:
+    """Return the types whose quantity accepts `operation`."""
+    accepted = []
+    for cls in types:
+        value = cls._make(Fraction(5), cls.canonical_unit)
+        try:
+            result = operation(value)
+        except (MeasurementError, TypeError):
+            continue
+        if type(result) is cls:
+            accepted.append(cls)
+    return accepted
+
+
+def non_linear_self_quotients(
+    types: list[type[ScalarQuantity[Any]]],
+) -> list[tuple[str, str]]:
+    """Return `(type_name, result_name)` for non-linear types supporting `q / q`."""
+    pairs = []
+    for cls in types:
+        if issubclass(cls, LinearQuantity):
+            continue
+        value: Any = cls._make(Fraction(6), cls.canonical_unit)
+        try:
+            result = value / value
+        except (MeasurementError, TypeError):
+            continue
+        if isinstance(result, ScalarQuantity):
+            pairs.append((cls.__name__, type(result).__name__))
+    return pairs
+
+
+def _uncertainty_additive_region(
+    method: str,
+    types: list[type[ScalarQuantity[Any]]],
+    *,
+    reflected: bool,
+) -> list[str]:
+    lines = [f"{INDENT}{BEGIN} uncertainty {method}"]
+    for cls in (*types, LinearQuantity):
+        name = cls.__name__
+        operand = (
+            f"other: {name}" if reflected else f"other: Uncertain[{name}] | {name}"
+        )
+        lines += _overload_line(method, name, operand, name)
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def _uncertainty_neg_region(types: list[type[ScalarQuantity[Any]]]) -> list[str]:
+    lines = [f"{INDENT}{BEGIN} uncertainty __neg__"]
+    for cls in types:
+        lines += _overload_line("__neg__", cls.__name__, "", cls.__name__)
+    lines += _overload_line("__neg__", "LinearQuantity", "", "LinearQuantity")
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def _uncertainty_mul_region(
+    scalable: list[type[ScalarQuantity[Any]]],
+) -> list[str]:
+    operand = "other: _UncertainLinear | LinearQuantity"
+    lines = [f"{INDENT}{BEGIN} uncertainty __mul__"]
+    for cls in scalable:
+        lines += _overload_line("__mul__", cls.__name__, "other: Numeric", cls.__name__)
+    lines += _overload_line(
+        "__mul__", "LinearQuantity", "other: Numeric", "LinearQuantity"
+    )
+    lines += _raw_overload_line(
+        "__mul__", "_UncertainLinear", operand, "LinearQuantity"
+    )
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def _uncertainty_rmul_region(
+    scalable: list[type[ScalarQuantity[Any]]],
+) -> list[str]:
+    lines = [f"{INDENT}{BEGIN} uncertainty __rmul__"]
+    for cls in scalable:
+        lines += _overload_line(
+            "__rmul__", cls.__name__, "other: Numeric", cls.__name__
+        )
+    lines += _overload_line(
+        "__rmul__", "LinearQuantity", "other: Numeric", "LinearQuantity"
+    )
+    lines += _raw_overload_line(
+        "__rmul__", "_UncertainLinear", "other: LinearQuantity", "LinearQuantity"
+    )
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def _uncertainty_truediv_region(
+    divisible: list[type[ScalarQuantity[Any]]],
+    self_quotients: list[tuple[str, str]],
+) -> list[str]:
+    operand = "other: _UncertainLinear | LinearQuantity"
+    lines = [f"{INDENT}{BEGIN} uncertainty __truediv__"]
+    for cls in divisible:
+        lines += _overload_line(
+            "__truediv__", cls.__name__, "other: Numeric", cls.__name__
+        )
+    for name, result in self_quotients:
+        lines += _overload_line(
+            "__truediv__", name, f"other: Uncertain[{name}] | {name}", result
+        )
+    lines += _overload_line(
+        "__truediv__", "LinearQuantity", "other: Numeric", "LinearQuantity"
+    )
+    lines += _raw_overload_line(
+        "__truediv__", "_UncertainLinear", operand, "LinearQuantity"
+    )
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def _uncertainty_rtruediv_region(
+    linear: list[type[LinearQuantity]],
+    self_quotients: list[tuple[str, str]],
+) -> list[str]:
+    lines = [f"{INDENT}{BEGIN} uncertainty __rtruediv__"]
+    for cls in linear:
+        reciprocal = reciprocal_of(cls)
+        if reciprocal is not None:
+            lines += _overload_line(
+                "__rtruediv__", cls.__name__, "other: Numeric", reciprocal
+            )
+    for name, result in self_quotients:
+        lines += _overload_line("__rtruediv__", name, f"other: {name}", result)
+    lines += _raw_overload_line(
+        "__rtruediv__", "_UncertainLinear", "other: LinearQuantity", "LinearQuantity"
+    )
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def _uncertainty_pow_region(linear: list[type[LinearQuantity]]) -> list[str]:
+    lines = [f"{INDENT}{BEGIN} uncertainty __pow__"]
+    for cls in linear:
+        name = cls.__name__
+        if power_of(cls, 5) == name:
+            lines += _overload_line("__pow__", name, "exponent: int", name)
+            continue
+        lines += _overload_line("__pow__", name, "exponent: Literal[1]", name)
+        reciprocal = reciprocal_of(cls)
+        if reciprocal is not None:
+            lines += _overload_line(
+                "__pow__", name, "exponent: Literal[-1]", reciprocal
+            )
+        for exponent in POWERS:
+            powered = power_of(cls, exponent)
+            if powered is not None:
+                lines += _overload_line(
+                    "__pow__", name, f"exponent: Literal[{exponent}]", powered
+                )
+    zero_fallback = power_of(linear[0], 0)
+    if zero_fallback is not None:
+        lines += _raw_overload_line(
+            "__pow__", "_UncertainLinear", "exponent: Literal[0]", zero_fallback
+        )
+    lines += _overload_line(
+        "__pow__", "LinearQuantity", "exponent: Literal[1]", "LinearQuantity"
+    )
+    lines.append(f"{INDENT}{END}")
+    return lines
+
+
+def uncertainty_regions(
+    types: list[type[ScalarQuantity[Any]]],
+    linear: list[type[LinearQuantity]],
+) -> dict[str, list[str]]:
+    """Return every generated method region of `kuchka.uncertainty`."""
+    negated = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__neg__"])
+    multiplied = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__mul__"])
+    rmultiplied = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__rmul__"])
+    divided = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__truediv__"])
+    self_quotients = non_linear_self_quotients(types)
+    return {
+        "__add__": _uncertainty_additive_region("__add__", types, reflected=False),
+        "__radd__": _uncertainty_additive_region("__radd__", types, reflected=True),
+        "__sub__": _uncertainty_additive_region("__sub__", types, reflected=False),
+        "__rsub__": _uncertainty_additive_region("__rsub__", types, reflected=True),
+        "__neg__": _uncertainty_neg_region(negated),
+        "__mul__": _uncertainty_mul_region(multiplied),
+        "__rmul__": _uncertainty_rmul_region(rmultiplied),
+        "__truediv__": _uncertainty_truediv_region(divided, self_quotients),
+        "__rtruediv__": _uncertainty_rtruediv_region(linear, self_quotients),
+        "__pow__": _uncertainty_pow_region(linear),
+    }
+
+
+def place_region(text: str, header: str, region: list[str]) -> str:
+    """Return `text` with the lines from `header` to `END` replaced by `region`."""
+    lines = text.splitlines()
+    begin = lines.index(header)
+    end = next(i for i in range(begin, len(lines)) if lines[i] == region[-1])
+    return "\n".join([*lines[:begin], *region, *lines[end + 1 :]]) + "\n"
 
 
 def sample(cls: type[LinearQuantity], magnitude: int) -> LinearQuantity:
@@ -587,6 +846,15 @@ def _needed_type_imports(tree: ast.Module, homes: dict[str, str]) -> dict[str, s
         if isinstance(node, ast.ImportFrom):
             bound.update(alias.asname or alias.name for alias in node.names)
     used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    used |= {
+        arg.value
+        for call in ast.walk(tree)
+        if isinstance(call, ast.Call)
+        and isinstance(call.func, ast.Name)
+        and call.func.id == "TypeVar"
+        for arg in call.args[1:]
+        if isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+    }
     return {name: homes[name] for name in sorted(used & homes.keys() - bound)}
 
 
@@ -689,6 +957,13 @@ def generate(
         for method, overloads in wanted[cls.__name__].items():
             lines = place(lines, cls.__name__, method, overloads)
         changed[path] = "\n".join(lines) + "\n"
+    text = changed.get(UNCERTAINTY, UNCERTAINTY.read_text(encoding="utf-8"))
+    uncertainty_kinds = uncertainty_types()
+    text = place_region(text, UNCERTAINTY_REGION, uncertainty_region(uncertainty_kinds))
+    for method, region in uncertainty_regions(uncertainty_kinds, types).items():
+        header = f"{INDENT}{BEGIN} uncertainty {method}"
+        text = place_region(text, header, region)
+    changed[UNCERTAINTY] = text
     result = {}
     for path, text in changed.items():
         tidied = tidy(fix_imports(text, homes), path)

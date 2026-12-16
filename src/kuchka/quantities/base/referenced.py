@@ -92,6 +92,12 @@ class ReferencedLogarithmicQuantity(
     _unit_type: ClassVar[type] = ReferencedLogarithmicUnitDef
     __slots__ = ()
 
+    @classmethod
+    @override
+    def _uncertainty_type(cls) -> type[LogarithmicRatio]:
+        """Return the ratio type: the uncertainty of a level is a difference."""
+        return _ratio_type()
+
     def _require_unit(self, unit: object) -> None:
         """Raise `InvalidConversionError` unless `unit` is a unit of this quantity."""
         if not isinstance(unit, ReferencedLogarithmicUnitDef):
