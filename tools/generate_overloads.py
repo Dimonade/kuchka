@@ -15,17 +15,18 @@ recomputed from the names the module uses.
 Everything else in a module, including the implementation each list is followed by, is
 hand-written.
 
-The same tool writes the overloads of the generic containers of linear quantities (a
-vector, an array) declared in `CONTAINERS`, with the quantity type in the type of
-`self`:
+The same tool writes the operators of the generic containers of linear quantities (a
+vector, an array) declared in `CONTAINERS`, each into a module of its own that holds a
+mixin class, with the quantity type in the type of `self`:
 
-    def __mul__(self: Array[Voltage], other: Array[Current]) -> Array[Power]: ...
+    def __mul__(self: _ArrayOperators[Voltage], other: Array[Current])
+    -> Array[Power]: ...
 
-A container names the quantity types it is declared for, because mypy compares the
-overloads of one method pairwise, so the cost of a method grows with the square of its
-overloads (see `MAX_OVERLOADS_PER_SET`), and the tool refuses a method over the limit.
-The implementation of every method a container declares is written by hand and stays
-after its overloads.
+The container derives from the mixin and writes one method, `_operate`, which every
+operator calls, so the hand-written code stays small and under `mypy --strict`.
+mypy compares the overloads of a method pairwise and the time grows with their
+square, so the project's own mypy run leaves the generated module out and ty and
+pyright, which are fast on it, check it (see `docs/concepts/tooling_guarantees.md`).
 
     uv run python tools/generate_overloads.py          # rewrite the modules
     uv run python tools/generate_overloads.py --check  # exit 1 if one is out of date
@@ -35,7 +36,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import importlib
 import inspect
 import operator
 import subprocess
@@ -50,6 +50,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT / "src"))
 
 from kuchka import quantities
@@ -183,14 +184,14 @@ def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
     return lines
 
 
-MAX_OVERLOADS_PER_SET = 200
-"""The most overloads one generated method may declare.
+MAX_OVERLOADS = 8000
+"""The most overloads the mixin of one container may declare.
 
-mypy compares the overloads of a method pairwise when it checks the module that defines
-them, so the time it takes grows with the square of their number: about 0.3 seconds for
-150 overloads, about a second for 250, and about 15 seconds for 1000 (cold cache).
-The registry has about 1900 products and quotients, so a container declares the quantity
-types it is used with and not all of them.
+The cost to a user is about a millisecond per overload on pyright and less on ty and
+mypy, so this is a ceiling on what one feature adds to a type-checker run of code that
+imports it, and the budget of the feature is what holds it lower.
+The registry has about 1900 products and quotients, which is about 5700 overloads for
+a container that declares all three forms of them.
 """
 
 REFLECTED = {"__mul__": "__rmul__", "__truediv__": "__rtruediv__"}
@@ -214,16 +215,25 @@ class Table:
 
 @dataclass(frozen=True)
 class Container:
-    """A generic container of linear quantities and the overloads written on it.
+    """A generic container of linear quantities and the operators written for it.
 
-    The container is `module.name`, a class generic over one quantity type, and it has
-    a hand-written implementation of every method it is declared for.
+    The container is `module.name`, a class generic over one quantity type, and it
+    derives from the mixin the tool writes into the module `operators`.
+    The container writes `_operate(method, other)`, which the mixin calls from every
+    operator, so the signatures are generated and the behaviour is hand-written.
     Where a form below reads pairs from the registry, the result of each pair is what
     the operator returns at run time, so the declaration cannot disagree with it.
     """
 
     module: str
     name: str
+    operators: str
+    """The module the mixin is written into, such as `kuchka._vector_operators`."""
+    variable: str = "_LinearT"
+    """The type variable the container is generic over, which is bound to the quantity
+    types it holds."""
+    variable_module: str = "kuchka.quantities.base.linear"
+    """The module that defines `variable`."""
     kinds: tuple[str, ...] | None = None
     """The quantity types the container is declared for, or all of them if `None`."""
     operands: tuple[str, ...] | None = None
@@ -246,7 +256,12 @@ class Container:
 
 
 CONTAINERS: tuple[Container, ...] = ()
-"""The containers this tool writes overloads for, each added with the container."""
+"""The containers this tool writes operators for, each added with the container."""
+
+
+def mixin_name(spec: Container) -> str:
+    """Return the name of the mixin class of `spec`."""
+    return f"_{spec.name}Operators"
 
 
 def _named(
@@ -293,7 +308,8 @@ class _Declarer:
         if result is None:
             return
         kind, operand = signature
-        first = "self" if kind is None else f"self: {self.spec.name}[{kind}]"
+        mixin = mixin_name(self.spec)
+        first = "self" if kind is None else f"self: {mixin}[{kind}]"
         parameter = PARAMETERS.get(method, "other")
         self.entries.setdefault(method, []).append(
             (
@@ -395,23 +411,22 @@ class _Declarer:
             )
 
     def lines(self) -> dict[str, list[str]]:
-        """Return the lines of every method, refusing one with too many overloads."""
-        out = {}
-        for method, entries in self.entries.items():
-            if len(entries) > MAX_OVERLOADS_PER_SET:
-                msg = (
-                    f"{self.spec.name}.{method} would declare {len(entries)}"
-                    f" overloads, more than the {MAX_OVERLOADS_PER_SET} that a type"
-                    " checker compares in reasonable time: narrow `kinds` or"
-                    " `operands`"
-                )
-                raise SystemExit(msg)
-            out[method] = [
+        """Return the lines of every method, refusing a container over the ceiling."""
+        total = sum(len(entries) for entries in self.entries.values())
+        if total > MAX_OVERLOADS:
+            msg = (
+                f"{self.spec.name} would declare {total} overloads, more than the"
+                f" {MAX_OVERLOADS} that one container may: narrow `kinds` or `operands`"
+            )
+            raise SystemExit(msg)
+        return {
+            method: [
                 line
                 for _, lines in sorted(entries, key=lambda e: e[0])
                 for line in lines
             ]
-        return out
+            for method, entries in self.entries.items()
+        }
 
 
 def container_declarations(
@@ -435,6 +450,65 @@ def container_declarations(
     for table in spec.tables:
         declarer.table(table)
     return declarer.lines()
+
+
+OPERATORS_MODULE = '''\
+"""The operators of `{name}`, with the type of what each returns.
+
+Written by `tools/generate_overloads.py` from the registry, which is what the
+operators return at run time: edit the specification of the container, not this module.
+`{name}` derives from `{mixin}` and implements `_operate`, which every operator calls.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from typing import Any
+from typing import Generic
+from typing import Literal
+from typing import Self
+from typing import overload
+
+from {variable_module} import {variable}
+
+if TYPE_CHECKING:
+    from fractions import Fraction
+
+    from {module} import {name}
+    from kuchka.numeric import Numeric
+
+
+class {mixin}(Generic[{variable}]):
+    """The operators of `{name}`, which the container implements in `_operate`."""
+
+    def _operate(self, method: str, other: object) -> Any:
+        """Return what the operator `method` gives with `other`."""
+        raise NotImplementedError
+
+{body}
+'''
+
+
+def render_operators(spec: Container, types: list[type[LinearQuantity]]) -> str:
+    """Return the text of the module that holds the mixin of `spec`."""
+    declared = container_declarations(spec, types)
+    body: list[str] = []
+    for method in sorted(declared):
+        parameter = PARAMETERS.get(method, "other")
+        body += declared[method]
+        body += [
+            f"{INDENT}def {method}(self, {parameter}: Any) -> Any:",
+            f'{INDENT}{INDENT}return self._operate("{method}", {parameter})',
+            "",
+        ]
+    return OPERATORS_MODULE.format(
+        name=spec.name,
+        mixin=mixin_name(spec),
+        module=spec.module,
+        variable=spec.variable,
+        variable_module=spec.variable_module,
+        body="\n".join(body),
+    )
 
 
 def _is_overload(node: ast.stmt, method: str) -> bool:
@@ -465,16 +539,8 @@ def place(
     cls_name: str,
     method: str,
     overloads: list[str],
-    *,
-    implementation: Callable[[str], list[str]] | None = _standard_implementation,
 ) -> list[str]:
-    """Return `lines` with the overloads of `method` in `cls_name` written out.
-
-    A method with no overloads yet gets `implementation`, which is the standard
-    delegation to the base class for a quantity type.
-    A container has no base class to delegate to, so it passes `None` and its own
-    implementation has to exist: the region is then written in front of it.
-    """
+    """Return `lines` with the overloads of `method` in `cls_name` written out."""
     tree = ast.parse("\n".join(lines))
     node = next(
         n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == cls_name
@@ -494,24 +560,7 @@ def place(
         first_line = min([first.lineno, *(d.lineno for d in first.decorator_list)])
         last = node.body[positions[-1]]
         return [*lines[: first_line - 1], *region, *lines[last.end_lineno :]]
-    if implementation is None:
-        written = next(
-            (
-                n
-                for n in node.body
-                if isinstance(n, ast.FunctionDef) and n.name == method
-            ),
-            None,
-        )
-        if written is None:
-            msg = (
-                f"{cls_name}.{method}: write the implementation first,"
-                " the tool writes only the overloads"
-            )
-            raise SystemExit(msg)
-        first_line = min([written.lineno, *(d.lineno for d in written.decorator_list)])
-        return [*lines[: first_line - 1], *region, "", *lines[first_line - 1 :]]
-    addition = ["", *region, "", *implementation(method)]
+    addition = ["", *region, "", *_standard_implementation(method)]
     return [*lines[: node.end_lineno], *addition, *lines[node.end_lineno :]]
 
 
@@ -614,10 +663,13 @@ def tidy(text: str, path: Path) -> str:
     return text
 
 
-def generate(containers: Sequence[Container] | None = None) -> dict[Path, str]:
+def generate(
+    containers: Sequence[Container] | None = None, *, root: Path = SRC
+) -> dict[Path, str]:
     """Return the new text of every module whose text the tool changes.
 
-    The containers are `CONTAINERS` unless a caller names others.
+    The containers are `CONTAINERS` unless a caller names others, and the module of
+    each mixin is under `root`.
     """
     containers = CONTAINERS if containers is None else containers
     types = linear_types()
@@ -637,17 +689,15 @@ def generate(containers: Sequence[Container] | None = None) -> dict[Path, str]:
         for method, overloads in wanted[cls.__name__].items():
             lines = place(lines, cls.__name__, method, overloads)
         changed[path] = "\n".join(lines) + "\n"
-    for container in containers:
-        cls = getattr(importlib.import_module(container.module), container.name)
-        path = Path(inspect.getsourcefile(cls) or "")
-        lines = changed.get(path, path.read_text(encoding="utf-8")).splitlines()
-        for method, overloads in container_declarations(container, types).items():
-            lines = place(lines, container.name, method, overloads, implementation=None)
-        changed[path] = "\n".join(lines) + "\n"
     result = {}
     for path, text in changed.items():
         tidied = tidy(fix_imports(text, homes), path)
         if tidied != path.read_text(encoding="utf-8"):
+            result[path] = tidied
+    for container in containers:
+        path = root / f"{container.operators.replace('.', '/')}.py"
+        tidied = tidy(fix_imports(render_operators(container, types), homes), path)
+        if not path.exists() or tidied != path.read_text(encoding="utf-8"):
             result[path] = tidied
     return result
 
