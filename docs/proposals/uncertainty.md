@@ -9,8 +9,6 @@ When the feature is released, the concept page `docs/concepts/uncertainty.md` re
 `kuchka.uncertainty.Uncertain[Q]` pairs a quantity with its standard uncertainty and carries the uncertainty through arithmetic, to first order, with the result type kuchka already gives the quantities.
 `Q` stays what it is, and a quantity that does not need an uncertainty never meets this module.
 
-<!-- doc-test: skip proposed API, not implemented yet -->
-
 ```python
 from kuchka import Ampere, Milliampere, Millivolt, Power, Volt
 from kuchka.uncertainty import Uncertain, plus_minus
@@ -19,11 +17,13 @@ v = plus_minus(Volt(5.00), Millivolt(10))
 i = plus_minus(Ampere(0.500), Milliampere(2))
 
 p: Uncertain[Power] = v * i
+assert f"{p}" == "2.500 ± 0.011 W"
+assert f"{p:.3f}" == "2.500 ± 0.011 W"
+assert f"{p:.1g}" == "2.50 ± 0.01 W"
 p.nominal  # 2.5 W
 p.uncertainty  # 0.01118... W
 p.lower_bound()  # 2.4888... W
 p.upper_bound(k=2)  # 2.5223... W
-f"{p:.3f}"  # '2.500 ± 0.011 W'
 ```
 
 ## A wrapper, and what stays the same
@@ -156,17 +156,15 @@ The cost on `kuchka` itself comes from `mypy` comparing overloads of one method 
 
 The display follows the GUM: the uncertainty is shown to a small number of significant digits, and the nominal to the same decimal place, so that no digit of the nominal is more precise than the uncertainty.
 
-- With no format spec, `repr` and `str` show the uncertainty to two significant digits: `2.500 ± 0.011 W`.
-- A spec with a precision and `f` is a number of decimal places for both, as for a quantity: `f"{p:.3f}"` is `2.500 ± 0.011 W`.
-- A spec with a precision and `g` is a number of significant digits of the uncertainty, so `f"{p:.1g}"` is `2.50 ± 0.01 W`.
-- The uncertainty is shown in the display unit of the nominal, so `Volt(5)` with `Millivolt(10)` reads `5.000 ± 0.010 V`.
-- Ties round away from zero, as the rest of the display does, and the value is rounded once from its exact form.
-
-These points are settled in the display ticket, with an implementation in hand:
-
-- whether `g` is the right letter, since the `Decimal` format reads it as significant digits of the whole number and may switch to an exponent, where this display is always positional;
-- the text for an uncertainty of zero, and for a carry such as 0.0996 rounding to 0.10;
-- the delta unit shown beside an affine nominal: `Celsius` with a `TemperatureDelta` reads `20.0 ± 0.5 °C`, and the difference of two temperatures reads in the delta unit.
+- With no format spec (`repr`, `str`, `""`, or `"g"`), the uncertainty is shown to **two significant digits** and the nominal is rounded to the same decimal place: `2.500 ± 0.011 W`.
+- A spec with a precision and `g` (`.Ng`, `N >= 1`) chooses `N` significant digits of the uncertainty, so `f"{p:.1g}"` is `2.50 ± 0.01 W`. Unlike `Decimal`'s `g`, `Uncertain`'s `g` counts significant digits of the uncertainty (retaining trailing zeros within those digits) and is always positional, never switching to scientific notation; `.0g` and bare `f` without a `.precision` raise `ValueError`.
+- A spec with a precision and `f` (`.Nf`, `N >= 0`) chooses `N` decimal places for both nominal and uncertainty, as for a quantity: `f"{p:.3f}"` is `2.500 ± 0.011 W` and `f"{p:.0f}"` is `3 ± 0 W`.
+- Both parts are shown in the display unit of `.nominal` (`reading.unit`), so `Volt(5)` with `Millivolt(10)` reads `5.000 ± 0.010 V`, while `.nominal` and `.uncertainty` keep the display units they were built with.
+- Ties round away from zero (`ROUND_HALF_UP`) and each number is rounded **once** from its exact `Fraction` independently of the caller's active `Decimal` context.
+- **Carry:** the decimal place of the least significant digit is read from the *rounded* uncertainty (`rounded_unc.adjusted() - (N - 1)`), so `1.234 ± 0.0996 V` (or exact tie `0.0995 V`) at `2` significant digits shifts up a decade and renders `1.23 ± 0.10 V` rather than `1.234 ± 0.100 V`. When that least significant digit lies left of the decimal point (e.g. `1234 ± 25 V` at `.1g`), both render positionally rounded to that power of ten (`1230 ± 30 V`).
+- **Zero uncertainty:** when `.uncertainty` is zero, `""` and `.Ng` have no leading non-zero uncertainty digit to pick a decimal place, so the nominal renders positionally at full `ScalarQuantity` precision alongside `0` (`5 ± 0 V`, `5.25 ± 0 V`); `.Nf` formats both to the requested `N` decimal places (`5.000 ± 0.000 V`).
+- **Points and differences:** for an affine point or referenced logarithmic level, the uncertainty is converted into steps of the nominal's unit (`uncertainty_canonical / unit.scale`) and shown with the nominal's unit symbol: `plus_minus(Celsius(20), DeltaCelsius(0.5))` reads `20.00 ± 0.50 °C` (`20.0 ± 0.5 °C` at `.1g`), `.to(FAHRENHEIT)` reads `68.00 ± 0.90 °F`, `plus_minus(DecibelMilliwatt(-10), Decibel(0.5))` reads `-10.00 ± 0.50 dBm`, and subtracting two points produces an `Uncertain` of the difference type (`TemperatureDelta`, `Time`, `LogarithmicRatio`) displayed in its difference unit (`ΔK`, `s`, `dB`, convertible to `Δ°C` or `Δ°F` via `.to(...)`).
+- **Formatting parts and unit conversion:** `reading.format_parts(spec)` returns `("nominal ± uncertainty", unit.symbol)` with `" ".join(reading.format_parts(spec)) == format(reading, spec)`. `reading.to(unit)` returns an equal `Uncertain` displaying in `unit` (converting both parts when they share a quantity type, and `.nominal` for a point on a scale), and `reading.auto_scale()` picks the ladder unit from `.nominal` when non-zero or from `.uncertainty` on `.nominal`'s ladder when `.nominal` is zero.
 
 ## Boundaries
 
@@ -223,6 +221,6 @@ The module is not exported from `kuchka` until the last ticket.
 - Every shape is covered, `abs` ships for linear and pure logarithmic quantities with a constrained `self`, and every operation refused by `Q` (including arithmetic on `Angle` and points) is refused on `Uncertain[Q]`.
 - The propagation is exact where it can be, uses the active `Decimal` context for an irrational root, and compares `(nominal, uncertainty)` `Fraction`s exactly under `==` and `hash`.
 - The product, quotient, and power overloads live in generated `kuchka._uncertain_operators` (`ignore_errors = true` in `mypy`, checked in full by `ty` and `pyright`, within +1 s user-file budget), under the _weaker, never wrong_ policy in `docs/concepts/tooling_guarantees.md`.
-- The display follows the GUM, with a choice of significant digits, and the points above are settled in the display ticket.
+- The display follows the GUM (positional `g` showing 2 significant digits of the uncertainty by default, `.Ng` for `N` significant digits, `.Nf` for `N` decimal places, carry read from the rounded uncertainty, full-precision nominal alongside `0` when uncertainty is zero, and point uncertainties scaled into steps of the nominal's unit), paired with `format_parts`, `unit`, `to`, and `auto_scale`.
 - The integrations ship together, behind one text form.
 - The module is not exported from `kuchka` before the last ticket.
