@@ -42,10 +42,10 @@ def test_plus_minus_and_the_constructor_build_the_same_value() -> None:
     )
 
 
-def test_the_text_of_a_value_is_its_two_quantities() -> None:
-    assert repr(plus_minus(Volt(5), Millivolt(10))) == "5 V ± 10 mV"
-    assert str(plus_minus(Volt(5), Millivolt(10))) == "5 V ± 10 mV"
-    assert f"{plus_minus(Ampere(0.5), Milliampere(2))}" == "0.5 A ± 2 mA"
+def test_the_text_of_a_value_follows_the_gum_in_the_unit_of_the_nominal() -> None:
+    assert repr(plus_minus(Volt(5), Millivolt(10))) == "5.000 ± 0.010 V"
+    assert str(plus_minus(Volt(5), Millivolt(10))) == "5.000 ± 0.010 V"
+    assert f"{plus_minus(Ampere(0.5), Milliampere(2))}" == "0.5000 ± 0.0020 A"
 
 
 def test_a_zero_uncertainty_is_an_exact_value() -> None:
