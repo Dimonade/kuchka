@@ -53,6 +53,19 @@ holds a quantity.
 Equality (`==`) and hashing are exact on the canonical `(nominal, uncertainty)`
 `Fraction`s, while irrational square roots round at the active `Decimal` precision.
 
+Display and unit conversion
+---------------------------
+Formatting follows the GUM: by default (`repr`, `str`, `""`, `"g"`), the uncertainty is
+rounded once from its exact value to two significant digits and the nominal is rounded
+once to the same decimal place (`5.000 ± 0.010 V`), both shown in the display unit of
+`.nominal`.
+`f"{reading:.1g}"` chooses a number of significant digits of the uncertainty, and
+`f"{reading:.3f}"` chooses a fixed number of decimal places for both.
+When the uncertainty is zero, `g` and `""` show the nominal at full positional precision
+alongside `0` (`5 ± 0 V`).
+`reading.unit`, `reading.to(unit)`, `reading.auto_scale()`, and
+`reading.format_parts(spec)` work like their counterparts on `ScalarQuantity`.
+
 Examples
 --------
 >>> from kuchka import Ampere
@@ -62,7 +75,7 @@ Examples
 >>> from kuchka.uncertainty import plus_minus
 >>> reading = plus_minus(Volt(5), Millivolt(10))
 >>> reading
-5 V ± 10 mV
+5.000 ± 0.010 V
 >>> reading.nominal
 5 V
 >>> reading.uncertainty
@@ -72,14 +85,14 @@ Examples
 >>> reading.upper_bound(k=2)
 5.02 V
 >>> plus_minus(Volt(4), Millivolt(30)) * plus_minus(Ampere(1), Milliampere(10))
-4 W ± 0.05 W
+4.000 ± 0.050 W
 
-The uncertainty of a point is a difference:
+The uncertainty of a point is a difference, shown in steps of the point's unit:
 
 >>> from kuchka import Celsius
 >>> from kuchka import DeltaCelsius
 >>> plus_minus(Celsius(20), DeltaCelsius(0.5))
-20 °C ± 0.5 Δ°C
+20.00 ± 0.50 °C
 
 An uncertainty is a quantity of the right type, and is not negative:
 
@@ -94,6 +107,7 @@ from __future__ import annotations
 
 import operator
 from fractions import Fraction
+from types import MethodType
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Generic
@@ -108,6 +122,7 @@ from typing import final
 from typing import overload
 
 from kuchka.errors import InvalidMeasurementError
+from kuchka.internal.display import render_uncertain
 from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
@@ -115,11 +130,21 @@ from kuchka.numeric import to_exact
 from kuchka.quantities.base import ScalarQuantity
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from kuchka.quantities.amount import AmountOfSubstance
     from kuchka.quantities.angular import Angle
     from kuchka.quantities.angular import AngularDisplacement
+    from kuchka.quantities.base import AffineQuantity
     from kuchka.quantities.base import LinearQuantity
+    from kuchka.quantities.base import ModularQuantity
     from kuchka.quantities.base import PureLogarithmicQuantity
+    from kuchka.quantities.base import ReferencedLogarithmicQuantity
+    from kuchka.quantities.base.units import AffineUnitDef
+    from kuchka.quantities.base.units import LogarithmicUnitDef
+    from kuchka.quantities.base.units import ReferencedLogarithmicUnitDef
+    from kuchka.quantities.base.units import UnitDef
+    from kuchka.quantities.base.units import _DisplayUnit
     from kuchka.quantities.chemistry.catalytic_activity import CatalyticActivity
     from kuchka.quantities.chemistry.entities_per_amount import EntitiesPerAmount
     from kuchka.quantities.chemistry.molality import Molality
@@ -276,6 +301,18 @@ _Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
 
 _A = TypeVar("_A", bound="LinearQuantity | PureLogarithmicQuantity")
 """A quantity type that has an absolute value: the linear and pure logarithmic ones."""
+
+_U = TypeVar("_U", bound="LinearQuantity | ModularQuantity")
+"""A quantity type displayed in a `UnitDef`: linear and modular quantities."""
+
+_Af = TypeVar("_Af", bound="AffineQuantity[Any]")
+"""A quantity type displayed in an `AffineUnitDef`."""
+
+_Pl = TypeVar("_Pl", bound="PureLogarithmicQuantity")
+"""A quantity type displayed in a `LogarithmicUnitDef`."""
+
+_Rl = TypeVar("_Rl", bound="ReferencedLogarithmicQuantity")
+"""A quantity type displayed in a `ReferencedLogarithmicUnitDef`."""
 
 # BEGIN GENERATED uncertainty types
 _S = TypeVar(
@@ -439,6 +476,15 @@ class _PropagationQuantity(Protocol):
 
     def _canonical_magnitude(self) -> Fraction: ...
     def _uncertainty_with_magnitude(self, magnitude: Fraction) -> Self: ...
+
+
+class _ScaledDisplayUnit(Protocol):
+    """A display unit with its symbol and canonical step size."""
+
+    @property
+    def symbol(self) -> str: ...
+    @property
+    def scale(self) -> Fraction: ...
 
 
 class _UncertainLinear(Protocol):
@@ -627,6 +673,134 @@ class _UncertaintyOf:
         raise AttributeError(f"{type(obj).__name__} is immutable")
 
 
+class _UnitOf:
+    """Types `Uncertain.unit`: the display unit kind of the nominal quantity."""
+
+    @overload
+    def __get__(self, obj: None, owner: type[Any] | None = None) -> _UnitOf: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_U], owner: type[Any] | None = None
+    ) -> UnitDef: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Af], owner: type[Any] | None = None
+    ) -> AffineUnitDef: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Pl], owner: type[Any] | None = None
+    ) -> LogarithmicUnitDef: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Rl], owner: type[Any] | None = None
+    ) -> ReferencedLogarithmicUnitDef: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Q], owner: type[Any] | None = None
+    ) -> _DisplayUnit: ...
+
+    def __get__(
+        self, obj: Uncertain[Any] | None, owner: type[Any] | None = None
+    ) -> Any:
+        """Return the display unit of `obj`, or this descriptor on the class."""
+        if obj is None:
+            return self
+        return obj._nominal.unit  # noqa: SLF001 -- its own state
+
+    def __set__(self, obj: object, value: Never) -> NoReturn:
+        """Refuse an assignment, which a checker then reports on the line it is on."""
+        raise AttributeError(f"{type(obj).__name__} is immutable")
+
+
+def _convert_to(self: Uncertain[Any], unit: object) -> Uncertain[Any]:
+    """Return an equal `Uncertain` that displays in `unit`.
+
+    The value is unchanged, so `reading.to(unit) == reading`.
+    For a quantity that is its own uncertainty type, both `.nominal` and
+    `.uncertainty` take `unit` as their display unit; for a point on a scale,
+    `.nominal` takes `unit` and `.uncertainty` keeps its difference unit while
+    the formatted `Uncertain` shows both in `unit`.
+
+    Raises
+    ------
+    InvalidConversionError
+        `unit` is no unit of the nominal's quantity type.
+
+    Examples
+    --------
+    >>> from kuchka import Celsius
+    >>> from kuchka import DeltaCelsius
+    >>> from kuchka import Millivolt
+    >>> from kuchka import Volt
+    >>> from kuchka.uncertainty import plus_minus
+    >>> from kuchka.units import FAHRENHEIT
+    >>> from kuchka.units import MILLIVOLT
+    >>> plus_minus(Volt(5), Millivolt(10)).to(MILLIVOLT)
+    5000 ± 10 mV
+    >>> plus_minus(Celsius(20), DeltaCelsius(0.5)).to(FAHRENHEIT)
+    68.00 ± 0.90 °F
+
+    """
+    nominal_any: Any = self._nominal
+    uncertainty_any: Any = self._uncertainty
+    converted_nominal = nominal_any.to(unit)
+    if type(uncertainty_any) is type(nominal_any):
+        converted_uncertainty = uncertainty_any.to(unit)
+    else:
+        converted_uncertainty = uncertainty_any
+    if (
+        converted_nominal.unit == nominal_any.unit
+        and converted_uncertainty.unit == uncertainty_any.unit
+    ):
+        return self
+    return _construct(converted_nominal, converted_uncertainty)
+
+
+_convert_to.__name__ = "to"
+_convert_to.__qualname__ = "Uncertain.to"
+
+
+class _ConvertTo:
+    """Types `Uncertain.to` by algebraic shape so every checker narrows `unit`."""
+
+    @overload
+    def __get__(
+        self, obj: None, owner: type[Any] | None = None
+    ) -> Callable[[Uncertain[Any], Any], Uncertain[Any]]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_U], owner: type[Any] | None = None
+    ) -> Callable[[UnitDef], Uncertain[_U]]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Af], owner: type[Any] | None = None
+    ) -> Callable[[AffineUnitDef], Uncertain[_Af]]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Pl], owner: type[Any] | None = None
+    ) -> Callable[[LogarithmicUnitDef], Uncertain[_Pl]]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Rl], owner: type[Any] | None = None
+    ) -> Callable[[ReferencedLogarithmicUnitDef], Uncertain[_Rl]]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Q], owner: type[Any] | None = None
+    ) -> Callable[[_DisplayUnit], Uncertain[_Q]]: ...
+
+    def __get__(
+        self, obj: Uncertain[Any] | None, owner: type[Any] | None = None
+    ) -> Any:
+        """Return `to` bound to `obj`, or the unbound function on the class."""
+        if obj is None:
+            return _convert_to
+        return MethodType(_convert_to, obj)
+
+    def __set__(self, obj: object, value: Never) -> NoReturn:
+        """Refuse an assignment, which a checker then reports on the line it is on."""
+        raise AttributeError(f"{type(obj).__name__} is immutable")
+
+
 @final
 class Uncertain(Generic[_Q]):
     """A quantity and its standard uncertainty.
@@ -671,6 +845,12 @@ class Uncertain(Generic[_Q]):
     A `Temperature` has a `TemperatureDelta`, an `Instant` a `Time`, a referenced
     logarithmic level a `LogarithmicRatio`, and every other quantity has its own type.
     """
+
+    unit = _UnitOf()
+    """The unit this `Uncertain` currently displays in (`self.nominal.unit`)."""
+
+    to = _ConvertTo()
+    """Return an equal `Uncertain` that displays in a given unit."""
 
     # NOTE: see `_UncertaintyOf` for why the point types are written out, and why the
     # constructor is `__new__`: a checker solves `_S` from the arguments of a `__new__`
@@ -5151,9 +5331,80 @@ class Uncertain(Generic[_Q]):
         """Pickle by building again, so a restored value is checked like a new one."""
         return (type(self), (self._nominal, self._uncertainty))
 
+    def auto_scale(self) -> Uncertain[_Q]:
+        """Return an equal `Uncertain` in the unit of its ladder that suits its size.
+
+        When `.nominal` is non-zero, the unit is chosen from `.nominal.auto_scale()`;
+        when `.nominal` is zero and `.uncertainty` is non-zero, the unit is chosen
+        from `.uncertainty` on `.nominal`'s ladder; when the display unit stands on no
+        ladder, `self` is returned unchanged.
+
+        Examples
+        --------
+        >>> from kuchka import Ampere
+        >>> from kuchka import Microampere
+        >>> from kuchka.uncertainty import plus_minus
+        >>> plus_minus(Ampere(0.000045), Microampere(0.5)).auto_scale()
+        45.00 ± 0.50 µA
+        >>> plus_minus(Ampere(0), Microampere(2)).auto_scale()
+        0.0 ± 2.0 µA
+
+        """
+        nominal: Any = self._nominal
+        if nominal.unit not in type(nominal)._ladder_of:  # noqa: SLF001 -- same package
+            return self
+        if _as_propagation_quantity(self._nominal)._canonical_magnitude() != 0:  # noqa: SLF001
+            chosen = nominal.auto_scale().unit
+        elif _as_propagation_quantity(self._uncertainty)._canonical_magnitude() != 0:  # noqa: SLF001
+            uncertainty: Any = self._uncertainty
+            chosen = uncertainty.to(nominal.unit).auto_scale().unit
+        else:
+            chosen = nominal.unit
+        return cast("Uncertain[_Q]", _convert_to(self, chosen))
+
+    def format_parts(self, spec: str = "") -> tuple[str, str]:
+        """Return the formatted `'nominal ± uncertainty'` and the unit symbol apart.
+
+        `spec` is the format specification of `__format__`, and `" ".join` of the two
+        strings equals `format(self, spec)`.
+
+        Examples
+        --------
+        >>> from kuchka import Millivolt
+        >>> from kuchka import Volt
+        >>> from kuchka.uncertainty import plus_minus
+        >>> plus_minus(Volt(5), Millivolt(10)).format_parts()
+        ('5.000 ± 0.010', 'V')
+        >>> plus_minus(Volt(5), Millivolt(10)).format_parts(".1g")
+        ('5.00 ± 0.01', 'V')
+
+        """
+        if not isinstance(spec, str):
+            msg = f"format_parts() argument 1 must be str, not {type(spec).__name__}"
+            raise TypeError(msg)
+        unit = cast("_ScaledDisplayUnit", self._nominal.unit)
+        nominal_value = self._nominal.value_in(self._nominal.unit)
+        uncertainty_value = (
+            _as_propagation_quantity(self._uncertainty)._canonical_magnitude()  # noqa: SLF001
+            / unit.scale
+        )
+        return render_uncertain(nominal_value, uncertainty_value, spec), unit.symbol
+
     @override
     def __repr__(self) -> str:
-        return f"{self._nominal!r} ± {self._uncertainty!r}"
+        return " ".join(self.format_parts())
+
+    @override
+    def __format__(self, format_spec: str) -> str:
+        """Format the pair in the nominal's display unit per the GUM.
+
+        Empty `format_spec` (`f"{reading}"`, `str(reading)`) matches `repr()`, showing
+        two significant digits of the uncertainty and rounding the nominal to the same
+        decimal place.
+        `f"{reading:.Ng}"` chooses `N` significant digits of the uncertainty, and
+        `f"{reading:.Nf}"` chooses `N` decimal places for both.
+        """
+        return " ".join(self.format_parts(format_spec))
 
 
 def _coverage(k: object) -> Any:  # noqa: ANN401 -- a Fraction, which the caller scales by
@@ -5210,7 +5461,7 @@ def plus_minus(nominal: Any, uncertainty: Any) -> Any:
     >>> from kuchka import Ampere
     >>> from kuchka import Milliampere
     >>> plus_minus(Ampere(0.5), Milliampere(2))
-    0.5 A ± 2 mA
+    0.5000 ± 0.0020 A
 
     """
     return Uncertain(nominal, uncertainty)
