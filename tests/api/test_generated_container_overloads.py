@@ -435,3 +435,37 @@ def test_the_mixin_module_holds_the_overloads_and_one_delegation_each() -> None:
 def test_an_unknown_type_name_is_refused() -> None:
     with pytest.raises(SystemExit, match="Voltge"):
         _declarations(_spec(kinds=("Voltge",)))
+
+
+def test_a_set_of_overloads_at_the_limit_of_mypy_carries_the_ignore_of_it() -> None:
+    below = ["    @overload", "    def f(self) -> int: ..."] * (
+        generator.MYPY_OVERLOAD_LIMIT - 1
+    )
+    at = [*below, "    @overload", "    def f(self) -> str: ..."]
+    assert generator.mark_limit(below) == below
+    marked = generator.mark_limit(at)
+    assert (
+        marked[0] == "    @overload  # type: ignore[performance-limit, unused-ignore]"
+    )
+    assert marked[1:] == at[1:]
+
+
+def test_a_generated_set_over_the_limit_is_marked_in_its_class() -> None:
+    declared = generator.container_declarations(
+        generator.Container(
+            module="x",
+            name="Box",
+            operators="x_operators",
+            with_quantities=True,
+            operands=("Time", "Mass", "Proportion", "Length", "Current"),
+        ),
+        generator.linear_types(),
+    )
+    big = [
+        m
+        for m, lines in declared.items()
+        if len(lines) // 2 >= generator.MYPY_OVERLOAD_LIMIT
+    ]
+    assert big
+    for method in big:
+        assert declared[method][0].endswith(generator.LIMIT_IGNORE)
