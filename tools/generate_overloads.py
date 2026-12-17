@@ -171,6 +171,27 @@ def declarations(types: list[type[LinearQuantity]]) -> dict[str, dict[str, list[
     return out
 
 
+MYPY_OVERLOAD_LIMIT = 50
+"""The number of overloads from which mypy 2.5 reports `performance-limit`.
+
+mypy compares the overloads of a method pairwise when it checks the module that defines
+them, and from 2.5 it reports an error for a method with this many, and compares fewer
+of them.
+The report is a message about the checker and not about the code, so the first overload
+of such a method carries an ignore for it, which also names `unused-ignore` so that the
+releases before 2.5 do not report the comment.
+"""
+LIMIT_IGNORE = "  # type: ignore[performance-limit, unused-ignore]"
+
+
+def mark_limit(lines: list[str]) -> list[str]:
+    """Return `lines`, with the ignore of the checker's limit on the first overload."""
+    count = sum(1 for line in lines if line.strip() == "@overload")
+    if count < MYPY_OVERLOAD_LIMIT:
+        return lines
+    return [lines[0] + LIMIT_IGNORE, *lines[1:]]
+
+
 def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
     parameter = PARAMETERS.get(method, "other")
     lines = []
@@ -181,7 +202,7 @@ def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
         ]
     fallback = FALLBACKS.get(method, FALLBACK)
     lines += [f"{INDENT}@overload", f"{INDENT}def {method}(self, {fallback}: ..."]
-    return lines
+    return mark_limit(lines)
 
 
 MAX_OVERLOADS = 8000
@@ -420,11 +441,13 @@ class _Declarer:
             )
             raise SystemExit(msg)
         return {
-            method: [
-                line
-                for _, lines in sorted(entries, key=lambda e: e[0])
-                for line in lines
-            ]
+            method: mark_limit(
+                [
+                    line
+                    for _, lines in sorted(entries, key=lambda e: e[0])
+                    for line in lines
+                ]
+            )
             for method, entries in self.entries.items()
         }
 

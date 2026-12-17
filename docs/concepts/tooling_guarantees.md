@@ -27,10 +27,11 @@ A floor never takes a feature away. A feature ships when the held tools enforce 
 
 ## Where a checker is weaker today
 
-| Checker            | What it does                                                                                                            | How it is held                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `ty` 1.x           | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument. | A strict expected failure in the contract test, which fails once `ty` refuses the sum. |
-| `mypy` 1.11 to 2.4 | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.          | The test of the feature runs its refusals on the tools that enforce them.              |
+| Checker                 | What it does                                                                                                                                                                                        | How it is held                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ty` 1.x                | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument.                                                                             | A strict expected failure in the contract test, which fails once `ty` refuses the sum.                           |
+| `mypy` 1.11 to 2.4      | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.                                                                                      | The test of the feature runs its refusals on the tools that enforce them.                                        |
+| `ty`, `mypy`, `pyright` | Accept a vector built from components of different types, such as `Vector3(Metre(1), Second(1), Metre(0))`: the type variable is bound, so the checker joins the two types. The runtime refuses it. | A strict expected failure in the contract test, which fails once the constructor is typed by the quantity types. |
 
 A method that exists only for some quantity types, such as `abs` on a wrapper of a quantity, is declared with a `self` bound to what supports it: `def __abs__(self: Wrapper[_A]) -> Wrapper[_A]` with `_A` bound to `SupportsAbs[Any]`.
 `ty` and `pyright` refuse the wrapper of an `Angle` or a `Temperature`, and accept the wrapper of a `Voltage`.
@@ -64,15 +65,17 @@ Container(
 
 ### Why the module is left out of the mypy run
 
-mypy compares the overloads of one method pairwise, so the time to check a module grows with the square of their number.
+mypy compares the overloads of one method pairwise, so the time to check a module grows with the square of their number, and from 2.5 it reports `performance-limit` for a method with 50 or more and compares fewer of them.
+The generator puts an ignore for that report on the first overload of such a method, and names `unused-ignore` in it so that the older releases stay quiet.
 For one container with every linear type declared, about 6,600 overloads, the measurement on one machine was:
 
-| What runs                               | Time   |
-| --------------------------------------- | ------ |
-| `mypy --strict`, the module checked     | 133 s  |
-| `mypy --strict`, the module left out    | 1.7 s  |
-| `ty`, the module and the container      | 0.14 s |
-| `pyright`, the module and the container | 10.8 s |
+| What runs                                  | Time   |
+| ------------------------------------------ | ------ |
+| `mypy` 2.4 `--strict`, the module checked  | 133 s  |
+| `mypy` 2.5 `--strict`, the module checked  | 13 s   |
+| `mypy` 2.5 `--strict`, the module left out | 1.7 s  |
+| `ty`, the module and the container         | 0.14 s |
+| `pyright`, the module and the container    | 10.8 s |
 
 The project's `mypy` configuration lists each generated module with `ignore_errors`, which leaves its errors out and keeps its types, so the hand-written container is still checked against them.
 A test holds the list to the containers the tool knows.
