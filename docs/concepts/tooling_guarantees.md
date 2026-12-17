@@ -65,15 +65,17 @@ Container(
 
 ### Why the module is left out of the mypy run
 
-mypy compares the overloads of one method pairwise, so the time to check a module grows with the square of their number.
+mypy compares the overloads of one method pairwise, so the time to check a module grows with the square of their number, and from 2.5 it reports `performance-limit` for a method with 50 or more and compares fewer of them.
+The generator puts an ignore for that report on the first overload of such a method, and names `unused-ignore` in it so that the older releases stay quiet.
 For one container with every linear type declared, about 6,600 overloads, the measurement on one machine was:
 
-| What runs                               | Time   |
-| --------------------------------------- | ------ |
-| `mypy --strict`, the module checked     | 133 s  |
-| `mypy --strict`, the module left out    | 1.7 s  |
-| `ty`, the module and the container      | 0.14 s |
-| `pyright`, the module and the container | 10.8 s |
+| What runs                                  | Time   |
+| ------------------------------------------ | ------ |
+| `mypy` 2.4 `--strict`, the module checked  | 133 s  |
+| `mypy` 2.5 `--strict`, the module checked  | 13 s   |
+| `mypy` 2.5 `--strict`, the module left out | 1.7 s  |
+| `ty`, the module and the container         | 0.14 s |
+| `pyright`, the module and the container    | 10.8 s |
 
 The project's `mypy` configuration lists each generated module with `ignore_errors`, which leaves its errors out and keeps its types, so the hand-written container is still checked against them.
 A test holds the list to the containers the tool knows.

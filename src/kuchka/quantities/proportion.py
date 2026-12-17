@@ -181,7 +181,7 @@ class Proportion(LinearQuantity):
     __slots__ = ()
 
     # BEGIN GENERATED __mul__
-    @overload
+    @overload  # type: ignore[performance-limit, unused-ignore]
     def __mul__(self, other: AbsorbedDose) -> AbsorbedDose: ...
     @overload
     def __mul__(self, other: AbsorbedDoseRate) -> AbsorbedDoseRate: ...
