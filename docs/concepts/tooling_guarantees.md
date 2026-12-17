@@ -27,10 +27,11 @@ A floor never takes a feature away. A feature ships when the held tools enforce 
 
 ## Where a checker is weaker today
 
-| Checker            | What it does                                                                                                            | How it is held                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `ty` 1.x           | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument. | A strict expected failure in the contract test, which fails once `ty` refuses the sum. |
-| `mypy` 1.11 to 2.4 | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.          | The test of the feature runs its refusals on the tools that enforce them.              |
+| Checker                 | What it does                                                                                                                                                                                        | How it is held                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ty` 1.x                | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument.                                                                             | A strict expected failure in the contract test, which fails once `ty` refuses the sum.                           |
+| `mypy` 1.11 to 2.4      | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.                                                                                      | The test of the feature runs its refusals on the tools that enforce them.                                        |
+| `ty`, `mypy`, `pyright` | Accept a vector built from components of different types, such as `Vector3(Metre(1), Second(1), Metre(0))`: the type variable is bound, so the checker joins the two types. The runtime refuses it. | A strict expected failure in the contract test, which fails once the constructor is typed by the quantity types. |
 
 A method that exists only for some quantity types, such as `abs` on a wrapper of a quantity, is declared with a `self` bound to what supports it: `def __abs__(self: Wrapper[_A]) -> Wrapper[_A]` with `_A` bound to `SupportsAbs[Any]`.
 `ty` and `pyright` refuse the wrapper of an `Angle` or a `Temperature`, and accept the wrapper of a `Voltage`.
