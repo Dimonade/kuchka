@@ -19,6 +19,7 @@ from kuchka import errors
 from kuchka import parsing
 from kuchka import quantities as quantities_pkg
 from kuchka import units as units_pkg
+from kuchka import vectors
 from kuchka.quantities.base import AffineQuantity
 from kuchka.quantities.base import AffineUnitDef
 from kuchka.quantities.base import LinearQuantity
@@ -180,6 +181,7 @@ def _promoted_by_policy() -> set[str]:
         | quantity_types
         | set(errors.__all__)
         | set(parsing.__all__)
+        | set(vectors.__all__)
         | {"__version__", "bounds", "codata_2022", "icrp_103", "wire"}
     )
 
