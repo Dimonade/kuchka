@@ -27,11 +27,10 @@ A floor never takes a feature away. A feature ships when the held tools enforce 
 
 ## Where a checker is weaker today
 
-| Checker                 | What it does                                                                                                                                                                                        | How it is held                                                                                                   |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `ty` 1.x                | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument.                                                                             | A strict expected failure in the contract test, which fails once `ty` refuses the sum.                           |
-| `mypy` 1.11 to 2.4      | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.                                                                                      | The test of the feature runs its refusals on the tools that enforce them.                                        |
-| `ty`, `mypy`, `pyright` | Accept a vector built from components of different types, such as `Vector3(Metre(1), Second(1), Metre(0))`: the type variable is bound, so the checker joins the two types. The runtime refuses it. | A strict expected failure in the contract test, which fails once the constructor is typed by the quantity types. |
+| Checker            | What it does                                                                                                            | How it is held                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ty` 1.x           | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument. | A strict expected failure in the contract test, which fails once `ty` refuses the sum. |
+| `mypy` 1.11 to 2.4 | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.          | The test of the feature runs its refusals on the tools that enforce them.              |
 
 A method that exists only for some quantity types, such as `abs` on a wrapper of a quantity, is declared with a `self` bound to what supports it: `def __abs__(self: Wrapper[_A]) -> Wrapper[_A]` with `_A` bound to `SupportsAbs[Any]`.
 `ty` and `pyright` refuse the wrapper of an `Angle` or a `Temperature`, and accept the wrapper of a `Voltage`.
@@ -48,7 +47,9 @@ A container that is generic over quantities (a vector, an array, a value with an
 - The `self` of each overload names the quantity type, and the result names the container: `def __mul__(self: _ArrayOperators[Voltage], other: Array[Current]) -> Array[Power]`.
 - A container declares the forms it has: container with container, container with a quantity in either order, container with a number, powers, `dot`, and listed tables such as a cross product.
   A pair the registry has no result for is not declared, so a checker refuses it.
-- A container with its own type variable, because it holds more than linear quantities, names it in the specification.
+- A container with its own type variable, because it holds more than linear quantities, names it in the specification, and it names any quantity type as a kind, whatever its shape.
+- The kinds a plain number scales are listed when a shape is not scaled, such as a point on a scale, and a container with no meaning for `number / container` turns the reciprocal off.
+- The constructor of a container is typed by a type variable constrained to the quantity types, which the tool writes into the module of the mixin, and a constraint is never joined: `Vector3(Metre(1), Second(1), Metre(0))` is refused by every checker, where a bound type variable would be joined to `LinearQuantity`.
 
 <!-- doc-test: skip a specification for the generator tool, not library code -->
 

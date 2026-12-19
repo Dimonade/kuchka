@@ -82,8 +82,9 @@ def reveal(
     return _reveal_with_pyright(path, reduce)
 
 
-REFUSALS = ("[operator]", "[call-overload]")
-"""The mypy error codes of an operator or a method call that has no overload."""
+REFUSALS = ("[operator]", "[call-overload]", "[type-var]")
+"""The mypy error codes of an operator or a call that has no overload, and of a type
+that is not one of the types a variable is constrained to."""
 
 
 def _reveal_with_mypy(

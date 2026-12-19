@@ -1,12 +1,9 @@
-"""Where a type checker does not yet refuse what a vector refuses when it is built.
+"""A vector of components of two types is refused when it is written.
 
-The components of a vector are quantities of one type, and `Vector3(Metre(1),
-Second(1), Metre(0))` is an error when it runs.
-The type variable of a vector is bound to the linear quantities, so the three
-checkers join the two types in the arguments (to a union, or to `LinearQuantity`) and
-accept it.
-Each is an expected failure that fails once the checker refuses the line, which is when
-the constructor is typed by the quantity types themselves.
+The components of a vector are quantities of one type, and `Vector3(Metre(1), Second(1),
+Metre(0))` is an error when it runs.
+The constructor is typed by a type variable that is constrained to the quantity types,
+and a constraint is never joined, so each checker refuses the line.
 """
 
 from __future__ import annotations
@@ -22,23 +19,25 @@ from tests.support.static_checkers import reveal
 if TYPE_CHECKING:
     from pathlib import Path
 
+LINES = {
+    "two types in three components": "Vector3(Metre(1), Second(1), Metre(0))",
+    "two types in two components": "Vector2(Metre(1), Second(1))",
+    "a temperature": "Vector3(Celsius(1), Celsius(2), Celsius(3))",
+    "plain numbers": "Vector2(1, 2)",
+}
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "the checkers join the types of the components of a vector, so a vector of "
-        "two kinds of quantity is accepted when it is written and refused when it runs"
-    ),
-)
+
 @pytest.mark.parametrize("checker", CHECKERS)
-def test_a_vector_of_two_kinds_of_quantity_is_refused_when_it_is_written(
+def test_a_vector_that_cannot_be_made_is_refused_when_it_is_written(
     checker: str, tmp_path: Path
 ) -> None:
     require_or_skip(checker)
-    path = tmp_path / "mixed.py"
-    path.write_text(
-        "from kuchka import Metre, Second, Vector3\n"
-        "reveal_type(Vector3(Metre(1), Second(1), Metre(0)))\n",
-        encoding="utf-8",
-    )
-    assert reveal(checker, path) == {2: None}
+    lines = ["from kuchka import Celsius, Metre, Second, Vector2, Vector3"]
+    lines += [f"reveal_type({line})" for line in LINES.values()]
+    path = tmp_path / "refused.py"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    verdicts = reveal(checker, path)
+    accepted = [
+        what for number, what in enumerate(LINES, start=2) if verdicts.get(number)
+    ]
+    assert not accepted, f"{checker} accepted {accepted}"
