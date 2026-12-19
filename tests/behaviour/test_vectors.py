@@ -194,11 +194,6 @@ def test_dividing_a_vector_by_zero_is_refused() -> None:
         _stage() / 0
 
 
-def test_a_vector_is_not_scaled_by_a_quantity_yet() -> None:
-    with pytest.raises(TypeError, match="unsupported operand"):
-        _stage() * Second(2)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
-
-
 def test_scaling_by_nonsense_is_refused() -> None:
     with pytest.raises(InvalidMeasurementError):
         _stage() * float("nan")

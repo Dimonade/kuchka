@@ -4,14 +4,20 @@ Each line that ends in `# type: ignore` is wrong, and the checker has to say so;
 `warn_unused_ignores` turns a line that is accepted into an error.
 """
 
+from kuchka import Area
 from kuchka import Celsius
+from kuchka import Energy
 from kuchka import Force
+from kuchka import Kilogram
 from kuchka import Length
 from kuchka import Metre
+from kuchka import MetrePerSecond
 from kuchka import Newton
 from kuchka import Second
+from kuchka import Torque
 from kuchka import Vector2
 from kuchka import Vector3
+from kuchka import Velocity
 from kuchka.units import METRE
 
 # What is accepted, and what it is.
@@ -25,9 +31,26 @@ moved: Vector3[Length] = position + zero
 reach: Length = position.norm()
 close: bool = position.is_close(zero, tolerance=Metre(1))
 x, y, z = position
+force: Vector3[Force] = Vector3(Newton(1), Newton(2), Newton(3))
+speed: Vector3[Velocity] = position / Second(2)
+back: Vector3[Length] = speed * Second(2)
+flipped: Vector3[Length] = Second(2) * speed
+work: Energy = Vector3(Newton(1), Newton(0), Newton(0)).dot(position)
+turning: Vector3[Torque] = position.cross(Vector3(Newton(0), Newton(1), Newton(0)))
+square: Area = position.norm_squared()
+turn: Torque = plane.cross_z(Vector2(Newton(0), Newton(1)))
 
 # What is refused.
-force: Vector3[Force] = Vector3(Newton(1), Newton(2), Newton(3))
+Vector3(Metre(1), Second(1), Metre(0))  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
+Second(1) / position  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+position * Metre(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+Vector3(Kilogram(1), Kilogram(1), Kilogram(1)) * Second(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+Vector3(Newton(1), Newton(1), Newton(1)).cross(force)  # type: ignore[misc]  # ty: ignore[no-matching-overload]
+force.cross(position)  # type: ignore[misc]  # ty: ignore[no-matching-overload]
+position.dot(plane)  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
+wrong_square: Area = Vector3(
+    MetrePerSecond(1), MetrePerSecond(1), MetrePerSecond(1)
+).norm_squared()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 position + force  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 Vector3(Celsius(1), Celsius(2), Celsius(3))  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
 Vector2(1, 2)  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
