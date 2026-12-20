@@ -9,6 +9,9 @@ import msgspec
 
 from kuchka import Ampere
 from kuchka import Current
+from kuchka import Length
+from kuchka import Vector2
+from kuchka import Vector3
 from kuchka import Volt
 from kuchka import Voltage
 from kuchka.msgspec import kuchka_dec_hook
@@ -35,3 +38,16 @@ wrong_field: Current = decoded.v  # type: ignore[assignment]  # ty: ignore[inval
 from_instance = Payload(v=Volt(4.2))  # OK
 _string_constructor = Payload(v="4.2 V")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _wrong_instance = Payload(v=Ampere(1))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+class Pose(msgspec.Struct):
+    """A position that is a vector."""
+
+    position: Vector3[Length]
+
+
+pose: Pose = msgspec.json.decode(
+    b'{"position": "[1, 2, 0] m"}', type=Pose, dec_hook=kuchka_dec_hook
+)  # OK
+at: Vector3[Length] = pose.position  # OK
+wrong_vector: Vector2[Length] = pose.position  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
