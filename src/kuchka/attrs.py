@@ -74,6 +74,8 @@ from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_table_of
+from kuchka.internal.vector_wire import name_of
+from kuchka.internal.vector_wire import vector_parts
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.wire import load
 
@@ -87,9 +89,30 @@ if TYPE_CHECKING:
 
     from kuchka.quantities import Proportion
     from kuchka.quantities.base.storage import ScalarQuantity
+    from kuchka.vectors import Vector2
+    from kuchka.vectors import Vector3
 
 _QuantityT = TypeVar("_QuantityT", bound="ScalarQuantity[Any]")
 _OrderedT = TypeVar("_OrderedT", bound=_OrderedScalarMixin)
+_VectorT = TypeVar("_VectorT", bound="Vector2[Any] | Vector3[Any]")
+
+
+@overload
+def parse_field(
+    quantity: type[_VectorT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> Callable[[_VectorT | str | Mapping[str, object]], _VectorT]: ...
+
+
+@overload
+def parse_field(
+    quantity: Callable[..., _VectorT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> Callable[[_VectorT | str | Mapping[str, object]], _VectorT]: ...
 
 
 @overload
@@ -113,7 +136,7 @@ def parse_field(
 
 
 def parse_field(
-    quantity: type[Any],
+    quantity: Any,
     *,
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
     require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
@@ -156,12 +179,14 @@ def parse_field(
     """
     policy = archaic_policy_of(allow_archaic)
     presence = unit_presence_policy_of(require_unit)
-    unit_table_of(quantity)
+    parts = vector_parts(quantity)
+    unit_table_of(quantity if parts is None else parts[1])
 
     def convert(value: object) -> Any:  # noqa: ANN401 -- an instance of `quantity`
         return load(value, quantity, allow_archaic=policy, require_unit=presence)
 
-    convert.__name__ = convert.__qualname__ = f"parse_field({quantity.__name__})"
+    name = quantity.__name__ if parts is None else name_of(*parts)
+    convert.__name__ = convert.__qualname__ = f"parse_field({name})"
     return convert
 
 
