@@ -91,8 +91,11 @@ from kuchka.internal.reading import ArchaicPolicy
 from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import unit_presence_policy_of
+from kuchka.internal.vector_wire import vector_parts
 from kuchka.internal.wire_schema import json_schema
 from kuchka.quantities.base.storage import ScalarQuantity
+from kuchka.vectors import Vector2
+from kuchka.vectors import Vector3
 from kuchka.wire import dump
 from kuchka.wire import load
 
@@ -100,9 +103,14 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-def _is_quantity_type(target: object) -> TypeGuard[type[ScalarQuantity[Any]]]:
-    """Return whether `target` is a quantity type, the only kind these hooks serve."""
-    return isinstance(target, type) and issubclass(target, ScalarQuantity)
+def _is_quantity_type(target: object) -> TypeGuard[type[Any]]:
+    """Return whether `target` is a quantity type or a vector of one, which these serve.
+
+    A vector is `Vector3[Length]`, with its quantity type given.
+    """
+    if isinstance(target, type) and issubclass(target, ScalarQuantity):
+        return True
+    return vector_parts(target) is not None
 
 
 def make_dec_hook(
@@ -166,7 +174,7 @@ def kuchka_enc_hook(obj: object) -> Any:  # noqa: ANN401 -- msgspec's hook type
         `obj` is no quantity, which lets the hooks of an application take it.
 
     """
-    if isinstance(obj, ScalarQuantity):
+    if isinstance(obj, ScalarQuantity | Vector2 | Vector3):
         return dump(obj)
     raise NotImplementedError
 
@@ -184,6 +192,9 @@ def kuchka_schema_hook(target: type) -> dict[str, Any]:
     dict
         The JSON Schema of the quantity type: a string that names it, and for a
         `Proportion` also a number.
+        A vector is a string written as numbers in brackets and a unit; `msgspec`
+        passes the schema hook the vector class, so the string does not name the
+        quantity type.
 
     Raises
     ------
@@ -191,6 +202,19 @@ def kuchka_schema_hook(target: type) -> dict[str, Any]:
         `target` is no quantity type.
 
     """
+    if target in {Vector2, Vector3}:
+        # msgspec hands the schema hook the class and not `Vector3[Length]`, so the
+        # quantity type is not known here.
+        name = target.__name__
+        example = "[1, 2] m" if target is Vector2 else "[1, 2, 0] m"
+        return {
+            "type": "string",
+            "description": (
+                f"A {name}, written as numbers in brackets and a unit, "
+                f'such as "{example}".'
+            ),
+            "examples": [example],
+        }
     if not _is_quantity_type(target):
         raise NotImplementedError
     return json_schema(target)

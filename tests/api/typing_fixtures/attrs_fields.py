@@ -12,7 +12,10 @@ import attrs
 
 from kuchka import Ampere
 from kuchka import Current
+from kuchka import Length
 from kuchka import Proportion
+from kuchka import Vector2
+from kuchka import Vector3
 from kuchka import Volt
 from kuchka import Voltage
 from kuchka.attrs import parse_field
@@ -43,3 +46,16 @@ wrong_attribute: Current = from_text.threshold  # type: ignore[assignment]  # ty
 _bare_number = SensorSpec(3.3, 0.25)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _wrong_quantity = SensorSpec(Ampere(1), 0.25)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 _not_a_quantity_type = parse_field(Volt)  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
+
+
+@attrs.define(frozen=True)
+class Stage:
+    """A position that is a vector."""
+
+    position: Vector3[Length] = attrs.field(converter=parse_field(Vector3[Length]))
+
+
+stage_from_text = Stage("[1, 2, 0] m")  # OK
+stage_position: Vector3[Length] = stage_from_text.position  # OK
+wrong_vector: Vector2[Length] = stage_from_text.position  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+_bare_number_vector = Stage(3.3)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

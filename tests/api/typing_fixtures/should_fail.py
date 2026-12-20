@@ -265,9 +265,9 @@ wrong_headroom: Power = KilovoltAmpere(5) - VoltAmpere(3200)  # type: ignore[ass
 # `parse` builds the quantity type it is given from text.
 parsed: Voltage = parse("5 mV", Voltage)  # OK
 wrong_quantity: Current = parse("5 mV", Voltage)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-_parse_a_number = parse(5, Voltage)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-_parse_a_constructor = parse("5 mV", Volt)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-_parse_with_a_word = parse("5 mV", Voltage, allow_archaic="yes")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+_parse_a_number = parse(5, Voltage)  # type: ignore[call-overload]  # ty: ignore[invalid-argument-type]
+_parse_a_constructor = parse("5 mV", Volt)  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
+_parse_with_a_word = parse("5 mV", Voltage, allow_archaic="yes")  # type: ignore[call-overload]  # ty: ignore[invalid-argument-type]
 
 # `format_parts` returns the magnitude and the symbol as two strings.
 parts: tuple[str, str] = Volt(1234.5).format_parts(".2f")  # OK
@@ -276,7 +276,7 @@ _bad_spec = Volt(1).format_parts(2)  # type: ignore[arg-type]  # ty: ignore[inva
 # `wire.load` builds the quantity type it is given from what a boundary delivers.
 loaded: Voltage = wire.load("5 mV", Voltage)  # OK
 wrong_loaded: Current = wire.load("5 mV", Voltage)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-_load_a_constructor = wire.load("5 mV", Volt)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+_load_a_constructor = wire.load("5 mV", Volt)  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
 dumped: str = wire.dump(Volt(5))  # OK
 _dump_a_string = wire.dump("5 V")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 

@@ -30,4 +30,4 @@ percent: Proportion = convert_proportion("25 %")  # OK
 ratio: Proportion = convert_lenient(0.25)  # OK
 
 # Only a quantity type with units has a converter.
-_not_a_quantity_type = parse_field(Volt)  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
+_not_a_quantity_type = parse_field(Volt)  # type: ignore[type-var]  # ty: ignore[no-matching-overload]
