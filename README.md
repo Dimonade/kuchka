@@ -1363,7 +1363,7 @@ Planned for `1.0.0` and after: report and tabular data-layer integrations, `Comp
 `kuchka` follows [semantic versioning][semver].
 Before `1.0.0`, a breaking change comes with a minor version bump and is listed under `Changed` or `Removed` in the changelog.
 A patch release keeps existing code working.
-`1.0.0` follows `0.2.0` after a stability period of about a month, in which the API is expected to hold.
+Currently, a number of additive features are being developed, which will be `0.x.0` until ready to be bumped to 1.0.0.
 
 ### Compatibility
 
