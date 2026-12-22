@@ -5,11 +5,15 @@ This page says which tools a claim covers, what a tool may get wrong without the
 
 ## What is promised
 
-| Tier         | Releases                               | Promise                                                                                                          |
-| ------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Held         | The newest `ty`, `mypy`, and `pyright` | Every claim of the library holds, and is checked on every change. The gaps listed below are the only exceptions. |
-| Kept         | Older releases, down to the floor      | Valid code is accepted and no checker fails on the library. A refusal the newest tools make may be missing.      |
-| Runtime only | Anything older                         | The library works at run time. It makes no static promise.                                                       |
+| Tier         | Releases                               | Valid code | Refusals       | Checked         |
+| ------------ | -------------------------------------- | ---------- | -------------- | --------------- |
+| Held         | The newest `ty`, `mypy`, and `pyright` | accepted   | all of them    | on every change |
+| Kept         | Older releases, down to the floor      | accepted   | may be missing | on every change |
+| Runtime only | Anything older                         | no promise | no promise     | not checked     |
+
+The held tier has every claim of the library, with the gaps listed below as the only exceptions.
+A tool in the kept tier is not allowed to fail on the library, and a refusal that the newest tools make may be missing.
+The library works at run time in every tier, and only the static promise differs.
 
 The floor is `mypy` 1.11 today; `ty` and `pyright` are held on their newest release only.
 The floor is reviewed at every minor release and only moves forward, so that it is a release no more than about a year old, and a move is a changelog line.
@@ -27,11 +31,25 @@ A floor never takes a feature away. A feature ships when the held tools enforce 
 
 ## Where a checker is weaker today
 
-| Checker            | What it does                                                                                                                                                                                                                                                                             | How it is held                                                                               |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `ty` 1.x           | Accepts `+`, `-`, `<`, and `>=` between two different quantities: it reads the `Self` of the operand from the argument.                                                                                                                                                                  | A strict expected failure in the contract test, which fails once `ty` refuses the sum.       |
-| `mypy` 1.11 to 2.4 | Does not enforce a constrained `self`: a method that exists for some quantity types is accepted on the others.                                                                                                                                                                           | The test of the feature runs its refusals on the tools that enforce them.                    |
-| `mypy`             | Accepts a vector read into an annotation of another vector type, as in `x: Vector3[Time] = wire.load(text, Vector3[Length])`: before 2.2 it types `Vector3[Length]` as a call of the constructor and refuses a valid annotation, so the readers take any callable that returns a vector. | A strict expected failure in the contract test, which fails once the fallback is not needed. |
+| Checker | Releases      | Where                               | What is accepted                     | Held by                               |
+| ------- | ------------- | ----------------------------------- | ------------------------------------ | ------------------------------------- |
+| `ty`    | 1.x           | `a + b`, `a - b`, `a < b`, `a >= b` | two different quantities             | an expected failure                   |
+| `mypy`  | 1.11 to 2.4   | a method with a constrained `self`  | the types it is constrained against  | refusals tested on `ty` and `pyright` |
+| `mypy`  | every release | `x: Vector3[Time] = wire.load(...)` | an annotation of another vector type | an expected failure                   |
+
+Each is a refusal that is missing, and none is a refusal of valid code.
+An expected failure is a strict `xfail` in a contract test, which fails once the checker refuses the line, so that the row is removed when the gap is closed.
+
+**`ty` and the sum of two quantities.**
+`ty` reads the `Self` of an operand as the type of the argument, so `Volt(5) + Ampere(2)` is a `Voltage | Current` and not an error.
+A vector is not affected, because its class is generic and `ty` refuses `Vector3[Length] + Vector3[Force]`.
+
+**`mypy` and a constrained `self`.**
+`mypy` does not enforce the type a `self` is constrained to, so a method that exists for some quantity types is accepted on the others, on every release from 1.11 to 2.4.1.
+
+**`mypy` and a vector that is read.**
+Before 2.2, `mypy` types `Vector3[Length]` as a call of the constructor, which refuses a valid annotation on `x: Vector3[Length] = wire.load(text, Vector3[Length])`.
+`parse`, `load`, and `from_dict` therefore also take any callable that returns a vector, and `mypy` then accepts a vector of another type read into the annotation.
 
 A method that exists only for some quantity types, such as `abs` on a wrapper of a quantity, is declared with a `self` bound to what supports it: `def __abs__(self: Wrapper[_A]) -> Wrapper[_A]` with `_A` bound to `SupportsAbs[Any]`.
 `ty` and `pyright` refuse the wrapper of an `Angle` or a `Temperature`, and accept the wrapper of a `Voltage`.
