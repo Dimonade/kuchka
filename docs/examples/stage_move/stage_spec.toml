@@ -1,0 +1,14 @@
+# A three-axis stage: how far each axis travels, and how fast it may move.
+# Each vector is written as numbers in brackets and one unit, in the order x, y, z.
+[stage]
+travel_min = "[0, 0, 0] mm"
+travel_max = "[300, 200, 50] mm"
+max_speed = "[0.2, 0.2, 0.02] m/s"
+
+# The move: where the probe is, where it goes, how fast it travels along the path, and
+# the constant drag of its cable against the move.
+[move]
+start = "[10, 10, 5] mm"
+target = "[250, 190, 5] mm"
+feed = "0.1 m/s"
+drag = "[-0.8, -0.6, 0] N"

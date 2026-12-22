@@ -82,8 +82,9 @@ def reveal(
     return _reveal_with_pyright(path, reduce)
 
 
-REFUSALS = ("[operator]", "[call-overload]")
-"""The mypy error codes of an operator or a method call that has no overload."""
+REFUSALS = ("[operator]", "[call-overload]", "[type-var]")
+"""The mypy error codes of an operator or a call that has no overload, and of a type
+that is not one of the types a variable is constrained to."""
 
 
 def _reveal_with_mypy(
@@ -183,3 +184,38 @@ def weaker_than(checker: str, release: tuple[int, ...]) -> bool:
     expectation for such a checker, and a test of an acceptance keeps it.
     """
     return version(checker) < release
+
+
+def error_lines(checker: str, path: Path) -> set[int]:
+    """Return the lines of the file at `path` on which `checker` reports an error."""
+    if checker == "mypy":
+        command = [sys.executable, "-m", "mypy", "--strict", str(path)]
+    elif checker == "pyright":
+        command = ["pyright", "--outputjson", "--pythonpath", sys.executable, str(path)]
+    else:
+        command = [
+            "ty",
+            "check",
+            "--python",
+            sys.prefix,
+            "--config-file",
+            str(TY_CONFIG),
+            "--output-format",
+            "concise",
+            str(path),
+        ]
+    out = subprocess.run(command, capture_output=True, text=True, check=False).stdout
+    if checker == "pyright":
+        return {
+            d["range"]["start"]["line"] + 1
+            for d in json.loads(out)["generalDiagnostics"]
+            if d["severity"] == "error"
+        }
+    pattern = (
+        r".*?:(\d+):(?:\d+:)? (?:error)[\[:]"
+        if checker == "ty"
+        else r".*?:(\d+): error:"
+    )
+    return {
+        int(m.group(1)) for m in map(re.compile(pattern).match, out.splitlines()) if m
+    }

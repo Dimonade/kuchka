@@ -115,9 +115,12 @@ from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_table_of
+from kuchka.internal.vector_wire import vector_parts
 from kuchka.internal.wire_schema import json_schema
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.storage import ScalarQuantity
+from kuchka.vectors import Vector2
+from kuchka.vectors import Vector3
 from kuchka.wire import dump
 from kuchka.wire import load
 
@@ -139,7 +142,7 @@ def _to_json(value: object) -> object:
     A default is serialized into the JSON Schema before it is validated, and a text
     is already the written form.
     """
-    if isinstance(value, ScalarQuantity):
+    if isinstance(value, ScalarQuantity | Vector2 | Vector3):
         return dump(value)
     if isinstance(value, str):
         return value
@@ -297,7 +300,8 @@ class _Quantity:
                 open_schema = _checked(bounds, open_schema)
             return open_schema
         quantity = source
-        unit_table_of(quantity)
+        parts = vector_parts(quantity)
+        unit_table_of(quantity if parts is None else parts[1])
         policy = archaic_policy_of(self.allow_archaic)
         presence = unit_presence_policy_of(self.require_unit)
 
@@ -329,7 +333,7 @@ class _Quantity:
                 quantity,
                 _metadata_of(schema, _PRESENCE_KEY) or UnitPresencePolicy.Mandatory,
             )
-            if isinstance(quantity, type)
+            if isinstance(quantity, type) or vector_parts(quantity) is not None
             else {"type": "string", "description": "A number and a unit."}
         )
         for bounds in _all_metadata(schema, _BOUNDS_KEY):

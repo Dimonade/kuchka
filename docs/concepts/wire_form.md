@@ -228,6 +228,31 @@ The same text works in every `msgspec` format and in `msgspec.convert` and `msgs
 
 A field may also limit its range, with `Bounds` from the same bridge; see [Bounds](bounds.md).
 
+## Vectors
+
+A `Vector2` or `Vector3` is written as the exact numbers of its components in brackets and the unit once, after them, because the components are quantities of one type shown in one unit:
+
+```python
+from kuchka import Length
+from kuchka import Metre
+from kuchka import Vector3
+from kuchka import wire
+
+stage = Vector3(Metre(1), Metre(2), Metre(0))
+wire.dump(stage)  # '[1, 2, 0] m'
+wire.load("[1, 2, 0] m", Vector3[Length]) == stage  # True
+wire.to_dict(stage)  # {'value': ['1', '2', '0'], 'unit': 'm'}
+```
+
+A field names the quantity type of its vector, `Vector3[Length]`, as it names the type of a measurement, and `parse`, `load`, and `from_dict` read it the same way.
+Each component is read as a measurement is, with the same numbers, unit spellings, archaic policy, and limits, so `[1/3, 0.5, 2e-3] V` is exact.
+The mapping form is a list of the `value`s and the one `unit`.
+
+What is not a vector of the type is a `ParseError`: text that is not in brackets, a number of components that the vector does not have, an empty component, and a component with a unit of its own, as in `[1 m, 2 mm, 0 m]`.
+A vector type with no quantity type, such as a bare `Vector3`, says nothing about what to read, and is a `TypeError`.
+In a Pydantic model the field is `Annotated[Vector3[Length], Quantity]`, in a msgspec struct it is `Vector3[Length]` with the same hooks, and in an attrs class it is `parse_field(Vector3[Length])`.
+The JSON Schema is a string that is written as numbers in brackets and a unit, and msgspec hands its schema hook the class and not the quantity type, so there the string does not name it.
+
 ## Archaic units
 
 An archaic unit is written like any other.

@@ -131,6 +131,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import TypeVar
+from typing import overload
 
 from kuchka.errors import ParseError
 from kuchka.internal.reading import ArchaicPolicy
@@ -142,20 +143,58 @@ from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_required_message
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
+from kuchka.internal.vector_wire import name_of
+from kuchka.internal.vector_wire import split_text
+from kuchka.internal.vector_wire import vector_parts
 
 if TYPE_CHECKING:
-    from kuchka.quantities.base.storage import ScalarQuantity
+    from collections.abc import Callable
 
-_QuantityT = TypeVar("_QuantityT", bound="ScalarQuantity[Any]")
+    from kuchka.quantities.base.storage import ScalarQuantity
+    from kuchka.vectors import Vector2
+    from kuchka.vectors import Vector3
+
+_ScalarT = TypeVar("_ScalarT", bound="ScalarQuantity[Any]")
+_VectorT = TypeVar("_VectorT", bound="Vector2[Any] | Vector3[Any]")
+
+
+@overload
+def parse(
+    value: str,
+    quantity: type[_VectorT],
+    allow_archaic: ArchaicPolicy | bool = ...,  # noqa: FBT001 -- a policy, or its two bool shorthands
+    *,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _VectorT: ...
+
+
+@overload
+def parse(
+    value: str,
+    quantity: Callable[..., _VectorT],
+    allow_archaic: ArchaicPolicy | bool = ...,  # noqa: FBT001 -- a policy, or its two bool shorthands
+    *,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _VectorT: ...
+
+
+@overload
+def parse(
+    value: str,
+    quantity: type[_ScalarT],
+    allow_archaic: ArchaicPolicy | bool = ...,  # noqa: FBT001 -- a policy, or its two bool shorthands
+    *,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _ScalarT: ...
 
 
 def parse(
     value: str,
-    quantity: type[_QuantityT],
+    quantity: Any,
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,  # noqa: FBT001 -- a policy, or its two bool shorthands
     *,
     require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
-) -> _QuantityT:
+) -> Any:
     """Read `value`, a number and a unit, as a measurement of type `quantity`.
 
     Parameters
@@ -204,24 +243,71 @@ def parse(
     """
     policy = archaic_policy_of(allow_archaic)
     presence = unit_presence_policy_of(require_unit)
-    table = unit_table_of(quantity)
+    parts = vector_parts(quantity)
+    if parts is not None:
+        return _parse_vector(value, parts, policy, presence)
+    unit_table_of(quantity)
     if not isinstance(value, str):
         msg = f"parse reads text, not {type(value).__name__}."
         raise TypeError(msg)
     text = normalize(value).strip()
     number, unit_text = split_number(text, value)
+    constructor = _constructor(quantity, unit_text, (value, text), policy, presence)
+    return constructor(number)
+
+
+def _constructor(
+    quantity: type[Any],
+    unit_text: str,
+    written: tuple[str, str],
+    policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
+) -> Callable[[Any], Any]:
+    """Return what builds a `quantity` from a number, in the unit that was written.
+
+    `written` is the text as the caller wrote it and as it was normalized, for the
+    messages.
+    """
+    table = unit_table_of(quantity)
     if unit_text:
-        constructor = unit_constructor(quantity, table, unit_text, policy)
-    else:
-        bare = table.bare
-        if bare is None:
-            msg = f"{value!r} has a number and no unit."
+        return unit_constructor(quantity, table, unit_text, policy)
+    original, text = written
+    bare = table.bare
+    if bare is None:
+        msg = f"{original!r} has a number and no unit."
+        raise ParseError(msg)
+    if presence is UnitPresencePolicy.Mandatory:
+        raise ParseError(unit_required_message(text, quantity, table))
+    return bare[1]
+
+
+def _parse_vector(
+    value: object,
+    parts: tuple[type[Any], type[Any]],
+    policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
+) -> Any:  # noqa: ANN401 -- an instance of the vector type, which the overloads type
+    """Read the text of a vector: numbers in brackets and the unit of all of them."""
+    vector, component = parts
+    if not isinstance(value, str):
+        msg = f"parse reads text, not {type(value).__name__}."
+        raise TypeError(msg)
+    numbers, unit_text = split_text(value, vector, component)
+    magnitudes = []
+    for text in numbers:
+        number, inside = split_number(text, value)
+        if inside:
+            msg = (
+                f"a {name_of(vector, component)} writes its unit once, after the "
+                f"brackets, and {value!r} has {inside!r} inside them."
+            )
             raise ParseError(msg)
-        if presence is UnitPresencePolicy.Mandatory:
-            raise ParseError(unit_required_message(text, quantity, table))
-        constructor = bare[1]
-    result: _QuantityT = constructor(number)
-    return result
+        magnitudes.append(number)
+    constructor = _constructor(
+        component, unit_text, (value, normalize(value).strip()), policy, presence
+    )
+    components = [constructor(number) for number in magnitudes]
+    return vector(*components)
 
 
 __all__ = ["ArchaicPolicy", "UnitPresencePolicy", "parse"]

@@ -133,12 +133,15 @@ True
 from __future__ import annotations
 
 from collections.abc import Mapping
+from collections.abc import Sequence
 from decimal import Decimal
 from enum import Enum
 from fractions import Fraction
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import TypeVar
+from typing import cast
+from typing import overload
 
 from kuchka.errors import InvalidConversionError
 from kuchka.errors import InvalidMeasurementError
@@ -155,17 +158,26 @@ from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_required_message
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.spelling import normalize
+from kuchka.internal.vector_wire import ARITY
+from kuchka.internal.vector_wire import example_of
+from kuchka.internal.vector_wire import name_of
+from kuchka.internal.vector_wire import vector_parts
 from kuchka.numeric import to_float
 from kuchka.parsing import parse
 from kuchka.quantities.base.storage import ScalarQuantity
+from kuchka.vectors import Vector2
+from kuchka.vectors import Vector3
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from kuchka.internal.unit_table import UnitTable
     from kuchka.quantities.base.units import AffineUnitDef
     from kuchka.quantities.base.units import LogarithmicUnitDef
     from kuchka.quantities.base.units import UnitDef
 
-_QuantityT = TypeVar("_QuantityT", bound="ScalarQuantity[Any]")
+_ScalarT = TypeVar("_ScalarT", bound="ScalarQuantity[Any]")
+_VectorT = TypeVar("_VectorT", bound="Vector2[Any] | Vector3[Any]")
 
 _KEYS = ("value", "unit")
 _NUMBER_TYPES = (int, float, Decimal, Fraction)
@@ -184,19 +196,21 @@ class ValueForm(Enum):
     Float = "float"
 
 
-def dump(quantity: ScalarQuantity[Any]) -> str:
+def dump(quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any]) -> str:
     """Write `quantity` as text: its exact magnitude and its unit's symbol.
 
     Parameters
     ----------
-    quantity : ScalarQuantity
-        A measurement of any quantity type and shape.
+    quantity : ScalarQuantity or Vector2 or Vector3
+        A measurement of any quantity type and shape, or a vector of one.
 
     Returns
     -------
     str
         The magnitude in the unit the measurement displays in, a space, and the unit's
         symbol.
+        A vector is written as the magnitudes of its components in brackets and the unit
+        once, as in `[1, 2, 0] m`.
         The magnitude is a decimal when it is a terminating decimal that fits the
         numeric limits of the library, and a fraction when it is not.
         A ratio is written as its magnitude alone.
@@ -221,6 +235,8 @@ def dump(quantity: ScalarQuantity[Any]) -> str:
     '-40 °C'
 
     """
+    if isinstance(quantity, Vector2 | Vector3):
+        return _dump_vector(quantity)
     if not isinstance(quantity, ScalarQuantity):
         msg = f"dump writes a measurement, not {type(quantity).__name__}."
         raise TypeError(msg)
@@ -229,13 +245,43 @@ def dump(quantity: ScalarQuantity[Any]) -> str:
     return f"{text} {unit.symbol}"
 
 
+@overload
 def load(
     value: object,
-    quantity: type[_QuantityT],
+    quantity: type[_VectorT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _VectorT: ...
+
+
+@overload
+def load(
+    value: object,
+    quantity: Callable[..., _VectorT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _VectorT: ...
+
+
+@overload
+def load(
+    value: object,
+    quantity: type[_ScalarT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _ScalarT: ...
+
+
+def load(
+    value: object,
+    quantity: Any,
     *,
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
     require_unit: UnitPresencePolicy | bool = UnitPresencePolicy.Mandatory,
-) -> _QuantityT:
+) -> Any:
     """Read what a boundary delivered as a measurement of type `quantity`.
 
     Parameters
@@ -245,7 +291,8 @@ def load(
         mapping with ``"value"`` and ``"unit"``, and, for a `Proportion` when
         `require_unit` is `Optional`, a number.
     quantity : type
-        The quantity type the field holds, such as `Voltage`.
+        The quantity type the field holds, such as `Voltage`, or a vector of one with
+        its quantity type given, such as `Vector3[Length]`.
     allow_archaic : ArchaicPolicy or bool, optional
         Whether to read archaic units, as `parse` does.
     require_unit : UnitPresencePolicy or bool, optional
@@ -257,6 +304,8 @@ def load(
     _QuantityT
         `value` itself for an instance of `quantity`, and otherwise the measurement
         built in the unit that was written.
+        A vector is read from text such as `"[1, 2, 0] m"`, or a mapping of a list of
+        values and a unit, and each component is read as a measurement is.
 
     Raises
     ------
@@ -280,9 +329,20 @@ def load(
     """
     policy = archaic_policy_of(allow_archaic)
     presence = unit_presence_policy_of(require_unit)
-    table = unit_table_of(quantity)
+    parts = vector_parts(quantity)
     try:
-        result: _QuantityT = _load(value, quantity, table, policy, presence)
+        result: Any
+        if parts is not None:
+            result = _load_vector(value, quantity, parts, policy, presence)
+        else:
+            table = unit_table_of(quantity)
+            result = _load(
+                value,
+                cast("type[ScalarQuantity[Any]]", quantity),
+                table,
+                policy,
+                presence,
+            )
     except ParseError:
         raise
     except InvalidMeasurementError as exc:
@@ -290,18 +350,37 @@ def load(
     return result
 
 
+@overload
+def to_dict(
+    quantity: Vector2[Any] | Vector3[Any],
+    *,
+    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
+    form: ValueForm = ...,
+) -> dict[str, str | list[str | int | float]]: ...
+
+
+@overload
 def to_dict(
     quantity: ScalarQuantity[Any],
     *,
+    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
+    form: ValueForm = ...,
+) -> dict[str, str | int | float]: ...
+
+
+def to_dict(
+    quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any],
+    *,
     unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = None,
     form: ValueForm = ValueForm.Exact,
-) -> dict[str, str | int | float]:
+) -> dict[str, Any]:
     """Write `quantity` as a mapping of its exact `value` and its `unit` symbol.
 
     Parameters
     ----------
-    quantity : ScalarQuantity
-        A measurement of any quantity type and shape.
+    quantity : ScalarQuantity or Vector2 or Vector3
+        A measurement of any quantity type and shape, or a vector of one, which is
+        written as the list of its `value`s and the one `unit`.
     unit : unit constant or str, optional
         The unit to write it in: a unit constant of the quantity, such as `VOLT`, or a
         spelling that the table of the quantity reads, such as ``"V"``, and the
@@ -341,6 +420,9 @@ def to_dict(
     {'value': 2.8, 'unit': 'V'}
 
     """
+    if isinstance(quantity, Vector2 | Vector3):
+        parts = [to_dict(c, unit=unit, form=form) for c in quantity.components]
+        return {"value": [p["value"] for p in parts], "unit": parts[0]["unit"]}
     if not isinstance(quantity, ScalarQuantity):
         msg = f"to_dict writes a measurement, not {type(quantity).__name__}."
         raise TypeError(msg)
@@ -358,12 +440,39 @@ def to_dict(
     return {"value": value, "unit": written.symbol}
 
 
+@overload
 def from_dict(
     data: Mapping[str, object],
-    quantity: type[_QuantityT],
+    quantity: type[_VectorT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+) -> _VectorT: ...
+
+
+@overload
+def from_dict(
+    data: Mapping[str, object],
+    quantity: Callable[..., _VectorT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+) -> _VectorT: ...
+
+
+@overload
+def from_dict(
+    data: Mapping[str, object],
+    quantity: type[_ScalarT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+) -> _ScalarT: ...
+
+
+def from_dict(
+    data: Mapping[str, object],
+    quantity: Any,
     *,
     allow_archaic: ArchaicPolicy | bool = ArchaicPolicy.Deny,
-) -> _QuantityT:
+) -> Any:
     """Read a mapping of a `value` and a `unit` as a measurement of type `quantity`.
 
     Parameters
@@ -373,7 +482,8 @@ def from_dict(
         including a fraction such as ``"1/3"``, and the unit is a spelling of a unit
         of `quantity`.
     quantity : type
-        The quantity type the field holds, such as `Voltage`.
+        The quantity type the field holds, such as `Voltage`, or a vector type such as
+        `Vector3[Length]`, whose `value` is a list of as many values.
     allow_archaic : ArchaicPolicy or bool, optional
         Whether to read archaic units, as `parse` does.
 
@@ -400,20 +510,99 @@ def from_dict(
     2800 mV
 
     """
+    parts = vector_parts(quantity)
+    name = quantity.__name__ if parts is None else name_of(*parts)
     if not isinstance(data, Mapping):
         msg = (
-            f"a {quantity.__name__} is read from a mapping of a 'value' and a 'unit', "
+            f"a {name} is read from a mapping of a 'value' and a 'unit', "
             f"not {type(data).__name__} ({data!r})."
         )
         raise ParseError(msg)
     absent = [key for key in _KEYS if data.get(key) is None]
     if absent:
         msg = (
-            f"a {quantity.__name__} is read from a mapping of a 'value' and a 'unit': "
+            f"a {name} is read from a mapping of a 'value' and a 'unit': "
             f"{' and '.join(repr(key) for key in absent)} missing from {data!r}."
         )
         raise ParseError(msg)
     return load(data, quantity, allow_archaic=allow_archaic)
+
+
+def _dump_vector(vector: Vector2[Any] | Vector3[Any]) -> str:
+    """Write a vector as its magnitudes in brackets and the unit of them, once."""
+    unit = vector.unit
+    numbers = ", ".join(
+        _magnitude_text(c._magnitude_in(unit))  # noqa: SLF001 -- its own unit
+        for c in vector.components
+    )
+    return f"[{numbers}] {unit.symbol}"
+
+
+def _load_vector(
+    value: object,
+    target: type[Any],
+    parts: tuple[type[Any], type[Any]],
+    policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
+) -> Any:  # noqa: ANN401 -- an instance of the vector type, which the overloads type
+    """Read `value` as the vector type `target`, or raise a `ParseError`."""
+    vector, component = parts
+    name = name_of(vector, component)
+    if (
+        isinstance(value, Vector2 | Vector3)
+        and type(value) is vector
+        and all(type(c) is component for c in value.components)
+    ):
+        return value
+    if isinstance(value, str):
+        return parse(value, target, policy, require_unit=presence)
+    if isinstance(value, Mapping):
+        return _vector_from_mapping(value, parts, policy, presence)
+    if isinstance(value, Vector2 | Vector3 | ScalarQuantity):
+        msg = (
+            f"a {type(value).__name__} ({value!r}) is no {name}: "
+            f"the field holds a {name}."
+        )
+        raise ParseError(msg)
+    msg = (
+        f"cannot read a {name} from {type(value).__name__} ({value!r}); expected "
+        f"text such as {example_of(vector, component)!r}."
+    )
+    raise ParseError(msg)
+
+
+def _vector_from_mapping(
+    value: Mapping[Any, Any],
+    parts: tuple[type[Any], type[Any]],
+    policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
+) -> Any:  # noqa: ANN401 -- an instance of the vector type, which the caller types
+    """Read a mapping of a list of values and a unit as a vector."""
+    vector, component = parts
+    name = name_of(vector, component)
+    extra = [key for key in value if key not in _KEYS]
+    if extra:
+        msg = (
+            f"a {name} is written with the keys {', '.join(_KEYS)}, "
+            f"not {', '.join(repr(key) for key in extra)}."
+        )
+        raise ParseError(msg)
+    values = value.get("value")
+    arity = ARITY[vector]
+    if not isinstance(values, Sequence) or isinstance(values, str | bytes):
+        msg = f"the 'value' of a {name} is a list of {arity} numbers, not {values!r}."
+        raise ParseError(msg)
+    if len(values) != arity:
+        msg = f"a {name} has {arity} components, and {len(values)} are written."
+        raise ParseError(msg)
+    table = unit_table_of(component)
+    unit = {} if "unit" not in value else {"unit": value["unit"]}
+    return vector(
+        *(
+            _from_mapping({"value": item, **unit}, component, table, policy, presence)
+            for item in values
+        )
+    )
 
 
 def _in_unit(

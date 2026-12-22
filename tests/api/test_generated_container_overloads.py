@@ -354,7 +354,7 @@ def _spec(**changes: object) -> object:
 
 
 def _declarations(spec: object) -> dict[str, list[str]]:
-    return generator.container_declarations(spec, generator.linear_types())
+    return generator.container_declarations(spec, generator.quantity_types())
 
 
 def test_declarations_name_the_kind_in_the_type_of_self() -> None:
@@ -435,3 +435,107 @@ def test_the_mixin_module_holds_the_overloads_and_one_delegation_each() -> None:
 def test_an_unknown_type_name_is_refused() -> None:
     with pytest.raises(SystemExit, match="Voltge"):
         _declarations(_spec(kinds=("Voltge",)))
+
+
+def test_a_set_of_overloads_at_the_limit_of_mypy_carries_the_ignore_of_it() -> None:
+    below = ["    @overload", "    def f(self) -> int: ..."] * (
+        generator.MYPY_OVERLOAD_LIMIT - 1
+    )
+    at = [*below, "    @overload", "    def f(self) -> str: ..."]
+    assert generator.mark_limit(below) == below
+    marked = generator.mark_limit(at)
+    assert (
+        marked[0] == "    @overload  # type: ignore[performance-limit, unused-ignore]"
+    )
+    assert marked[1:] == at[1:]
+
+
+def test_a_generated_set_over_the_limit_is_marked_in_its_class() -> None:
+    declared = generator.container_declarations(
+        generator.Container(
+            module="x",
+            name="Box",
+            operators="x_operators",
+            with_quantities=True,
+            operands=("Time", "Mass", "Proportion", "Length", "Current"),
+        ),
+        generator.linear_types(),
+    )
+    big = [
+        m
+        for m, lines in declared.items()
+        if len(lines) // 2 >= generator.MYPY_OVERLOAD_LIMIT
+    ]
+    assert big
+    for method in big:
+        assert declared[method][0].endswith(generator.LIMIT_IGNORE)
+
+
+def test_a_container_without_reciprocals_declares_no_division_by_it() -> None:
+    declared = _declarations(_spec(with_quantities=True, reciprocals=False))
+    assert "__rtruediv__" not in declared
+    assert "__rmul__" in declared
+
+
+def test_a_container_with_reciprocals_declares_the_division_by_a_quantity() -> None:
+    text = "\n".join(_declarations(_spec(with_quantities=True))["__rtruediv__"])
+    assert "other: Current" in text
+    assert "other: Numeric" in text
+
+
+def test_a_container_names_the_kinds_a_plain_number_scales() -> None:
+    declared = _declarations(
+        _spec(kinds=("Angle", "Temperature", "Voltage"), scaled=("Angle", "Voltage"))
+    )
+    text = "\n".join(declared["__mul__"])
+    assert (
+        "def __mul__(self: _BoxOperators[Angle], other: Numeric) -> Box[Angle]: ..."
+        in text
+    )
+    assert "Temperature" not in text
+    assert "-> Self" not in text
+
+
+def test_a_name_may_be_a_type_of_any_shape() -> None:
+    table = generator.Table(
+        "__sub__", (("Temperature", "Temperature", "TemperatureDelta"),)
+    )
+    lines = _declarations(_spec(tables=(table,)))["__sub__"]
+    assert (
+        "    def __sub__(self: _BoxOperators[Temperature], other: Box[Temperature])"
+        " -> Box[TemperatureDelta]: ..." in lines
+    )
+
+
+def test_a_method_with_no_operand_takes_none_and_is_delegated_with_none() -> None:
+    spec = _spec(squares=True)
+    lines = _declarations(spec)["norm_squared"]
+    assert (
+        "    def norm_squared(self: _BoxOperators[Voltage]) -> VoltageSquared: ..."
+        in lines
+    )
+    text = generator.render_operators(spec, generator.quantity_types())
+    assert 'return self._operate("norm_squared", None)' in text
+
+
+def test_the_operand_of_a_plain_number_may_name_a_proportion_too() -> None:
+    lines = _declarations(_spec(scale_operand="Numeric | Proportion"))["__mul__"]
+    assert lines[1] == "    def __mul__(self, other: Numeric | Proportion) -> Self: ..."
+
+
+def test_a_constructor_variable_is_written_with_its_constraints(
+    tmp_path: Path,
+) -> None:
+    spec = _spec(constructor="_ComponentT", constructor_kinds=("Length", "Time"))
+    (text,) = generator.generate([spec], root=tmp_path).values()
+    assert '_ComponentT = TypeVar("_ComponentT", Length, Time)' in text
+    assert "from kuchka.quantities.length import Length" in text
+
+
+def test_a_constructor_variable_is_constrained_to_every_linear_type_by_default() -> (
+    None
+):
+    spec = _spec(constructor="_ComponentT")
+    text = generator.render_operators(spec, generator.quantity_types())
+    assert "Temperature," not in text.split("_ComponentT = TypeVar(")[1].split(")")[0]
+    assert "Voltage," in text.split("_ComponentT = TypeVar(")[1].split(")")[0]

@@ -53,9 +53,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT / "src"))
 
+from kuchka import _vector_kinds
 from kuchka import quantities
 from kuchka.errors import MeasurementError
 from kuchka.quantities.base import LinearQuantity
+from kuchka.quantities.base.storage import ScalarQuantity
 
 BEGIN = "# BEGIN GENERATED"
 END = "# END GENERATED"
@@ -66,7 +68,12 @@ OPERATIONS: dict[str, Callable[[LinearQuantity, LinearQuantity], object]] = {
     "__truediv__": operator.truediv,
 }
 RECIPROCAL = "__rtruediv__"
+RECIPROCAL_OF = "__truediv__"
+"""The operator whose left operand is a quantity or a number, and whose right is a
+container: a division by a container, which is the reciprocal of its elements."""
 POWER = "__pow__"
+UNARY = frozenset({"norm_squared"})
+"""The methods of a container that take no operand."""
 POWERS = (2, 3, 4)
 """The exponents a power is declared for, the square, the cube, and the fourth power."""
 PARAMETERS = {POWER: "exponent"}
@@ -84,6 +91,20 @@ def linear_types() -> list[type[LinearQuantity]]:
             isinstance(cls, type)
             and issubclass(cls, LinearQuantity)
             and cls is not LinearQuantity
+            and "dimension" in vars(cls)
+        ):
+            found.append(cls)
+    return sorted(found, key=lambda cls: cls.__name__)
+
+
+def quantity_types() -> list[type[ScalarQuantity]]:
+    """Return every concrete quantity type that `kuchka.quantities` publishes."""
+    found = []
+    for name in quantities.__all__:
+        cls = getattr(quantities, name)
+        if (
+            isinstance(cls, type)
+            and issubclass(cls, ScalarQuantity)
             and "dimension" in vars(cls)
         ):
             found.append(cls)
@@ -171,6 +192,27 @@ def declarations(types: list[type[LinearQuantity]]) -> dict[str, dict[str, list[
     return out
 
 
+MYPY_OVERLOAD_LIMIT = 50
+"""The number of overloads from which mypy 2.5 reports `performance-limit`.
+
+mypy compares the overloads of a method pairwise when it checks the module that defines
+them, and from 2.5 it reports an error for a method with this many, and compares fewer
+of them.
+The report is a message about the checker and not about the code, so the first overload
+of such a method carries an ignore for it, which also names `unused-ignore` so that the
+releases before 2.5 do not report the comment.
+"""
+LIMIT_IGNORE = "  # type: ignore[performance-limit, unused-ignore]"
+
+
+def mark_limit(lines: list[str]) -> list[str]:
+    """Return `lines`, with the ignore of the checker's limit on the first overload."""
+    count = sum(1 for line in lines if line.strip() == "@overload")
+    if count < MYPY_OVERLOAD_LIMIT:
+        return lines
+    return [lines[0] + LIMIT_IGNORE, *lines[1:]]
+
+
 def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
     parameter = PARAMETERS.get(method, "other")
     lines = []
@@ -181,7 +223,7 @@ def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
         ]
     fallback = FALLBACKS.get(method, FALLBACK)
     lines += [f"{INDENT}@overload", f"{INDENT}def {method}(self, {fallback}: ..."]
-    return lines
+    return mark_limit(lines)
 
 
 MAX_OVERLOADS = 8000
@@ -235,15 +277,37 @@ class Container:
     variable_module: str = "kuchka.quantities.base.linear"
     """The module that defines `variable`."""
     kinds: tuple[str, ...] | None = None
-    """The quantity types the container is declared for, or all of them if `None`."""
+    """The quantity types the container is declared for, or every linear type if
+    `None`. A name may be any quantity type, of any shape."""
     operands: tuple[str, ...] | None = None
-    """The quantity types of a plain quantity operand, or all of them if `None`."""
+    """The quantity types of a plain quantity operand, or every linear type if
+    `None`."""
     with_containers: bool = False
     """`container * container` and `container / container`, element by element."""
     with_quantities: bool = False
     """A container and a quantity, in either order, with `*` and `/`."""
     with_numbers: bool = True
-    """A container and a plain number: `*`, `/` and `number / container`."""
+    """A container and a plain number: `*` and `/`, and with `reciprocals` the
+    `number / container` of a type that has a reciprocal."""
+    scaled: tuple[str, ...] | None = None
+    """The quantity types a plain number scales, each declared for its own type, or
+    `None` for every type of the container, in one declaration that returns `Self`.
+    A shape that is not scaled, such as a point on a scale, is left out of the list."""
+    scale_operand: str = "Numeric"
+    """What a plain number is written as in the declarations of scaling, such as
+    `Numeric | Proportion` for a container that a `Proportion` also scales."""
+    reciprocals: bool = True
+    """Whether a division by the container is declared, `number / container` and
+    `quantity / container`, which is the reciprocal of each element and has no meaning
+    for a vector."""
+    squares: bool = False
+    """`norm_squared()`, the square of the norm for the types that have one."""
+    constructor: str | None = None
+    """The name of a type variable constrained to the quantity types the container can
+    be made of, written into the module of the mixin for the container's `__init__`,
+    so that a container of components of two types is a static error."""
+    constructor_kinds: tuple[str, ...] | None = None
+    """The quantity types of `constructor`, or every linear type if `None`."""
     powers: bool = False
     """`container ** 2`, `** 3` and `** 4`, for the types that have them."""
     dot: bool = False
@@ -255,7 +319,28 @@ class Container:
     is not declared (and a type checker refuses it)."""
 
 
-CONTAINERS: tuple[Container, ...] = ()
+def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
+    """Return the specification of a vector of `name`, declared for its own kinds."""
+    return Container(
+        module="kuchka.vectors",
+        name=name,
+        operators=f"kuchka._{name.lower()}_operators",
+        kinds=_vector_kinds.KINDS,
+        operands=_vector_kinds.SCALES,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        reciprocals=False,
+        squares=True,
+        dot=True,
+        tables=(Table(cross, _vector_kinds.CROSS_RULES, wrapped=wrapped),),
+        constructor="_ComponentT",
+    )
+
+
+CONTAINERS: tuple[Container, ...] = (
+    _vector("Vector2", "cross_z", wrapped=False),
+    _vector("Vector3", "cross", wrapped=True),
+)
 """The containers this tool writes operators for, each added with the container."""
 
 
@@ -268,15 +353,15 @@ def _named(
     spec: Container,
     what: str,
     names: tuple[str, ...] | None,
-    types: list[type[LinearQuantity]],
-) -> list[type[LinearQuantity]]:
-    """Return the types of `names`, or every type if `names` is `None`."""
+    types: list[type[ScalarQuantity]],
+) -> list[type[ScalarQuantity]]:
+    """Return the types of `names`, or the linear types if `names` is `None`."""
     if names is None:
-        return types
+        return [cls for cls in types if issubclass(cls, LinearQuantity)]
     by_name = {cls.__name__: cls for cls in types}
     unknown = [name for name in names if name not in by_name]
     if unknown:
-        msg = f"{spec.name}.{what} names {unknown}, which are no linear quantity types"
+        msg = f"{spec.name}.{what} names {unknown}, which are no quantity types"
         raise SystemExit(msg)
     return [by_name[name] for name in sorted(set(names))]
 
@@ -284,7 +369,7 @@ def _named(
 class _Declarer:
     """The overloads of every method of one container, in canonical order."""
 
-    def __init__(self, spec: Container, types: list[type[LinearQuantity]]) -> None:
+    def __init__(self, spec: Container, types: list[type[ScalarQuantity]]) -> None:
         self.spec = spec
         self.known = {cls.__name__ for cls in types}
         self.kinds = _named(spec, "kinds", spec.kinds, types)
@@ -296,10 +381,12 @@ class _Declarer:
         self,
         method: str,
         key: tuple[int, str, str],
-        signature: tuple[str | None, str],
+        signature: tuple[str | None, str | None],
         result: str | None,
     ) -> None:
         """Add `method(self: Container[kind], other: operand) -> result`.
+
+        A method with no operand, such as `norm_squared`, passes `None` for it.
 
         The key sorts the overloads: container operands (0) come before quantity
         operands (1) and plain numbers (2), then by the names of the types.
@@ -311,15 +398,13 @@ class _Declarer:
         mixin = mixin_name(self.spec)
         first = "self" if kind is None else f"self: {mixin}[{kind}]"
         parameter = PARAMETERS.get(method, "other")
+        taking = "" if operand is None else f", {parameter}: {operand}"
         self.entries.setdefault(method, []).append(
             (
                 key,
                 [
                     f"{INDENT}@overload",
-                    (
-                        f"{INDENT}def {method}({first}, {parameter}: {operand})"
-                        f" -> {result}: ..."
-                    ),
+                    (f"{INDENT}def {method}({first}{taking}) -> {result}: ..."),
                 ],
             )
         )
@@ -331,7 +416,7 @@ class _Declarer:
         if result == "Fraction":
             return self.spec.dimensionless
         if result not in self.known:
-            msg = f"{self.spec.name}: {result} is no linear quantity type"
+            msg = f"{self.spec.name}: {result} is no quantity type"
             raise SystemExit(msg)
         return f"{self.spec.name}[{result}]"
 
@@ -358,6 +443,8 @@ class _Declarer:
                         self.container_of(combined(operation, left, other)),
                     )
                     # `other <operation> container`: the quantity is the left operand.
+                    if method == RECIPROCAL_OF and not self.spec.reciprocals:
+                        continue
                     self.add(
                         REFLECTED[method],
                         (1, left.__name__, other.__name__),
@@ -367,14 +454,36 @@ class _Declarer:
 
     def numbers(self) -> None:
         """Declare a container with a plain number: scaling and the reciprocal."""
-        for method in (*OPERATIONS, "__rmul__"):
-            self.add(method, (2, "", ""), (None, "Numeric"), "Self")
+        if self.spec.scaled is None:
+            for method in (*OPERATIONS, "__rmul__"):
+                self.add(method, (2, "", ""), (None, self.spec.scale_operand), "Self")
+        else:
+            for kind in _named(self.spec, "scaled", self.spec.scaled, self.types):
+                for method in (*OPERATIONS, "__rmul__"):
+                    self.add(
+                        method,
+                        (2, kind.__name__, ""),
+                        (kind.__name__, self.spec.scale_operand),
+                        self.container_of(kind.__name__),
+                    )
+        if not self.spec.reciprocals:
+            return
         for kind in self.kinds:
             self.add(
                 RECIPROCAL,
                 (2, kind.__name__, ""),
                 (kind.__name__, "Numeric"),
                 self.container_of(reciprocal_of(kind)),
+            )
+
+    def squares(self) -> None:
+        """Declare `norm_squared`: the square of the type, as a quantity."""
+        for kind in self.kinds:
+            self.add(
+                "norm_squared",
+                (0, kind.__name__, ""),
+                (kind.__name__, None),
+                power_of(kind, 2),
             )
 
     def powers(self) -> None:
@@ -420,17 +529,19 @@ class _Declarer:
             )
             raise SystemExit(msg)
         return {
-            method: [
-                line
-                for _, lines in sorted(entries, key=lambda e: e[0])
-                for line in lines
-            ]
+            method: mark_limit(
+                [
+                    line
+                    for _, lines in sorted(entries, key=lambda e: e[0])
+                    for line in lines
+                ]
+            )
             for method, entries in self.entries.items()
         }
 
 
 def container_declarations(
-    spec: Container, types: list[type[LinearQuantity]]
+    spec: Container, types: list[type[ScalarQuantity]]
 ) -> dict[str, list[str]]:
     """Return, per method, the lines of the overloads `spec` declares for it.
 
@@ -445,6 +556,8 @@ def container_declarations(
         declarer.numbers()
     if spec.powers:
         declarer.powers()
+    if spec.squares:
+        declarer.squares()
     if spec.dot:
         declarer.dot()
     for table in spec.tables:
@@ -457,8 +570,10 @@ OPERATORS_MODULE = '''\
 
 Written by `tools/generate_overloads.py` from the registry, which is what the
 operators return at run time: edit the specification of the container, not this module.
-`{name}` derives from `{mixin}` and implements `_operate`, which every operator calls.
+`{name}` derives from `{mixin}`
+and implements `_operate`, which each operator calls.
 """
+# ruff: noqa: ANN401, PYI018
 
 from __future__ import annotations
 
@@ -467,6 +582,7 @@ from typing import Any
 from typing import Generic
 from typing import Literal
 from typing import Self
+from typing import TypeVar
 from typing import overload
 
 from {variable_module} import {variable}
@@ -476,10 +592,12 @@ if TYPE_CHECKING:
 
     from {module} import {name}
     from kuchka.numeric import Numeric
-
+{constructor}
 
 class {mixin}(Generic[{variable}]):
     """The operators of `{name}`, which the container implements in `_operate`."""
+
+    __slots__ = ()
 
     def _operate(self, method: str, other: object) -> Any:
         """Return what the operator `method` gives with `other`."""
@@ -489,24 +607,35 @@ class {mixin}(Generic[{variable}]):
 '''
 
 
-def render_operators(spec: Container, types: list[type[LinearQuantity]]) -> str:
+def render_operators(spec: Container, types: list[type[ScalarQuantity]]) -> str:
     """Return the text of the module that holds the mixin of `spec`."""
     declared = container_declarations(spec, types)
     body: list[str] = []
     for method in sorted(declared):
         parameter = PARAMETERS.get(method, "other")
+        unary = method in UNARY
+        taking = "" if unary else f", {parameter}: Any"
+        passed = "None" if unary else parameter
         body += declared[method]
         body += [
-            f"{INDENT}def {method}(self, {parameter}: Any) -> Any:",
-            f'{INDENT}{INDENT}return self._operate("{method}", {parameter})',
+            f"{INDENT}def {method}(self{taking}) -> Any:",
+            f'{INDENT}{INDENT}return self._operate("{method}", {passed})',
             "",
         ]
+    constructor = ""
+    if spec.constructor is not None:
+        kinds = _named(spec, "constructor_kinds", spec.constructor_kinds, types)
+        names = ", ".join(cls.__name__ for cls in kinds)
+        constructor = (
+            f'    {spec.constructor} = TypeVar("{spec.constructor}", {names})\n'
+        )
     return OPERATORS_MODULE.format(
         name=spec.name,
         mixin=mixin_name(spec),
         module=spec.module,
         variable=spec.variable,
         variable_module=spec.variable_module,
+        constructor=constructor,
         body="\n".join(body),
     )
 
@@ -694,9 +823,10 @@ def generate(
         tidied = tidy(fix_imports(text, homes), path)
         if tidied != path.read_text(encoding="utf-8"):
             result[path] = tidied
+    every = quantity_types()
     for container in containers:
         path = root / f"{container.operators.replace('.', '/')}.py"
-        tidied = tidy(fix_imports(render_operators(container, types), homes), path)
+        tidied = tidy(fix_imports(render_operators(container, every), homes), path)
         if not path.exists() or tidied != path.read_text(encoding="utf-8"):
             result[path] = tidied
     return result

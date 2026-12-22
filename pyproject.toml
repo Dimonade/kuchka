@@ -75,7 +75,7 @@ test = [
   "pytest>=9.2.0",
 ]
 
-typing = ["mypy>=2.4.1"]
+typing = ["mypy>=2.5.0"]
 
 pyright = ["pyright>=1.1.414"]
 
@@ -118,12 +118,13 @@ module = "tests.*"
 disallow_untyped_defs = false
 
 # The operators of a generic container are generated, and mypy compares the overloads of
-# a method pairwise, which takes minutes for the thousands a container has. The module is
-# still analysed, so the hand-written container stays under `--strict`, and ty and pyright
-# check it. Each generated module is listed here, and a test holds the list to
-# `CONTAINERS` in `tools/generate_overloads.py`.
+# a method pairwise, which takes minutes for the thousands a container has.
+# The module is still analysed, so the hand-written container stays under `--strict`,
+# and ty and pyright check it.
+# Each generated module is listed here, and a test holds the list to `CONTAINERS` in
+# `tools/generate_overloads.py`.
 [[tool.mypy.overrides]]
-module = []
+module = ["kuchka._vector2_operators", "kuchka._vector3_operators"]
 ignore_errors = true
 
 [tool.ruff]
@@ -324,6 +325,8 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_vector_overloads.py",
+    "tests/contract/test_vector_static_gaps.py",
   ],
 ]
 
@@ -339,6 +342,8 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_vector_overloads.py",
+    "tests/contract/test_vector_static_gaps.py",
   ],
 ]
 
@@ -354,6 +359,8 @@ commands = [
     "-q",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_vector_overloads.py",
+    "tests/contract/test_vector_static_gaps.py",
   ],
 ]
 
