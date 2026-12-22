@@ -30,6 +30,7 @@ context, with one module per quantity inside each group:
   regional ones in `german.length.regional_meilen`,
 - `hebrew`: Biblical and Talmudic lengths in three calibrations,
 - `japanese`: the shakkan-hō units of length, area, volume, and mass,
+- `mayan`: the Long Count units of time,
 - `russian`: the imperial-era units of length and land area.
 
 Interoperability
