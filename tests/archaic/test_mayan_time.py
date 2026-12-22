@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from fractions import Fraction
 
 import pytest
 from hypothesis import given
@@ -12,11 +12,9 @@ from kuchka import IncompatibleDimensionError
 from kuchka import Second
 from kuchka import Time
 from kuchka import parse
+from kuchka.errors import UnknownUnitError
 from kuchka.units import DAY
 from kuchka.units.archaic.mayan import time as mayan
-
-if TYPE_CHECKING:
-    from fractions import Fraction
 
 
 @pytest.mark.parametrize(
@@ -140,6 +138,7 @@ def test_long_count_exact_carries(
 ) -> None:
     assert mayan.long_count(span) == expected
 
+
 @pytest.mark.parametrize(
     "boundary",
     [
@@ -155,12 +154,9 @@ def test_long_count_preserves_remainders_around_boundaries(
     just_before = mayan.long_count(boundary - Second(1))
     just_after = mayan.long_count(boundary + Second(1))
 
-    assert just_before[-1] == mayan.Kin(
-        Fraction(1_727_999, 86_400)
-    )
-    assert just_after[-1] == mayan.Kin(
-        Fraction(1, 86_400)
-    )
+    assert just_before[-1] == mayan.Kin(Fraction(1_727_999, 86_400))
+    assert just_after[-1] == mayan.Kin(Fraction(1, 86_400))
+
 
 @pytest.mark.parametrize(
     "span",
