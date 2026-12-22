@@ -47,6 +47,7 @@ To learn more, take the [Quick start](#quick-start), read how `kuchka` compares 
   - [Affine quantities](#affine-quantities)
   - [Modular quantities](#modular-quantities)
   - [Logarithmic quantities](#logarithmic-quantities)
+- [Vectors](#vectors)
 - [What's included](#whats-included)
   - [Core](#core)
   - [Chemistry](#chemistry)
@@ -784,6 +785,28 @@ DecibelMillivolt(0).to_power_level(into=Ohm(75))  # -48.75 dBm in 75 ohms.
 
 See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics, and [Angles and phase][docs/concepts/angles.md] for which of the two angle kinds a value is.
 
+## Vectors
+
+A force on a body, a position of a stage, and a field at a point have a direction, and a `Vector2` or `Vector3` keeps its axes together as quantities of one type:
+
+```python
+from kuchka import Metre
+from kuchka import Newton
+from kuchka import Vector3
+
+lever = Vector3(Metre(0.25), Metre(0), Metre(0))
+push = Vector3(Newton(0), Newton(40), Newton(0))
+
+lever.cross(push)  # Vector3(0 N·m, 0 N·m, 10 N·m): a torque, not an energy
+push.dot(Vector3(Metre(0), Metre(0.5), Metre(0)))  # 20 J: an energy
+Vector3(Metre(3), Metre(4), Metre(0)).norm()  # 5 m
+```
+
+The components are exact, a vector over a time is a vector of velocities, and a cross product is declared for the pairs that have one and refused for the others.
+The norm of a vector is the one approximation, the root of a sum of exact squares, and `norm_squared()` is exact.
+Vectors read and write as `[1, 2, 0] m`, in `parse`, `wire`, Pydantic, `msgspec`, and `attrs`.
+[Vectors][docs/concepts/vectors.md] says what a vector holds and why the cross product has its own rule, and [a stage move][docs/examples/stage_move/README.md] plans the move of a three-axis stage with them.
+
 ## What's included
 
 `kuchka` currently covers a growing vocabulary of engineering and scientific quantities.
@@ -1300,6 +1323,7 @@ The repository contains longer, task-oriented examples:
 - **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
 - **[The phase of a filter, from an FFT][docs/examples/filter_phase_sweep/README.md]** - records a multisine through four RC sections, reads the wrapped phase of each FFT bin as an `Angle`, carries the readings into the accumulated phase with `Angle.unwrapped`, and takes the group delay as a `Time` and the frequency where the lag passes a limit.
 - **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
+- **[A stage move][docs/examples/stage_move/README.md]** - plans a straight move of a three-axis stage from a spec whose positions, speed limits, and drag are vectors: the path as a norm, the time as a length over a speed, the speed of each axis as a displacement over a time, and the work as a dot product, with the limits checked axis by axis and the spec refused where a unit or an axis is wrong.
 - **[A function generator's amplitude][docs/examples/function_generator/README.md]** - one setting followed through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset: a signal kept as its exact mean square, power levels, a load as a voltage divider, and a limit that holds for every notation.
 
 These examples show `kuchka` in application code, with arithmetic serving the larger engineering task.
@@ -1328,18 +1352,18 @@ The vocabulary is intentionally curated and will remain finite, and `kuchka` is 
 Current gaps include:
 
 - There is no NumPy or Pandas integration, and no array of quantities.
-- There are no complex or phasor quantities, no spatial vectors, and no measurement uncertainty.
+- There are no complex or phasor quantities and no measurement uncertainty.
 - Of the levels against a reference, the power levels dBW and dBm and the voltage levels dBV, dBmV, dBµV, and dBu are provided, beside the pure decibel; dBFS and the sound pressure level are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
-Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.
 
 ## Stability
 
 `kuchka` follows [semantic versioning][semver].
 Before `1.0.0`, a breaking change comes with a minor version bump and is listed under `Changed` or `Removed` in the changelog.
 A patch release keeps existing code working.
-`1.0.0` follows `0.2.0` after a stability period of about a month, in which the API is expected to hold.
+Currently, a number of additive features are being developed, which will be `0.x.0` until ready to be bumped to 1.0.0.
 
 ### Compatibility
 
@@ -1393,6 +1417,7 @@ Deeper design material is kept separately:
 - **[Angles and phase: which kind do I want][docs/concepts/angles.md]** - `Angle` as a position on a circle and `AngularDisplacement` as the angle swept, where phase fits, and `Angle.unwrapped` for carrying wrapped readings into an accumulated phase.
 - **[Where the radian meets a length][docs/concepts/angle_bridges.md]** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
 - **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
+- **[Vectors][docs/concepts/vectors.md]** - `Vector2` and `Vector3`: the components as exact quantities of one type, the one approximation in the norm, the dot product, and the cross products that are declared and why they are not the products of the quantities.
 - **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
 - **[The wire form][docs/concepts/wire_form.md]** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
 - **[Unit spellings][docs/concepts/unit_spellings.md]** - what the `*_UNITS` tables accept, how case and plurals are treated, and why no spelling can mean two units.
@@ -1416,12 +1441,14 @@ Deeper design material is kept separately:
 [docs/concepts/quantity_shapes.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/quantity_shapes.md
 [docs/concepts/tooling_guarantees.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/tooling_guarantees.md
 [docs/concepts/unit_spellings.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md
+[docs/concepts/vectors.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/vectors.md
 [docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
 [docs/examples/filter_phase_sweep/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/filter_phase_sweep/README.md
 [docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
 [docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
 [docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
+[docs/examples/stage_move/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/stage_move/README.md
 [docs/examples/unrepresentable_dimensions/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/unrepresentable_dimensions/README.md
 [docs/how-to/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/how-to/README.md
 [docs/introduction/design_proposal.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/introduction/design_proposal.md
