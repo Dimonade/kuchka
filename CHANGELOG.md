@@ -9,6 +9,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Mayan Long Count:**
+  `kuchka.units.archaic.mayan.time` has `Kin`, `Winal`, `Tun`, `Katun`, and `Baktun`, and `long_count` splits a `Time` into the five places.
+  [Two Maya inscriptions](docs/examples/maya_long_count/README.md) measures the span between them.
+
 - **Vectors:**
   `Vector2` and `Vector3` hold two or three components that are quantities of one linear type, shown in one unit: a position, a force, or a field with its axes together.
   They add, subtract, scale, and divide by a quantity (`Vector3[Length] / Time` is a `Vector3[Velocity]`), have a `norm()` and an exact `norm_squared()`, a `dot` product, and a `cross` product for the pairs that have one (a `Length` and a `Force` give a `Torque`), and a type checker refuses what the vector refuses.
