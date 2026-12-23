@@ -174,7 +174,7 @@ def kuchka_enc_hook(obj: object) -> Any:  # noqa: ANN401 -- msgspec's hook type
         `obj` is no quantity, which lets the hooks of an application take it.
 
     """
-    if isinstance(obj, ScalarQuantity | Vector2 | Vector3):
+    if isinstance(obj, (ScalarQuantity, Vector2, Vector3)):
         return dump(obj)
     raise NotImplementedError
 
