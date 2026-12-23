@@ -62,7 +62,7 @@ NANOSECOND_FOURTH_POWER = UnitDef(
     NANOSECOND.scale**4,
     TIME_FOURTH_POWER,
     aliases=powered("ns", 4),
-    words=("nanosecond to the fourth power", "nanoseconds to the fourth power"),
+    words=("nanoseconds to the fourth power",),
 )
 MICROSECOND_FOURTH_POWER = UnitDef(
     "microsecond_to the fourth power",
@@ -70,7 +70,7 @@ MICROSECOND_FOURTH_POWER = UnitDef(
     MICROSECOND.scale**4,
     TIME_FOURTH_POWER,
     aliases=(*powered("us", 4), *powered(f"{symbols.SMALL_MICRO}s", 4)),
-    words=("microsecond to the fourth power", "microseconds to the fourth power"),
+    words=("microseconds to the fourth power",),
 )
 MILLISECOND_FOURTH_POWER = UnitDef(
     "millisecond_to the fourth power",
@@ -78,7 +78,7 @@ MILLISECOND_FOURTH_POWER = UnitDef(
     MILLISECOND.scale**4,
     TIME_FOURTH_POWER,
     aliases=powered("ms", 4),
-    words=("millisecond to the fourth power", "milliseconds to the fourth power"),
+    words=("milliseconds to the fourth power",),
 )
 SECOND_FOURTH_POWER = UnitDef(
     "second_to the fourth power",
@@ -86,7 +86,7 @@ SECOND_FOURTH_POWER = UnitDef(
     SECOND.scale**4,
     TIME_FOURTH_POWER,
     aliases=(*powered("s", 4), *powered("sec", 4)),
-    words=("second to the fourth power", "seconds to the fourth power"),
+    words=("seconds to the fourth power",),
 )
 MINUTE_FOURTH_POWER = UnitDef(
     "minute_to the fourth power",
@@ -94,7 +94,7 @@ MINUTE_FOURTH_POWER = UnitDef(
     MINUTE.scale**4,
     TIME_FOURTH_POWER,
     aliases=powered("min", 4),
-    words=("minute to the fourth power", "minutes to the fourth power"),
+    words=("minutes to the fourth power",),
 )
 HOUR_FOURTH_POWER = UnitDef(
     "hour_to the fourth power",
@@ -102,7 +102,7 @@ HOUR_FOURTH_POWER = UnitDef(
     HOUR.scale**4,
     TIME_FOURTH_POWER,
     aliases=(*powered("h", 4), *powered("hr", 4)),
-    words=("hour to the fourth power", "hours to the fourth power"),
+    words=("hours to the fourth power",),
 )
 
 TimeFourthPower.canonical_unit = SECOND_FOURTH_POWER

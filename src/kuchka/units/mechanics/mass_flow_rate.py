@@ -32,7 +32,6 @@ KILOGRAM_PER_SECOND = UnitDef(
     "kg/s",
     1,
     MASS_FLOW_RATE,
-    words=("kilogram per second", "kilograms per second"),
 )
 GRAM_PER_SECOND = UnitDef(
     "gram_per_second",
@@ -46,7 +45,6 @@ KILOGRAM_PER_HOUR = UnitDef(
     1 / HOUR.scale,
     MASS_FLOW_RATE,
     aliases=("kg/hr",),
-    words=("kilogram per hour", "kilograms per hour"),
 )
 TONNE_PER_HOUR = UnitDef(
     "tonne_per_hour",
@@ -54,7 +52,7 @@ TONNE_PER_HOUR = UnitDef(
     MEGAGRAM.scale / HOUR.scale,
     MASS_FLOW_RATE,
     aliases=("t/hr",),
-    words=("tonne per hour", "tonnes per hour", "metric ton per hour"),
+    words=("metric ton per hour",),
 )
 POUND_PER_HOUR = UnitDef(
     "pound_per_hour",

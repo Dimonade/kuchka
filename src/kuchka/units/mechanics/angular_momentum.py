@@ -59,7 +59,6 @@ JOULE_SECOND_PER_TURN = UnitDef(
     1,
     ANGULAR_MOMENTUM,
     aliases=("J*s/tr", "J s/tr"),
-    words=("joule second per turn",),
 )
 KILOGRAM_SQUARE_METRE_PER_SECOND = UnitDef(
     "kilogram_square_metre_per_second",
@@ -72,7 +71,6 @@ KILOGRAM_SQUARE_METRE_PER_SECOND = UnitDef(
         "kg*m2/s",
         "kg m2/s",
     ),
-    words=("kilogram square metre per second", "kilogram square meter per second"),
 )
 NEWTON_METRE_SECOND = UnitDef(
     "newton_metre_second",
@@ -80,7 +78,6 @@ NEWTON_METRE_SECOND = UnitDef(
     _PER_RADIAN,
     ANGULAR_MOMENTUM,
     aliases=("N*m*s", "N m s", "Nms"),
-    words=("newton metre second", "newton meter second"),
 )
 
 KILOGRAM_SQUARE_METER_PER_SECOND = KILOGRAM_SQUARE_METRE_PER_SECOND

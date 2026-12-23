@@ -128,7 +128,10 @@ SQUARE_NANOVOLT = UnitDef(
     NANOVOLT.scale**2,
     VOLTAGE_SQUARED,
     aliases=powered("nV", 2),
-    words=("square nanovolt", "nanovolt squared", "nanovolts squared"),
+    words=(
+        "square nanovolt",
+        "nanovolts squared",
+    ),
 )
 SQUARE_MICROVOLT = UnitDef(
     "microvolt_squared",
@@ -136,7 +139,10 @@ SQUARE_MICROVOLT = UnitDef(
     MICROVOLT.scale**2,
     VOLTAGE_SQUARED,
     aliases=(*powered("uV", 2), *powered(f"{symbols.SMALL_MICRO}V", 2)),
-    words=("square microvolt", "microvolt squared", "microvolts squared"),
+    words=(
+        "square microvolt",
+        "microvolts squared",
+    ),
 )
 SQUARE_MILLIVOLT = UnitDef(
     "millivolt_squared",
@@ -144,7 +150,10 @@ SQUARE_MILLIVOLT = UnitDef(
     MILLIVOLT.scale**2,
     VOLTAGE_SQUARED,
     aliases=powered("mV", 2),
-    words=("square millivolt", "millivolt squared", "millivolts squared"),
+    words=(
+        "square millivolt",
+        "millivolts squared",
+    ),
 )
 SQUARE_VOLT = UnitDef(
     "volt_squared",
@@ -152,7 +161,10 @@ SQUARE_VOLT = UnitDef(
     VOLT.scale**2,
     VOLTAGE_SQUARED,
     aliases=powered("V", 2),
-    words=("square volt", "volt squared", "volts squared"),
+    words=(
+        "square volt",
+        "volts squared",
+    ),
 )
 SQUARE_KILOVOLT = UnitDef(
     "kilovolt_squared",
@@ -160,7 +172,10 @@ SQUARE_KILOVOLT = UnitDef(
     KILOVOLT.scale**2,
     VOLTAGE_SQUARED,
     aliases=powered("kV", 2),
-    words=("square kilovolt", "kilovolt squared", "kilovolts squared"),
+    words=(
+        "square kilovolt",
+        "kilovolts squared",
+    ),
 )
 SQUARE_MEGAVOLT = UnitDef(
     "megavolt_squared",
@@ -168,7 +183,10 @@ SQUARE_MEGAVOLT = UnitDef(
     MEGAVOLT.scale**2,
     VOLTAGE_SQUARED,
     aliases=powered("MV", 2),
-    words=("square megavolt", "megavolt squared", "megavolts squared"),
+    words=(
+        "square megavolt",
+        "megavolts squared",
+    ),
 )
 
 VoltageSquared.canonical_unit = SQUARE_VOLT

@@ -143,7 +143,6 @@ ENZYME_UNIT = UnitDef(
     "U",
     Fraction(1, 60_000_000),
     MOLAR_FLOW_RATE,
-    words=("enzyme unit",),
 )
 
 CatalyticActivity.canonical_unit = KATAL

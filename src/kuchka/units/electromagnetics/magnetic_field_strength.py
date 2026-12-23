@@ -92,6 +92,7 @@ MICROAMPERE_PER_METRE = prefixed_unit(
     MAGNETIC_FIELD_STRENGTH,
     base_words=AMPERE_PER_METRE_WORDS,
 )
+MICROAMPERE_PER_METER = MICROAMPERE_PER_METRE
 MILLIAMPERE_PER_METRE = prefixed_unit(
     prefixes.MILLI,
     AMPERE_PER_METRE_NAME,
@@ -99,6 +100,7 @@ MILLIAMPERE_PER_METRE = prefixed_unit(
     MAGNETIC_FIELD_STRENGTH,
     base_words=AMPERE_PER_METRE_WORDS,
 )
+MILLIAMPERE_PER_METER = MILLIAMPERE_PER_METRE
 AMPERE_PER_METRE = prefixed_unit(
     prefixes.UNIT,
     AMPERE_PER_METRE_NAME,
@@ -106,6 +108,7 @@ AMPERE_PER_METRE = prefixed_unit(
     MAGNETIC_FIELD_STRENGTH,
     base_words=AMPERE_PER_METRE_WORDS,
 )
+AMPERE_PER_METER = AMPERE_PER_METRE
 KILOAMPERE_PER_METRE = prefixed_unit(
     prefixes.KILO,
     AMPERE_PER_METRE_NAME,
@@ -113,6 +116,7 @@ KILOAMPERE_PER_METRE = prefixed_unit(
     MAGNETIC_FIELD_STRENGTH,
     base_words=AMPERE_PER_METRE_WORDS,
 )
+KILOAMPERE_PER_METER = KILOAMPERE_PER_METRE
 MEGAAMPERE_PER_METRE = prefixed_unit(
     prefixes.MEGA,
     AMPERE_PER_METRE_NAME,
@@ -120,6 +124,7 @@ MEGAAMPERE_PER_METRE = prefixed_unit(
     MAGNETIC_FIELD_STRENGTH,
     base_words=AMPERE_PER_METRE_WORDS,
 )
+MEGAAMPERE_PER_METER = MEGAAMPERE_PER_METRE
 
 MagneticFieldStrength.canonical_unit = AMPERE_PER_METRE
 
@@ -154,6 +159,9 @@ def MicroamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     return MagneticFieldStrength.of(value, MICROAMPERE_PER_METRE)
 
 
+MicroamperePerMeter = MicroamperePerMetre
+
+
 def MilliamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     """Construct magnetic field strength from milliamperes per metre.
 
@@ -184,6 +192,9 @@ def MilliamperePerMetre(value: Numeric) -> MagneticFieldStrength:
 
     """
     return MagneticFieldStrength.of(value, MILLIAMPERE_PER_METRE)
+
+
+MilliamperePerMeter = MilliamperePerMetre
 
 
 def AmperePerMetre(value: Numeric) -> MagneticFieldStrength:
@@ -223,6 +234,9 @@ def AmperePerMetre(value: Numeric) -> MagneticFieldStrength:
     return MagneticFieldStrength.of(value, AMPERE_PER_METRE)
 
 
+AmperePerMeter = AmperePerMetre
+
+
 def KiloamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     """Construct magnetic field strength from kiloamperes per metre.
 
@@ -258,6 +272,9 @@ def KiloamperePerMetre(value: Numeric) -> MagneticFieldStrength:
 
     """
     return MagneticFieldStrength.of(value, KILOAMPERE_PER_METRE)
+
+
+KiloamperePerMeter = KiloamperePerMetre
 
 
 def MegaamperePerMetre(value: Numeric) -> MagneticFieldStrength:
@@ -304,6 +321,9 @@ def MegaamperePerMetre(value: Numeric) -> MagneticFieldStrength:
     return MagneticFieldStrength.of(value, MEGAAMPERE_PER_METRE)
 
 
+MegaamperePerMeter = MegaamperePerMetre
+
+
 MAGNETIC_FIELD_STRENGTH_UNITS: UnitTable[MagneticFieldStrength] = unit_table(
     "MAGNETIC_FIELD_STRENGTH_UNITS",
     {
@@ -327,16 +347,26 @@ MAGNETIC_FIELD_STRENGTH_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a magnetic field strength along, smallest first."""
 
 __all__ = [
+    "AMPERE_PER_METER",
     "AMPERE_PER_METRE",
+    "KILOAMPERE_PER_METER",
     "KILOAMPERE_PER_METRE",
     "MAGNETIC_FIELD_STRENGTH_LADDERS",
     "MAGNETIC_FIELD_STRENGTH_UNITS",
+    "MEGAAMPERE_PER_METER",
     "MEGAAMPERE_PER_METRE",
+    "MICROAMPERE_PER_METER",
     "MICROAMPERE_PER_METRE",
+    "MILLIAMPERE_PER_METER",
     "MILLIAMPERE_PER_METRE",
+    "AmperePerMeter",
     "AmperePerMetre",
+    "KiloamperePerMeter",
     "KiloamperePerMetre",
+    "MegaamperePerMeter",
     "MegaamperePerMetre",
+    "MicroamperePerMeter",
     "MicroamperePerMetre",
+    "MilliamperePerMeter",
     "MilliamperePerMetre",
 ]

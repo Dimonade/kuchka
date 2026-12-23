@@ -200,7 +200,6 @@ REVOLUTION_PER_MINUTE = UnitDef(
     TURN.scale / MINUTE.scale,
     ANGULAR_VELOCITY,
     aliases=("rev/min", "RPM"),
-    words=("revolution per minute",),
 )
 
 AngularVelocity.canonical_unit = TURN_PER_SECOND

@@ -108,28 +108,34 @@ VOLT_PER_METRE = UnitDef(
     "V/m",
     1,
     ELECTRIC_FIELD_STRENGTH,
-    words=("volts per metre", "volts per meter"),
 )
+VOLT_PER_METER = VOLT_PER_METRE
 MICROVOLT_PER_METRE = with_prefix(prefixes.MICRO, VOLT_PER_METRE)
+MICROVOLT_PER_METER = MICROVOLT_PER_METRE
 MILLIVOLT_PER_METRE = with_prefix(prefixes.MILLI, VOLT_PER_METRE)
+MILLIVOLT_PER_METER = MILLIVOLT_PER_METRE
 KILOVOLT_PER_METRE = with_prefix(prefixes.KILO, VOLT_PER_METRE)
+KILOVOLT_PER_METER = KILOVOLT_PER_METRE
 MEGAVOLT_PER_METRE = with_prefix(prefixes.MEGA, VOLT_PER_METRE)
+MEGAVOLT_PER_METER = MEGAVOLT_PER_METRE
 VOLT_PER_CENTIMETRE = UnitDef(
     "volt_per_centimetre",
     "V/cm",
     VOLT.scale / CENTIMETRE.scale,
     ELECTRIC_FIELD_STRENGTH,
-    words=("volts per centimetre", "volts per centimeter"),
 )
+VOLT_PER_CENTIMETER = VOLT_PER_CENTIMETRE
 KILOVOLT_PER_CENTIMETRE = with_prefix(prefixes.KILO, VOLT_PER_CENTIMETRE)
+KILOVOLT_PER_CENTIMETER = KILOVOLT_PER_CENTIMETRE
 VOLT_PER_MILLIMETRE = UnitDef(
     "volt_per_millimetre",
     "V/mm",
     VOLT.scale / MILLIMETRE.scale,
     ELECTRIC_FIELD_STRENGTH,
-    words=("volts per millimetre", "volts per millimeter"),
 )
+VOLT_PER_MILLIMETER = VOLT_PER_MILLIMETRE
 KILOVOLT_PER_MILLIMETRE = with_prefix(prefixes.KILO, VOLT_PER_MILLIMETRE)
+KILOVOLT_PER_MILLIMETER = KILOVOLT_PER_MILLIMETRE
 
 ElectricFieldStrength.canonical_unit = VOLT_PER_METRE
 
@@ -166,6 +172,9 @@ def VoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     return ElectricFieldStrength.of(value, VOLT_PER_METRE)
 
 
+VoltPerMeter = VoltPerMetre
+
+
 def MicrovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     """Construct an ElectricFieldStrength from a magnitude in microvolts per metre.
 
@@ -195,6 +204,9 @@ def MicrovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
 
     """
     return ElectricFieldStrength.of(value, MICROVOLT_PER_METRE)
+
+
+MicrovoltPerMeter = MicrovoltPerMetre
 
 
 def MillivoltPerMetre(value: Numeric) -> ElectricFieldStrength:
@@ -227,6 +239,9 @@ def MillivoltPerMetre(value: Numeric) -> ElectricFieldStrength:
 
     """
     return ElectricFieldStrength.of(value, MILLIVOLT_PER_METRE)
+
+
+MillivoltPerMeter = MillivoltPerMetre
 
 
 def KilovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
@@ -262,6 +277,9 @@ def KilovoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     return ElectricFieldStrength.of(value, KILOVOLT_PER_METRE)
 
 
+KilovoltPerMeter = KilovoltPerMetre
+
+
 def MegavoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     """Construct an ElectricFieldStrength from a magnitude in megavolts per metre.
 
@@ -295,6 +313,9 @@ def MegavoltPerMetre(value: Numeric) -> ElectricFieldStrength:
     return ElectricFieldStrength.of(value, MEGAVOLT_PER_METRE)
 
 
+MegavoltPerMeter = MegavoltPerMetre
+
+
 def VoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
     """Construct an ElectricFieldStrength from a magnitude in volts per centimetre.
 
@@ -326,6 +347,9 @@ def VoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
     return ElectricFieldStrength.of(value, VOLT_PER_CENTIMETRE)
 
 
+VoltPerCentimeter = VoltPerCentimetre
+
+
 def KilovoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
     """Construct an ElectricFieldStrength from a magnitude in kilovolts per centimetre.
 
@@ -355,6 +379,9 @@ def KilovoltPerCentimetre(value: Numeric) -> ElectricFieldStrength:
 
     """
     return ElectricFieldStrength.of(value, KILOVOLT_PER_CENTIMETRE)
+
+
+KilovoltPerCentimeter = KilovoltPerCentimetre
 
 
 def VoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
@@ -396,6 +423,9 @@ def VoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
     return ElectricFieldStrength.of(value, VOLT_PER_MILLIMETRE)
 
 
+VoltPerMillimeter = VoltPerMillimetre
+
+
 def KilovoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
     """Construct an ElectricFieldStrength from a magnitude in kilovolts per millimetre.
 
@@ -432,6 +462,9 @@ def KilovoltPerMillimetre(value: Numeric) -> ElectricFieldStrength:
 
     """
     return ElectricFieldStrength.of(value, KILOVOLT_PER_MILLIMETRE)
+
+
+KilovoltPerMillimeter = KilovoltPerMillimetre
 
 
 ELECTRIC_FIELD_STRENGTH_UNITS: Mapping[
@@ -476,22 +509,40 @@ There is one run for each family of prefixed units, smallest first.
 __all__ = [
     "ELECTRIC_FIELD_STRENGTH_LADDERS",
     "ELECTRIC_FIELD_STRENGTH_UNITS",
+    "KILOVOLT_PER_CENTIMETER",
     "KILOVOLT_PER_CENTIMETRE",
+    "KILOVOLT_PER_METER",
     "KILOVOLT_PER_METRE",
+    "KILOVOLT_PER_MILLIMETER",
     "KILOVOLT_PER_MILLIMETRE",
+    "MEGAVOLT_PER_METER",
     "MEGAVOLT_PER_METRE",
+    "MICROVOLT_PER_METER",
     "MICROVOLT_PER_METRE",
+    "MILLIVOLT_PER_METER",
     "MILLIVOLT_PER_METRE",
+    "VOLT_PER_CENTIMETER",
     "VOLT_PER_CENTIMETRE",
+    "VOLT_PER_METER",
     "VOLT_PER_METRE",
+    "VOLT_PER_MILLIMETER",
     "VOLT_PER_MILLIMETRE",
+    "KilovoltPerCentimeter",
     "KilovoltPerCentimetre",
+    "KilovoltPerMeter",
     "KilovoltPerMetre",
+    "KilovoltPerMillimeter",
     "KilovoltPerMillimetre",
+    "MegavoltPerMeter",
     "MegavoltPerMetre",
+    "MicrovoltPerMeter",
     "MicrovoltPerMetre",
+    "MillivoltPerMeter",
     "MillivoltPerMetre",
+    "VoltPerCentimeter",
     "VoltPerCentimetre",
+    "VoltPerMeter",
     "VoltPerMetre",
+    "VoltPerMillimeter",
     "VoltPerMillimetre",
 ]

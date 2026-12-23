@@ -166,11 +166,6 @@ METRE_PER_SECOND_SQUARED = UnitDef(
     Decimal(1),
     ACCELERATION,
     aliases=powered("m/s", 2),
-    words=(
-        "meter per second squared",
-        "meters per second squared",
-        "metres per second squared",
-    ),
 )
 
 METER_PER_SECOND_SQUARED = METRE_PER_SECOND_SQUARED

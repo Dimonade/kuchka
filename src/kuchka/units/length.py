@@ -709,7 +709,6 @@ PARSEC = UnitDef(
     "pc",
     Fraction(648000) * ASTRONOMICAL_UNIT.scale / PI,
     LENGTH,
-    words=("parsec",),
 )
 """The parsec: exactly 648000/pi astronomical units, with pi to 100 decimal places."""
 KILOPARSEC = with_prefix(prefixes.KILO, PARSEC)

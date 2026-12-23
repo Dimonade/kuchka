@@ -87,7 +87,7 @@ NEWTON_SECOND = UnitDef(
         "N*s",
         "N s",
     ),
-    words=("newton seconds", "newton-seconds"),
+    words=("newton-seconds",),
 )
 MILLINEWTON_SECOND = UnitDef(
     "millinewton_second",
@@ -98,7 +98,6 @@ MILLINEWTON_SECOND = UnitDef(
         "mN*s",
         "mN s",
     ),
-    words=("millinewton seconds",),
 )
 KILONEWTON_SECOND = UnitDef(
     "kilonewton_second",
@@ -109,7 +108,6 @@ KILONEWTON_SECOND = UnitDef(
         "kN*s",
         "kN s",
     ),
-    words=("kilonewton seconds",),
 )
 DYNE_SECOND = UnitDef(
     "dyne_second",
@@ -120,7 +118,7 @@ DYNE_SECOND = UnitDef(
         "dyn*s",
         "dyn s",
     ),
-    words=("dyne seconds", "dyne-seconds"),
+    words=("dyne-seconds",),
 )
 POUND_FORCE_SECOND = UnitDef(
     "pound_force_second",

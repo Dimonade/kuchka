@@ -209,7 +209,7 @@ SQUARE_MILLIMETRE = UnitDef(
     prefixes.MILLI.factor * prefixes.MILLI.factor,
     AREA,
     aliases=powered("mm", 2),
-    words=("sq mm", "square millimeter"),
+    words=("sq mm",),
 )
 SQUARE_CENTIMETRE = UnitDef(
     "square_centimetre",
@@ -217,7 +217,7 @@ SQUARE_CENTIMETRE = UnitDef(
     prefixes.CENTI.factor * prefixes.CENTI.factor,
     AREA,
     aliases=powered("cm", 2),
-    words=("sq cm", "square centimeter"),
+    words=("sq cm",),
 )
 SQUARE_METRE = prefixed_unit(
     prefixes.UNIT,
@@ -233,7 +233,7 @@ SQUARE_KILOMETRE = UnitDef(
     prefixes.KILO.factor * prefixes.KILO.factor,
     AREA,
     aliases=powered("km", 2),
-    words=("sq km", "square kilometer"),
+    words=("sq km",),
 )
 
 SQUARE_MILLIMETER = SQUARE_MILLIMETRE

@@ -55,7 +55,6 @@ JOULE_PER_KELVIN = UnitDef(
     JOULE.scale,
     HEAT_CAPACITY,
     aliases=("J/°C", "J/degC", "J/C"),
-    words=("joules per kelvin", "joule per kelvin"),
 )
 KILOJOULE_PER_KELVIN = UnitDef(
     "kilojoule_per_kelvin",
@@ -63,7 +62,6 @@ KILOJOULE_PER_KELVIN = UnitDef(
     KILOJOULE.scale,
     HEAT_CAPACITY,
     aliases=("kJ/°C", "kJ/degC", "kJ/C"),
-    words=("kilojoules per kelvin", "kilojoule per kelvin"),
 )
 
 HeatCapacity.canonical_unit = JOULE_PER_KELVIN
@@ -74,7 +72,7 @@ THERMOCHEMICAL_CALORIE_PER_KELVIN = UnitDef(
     THERMOCHEMICAL_CALORIE.scale,
     HEAT_CAPACITY,
     aliases=("cal/\u00b0C", "cal/degC", "cal/C"),
-    words=("calories per kelvin", "calorie per kelvin"),
+    words=("calorie per kelvin",),
 )
 KILOCALORIE_PER_KELVIN = UnitDef(
     "kilocalorie_per_kelvin",
@@ -82,7 +80,6 @@ KILOCALORIE_PER_KELVIN = UnitDef(
     KILOCALORIE.scale,
     HEAT_CAPACITY,
     aliases=("kcal/\u00b0C", "kcal/degC", "kcal/C"),
-    words=("kilocalories per kelvin", "kilocalorie per kelvin"),
 )
 
 

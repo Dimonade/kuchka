@@ -163,14 +163,12 @@ ROENTGEN_PER_SECOND = UnitDef(
     "R/s",
     Fraction(129, 500000),
     SPECIFIC_CURRENT,
-    words=("roentgens per second",),
 )
 ROENTGEN_PER_MINUTE = UnitDef(
     "roentgen_per_minute",
     "R/min",
     Fraction(43, 10000000),
     SPECIFIC_CURRENT,
-    words=("roentgens per minute",),
 )
 ROENTGEN_PER_HOUR = UnitDef(
     "roentgen_per_hour",
@@ -178,7 +176,6 @@ ROENTGEN_PER_HOUR = UnitDef(
     Fraction(43, 600000000),
     SPECIFIC_CURRENT,
     aliases=("R/hr",),
-    words=("roentgens per hour",),
 )
 MILLIROENTGEN_PER_HOUR = UnitDef(
     "milliroentgen_per_hour",
@@ -186,7 +183,6 @@ MILLIROENTGEN_PER_HOUR = UnitDef(
     Fraction(43, 600000000000),
     SPECIFIC_CURRENT,
     aliases=("mR/hr",),
-    words=("milliroentgens per hour",),
 )
 MICROROENTGEN_PER_HOUR = UnitDef(
     "microroentgen_per_hour",
@@ -194,7 +190,6 @@ MICROROENTGEN_PER_HOUR = UnitDef(
     Fraction(43, 600000000000000),
     SPECIFIC_CURRENT,
     aliases=("µR/hr", "uR/h", "uR/hr"),
-    words=("microroentgens per hour",),
 )
 
 ExposureRate.canonical_unit = AMPERE_PER_KILOGRAM

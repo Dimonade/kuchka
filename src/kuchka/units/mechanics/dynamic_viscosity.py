@@ -75,7 +75,7 @@ PASCAL_SECOND = UnitDef(
         "kg/(m s)",
         "kg/m/s",
     ),
-    words=("pascal second", "pascal-second", "pascal seconds", "pascal-seconds"),
+    words=("pascal-second",),
 )
 MILLIPASCAL_SECOND = UnitDef(
     "millipascal_second",
@@ -83,7 +83,7 @@ MILLIPASCAL_SECOND = UnitDef(
     Decimal("0.001"),
     DYNAMIC_VISCOSITY,
     aliases=("mPa*s", "mPa s"),
-    words=("millipascal second", "millipascal-second"),
+    words=("millipascal-second",),
 )
 MICROPASCAL_SECOND = UnitDef(
     "micropascal_second",
@@ -91,14 +91,13 @@ MICROPASCAL_SECOND = UnitDef(
     Decimal("0.000001"),
     DYNAMIC_VISCOSITY,
     aliases=("uPa*s", "uPa s", f"{symbols.MICRO}Pa*s", f"{symbols.MICRO}Pa s"),
-    words=("micropascal second", "micropascal-second"),
+    words=("micropascal-second",),
 )
 POISE = UnitDef(
     "poise",
     "P",
     Decimal("0.1"),
     DYNAMIC_VISCOSITY,
-    words=("poise",),
 )
 CENTIPOISE = with_prefix(prefixes.CENTI, POISE)
 

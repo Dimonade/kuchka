@@ -67,7 +67,7 @@ NANOSECOND_SQUARED = UnitDef(
     NANOSECOND.scale**2,
     TIME_SQUARED,
     aliases=powered("ns", 2),
-    words=("nanosecond squared", "nanoseconds squared"),
+    words=("nanoseconds squared",),
 )
 MICROSECOND_SQUARED = UnitDef(
     "microsecond_squared",
@@ -75,7 +75,7 @@ MICROSECOND_SQUARED = UnitDef(
     MICROSECOND.scale**2,
     TIME_SQUARED,
     aliases=(*powered("us", 2), *powered(f"{symbols.SMALL_MICRO}s", 2)),
-    words=("microsecond squared", "microseconds squared"),
+    words=("microseconds squared",),
 )
 MILLISECOND_SQUARED = UnitDef(
     "millisecond_squared",
@@ -83,7 +83,7 @@ MILLISECOND_SQUARED = UnitDef(
     MILLISECOND.scale**2,
     TIME_SQUARED,
     aliases=powered("ms", 2),
-    words=("millisecond squared", "milliseconds squared"),
+    words=("milliseconds squared",),
 )
 SECOND_SQUARED = UnitDef(
     "second_squared",
@@ -91,7 +91,7 @@ SECOND_SQUARED = UnitDef(
     SECOND.scale**2,
     TIME_SQUARED,
     aliases=(*powered("s", 2), *powered("sec", 2)),
-    words=("second squared", "seconds squared"),
+    words=("seconds squared",),
 )
 MINUTE_SQUARED = UnitDef(
     "minute_squared",
@@ -99,7 +99,7 @@ MINUTE_SQUARED = UnitDef(
     MINUTE.scale**2,
     TIME_SQUARED,
     aliases=powered("min", 2),
-    words=("minute squared", "minutes squared"),
+    words=("minutes squared",),
 )
 HOUR_SQUARED = UnitDef(
     "hour_squared",
@@ -107,7 +107,7 @@ HOUR_SQUARED = UnitDef(
     HOUR.scale**2,
     TIME_SQUARED,
     aliases=(*powered("h", 2), *powered("hr", 2)),
-    words=("hour squared", "hours squared"),
+    words=("hours squared",),
 )
 
 TimeSquared.canonical_unit = SECOND_SQUARED

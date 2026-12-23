@@ -186,33 +186,38 @@ AMPERE_PER_SQUARE_METRE = UnitDef(
     1,
     CURRENT_DENSITY,
     aliases=powered("A/m", 2),
-    words=("amperes per square metre", "amperes per square meter"),
 )
+AMPERE_PER_SQUARE_METER = AMPERE_PER_SQUARE_METRE
 MILLIAMPERE_PER_SQUARE_METRE = with_prefix(prefixes.MILLI, AMPERE_PER_SQUARE_METRE)
+MILLIAMPERE_PER_SQUARE_METER = MILLIAMPERE_PER_SQUARE_METRE
 KILOAMPERE_PER_SQUARE_METRE = with_prefix(prefixes.KILO, AMPERE_PER_SQUARE_METRE)
+KILOAMPERE_PER_SQUARE_METER = KILOAMPERE_PER_SQUARE_METRE
 MEGAAMPERE_PER_SQUARE_METRE = with_prefix(prefixes.MEGA, AMPERE_PER_SQUARE_METRE)
+MEGAAMPERE_PER_SQUARE_METER = MEGAAMPERE_PER_SQUARE_METRE
 AMPERE_PER_SQUARE_CENTIMETRE = UnitDef(
     "ampere_per_square_centimetre",
     "A/cm²",
     AMPERE.scale / SQUARE_CENTIMETRE.scale,
     CURRENT_DENSITY,
     aliases=powered("A/cm", 2),
-    words=("amperes per square centimetre", "amperes per square centimeter"),
 )
+AMPERE_PER_SQUARE_CENTIMETER = AMPERE_PER_SQUARE_CENTIMETRE
 MILLIAMPERE_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MILLI, AMPERE_PER_SQUARE_CENTIMETRE
 )
+MILLIAMPERE_PER_SQUARE_CENTIMETER = MILLIAMPERE_PER_SQUARE_CENTIMETRE
 MICROAMPERE_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MICRO, AMPERE_PER_SQUARE_CENTIMETRE
 )
+MICROAMPERE_PER_SQUARE_CENTIMETER = MICROAMPERE_PER_SQUARE_CENTIMETRE
 AMPERE_PER_SQUARE_MILLIMETRE = UnitDef(
     "ampere_per_square_millimetre",
     "A/mm²",
     AMPERE.scale / SQUARE_MILLIMETRE.scale,
     CURRENT_DENSITY,
     aliases=powered("A/mm", 2),
-    words=("amperes per square millimetre", "amperes per square millimeter"),
 )
+AMPERE_PER_SQUARE_MILLIMETER = AMPERE_PER_SQUARE_MILLIMETRE
 
 CurrentDensity.canonical_unit = AMPERE_PER_SQUARE_METRE
 
@@ -245,6 +250,9 @@ def AmperePerSquareMetre(value: Numeric) -> CurrentDensity:
 
     """
     return CurrentDensity.of(value, AMPERE_PER_SQUARE_METRE)
+
+
+AmperePerSquareMeter = AmperePerSquareMetre
 
 
 def MilliamperePerSquareMetre(value: Numeric) -> CurrentDensity:
@@ -280,6 +288,9 @@ def MilliamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     return CurrentDensity.of(value, MILLIAMPERE_PER_SQUARE_METRE)
 
 
+MilliamperePerSquareMeter = MilliamperePerSquareMetre
+
+
 def KiloamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     """Construct a CurrentDensity from a magnitude in kiloamperes per square metre.
 
@@ -311,6 +322,9 @@ def KiloamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     return CurrentDensity.of(value, KILOAMPERE_PER_SQUARE_METRE)
 
 
+KiloamperePerSquareMeter = KiloamperePerSquareMetre
+
+
 def MegaamperePerSquareMetre(value: Numeric) -> CurrentDensity:
     """Construct a CurrentDensity from a magnitude in megaamperes per square metre.
 
@@ -339,6 +353,9 @@ def MegaamperePerSquareMetre(value: Numeric) -> CurrentDensity:
 
     """
     return CurrentDensity.of(value, MEGAAMPERE_PER_SQUARE_METRE)
+
+
+MegaamperePerSquareMeter = MegaamperePerSquareMetre
 
 
 def AmperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
@@ -373,6 +390,9 @@ def AmperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     return CurrentDensity.of(value, AMPERE_PER_SQUARE_CENTIMETRE)
 
 
+AmperePerSquareCentimeter = AmperePerSquareCentimetre
+
+
 def MilliamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     """Construct a CurrentDensity from a magnitude in milliamperes per square centimetre.
 
@@ -405,6 +425,9 @@ def MilliamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     return CurrentDensity.of(value, MILLIAMPERE_PER_SQUARE_CENTIMETRE)
 
 
+MilliamperePerSquareCentimeter = MilliamperePerSquareCentimetre
+
+
 def MicroamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
     """Construct a CurrentDensity from a magnitude in microamperes per square centimetre.
 
@@ -434,6 +457,9 @@ def MicroamperePerSquareCentimetre(value: Numeric) -> CurrentDensity:
 
     """  # noqa: E501 -- long unit name.
     return CurrentDensity.of(value, MICROAMPERE_PER_SQUARE_CENTIMETRE)
+
+
+MicroamperePerSquareCentimeter = MicroamperePerSquareCentimetre
 
 
 def AmperePerSquareMillimetre(value: Numeric) -> CurrentDensity:
@@ -469,6 +495,9 @@ def AmperePerSquareMillimetre(value: Numeric) -> CurrentDensity:
     return CurrentDensity.of(value, AMPERE_PER_SQUARE_MILLIMETRE)
 
 
+AmperePerSquareMillimeter = AmperePerSquareMillimetre
+
+
 CURRENT_DENSITY_UNITS: Mapping[str, Callable[[Numeric], CurrentDensity]] = unit_table(
     "CURRENT_DENSITY_UNITS",
     {
@@ -502,22 +531,38 @@ There is one run for each family of prefixed units, smallest first.
 """
 
 __all__ = [
+    "AMPERE_PER_SQUARE_CENTIMETER",
     "AMPERE_PER_SQUARE_CENTIMETRE",
+    "AMPERE_PER_SQUARE_METER",
     "AMPERE_PER_SQUARE_METRE",
+    "AMPERE_PER_SQUARE_MILLIMETER",
     "AMPERE_PER_SQUARE_MILLIMETRE",
     "CURRENT_DENSITY_LADDERS",
     "CURRENT_DENSITY_UNITS",
+    "KILOAMPERE_PER_SQUARE_METER",
     "KILOAMPERE_PER_SQUARE_METRE",
+    "MEGAAMPERE_PER_SQUARE_METER",
     "MEGAAMPERE_PER_SQUARE_METRE",
+    "MICROAMPERE_PER_SQUARE_CENTIMETER",
     "MICROAMPERE_PER_SQUARE_CENTIMETRE",
+    "MILLIAMPERE_PER_SQUARE_CENTIMETER",
     "MILLIAMPERE_PER_SQUARE_CENTIMETRE",
+    "MILLIAMPERE_PER_SQUARE_METER",
     "MILLIAMPERE_PER_SQUARE_METRE",
+    "AmperePerSquareCentimeter",
     "AmperePerSquareCentimetre",
+    "AmperePerSquareMeter",
     "AmperePerSquareMetre",
+    "AmperePerSquareMillimeter",
     "AmperePerSquareMillimetre",
+    "KiloamperePerSquareMeter",
     "KiloamperePerSquareMetre",
+    "MegaamperePerSquareMeter",
     "MegaamperePerSquareMetre",
+    "MicroamperePerSquareCentimeter",
     "MicroamperePerSquareCentimetre",
+    "MilliamperePerSquareCentimeter",
     "MilliamperePerSquareCentimetre",
+    "MilliamperePerSquareMeter",
     "MilliamperePerSquareMetre",
 ]

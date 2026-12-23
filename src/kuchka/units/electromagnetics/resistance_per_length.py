@@ -122,24 +122,22 @@ OHM_PER_METRE = UnitDef(
     OHM.scale / METRE.scale,
     RESISTANCE_PER_LENGTH,
     aliases=("ohm/m", "Ω m-1", "Ω·m-1", "Ω m^-1", "Ω·m^-1"),
-    words=("ohm per metre", "ohm per meter", "ohms per metre", "ohms per meter"),
 )
+OHM_PER_METER = OHM_PER_METRE
 OHM_PER_KILOMETRE = UnitDef(
     "ohm_per_kilometre",
     "Ω/km",
     OHM.scale / KILOMETRE.scale,
     RESISTANCE_PER_LENGTH,
     aliases=("ohm/km", "Ω km-1", "Ω·km-1", "Ω km^-1", "Ω·km^-1"),
-    words=(
-        "ohm per kilometre",
-        "ohm per kilometer",
-        "ohms per kilometre",
-        "ohms per kilometer",
-    ),
 )
+OHM_PER_KILOMETER = OHM_PER_KILOMETRE
 MICROOHM_PER_METRE = with_prefix(prefixes.MICRO, OHM_PER_METRE)
+MICROOHM_PER_METER = MICROOHM_PER_METRE
 MILLIOHM_PER_METRE = with_prefix(prefixes.MILLI, OHM_PER_METRE)
+MILLIOHM_PER_METER = MILLIOHM_PER_METRE
 KILOOHM_PER_METRE = with_prefix(prefixes.KILO, OHM_PER_METRE)
+KILOOHM_PER_METER = KILOOHM_PER_METRE
 
 ResistancePerLength.canonical_unit = OHM_PER_METRE
 
@@ -183,6 +181,9 @@ def OhmPerMetre(value: Numeric) -> ResistancePerLength:
     return ResistancePerLength.of(value, OHM_PER_METRE)
 
 
+OhmPerMeter = OhmPerMetre
+
+
 def OhmPerKilometre(value: Numeric) -> ResistancePerLength:
     """Construct a ResistancePerLength from a magnitude in ohms per kilometre.
 
@@ -220,6 +221,9 @@ def OhmPerKilometre(value: Numeric) -> ResistancePerLength:
     return ResistancePerLength.of(value, OHM_PER_KILOMETRE)
 
 
+OhmPerKilometer = OhmPerKilometre
+
+
 def MicroohmPerMetre(value: Numeric) -> ResistancePerLength:
     """Construct a ResistancePerLength from a magnitude in microohms per metre.
 
@@ -250,6 +254,9 @@ def MicroohmPerMetre(value: Numeric) -> ResistancePerLength:
 
     """
     return ResistancePerLength.of(value, MICROOHM_PER_METRE)
+
+
+MicroohmPerMeter = MicroohmPerMetre
 
 
 def MilliohmPerMetre(value: Numeric) -> ResistancePerLength:
@@ -287,6 +294,9 @@ def MilliohmPerMetre(value: Numeric) -> ResistancePerLength:
     return ResistancePerLength.of(value, MILLIOHM_PER_METRE)
 
 
+MilliohmPerMeter = MilliohmPerMetre
+
+
 def KiloohmPerMetre(value: Numeric) -> ResistancePerLength:
     """Construct a ResistancePerLength from a magnitude in kiloohms per metre.
 
@@ -322,6 +332,9 @@ def KiloohmPerMetre(value: Numeric) -> ResistancePerLength:
     return ResistancePerLength.of(value, KILOOHM_PER_METRE)
 
 
+KiloohmPerMeter = KiloohmPerMetre
+
+
 RESISTANCE_PER_LENGTH_UNITS: Mapping[str, Callable[[Numeric], ResistancePerLength]] = (
     unit_table(
         "RESISTANCE_PER_LENGTH_UNITS",
@@ -344,16 +357,26 @@ The run is the ohm per metre and its prefixed forms, smallest first.
 """
 
 __all__ = [
+    "KILOOHM_PER_METER",
     "KILOOHM_PER_METRE",
+    "MICROOHM_PER_METER",
     "MICROOHM_PER_METRE",
+    "MILLIOHM_PER_METER",
     "MILLIOHM_PER_METRE",
+    "OHM_PER_KILOMETER",
     "OHM_PER_KILOMETRE",
+    "OHM_PER_METER",
     "OHM_PER_METRE",
     "RESISTANCE_PER_LENGTH_LADDERS",
     "RESISTANCE_PER_LENGTH_UNITS",
+    "KiloohmPerMeter",
     "KiloohmPerMetre",
+    "MicroohmPerMeter",
     "MicroohmPerMetre",
+    "MilliohmPerMeter",
     "MilliohmPerMetre",
+    "OhmPerKilometer",
     "OhmPerKilometre",
+    "OhmPerMeter",
     "OhmPerMetre",
 ]

@@ -32,7 +32,7 @@ MOLE_PER_KILOGRAM = UnitDef(
     "mol/kg",
     1,
     MOLALITY,
-    words=("molal", "mole per kilogram", "moles per kilogram"),
+    words=("molal",),
 )
 MILLIMOLE_PER_KILOGRAM = with_prefix(prefixes.MILLI, MOLE_PER_KILOGRAM)
 MICROMOLE_PER_KILOGRAM = with_prefix(prefixes.MICRO, MOLE_PER_KILOGRAM)

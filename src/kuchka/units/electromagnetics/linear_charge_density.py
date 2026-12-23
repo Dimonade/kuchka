@@ -45,12 +45,16 @@ COULOMB_PER_METRE = UnitDef(
     "C/m",
     1,
     LINEAR_CHARGE_DENSITY,
-    words=("coulombs per metre", "coulombs per meter"),
 )
+COULOMB_PER_METER = COULOMB_PER_METRE
 MILLICOULOMB_PER_METRE = with_prefix(prefixes.MILLI, COULOMB_PER_METRE)
+MILLICOULOMB_PER_METER = MILLICOULOMB_PER_METRE
 MICROCOULOMB_PER_METRE = with_prefix(prefixes.MICRO, COULOMB_PER_METRE)
+MICROCOULOMB_PER_METER = MICROCOULOMB_PER_METRE
 NANOCOULOMB_PER_METRE = with_prefix(prefixes.NANO, COULOMB_PER_METRE)
+NANOCOULOMB_PER_METER = NANOCOULOMB_PER_METRE
 PICOCOULOMB_PER_METRE = with_prefix(prefixes.PICO, COULOMB_PER_METRE)
+PICOCOULOMB_PER_METER = PICOCOULOMB_PER_METRE
 
 LinearChargeDensity.canonical_unit = COULOMB_PER_METRE
 
@@ -72,6 +76,9 @@ def CoulombPerMetre(value: Numeric) -> LinearChargeDensity:
     return LinearChargeDensity.of(value, COULOMB_PER_METRE)
 
 
+CoulombPerMeter = CoulombPerMetre
+
+
 def MillicoulombPerMetre(value: Numeric) -> LinearChargeDensity:
     """Construct a LinearChargeDensity from millicoulombs per metre.
 
@@ -87,6 +94,9 @@ def MillicoulombPerMetre(value: Numeric) -> LinearChargeDensity:
 
     """
     return LinearChargeDensity.of(value, MILLICOULOMB_PER_METRE)
+
+
+MillicoulombPerMeter = MillicoulombPerMetre
 
 
 def MicrocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
@@ -106,6 +116,9 @@ def MicrocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
     return LinearChargeDensity.of(value, MICROCOULOMB_PER_METRE)
 
 
+MicrocoulombPerMeter = MicrocoulombPerMetre
+
+
 def NanocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
     """Construct a LinearChargeDensity from nanocoulombs per metre.
 
@@ -123,6 +136,9 @@ def NanocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
     return LinearChargeDensity.of(value, NANOCOULOMB_PER_METRE)
 
 
+NanocoulombPerMeter = NanocoulombPerMetre
+
+
 def PicocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
     """Construct a LinearChargeDensity from picocoulombs per metre.
 
@@ -138,6 +154,9 @@ def PicocoulombPerMetre(value: Numeric) -> LinearChargeDensity:
 
     """
     return LinearChargeDensity.of(value, PICOCOULOMB_PER_METRE)
+
+
+PicocoulombPerMeter = PicocoulombPerMetre
 
 
 LINEAR_CHARGE_DENSITY_UNITS: Mapping[str, Callable[[Numeric], LinearChargeDensity]] = (
@@ -165,16 +184,26 @@ LINEAR_CHARGE_DENSITY_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a linear charge density along, smallest first."""
 
 __all__ = [
+    "COULOMB_PER_METER",
     "COULOMB_PER_METRE",
     "LINEAR_CHARGE_DENSITY_LADDERS",
     "LINEAR_CHARGE_DENSITY_UNITS",
+    "MICROCOULOMB_PER_METER",
     "MICROCOULOMB_PER_METRE",
+    "MILLICOULOMB_PER_METER",
     "MILLICOULOMB_PER_METRE",
+    "NANOCOULOMB_PER_METER",
     "NANOCOULOMB_PER_METRE",
+    "PICOCOULOMB_PER_METER",
     "PICOCOULOMB_PER_METRE",
+    "CoulombPerMeter",
     "CoulombPerMetre",
+    "MicrocoulombPerMeter",
     "MicrocoulombPerMetre",
+    "MillicoulombPerMeter",
     "MillicoulombPerMetre",
+    "NanocoulombPerMeter",
     "NanocoulombPerMetre",
+    "PicocoulombPerMeter",
     "PicocoulombPerMetre",
 ]
