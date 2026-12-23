@@ -23,6 +23,12 @@ See the `Stability` section in `README.md` for what versioning means.
   A vector is written as `[1, 2, 0] m`, and `parse`, `wire`, Pydantic, `msgspec`, and `attrs` read it as a measurement, with `Vector3[Length]` as the type.
   [Vectors](docs/concepts/vectors.md) sets it out, and [a stage move](docs/examples/stage_move/README.md) plans a move with them.
 
+### Changed
+
+- **Sample rate units are named in the singular,** like every other unit (breaking):
+  `SamplesPerSecond`, `KilosamplesPerSecond`, and `MegasamplesPerSecond` are now `SamplePerSecond`, `KilosamplePerSecond`, and `MegasamplePerSecond`, and the constants are `SAMPLE_PER_SECOND` and its prefixed forms.
+  The old names are removed. Text such as `5 samples per second` and `48 kSa/s` reads as before.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added

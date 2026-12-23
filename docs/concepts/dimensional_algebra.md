@@ -126,13 +126,13 @@ Any other operand is refused, and the error names the conversion that leaves the
 from kuchka import Baud
 from kuchka import Metre
 from kuchka import Millisecond
-from kuchka import SamplesPerSecond
+from kuchka import SamplePerSecond
 from kuchka import Second
 
 Baud(9600) * Metre(1)  # rejected: `IncompatibleDimensionError`.
-SamplesPerSecond(48_000) * Second(2) == 96_000
+SamplePerSecond(48_000) * Second(2) == 96_000
 # the samples in two seconds, a plain number.
-SamplesPerSecond(48_000).to_frequency() * Second(2) == 96_000
+SamplePerSecond(48_000).to_frequency() * Second(2) == 96_000
 Baud(115_200) * Millisecond(10)
 # 1152 symbols fit in 10 ms, which is 115 bytes of 10 bits.
 1 / Baud(9600)
@@ -305,9 +305,9 @@ See the repository example [Working around an unrepresentable intermediate dimen
 
 ```python
 from kuchka import Hertz
-from kuchka import SamplesPerSecond
+from kuchka import SamplePerSecond
 
-Hertz(50) + SamplesPerSecond(50)  # rejected: `IncompatibleDimensionError`.
+Hertz(50) + SamplePerSecond(50)  # rejected: `IncompatibleDimensionError`.
 ```
 
 Canonical generic arithmetic produces the canonical type for a dimension.

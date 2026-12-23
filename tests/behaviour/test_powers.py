@@ -51,7 +51,7 @@ def test_a_power_with_no_type_is_unrepresentable() -> None:
 
 def test_a_role_is_raised_to_a_power_through_its_conversion() -> None:
     with pytest.raises(IncompatibleDimensionError):
-        sample_rate.SamplesPerSecond(10) ** 2
+        sample_rate.SamplePerSecond(10) ** 2
 
 
 @pytest.mark.parametrize("exponent", [0.5, 2.0, True], ids=["half", "float", "bool"])

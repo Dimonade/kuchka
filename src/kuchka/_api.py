@@ -464,7 +464,7 @@ from kuchka.units import KiloohmPerMetre
 from kuchka.units import Kiloparsec
 from kuchka.units import Kilopascal
 from kuchka.units import KilopoundPerSquareInch
-from kuchka.units import KilosamplesPerSecond
+from kuchka.units import KilosamplePerSecond
 from kuchka.units import Kilosiemens
 from kuchka.units import Kilosievert
 from kuchka.units import Kilotesla
@@ -538,7 +538,7 @@ from kuchka.units import MegaohmCentimeter
 from kuchka.units import MegaohmCentimetre
 from kuchka.units import Megaparsec
 from kuchka.units import Megapascal
-from kuchka.units import MegasamplesPerSecond
+from kuchka.units import MegasamplePerSecond
 from kuchka.units import MegatonneOfTNT
 from kuchka.units import Megavar
 from kuchka.units import Megavolt
@@ -899,7 +899,7 @@ from kuchka.units import Roentgen
 from kuchka.units import RoentgenPerHour
 from kuchka.units import RoentgenPerMinute
 from kuchka.units import RoentgenPerSecond
-from kuchka.units import SamplesPerSecond
+from kuchka.units import SamplePerSecond
 from kuchka.units import Second
 from kuchka.units import SecondCubed
 from kuchka.units import SecondFourthPower
@@ -1422,7 +1422,7 @@ __all__ = [
     "Kiloparsec",
     "Kilopascal",
     "KilopoundPerSquareInch",
-    "KilosamplesPerSecond",
+    "KilosamplePerSecond",
     "Kilosiemens",
     "Kilosievert",
     "Kilotesla",
@@ -1512,7 +1512,7 @@ __all__ = [
     "MegaohmCentimetre",
     "Megaparsec",
     "Megapascal",
-    "MegasamplesPerSecond",
+    "MegasamplePerSecond",
     "MegatonneOfTNT",
     "Megavar",
     "Megavolt",
@@ -1894,8 +1894,8 @@ __all__ = [
     "RoentgenPerHour",
     "RoentgenPerMinute",
     "RoentgenPerSecond",
+    "SamplePerSecond",
     "SampleRate",
-    "SamplesPerSecond",
     "SamplingPeriod",
     "Second",
     "SecondCubed",
