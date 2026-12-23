@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of the converter `kuchka.attrs.parse_field` returns, as both
 checkers read it: it takes what `kuchka.wire.load` reads for the quantity, and returns

@@ -6,7 +6,7 @@ type in the type of `self`, and `tools/generate_overloads.py` writes those overl
 from the registry.
 The container here is a small box, written into a temporary module with its
 hand-written implementation, so that the declarations can be held against both sides:
-what each operator returns at run time, and what mypy and pyright infer.
+what each operator returns at run time, and what mypy, pyright, and pyrefly infer.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from tests.support.generator import GENERATOR
 from tests.support.static_checkers import CHECKERS
 from tests.support.static_checkers import TY_CONFIG
 from tests.support.static_checkers import plain
+from tests.support.static_checkers import pyrefly_command
 from tests.support.static_checkers import require_or_skip
 from tests.support.static_checkers import reveal
 
@@ -329,6 +330,7 @@ def test_the_generated_module_and_the_box_are_clean_under_the_checkers(
         ],
         "mypy": [sys.executable, "-m", "mypy", "--strict", *paths],
         "pyright": ["pyright", "--pythonpath", sys.executable, *paths],
+        "pyrefly": pyrefly_command(*paths),
     }
     result = subprocess.run(
         commands[checker], capture_output=True, text=True, check=False

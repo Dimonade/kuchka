@@ -61,6 +61,7 @@ def test_a_vector_that_cannot_be_made_is_refused_when_it_is_written(
         ),
         "pyright",
         "ty",
+        "pyrefly",
     ],
 )
 def test_a_vector_read_into_the_wrong_annotation_is_refused(
