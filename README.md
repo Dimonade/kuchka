@@ -994,7 +994,7 @@ The units of `kuchka.units.temporal`.
 | Instant         | reached via `Time.to_instant()`                                            |
 | Frequency       | `Nanohertz` through `Petahertz`                                            |
 | Sampling Period | reached via `Time.to_sampling_period()`                                    |
-| Sample Rate     | `SamplesPerSecond`, `KilosamplesPerSecond`, `MegasamplesPerSecond`         |
+| Sample Rate     | `SamplePerSecond`, `KilosamplePerSecond`, `MegasamplePerSecond`            |
 | Baud Rate       | `Baud` through `Gigabaud`                                                  |
 
 ### Thermodynamics
@@ -1056,9 +1056,9 @@ See the [archaic units README][src/kuchka/units/archaic/README.md] for what each
 
 ```python
 from kuchka import Hertz
-from kuchka import SamplesPerSecond
+from kuchka import SamplePerSecond
 
-Hertz(50) + SamplesPerSecond(50)  # rejected: `IncompatibleDimensionError`.
+Hertz(50) + SamplePerSecond(50)  # rejected: `IncompatibleDimensionError`.
 ```
 
 Genuine reciprocal pairs remain reciprocal:
