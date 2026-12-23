@@ -1,10 +1,10 @@
 """Sample rate constructors: samples per second, with prefixes.
 
-    from kuchka import KilosamplesPerSecond
-    from kuchka import SamplesPerSecond
+    from kuchka import KilosamplePerSecond
+    from kuchka import SamplePerSecond
 
-    rate = SamplesPerSecond(500)
-    high_speed_rate = KilosamplesPerSecond(420)
+    rate = SamplePerSecond(500)
+    high_speed_rate = KilosamplePerSecond(420)
 
 `SampleRate` is dimensionally identical to `Frequency`, but is never produced by
 generic arithmetic.
@@ -50,36 +50,36 @@ if TYPE_CHECKING:
 
     from kuchka.numeric import Numeric
 
-SAMPLES_PER_SECOND = UnitDef("samples_per_second", "Sa/s", Decimal(1), FREQUENCY)
-KILOSAMPLES_PER_SECOND = UnitDef(
-    "kilosamples_per_second",
+SAMPLE_PER_SECOND = UnitDef("sample_per_second", "Sa/s", Decimal(1), FREQUENCY)
+KILOSAMPLE_PER_SECOND = UnitDef(
+    "kilosample_per_second",
     "kSa/s",
     Decimal(1000),
     FREQUENCY,
 )
-MEGASAMPLES_PER_SECOND = UnitDef(
-    "megasamples_per_second",
+MEGASAMPLE_PER_SECOND = UnitDef(
+    "megasample_per_second",
     "MSa/s",
     Decimal(1_000_000),
     FREQUENCY,
 )
 
-SampleRate.canonical_unit = SAMPLES_PER_SECOND
+SampleRate.canonical_unit = SAMPLE_PER_SECOND
 
 
-def SamplesPerSecond(value: Numeric) -> SampleRate:
+def SamplePerSecond(value: Numeric) -> SampleRate:
     """Construct a SampleRate from a magnitude expressed in samples per second."""
-    return SampleRate.of(value, SAMPLES_PER_SECOND)
+    return SampleRate.of(value, SAMPLE_PER_SECOND)
 
 
-def KilosamplesPerSecond(value: Numeric) -> SampleRate:
+def KilosamplePerSecond(value: Numeric) -> SampleRate:
     """Construct a SampleRate from a magnitude expressed in kilosamples per second."""
-    return SampleRate.of(value, KILOSAMPLES_PER_SECOND)
+    return SampleRate.of(value, KILOSAMPLE_PER_SECOND)
 
 
-def MegasamplesPerSecond(value: Numeric) -> SampleRate:
+def MegasamplePerSecond(value: Numeric) -> SampleRate:
     """Construct a SampleRate from a magnitude expressed in megasamples per second."""
-    return SampleRate.of(value, MEGASAMPLES_PER_SECOND)
+    return SampleRate.of(value, MEGASAMPLE_PER_SECOND)
 
 
 def _in_unit(unit: UnitDef) -> Callable[[Numeric], SampleRate]:
@@ -94,9 +94,9 @@ def _in_unit(unit: UnitDef) -> Callable[[Numeric], SampleRate]:
 SAMPLE_RATE_UNITS: Mapping[str, Callable[[Numeric], SampleRate]] = unit_table(
     "SAMPLE_RATE_UNITS",
     {
-        SAMPLES_PER_SECOND: SamplesPerSecond,
-        KILOSAMPLES_PER_SECOND: KilosamplesPerSecond,
-        MEGASAMPLES_PER_SECOND: MegasamplesPerSecond,
+        SAMPLE_PER_SECOND: SamplePerSecond,
+        KILOSAMPLE_PER_SECOND: KilosamplePerSecond,
+        MEGASAMPLE_PER_SECOND: MegasamplePerSecond,
         **{
             unit: _in_unit(unit)
             for unit in units_of(FREQUENCY_UNITS)
@@ -107,9 +107,9 @@ SAMPLE_RATE_UNITS: Mapping[str, Callable[[Numeric], SampleRate]] = unit_table(
 
 SAMPLE_RATE_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
     (
-        SAMPLES_PER_SECOND,
-        KILOSAMPLES_PER_SECOND,
-        MEGASAMPLES_PER_SECOND,
+        SAMPLE_PER_SECOND,
+        KILOSAMPLE_PER_SECOND,
+        MEGASAMPLE_PER_SECOND,
     ),
     *FREQUENCY_LADDERS,
 )
@@ -117,12 +117,12 @@ SAMPLE_RATE_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 for a rate written in them, and hertz for one written in hertz."""
 
 __all__ = [
-    "KILOSAMPLES_PER_SECOND",
-    "MEGASAMPLES_PER_SECOND",
-    "SAMPLES_PER_SECOND",
+    "KILOSAMPLE_PER_SECOND",
+    "MEGASAMPLE_PER_SECOND",
+    "SAMPLE_PER_SECOND",
     "SAMPLE_RATE_LADDERS",
     "SAMPLE_RATE_UNITS",
-    "KilosamplesPerSecond",
-    "MegasamplesPerSecond",
-    "SamplesPerSecond",
+    "KilosamplePerSecond",
+    "MegasamplePerSecond",
+    "SamplePerSecond",
 ]
