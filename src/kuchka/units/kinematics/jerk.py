@@ -66,11 +66,6 @@ METRE_PER_SECOND_CUBED = UnitDef(
     Decimal(1),
     JERK,
     aliases=powered("m/s", 3),
-    words=(
-        "meter per second cubed",
-        "meters per second cubed",
-        "metres per second cubed",
-    ),
 )
 MILLIMETRE_PER_SECOND_CUBED = UnitDef(
     "millimetre_per_second_cubed",
@@ -78,11 +73,6 @@ MILLIMETRE_PER_SECOND_CUBED = UnitDef(
     Decimal("0.001"),
     JERK,
     aliases=powered("mm/s", 3),
-    words=(
-        "millimeter per second cubed",
-        "millimeters per second cubed",
-        "millimetres per second cubed",
-    ),
 )
 
 METER_PER_SECOND_CUBED = METRE_PER_SECOND_CUBED

@@ -106,28 +106,24 @@ GRAY_PER_SECOND = UnitDef(
     "Gy/s",
     Fraction(1, 1),
     SPECIFIC_POWER,
-    words=("grays per second",),
 )
 MILLIGRAY_PER_SECOND = UnitDef(
     "milligray_per_second",
     "mGy/s",
     Fraction(1, 1000),
     SPECIFIC_POWER,
-    words=("milligrays per second",),
 )
 GRAY_PER_MINUTE = UnitDef(
     "gray_per_minute",
     "Gy/min",
     Fraction(1, 60),
     SPECIFIC_POWER,
-    words=("grays per minute",),
 )
 CENTIGRAY_PER_MINUTE = UnitDef(
     "centigray_per_minute",
     "cGy/min",
     Fraction(1, 6000),
     SPECIFIC_POWER,
-    words=("centigrays per minute",),
 )
 GRAY_PER_HOUR = UnitDef(
     "gray_per_hour",
@@ -135,7 +131,6 @@ GRAY_PER_HOUR = UnitDef(
     Fraction(1, 3600),
     SPECIFIC_POWER,
     aliases=("Gy/hr",),
-    words=("grays per hour",),
 )
 MILLIGRAY_PER_HOUR = UnitDef(
     "milligray_per_hour",
@@ -143,7 +138,6 @@ MILLIGRAY_PER_HOUR = UnitDef(
     Fraction(1, 3600000),
     SPECIFIC_POWER,
     aliases=("mGy/hr",),
-    words=("milligrays per hour",),
 )
 MICROGRAY_PER_HOUR = UnitDef(
     "microgray_per_hour",
@@ -151,7 +145,6 @@ MICROGRAY_PER_HOUR = UnitDef(
     Fraction(1, 3600000000),
     SPECIFIC_POWER,
     aliases=("µGy/hr", "uGy/h", "uGy/hr"),
-    words=("micrograys per hour",),
 )
 NANOGRAY_PER_HOUR = UnitDef(
     "nanogray_per_hour",
@@ -159,7 +152,6 @@ NANOGRAY_PER_HOUR = UnitDef(
     Fraction(1, 3600000000000),
     SPECIFIC_POWER,
     aliases=("nGy/hr",),
-    words=("nanograys per hour",),
 )
 RAD_PER_HOUR = UnitDef(
     "rad_per_hour",
@@ -167,7 +159,6 @@ RAD_PER_HOUR = UnitDef(
     Fraction(1, 360000),
     SPECIFIC_POWER,
     aliases=("rad/hr",),
-    words=("rads per hour",),
 )
 MILLIRAD_PER_HOUR = UnitDef(
     "millirad_per_hour",
@@ -175,7 +166,6 @@ MILLIRAD_PER_HOUR = UnitDef(
     Fraction(1, 360000000),
     SPECIFIC_POWER,
     aliases=("mrad/hr",),
-    words=("millirads per hour",),
 )
 
 AbsorbedDoseRate.canonical_unit = GRAY_PER_SECOND

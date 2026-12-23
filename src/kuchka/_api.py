@@ -132,11 +132,16 @@ from kuchka.units import Acre
 from kuchka.units import Ampere
 from kuchka.units import AmpereHour
 from kuchka.units import AmpereHourPerKilogram
+from kuchka.units import AmpereHourPerLiter
 from kuchka.units import AmpereHourPerLitre
 from kuchka.units import AmperePerKilogram
+from kuchka.units import AmperePerMeter
 from kuchka.units import AmperePerMetre
+from kuchka.units import AmperePerSquareCentimeter
 from kuchka.units import AmperePerSquareCentimetre
+from kuchka.units import AmperePerSquareMeter
 from kuchka.units import AmperePerSquareMetre
+from kuchka.units import AmperePerSquareMillimeter
 from kuchka.units import AmperePerSquareMillimetre
 from kuchka.units import AmpereSecond
 from kuchka.units import ArcMinute
@@ -148,11 +153,15 @@ from kuchka.units import Atmosphere
 from kuchka.units import Bar
 from kuchka.units import Baud
 from kuchka.units import Becquerel
+from kuchka.units import BecquerelPerCubicMeter
 from kuchka.units import BecquerelPerCubicMetre
 from kuchka.units import BecquerelPerGram
 from kuchka.units import BecquerelPerKilogram
+from kuchka.units import BecquerelPerLiter
 from kuchka.units import BecquerelPerLitre
+from kuchka.units import BecquerelPerSquareCentimeter
 from kuchka.units import BecquerelPerSquareCentimetre
+from kuchka.units import BecquerelPerSquareMeter
 from kuchka.units import BecquerelPerSquareMetre
 from kuchka.units import Bel
 from kuchka.units import Bit
@@ -161,12 +170,17 @@ from kuchka.units import Byte
 from kuchka.units import BytePerSecond
 from kuchka.units import Calorie
 from kuchka.units import Candela
+from kuchka.units import CandelaPerSquareMeter
 from kuchka.units import CandelaPerSquareMetre
 from kuchka.units import Celsius
+from kuchka.units import CelsiusPerCentimeter
 from kuchka.units import CelsiusPerCentimetre
 from kuchka.units import CelsiusPerHour
+from kuchka.units import CelsiusPerKilometer
 from kuchka.units import CelsiusPerKilometre
+from kuchka.units import CelsiusPerMeter
 from kuchka.units import CelsiusPerMetre
+from kuchka.units import CelsiusPerMillimeter
 from kuchka.units import CelsiusPerMillimetre
 from kuchka.units import CelsiusPerMinute
 from kuchka.units import CelsiusPerSecond
@@ -178,12 +192,17 @@ from kuchka.units import Centipoise
 from kuchka.units import Centistokes
 from kuchka.units import Centivolt
 from kuchka.units import Coulomb
+from kuchka.units import CoulombPerCubicCentimeter
 from kuchka.units import CoulombPerCubicCentimetre
+from kuchka.units import CoulombPerCubicMeter
 from kuchka.units import CoulombPerCubicMetre
 from kuchka.units import CoulombPerKilogram
+from kuchka.units import CoulombPerMeter
 from kuchka.units import CoulombPerMetre
 from kuchka.units import CoulombPerMole
+from kuchka.units import CoulombPerSquareCentimeter
 from kuchka.units import CoulombPerSquareCentimetre
+from kuchka.units import CoulombPerSquareMeter
 from kuchka.units import CoulombPerSquareMetre
 from kuchka.units import CubicCentimeter
 from kuchka.units import CubicCentimeterPerMole
@@ -205,6 +224,7 @@ from kuchka.units import CubicMillimeter
 from kuchka.units import CubicMillimetre
 from kuchka.units import Curie
 from kuchka.units import CuriePerGram
+from kuchka.units import CuriePerSquareKilometer
 from kuchka.units import CuriePerSquareKilometre
 from kuchka.units import Dalton
 from kuchka.units import Day
@@ -231,8 +251,10 @@ from kuchka.units import DeltaMicrokelvin
 from kuchka.units import DeltaMillicelsius
 from kuchka.units import DeltaMillikelvin
 from kuchka.units import DeltaRankine
+from kuchka.units import DpmPer100SquareCentimeter
 from kuchka.units import DpmPer100SquareCentimetre
 from kuchka.units import Dyne
+from kuchka.units import DynePerCentimeter
 from kuchka.units import DynePerCentimetre
 from kuchka.units import DyneSecond
 from kuchka.units import EarthMass
@@ -247,6 +269,7 @@ from kuchka.units import FahrenheitPerMinute
 from kuchka.units import FahrenheitPerSecond
 from kuchka.units import FahrenheitPerThousandFeet
 from kuchka.units import Farad
+from kuchka.units import FaradPerMeter
 from kuchka.units import FaradPerMetre
 from kuchka.units import Femtofarad
 from kuchka.units import Femtogauss
@@ -285,6 +308,7 @@ from kuchka.units import GradianDisplacement
 from kuchka.units import Grain
 from kuchka.units import Gram
 from kuchka.units import GramCentimeter
+from kuchka.units import GramCentimeterPerSecond
 from kuchka.units import GramCentimetre
 from kuchka.units import GramCentimetrePerSecond
 from kuchka.units import GramMillimeter
@@ -306,6 +330,7 @@ from kuchka.units import GrayPerSecond
 from kuchka.units import Hectare
 from kuchka.units import Hectopascal
 from kuchka.units import Henry
+from kuchka.units import HenryPerMeter
 from kuchka.units import HenryPerMetre
 from kuchka.units import Hertz
 from kuchka.units import Horsepower
@@ -326,17 +351,23 @@ from kuchka.units import JoulePerKilogramKelvin
 from kuchka.units import JoulePerMinute
 from kuchka.units import JoulePerMole
 from kuchka.units import JoulePerMoleKelvin
+from kuchka.units import JoulePerSquareCentimeter
 from kuchka.units import JoulePerSquareCentimetre
+from kuchka.units import JoulePerSquareMeter
 from kuchka.units import JoulePerSquareMetre
 from kuchka.units import JoulePerTurn
 from kuchka.units import JouleSecondPerTurn
 from kuchka.units import JulianYear
 from kuchka.units import Katal
 from kuchka.units import Kelvin
+from kuchka.units import KelvinPerCentimeter
 from kuchka.units import KelvinPerCentimetre
 from kuchka.units import KelvinPerHour
+from kuchka.units import KelvinPerKilometer
 from kuchka.units import KelvinPerKilometre
+from kuchka.units import KelvinPerMeter
 from kuchka.units import KelvinPerMetre
+from kuchka.units import KelvinPerMillimeter
 from kuchka.units import KelvinPerMillimetre
 from kuchka.units import KelvinPerMinute
 from kuchka.units import KelvinPerSecond
@@ -345,12 +376,16 @@ from kuchka.units import KibibitPerSecond
 from kuchka.units import Kibibyte
 from kuchka.units import KibibytePerSecond
 from kuchka.units import Kiloampere
+from kuchka.units import KiloamperePerMeter
 from kuchka.units import KiloamperePerMetre
+from kuchka.units import KiloamperePerSquareMeter
 from kuchka.units import KiloamperePerSquareMetre
 from kuchka.units import Kilobaud
 from kuchka.units import Kilobecquerel
+from kuchka.units import KilobecquerelPerCubicMeter
 from kuchka.units import KilobecquerelPerCubicMetre
 from kuchka.units import KilobecquerelPerKilogram
+from kuchka.units import KilobecquerelPerSquareMeter
 from kuchka.units import KilobecquerelPerSquareMetre
 from kuchka.units import Kilobit
 from kuchka.units import KilobitPerSecond
@@ -360,6 +395,7 @@ from kuchka.units import Kilocalorie
 from kuchka.units import KilocaloriePerKelvin
 from kuchka.units import KilocaloriePerKilogram
 from kuchka.units import KilocaloriePerMole
+from kuchka.units import KilocandelaPerSquareMeter
 from kuchka.units import KilocandelaPerSquareMetre
 from kuchka.units import KilocoulombPerMole
 from kuchka.units import Kiloelectronvolt
@@ -368,6 +404,7 @@ from kuchka.units import Kilogauss
 from kuchka.units import Kilogram
 from kuchka.units import KilogramForce
 from kuchka.units import KilogramMeter
+from kuchka.units import KilogramMeterPerSecond
 from kuchka.units import KilogramMetre
 from kuchka.units import KilogramMetrePerSecond
 from kuchka.units import KilogramPerCubicMeter
@@ -399,6 +436,7 @@ from kuchka.units import KilojoulePerKilogramKelvin
 from kuchka.units import KilojoulePerMinute
 from kuchka.units import KilojoulePerMole
 from kuchka.units import KilojoulePerMoleKelvin
+from kuchka.units import KilojoulePerSquareMeter
 from kuchka.units import KilojoulePerSquareMetre
 from kuchka.units import Kiloliter
 from kuchka.units import Kilolitre
@@ -415,10 +453,13 @@ from kuchka.units import KilomolePerSecond
 from kuchka.units import Kilonewton
 from kuchka.units import KilonewtonMeter
 from kuchka.units import KilonewtonMetre
+from kuchka.units import KilonewtonPerMeter
 from kuchka.units import KilonewtonPerMetre
 from kuchka.units import KilonewtonSecond
 from kuchka.units import Kiloohm
+from kuchka.units import KiloohmCentimeter
 from kuchka.units import KiloohmCentimetre
+from kuchka.units import KiloohmPerMeter
 from kuchka.units import KiloohmPerMetre
 from kuchka.units import Kiloparsec
 from kuchka.units import Kilopascal
@@ -431,15 +472,21 @@ from kuchka.units import KilotonneOfTNT
 from kuchka.units import Kilovar
 from kuchka.units import Kilovolt
 from kuchka.units import KilovoltAmpere
+from kuchka.units import KilovoltPerCentimeter
 from kuchka.units import KilovoltPerCentimetre
+from kuchka.units import KilovoltPerMeter
 from kuchka.units import KilovoltPerMetre
+from kuchka.units import KilovoltPerMillimeter
 from kuchka.units import KilovoltPerMillimetre
 from kuchka.units import Kilowatt
 from kuchka.units import KilowattHour
 from kuchka.units import KilowattHourPerKilogram
+from kuchka.units import KilowattHourPerSquareMeter
 from kuchka.units import KilowattHourPerSquareMetre
 from kuchka.units import KilowattPerKilogram
+from kuchka.units import KilowattPerMeterKelvin
 from kuchka.units import KilowattPerMetreKelvin
+from kuchka.units import KilowattPerSquareMeter
 from kuchka.units import KilowattPerSquareMetre
 from kuchka.units import Kiloweber
 from kuchka.units import Knot
@@ -464,7 +511,9 @@ from kuchka.units import MebibitPerSecond
 from kuchka.units import Mebibyte
 from kuchka.units import MebibytePerSecond
 from kuchka.units import Megaampere
+from kuchka.units import MegaamperePerMeter
 from kuchka.units import MegaamperePerMetre
+from kuchka.units import MegaamperePerSquareMeter
 from kuchka.units import MegaamperePerSquareMetre
 from kuchka.units import Megabaud
 from kuchka.units import Megabecquerel
@@ -481,9 +530,11 @@ from kuchka.units import MegajoulePerCubicMeter
 from kuchka.units import MegajoulePerCubicMetre
 from kuchka.units import MegajoulePerHour
 from kuchka.units import MegajoulePerKilogram
+from kuchka.units import MegajoulePerSquareMeter
 from kuchka.units import MegajoulePerSquareMetre
 from kuchka.units import Meganewton
 from kuchka.units import Megaohm
+from kuchka.units import MegaohmCentimeter
 from kuchka.units import MegaohmCentimetre
 from kuchka.units import Megaparsec
 from kuchka.units import Megapascal
@@ -492,10 +543,14 @@ from kuchka.units import MegatonneOfTNT
 from kuchka.units import Megavar
 from kuchka.units import Megavolt
 from kuchka.units import MegavoltAmpere
+from kuchka.units import MegavoltPerMeter
 from kuchka.units import MegavoltPerMetre
 from kuchka.units import Megawatt
+from kuchka.units import MegawattPerSquareMeter
 from kuchka.units import MegawattPerSquareMetre
 from kuchka.units import Meter
+from kuchka.units import MeterPerOhmSquareMillimeter
+from kuchka.units import MeterPerOhmSquareMillimetre
 from kuchka.units import MeterPerSecond
 from kuchka.units import MeterPerSecondCubed
 from kuchka.units import MeterPerSecondFourthPower
@@ -509,19 +564,26 @@ from kuchka.units import MetrePerSecondSquared
 from kuchka.units import MetricHorsepower
 from kuchka.units import Microampere
 from kuchka.units import MicroamperePerKilogram
+from kuchka.units import MicroamperePerMeter
 from kuchka.units import MicroamperePerMetre
+from kuchka.units import MicroamperePerSquareCentimeter
 from kuchka.units import MicroamperePerSquareCentimetre
 from kuchka.units import Microcelsius
 from kuchka.units import Microcoulomb
+from kuchka.units import MicrocoulombPerCubicMeter
 from kuchka.units import MicrocoulombPerCubicMetre
 from kuchka.units import MicrocoulombPerKilogram
+from kuchka.units import MicrocoulombPerMeter
 from kuchka.units import MicrocoulombPerMetre
+from kuchka.units import MicrocoulombPerSquareCentimeter
 from kuchka.units import MicrocoulombPerSquareCentimetre
+from kuchka.units import MicrocoulombPerSquareMeter
 from kuchka.units import MicrocoulombPerSquareMetre
 from kuchka.units import Microcurie
 from kuchka.units import MicrocuriePerGram
 from kuchka.units import Microelectronvolt
 from kuchka.units import Microfarad
+from kuchka.units import MicrofaradPerMeter
 from kuchka.units import MicrofaradPerMetre
 from kuchka.units import Microgal
 from kuchka.units import Microgauss
@@ -531,9 +593,11 @@ from kuchka.units import MicrogramPerLitre
 from kuchka.units import Microgray
 from kuchka.units import MicrograyPerHour
 from kuchka.units import Microhenry
+from kuchka.units import MicrohenryPerMeter
 from kuchka.units import MicrohenryPerMetre
 from kuchka.units import Microhertz
 from kuchka.units import Microjoule
+from kuchka.units import MicrojoulePerSquareCentimeter
 from kuchka.units import MicrojoulePerSquareCentimetre
 from kuchka.units import Microkatal
 from kuchka.units import Microkelvin
@@ -547,7 +611,9 @@ from kuchka.units import MicromolePerLiter
 from kuchka.units import MicromolePerLitre
 from kuchka.units import Micronewton
 from kuchka.units import Microohm
+from kuchka.units import MicroohmCentimeter
 from kuchka.units import MicroohmCentimetre
+from kuchka.units import MicroohmPerMeter
 from kuchka.units import MicroohmPerMetre
 from kuchka.units import MicropascalSecond
 from kuchka.units import Microroentgen
@@ -557,14 +623,17 @@ from kuchka.units import MicrosecondCubed
 from kuchka.units import MicrosecondFourthPower
 from kuchka.units import MicrosecondSquared
 from kuchka.units import Microsiemens
+from kuchka.units import MicrosiemensPerCentimeter
 from kuchka.units import MicrosiemensPerCentimetre
 from kuchka.units import Microsievert
 from kuchka.units import MicrosievertPerHour
 from kuchka.units import Microsteradian
 from kuchka.units import Microtesla
 from kuchka.units import Microvolt
+from kuchka.units import MicrovoltPerMeter
 from kuchka.units import MicrovoltPerMetre
 from kuchka.units import Microwatt
+from kuchka.units import MicrowattPerSquareCentimeter
 from kuchka.units import MicrowattPerSquareCentimetre
 from kuchka.units import Microweber
 from kuchka.units import Mile
@@ -572,27 +641,38 @@ from kuchka.units import MilePerHour
 from kuchka.units import Milliampere
 from kuchka.units import MilliampereHour
 from kuchka.units import MilliampereHourPerGram
+from kuchka.units import MilliampereHourPerSquareCentimeter
 from kuchka.units import MilliampereHourPerSquareCentimetre
 from kuchka.units import MilliamperePerKilogram
+from kuchka.units import MilliamperePerMeter
 from kuchka.units import MilliamperePerMetre
+from kuchka.units import MilliamperePerSquareCentimeter
 from kuchka.units import MilliamperePerSquareCentimetre
+from kuchka.units import MilliamperePerSquareMeter
 from kuchka.units import MilliamperePerSquareMetre
 from kuchka.units import MilliampereSecond
 from kuchka.units import Millibar
 from kuchka.units import Millibecquerel
+from kuchka.units import MillibecquerelPerCubicMeter
 from kuchka.units import MillibecquerelPerCubicMetre
+from kuchka.units import MillicandelaPerSquareMeter
 from kuchka.units import MillicandelaPerSquareMetre
 from kuchka.units import Millicelsius
 from kuchka.units import Millicoulomb
+from kuchka.units import MillicoulombPerCubicMeter
 from kuchka.units import MillicoulombPerCubicMetre
 from kuchka.units import MillicoulombPerKilogram
+from kuchka.units import MillicoulombPerMeter
 from kuchka.units import MillicoulombPerMetre
+from kuchka.units import MillicoulombPerSquareCentimeter
 from kuchka.units import MillicoulombPerSquareCentimetre
+from kuchka.units import MillicoulombPerSquareMeter
 from kuchka.units import MillicoulombPerSquareMetre
 from kuchka.units import Millicurie
 from kuchka.units import MillicuriePerGram
 from kuchka.units import Millielectronvolt
 from kuchka.units import Millifarad
+from kuchka.units import MillifaradPerMeter
 from kuchka.units import MillifaradPerMetre
 from kuchka.units import Milligal
 from kuchka.units import Milligauss
@@ -603,9 +683,11 @@ from kuchka.units import Milligray
 from kuchka.units import MilligrayPerHour
 from kuchka.units import MilligrayPerSecond
 from kuchka.units import Millihenry
+from kuchka.units import MillihenryPerMeter
 from kuchka.units import MillihenryPerMetre
 from kuchka.units import Millihertz
 from kuchka.units import Millijoule
+from kuchka.units import MillijoulePerSquareCentimeter
 from kuchka.units import MillijoulePerSquareCentimetre
 from kuchka.units import Millikatal
 from kuchka.units import Millikelvin
@@ -629,10 +711,13 @@ from kuchka.units import MillimolePerMinute
 from kuchka.units import Millinewton
 from kuchka.units import MillinewtonMeter
 from kuchka.units import MillinewtonMetre
+from kuchka.units import MillinewtonPerMeter
 from kuchka.units import MillinewtonPerMetre
 from kuchka.units import MillinewtonSecond
 from kuchka.units import Milliohm
+from kuchka.units import MilliohmCentimeter
 from kuchka.units import MilliohmCentimetre
+from kuchka.units import MilliohmPerMeter
 from kuchka.units import MilliohmPerMetre
 from kuchka.units import MillipascalSecond
 from kuchka.units import Millirad
@@ -646,6 +731,7 @@ from kuchka.units import MillisecondCubed
 from kuchka.units import MillisecondFourthPower
 from kuchka.units import MillisecondSquared
 from kuchka.units import Millisiemens
+from kuchka.units import MillisiemensPerCentimeter
 from kuchka.units import MillisiemensPerCentimetre
 from kuchka.units import Millisievert
 from kuchka.units import MillisievertPerHour
@@ -654,13 +740,17 @@ from kuchka.units import Millitesla
 from kuchka.units import Millivar
 from kuchka.units import Millivolt
 from kuchka.units import MillivoltAmpere
+from kuchka.units import MillivoltPerMeter
 from kuchka.units import MillivoltPerMetre
 from kuchka.units import Milliwatt
 from kuchka.units import MilliwattHour
 from kuchka.units import MilliwattPerGram
 from kuchka.units import MilliwattPerKilogram
+from kuchka.units import MilliwattPerMeterKelvin
 from kuchka.units import MilliwattPerMetreKelvin
+from kuchka.units import MilliwattPerSquareCentimeter
 from kuchka.units import MilliwattPerSquareCentimetre
+from kuchka.units import MilliwattPerSquareMeter
 from kuchka.units import MilliwattPerSquareMetre
 from kuchka.units import Milliweber
 from kuchka.units import Minute
@@ -678,18 +768,23 @@ from kuchka.units import MolePerMinute
 from kuchka.units import MolePerSecond
 from kuchka.units import Nanoampere
 from kuchka.units import Nanocoulomb
+from kuchka.units import NanocoulombPerCubicMeter
 from kuchka.units import NanocoulombPerCubicMetre
+from kuchka.units import NanocoulombPerMeter
 from kuchka.units import NanocoulombPerMetre
+from kuchka.units import NanocoulombPerSquareMeter
 from kuchka.units import NanocoulombPerSquareMetre
 from kuchka.units import Nanocurie
 from kuchka.units import NanocuriePerGram
 from kuchka.units import Nanofarad
+from kuchka.units import NanofaradPerMeter
 from kuchka.units import NanofaradPerMetre
 from kuchka.units import Nanogauss
 from kuchka.units import Nanogram
 from kuchka.units import Nanogray
 from kuchka.units import NanograyPerHour
 from kuchka.units import Nanohenry
+from kuchka.units import NanohenryPerMeter
 from kuchka.units import NanohenryPerMetre
 from kuchka.units import Nanohertz
 from kuchka.units import Nanojoule
@@ -716,13 +811,20 @@ from kuchka.units import NewtonMeter
 from kuchka.units import NewtonMeterSecond
 from kuchka.units import NewtonMetre
 from kuchka.units import NewtonMetreSecond
+from kuchka.units import NewtonPerMeter
 from kuchka.units import NewtonPerMetre
 from kuchka.units import NewtonSecond
 from kuchka.units import Ohm
+from kuchka.units import OhmCentimeter
 from kuchka.units import OhmCentimetre
+from kuchka.units import OhmMeter
 from kuchka.units import OhmMetre
+from kuchka.units import OhmPerKilometer
 from kuchka.units import OhmPerKilometre
+from kuchka.units import OhmPerMeter
 from kuchka.units import OhmPerMetre
+from kuchka.units import OhmSquareMillimeterPerMeter
+from kuchka.units import OhmSquareMillimetrePerMeter
 from kuchka.units import OhmSquareMillimetrePerMetre
 from kuchka.units import Ounce
 from kuchka.units import OunceInch
@@ -747,11 +849,14 @@ from kuchka.units import Petawatt
 from kuchka.units import Phot
 from kuchka.units import Picoampere
 from kuchka.units import Picocoulomb
+from kuchka.units import PicocoulombPerMeter
 from kuchka.units import PicocoulombPerMetre
 from kuchka.units import Picocurie
 from kuchka.units import PicocuriePerGram
+from kuchka.units import PicocuriePerLiter
 from kuchka.units import PicocuriePerLitre
 from kuchka.units import Picofarad
+from kuchka.units import PicofaradPerMeter
 from kuchka.units import PicofaradPerMetre
 from kuchka.units import Picogauss
 from kuchka.units import Picogram
@@ -800,7 +905,9 @@ from kuchka.units import SecondCubed
 from kuchka.units import SecondFourthPower
 from kuchka.units import SecondSquared
 from kuchka.units import Siemens
+from kuchka.units import SiemensPerCentimeter
 from kuchka.units import SiemensPerCentimetre
+from kuchka.units import SiemensPerMeter
 from kuchka.units import SiemensPerMetre
 from kuchka.units import Sievert
 from kuchka.units import SievertPerHour
@@ -810,41 +917,56 @@ from kuchka.units import SquareAmpere
 from kuchka.units import SquareArcMinute
 from kuchka.units import SquareArcSecond
 from kuchka.units import SquareCentimeter
+from kuchka.units import SquareCentimeterPerSecond
 from kuchka.units import SquareCentimetre
 from kuchka.units import SquareCentimetrePerSecond
 from kuchka.units import SquareDegree
 from kuchka.units import SquareInch
 from kuchka.units import SquareKiloampere
 from kuchka.units import SquareKilometer
+from kuchka.units import SquareKilometerPerSecondSquared
 from kuchka.units import SquareKilometre
 from kuchka.units import SquareKilometrePerSecondSquared
 from kuchka.units import SquareKilovolt
+from kuchka.units import SquareKilovoltPerSquareCentimeter
 from kuchka.units import SquareKilovoltPerSquareCentimetre
+from kuchka.units import SquareKilovoltPerSquareMeter
 from kuchka.units import SquareKilovoltPerSquareMetre
+from kuchka.units import SquareKilovoltPerSquareMillimeter
 from kuchka.units import SquareKilovoltPerSquareMillimetre
 from kuchka.units import SquareMegaampere
 from kuchka.units import SquareMegavolt
+from kuchka.units import SquareMegavoltPerSquareMeter
 from kuchka.units import SquareMegavoltPerSquareMetre
 from kuchka.units import SquareMeter
+from kuchka.units import SquareMeterPerSecond
+from kuchka.units import SquareMeterPerSecondSquared
 from kuchka.units import SquareMetre
 from kuchka.units import SquareMetrePerSecond
 from kuchka.units import SquareMetrePerSecondSquared
 from kuchka.units import SquareMicroampere
+from kuchka.units import SquareMicrometerPerSecond
 from kuchka.units import SquareMicrometrePerSecond
 from kuchka.units import SquareMicrovolt
+from kuchka.units import SquareMicrovoltPerSquareMeter
 from kuchka.units import SquareMicrovoltPerSquareMetre
 from kuchka.units import SquareMilliampere
 from kuchka.units import SquareMillimeter
+from kuchka.units import SquareMillimeterPerSecond
 from kuchka.units import SquareMillimetre
 from kuchka.units import SquareMillimetrePerSecond
 from kuchka.units import SquareMillivolt
+from kuchka.units import SquareMillivoltPerSquareMeter
 from kuchka.units import SquareMillivoltPerSquareMetre
 from kuchka.units import SquareNanoampere
 from kuchka.units import SquareNanovolt
 from kuchka.units import SquarePicoampere
 from kuchka.units import SquareVolt
+from kuchka.units import SquareVoltPerSquareCentimeter
 from kuchka.units import SquareVoltPerSquareCentimetre
+from kuchka.units import SquareVoltPerSquareMeter
 from kuchka.units import SquareVoltPerSquareMetre
+from kuchka.units import SquareVoltPerSquareMillimeter
 from kuchka.units import SquareVoltPerSquareMillimetre
 from kuchka.units import Steradian
 from kuchka.units import Stilb
@@ -882,20 +1004,28 @@ from kuchka.units import UsGallonPerMinute
 from kuchka.units import Var
 from kuchka.units import Volt
 from kuchka.units import VoltAmpere
+from kuchka.units import VoltPerCentimeter
 from kuchka.units import VoltPerCentimetre
+from kuchka.units import VoltPerMeter
 from kuchka.units import VoltPerMetre
+from kuchka.units import VoltPerMillimeter
 from kuchka.units import VoltPerMillimetre
 from kuchka.units import Watt
 from kuchka.units import WattHour
 from kuchka.units import WattHourPerKilogram
 from kuchka.units import WattHourPerLiter
 from kuchka.units import WattHourPerLitre
+from kuchka.units import WattHourPerSquareMeter
 from kuchka.units import WattHourPerSquareMetre
+from kuchka.units import WattPerCentimeterKelvin
 from kuchka.units import WattPerCentimetreKelvin
 from kuchka.units import WattPerGram
 from kuchka.units import WattPerKilogram
+from kuchka.units import WattPerMeterKelvin
 from kuchka.units import WattPerMetreKelvin
+from kuchka.units import WattPerSquareCentimeter
 from kuchka.units import WattPerSquareCentimetre
+from kuchka.units import WattPerSquareMeter
 from kuchka.units import WattPerSquareMetre
 from kuchka.units import Weber
 from kuchka.units import Week
@@ -912,11 +1042,16 @@ __all__ = [
     "Ampere",
     "AmpereHour",
     "AmpereHourPerKilogram",
+    "AmpereHourPerLiter",
     "AmpereHourPerLitre",
     "AmperePerKilogram",
+    "AmperePerMeter",
     "AmperePerMetre",
+    "AmperePerSquareCentimeter",
     "AmperePerSquareCentimetre",
+    "AmperePerSquareMeter",
     "AmperePerSquareMetre",
+    "AmperePerSquareMillimeter",
     "AmperePerSquareMillimetre",
     "AmpereSecond",
     "Angle",
@@ -938,11 +1073,15 @@ __all__ = [
     "Baud",
     "BaudRate",
     "Becquerel",
+    "BecquerelPerCubicMeter",
     "BecquerelPerCubicMetre",
     "BecquerelPerGram",
     "BecquerelPerKilogram",
+    "BecquerelPerLiter",
     "BecquerelPerLitre",
+    "BecquerelPerSquareCentimeter",
     "BecquerelPerSquareCentimetre",
+    "BecquerelPerSquareMeter",
     "BecquerelPerSquareMetre",
     "Bel",
     "Bit",
@@ -951,14 +1090,19 @@ __all__ = [
     "BytePerSecond",
     "Calorie",
     "Candela",
+    "CandelaPerSquareMeter",
     "CandelaPerSquareMetre",
     "Capacitance",
     "CatalyticActivity",
     "Celsius",
+    "CelsiusPerCentimeter",
     "CelsiusPerCentimetre",
     "CelsiusPerHour",
+    "CelsiusPerKilometer",
     "CelsiusPerKilometre",
+    "CelsiusPerMeter",
     "CelsiusPerMetre",
+    "CelsiusPerMillimeter",
     "CelsiusPerMillimetre",
     "CelsiusPerMinute",
     "CelsiusPerSecond",
@@ -973,12 +1117,17 @@ __all__ = [
     "Conductance",
     "ConvertibleToFrequency",
     "Coulomb",
+    "CoulombPerCubicCentimeter",
     "CoulombPerCubicCentimetre",
+    "CoulombPerCubicMeter",
     "CoulombPerCubicMetre",
     "CoulombPerKilogram",
+    "CoulombPerMeter",
     "CoulombPerMetre",
     "CoulombPerMole",
+    "CoulombPerSquareCentimeter",
     "CoulombPerSquareCentimetre",
+    "CoulombPerSquareMeter",
     "CoulombPerSquareMetre",
     "CubicCentimeter",
     "CubicCentimeterPerMole",
@@ -1000,6 +1149,7 @@ __all__ = [
     "CubicMillimetre",
     "Curie",
     "CuriePerGram",
+    "CuriePerSquareKilometer",
     "CuriePerSquareKilometre",
     "Current",
     "CurrentDensity",
@@ -1032,9 +1182,11 @@ __all__ = [
     "DeltaMillikelvin",
     "DeltaRankine",
     "Density",
+    "DpmPer100SquareCentimeter",
     "DpmPer100SquareCentimetre",
     "DynamicViscosity",
     "Dyne",
+    "DynePerCentimeter",
     "DynePerCentimetre",
     "DyneSecond",
     "EarthMass",
@@ -1062,6 +1214,7 @@ __all__ = [
     "FahrenheitPerSecond",
     "FahrenheitPerThousandFeet",
     "Farad",
+    "FaradPerMeter",
     "FaradPerMetre",
     "Femtofarad",
     "Femtogauss",
@@ -1104,6 +1257,7 @@ __all__ = [
     "Grain",
     "Gram",
     "GramCentimeter",
+    "GramCentimeterPerSecond",
     "GramCentimetre",
     "GramCentimetrePerSecond",
     "GramMillimeter",
@@ -1128,6 +1282,7 @@ __all__ = [
     "Hectare",
     "Hectopascal",
     "Henry",
+    "HenryPerMeter",
     "HenryPerMetre",
     "Hertz",
     "Horsepower",
@@ -1154,17 +1309,23 @@ __all__ = [
     "JoulePerMinute",
     "JoulePerMole",
     "JoulePerMoleKelvin",
+    "JoulePerSquareCentimeter",
     "JoulePerSquareCentimetre",
+    "JoulePerSquareMeter",
     "JoulePerSquareMetre",
     "JoulePerTurn",
     "JouleSecondPerTurn",
     "JulianYear",
     "Katal",
     "Kelvin",
+    "KelvinPerCentimeter",
     "KelvinPerCentimetre",
     "KelvinPerHour",
+    "KelvinPerKilometer",
     "KelvinPerKilometre",
+    "KelvinPerMeter",
     "KelvinPerMetre",
+    "KelvinPerMillimeter",
     "KelvinPerMillimetre",
     "KelvinPerMinute",
     "KelvinPerSecond",
@@ -1173,12 +1334,16 @@ __all__ = [
     "Kibibyte",
     "KibibytePerSecond",
     "Kiloampere",
+    "KiloamperePerMeter",
     "KiloamperePerMetre",
+    "KiloamperePerSquareMeter",
     "KiloamperePerSquareMetre",
     "Kilobaud",
     "Kilobecquerel",
+    "KilobecquerelPerCubicMeter",
     "KilobecquerelPerCubicMetre",
     "KilobecquerelPerKilogram",
+    "KilobecquerelPerSquareMeter",
     "KilobecquerelPerSquareMetre",
     "Kilobit",
     "KilobitPerSecond",
@@ -1188,6 +1353,7 @@ __all__ = [
     "KilocaloriePerKelvin",
     "KilocaloriePerKilogram",
     "KilocaloriePerMole",
+    "KilocandelaPerSquareMeter",
     "KilocandelaPerSquareMetre",
     "KilocoulombPerMole",
     "Kiloelectronvolt",
@@ -1196,6 +1362,7 @@ __all__ = [
     "Kilogram",
     "KilogramForce",
     "KilogramMeter",
+    "KilogramMeterPerSecond",
     "KilogramMetre",
     "KilogramMetrePerSecond",
     "KilogramPerCubicMeter",
@@ -1227,6 +1394,7 @@ __all__ = [
     "KilojoulePerMinute",
     "KilojoulePerMole",
     "KilojoulePerMoleKelvin",
+    "KilojoulePerSquareMeter",
     "KilojoulePerSquareMetre",
     "Kiloliter",
     "Kilolitre",
@@ -1243,10 +1411,13 @@ __all__ = [
     "Kilonewton",
     "KilonewtonMeter",
     "KilonewtonMetre",
+    "KilonewtonPerMeter",
     "KilonewtonPerMetre",
     "KilonewtonSecond",
     "Kiloohm",
+    "KiloohmCentimeter",
     "KiloohmCentimetre",
+    "KiloohmPerMeter",
     "KiloohmPerMetre",
     "Kiloparsec",
     "Kilopascal",
@@ -1259,15 +1430,21 @@ __all__ = [
     "Kilovar",
     "Kilovolt",
     "KilovoltAmpere",
+    "KilovoltPerCentimeter",
     "KilovoltPerCentimetre",
+    "KilovoltPerMeter",
     "KilovoltPerMetre",
+    "KilovoltPerMillimeter",
     "KilovoltPerMillimetre",
     "Kilowatt",
     "KilowattHour",
     "KilowattHourPerKilogram",
+    "KilowattHourPerSquareMeter",
     "KilowattHourPerSquareMetre",
     "KilowattPerKilogram",
+    "KilowattPerMeterKelvin",
     "KilowattPerMetreKelvin",
+    "KilowattPerSquareMeter",
     "KilowattPerSquareMetre",
     "Kiloweber",
     "KinematicViscosity",
@@ -1308,7 +1485,9 @@ __all__ = [
     "Mebibyte",
     "MebibytePerSecond",
     "Megaampere",
+    "MegaamperePerMeter",
     "MegaamperePerMetre",
+    "MegaamperePerSquareMeter",
     "MegaamperePerSquareMetre",
     "Megabaud",
     "Megabecquerel",
@@ -1325,9 +1504,11 @@ __all__ = [
     "MegajoulePerCubicMetre",
     "MegajoulePerHour",
     "MegajoulePerKilogram",
+    "MegajoulePerSquareMeter",
     "MegajoulePerSquareMetre",
     "Meganewton",
     "Megaohm",
+    "MegaohmCentimeter",
     "MegaohmCentimetre",
     "Megaparsec",
     "Megapascal",
@@ -1336,10 +1517,14 @@ __all__ = [
     "Megavar",
     "Megavolt",
     "MegavoltAmpere",
+    "MegavoltPerMeter",
     "MegavoltPerMetre",
     "Megawatt",
+    "MegawattPerSquareMeter",
     "MegawattPerSquareMetre",
     "Meter",
+    "MeterPerOhmSquareMillimeter",
+    "MeterPerOhmSquareMillimetre",
     "MeterPerSecond",
     "MeterPerSecondCubed",
     "MeterPerSecondFourthPower",
@@ -1353,19 +1538,26 @@ __all__ = [
     "MetricHorsepower",
     "Microampere",
     "MicroamperePerKilogram",
+    "MicroamperePerMeter",
     "MicroamperePerMetre",
+    "MicroamperePerSquareCentimeter",
     "MicroamperePerSquareCentimetre",
     "Microcelsius",
     "Microcoulomb",
+    "MicrocoulombPerCubicMeter",
     "MicrocoulombPerCubicMetre",
     "MicrocoulombPerKilogram",
+    "MicrocoulombPerMeter",
     "MicrocoulombPerMetre",
+    "MicrocoulombPerSquareCentimeter",
     "MicrocoulombPerSquareCentimetre",
+    "MicrocoulombPerSquareMeter",
     "MicrocoulombPerSquareMetre",
     "Microcurie",
     "MicrocuriePerGram",
     "Microelectronvolt",
     "Microfarad",
+    "MicrofaradPerMeter",
     "MicrofaradPerMetre",
     "Microgal",
     "Microgauss",
@@ -1375,9 +1567,11 @@ __all__ = [
     "Microgray",
     "MicrograyPerHour",
     "Microhenry",
+    "MicrohenryPerMeter",
     "MicrohenryPerMetre",
     "Microhertz",
     "Microjoule",
+    "MicrojoulePerSquareCentimeter",
     "MicrojoulePerSquareCentimetre",
     "Microkatal",
     "Microkelvin",
@@ -1391,7 +1585,9 @@ __all__ = [
     "MicromolePerLitre",
     "Micronewton",
     "Microohm",
+    "MicroohmCentimeter",
     "MicroohmCentimetre",
+    "MicroohmPerMeter",
     "MicroohmPerMetre",
     "MicropascalSecond",
     "Microroentgen",
@@ -1401,14 +1597,17 @@ __all__ = [
     "MicrosecondFourthPower",
     "MicrosecondSquared",
     "Microsiemens",
+    "MicrosiemensPerCentimeter",
     "MicrosiemensPerCentimetre",
     "Microsievert",
     "MicrosievertPerHour",
     "Microsteradian",
     "Microtesla",
     "Microvolt",
+    "MicrovoltPerMeter",
     "MicrovoltPerMetre",
     "Microwatt",
+    "MicrowattPerSquareCentimeter",
     "MicrowattPerSquareCentimetre",
     "Microweber",
     "Mile",
@@ -1416,27 +1615,38 @@ __all__ = [
     "Milliampere",
     "MilliampereHour",
     "MilliampereHourPerGram",
+    "MilliampereHourPerSquareCentimeter",
     "MilliampereHourPerSquareCentimetre",
     "MilliamperePerKilogram",
+    "MilliamperePerMeter",
     "MilliamperePerMetre",
+    "MilliamperePerSquareCentimeter",
     "MilliamperePerSquareCentimetre",
+    "MilliamperePerSquareMeter",
     "MilliamperePerSquareMetre",
     "MilliampereSecond",
     "Millibar",
     "Millibecquerel",
+    "MillibecquerelPerCubicMeter",
     "MillibecquerelPerCubicMetre",
+    "MillicandelaPerSquareMeter",
     "MillicandelaPerSquareMetre",
     "Millicelsius",
     "Millicoulomb",
+    "MillicoulombPerCubicMeter",
     "MillicoulombPerCubicMetre",
     "MillicoulombPerKilogram",
+    "MillicoulombPerMeter",
     "MillicoulombPerMetre",
+    "MillicoulombPerSquareCentimeter",
     "MillicoulombPerSquareCentimetre",
+    "MillicoulombPerSquareMeter",
     "MillicoulombPerSquareMetre",
     "Millicurie",
     "MillicuriePerGram",
     "Millielectronvolt",
     "Millifarad",
+    "MillifaradPerMeter",
     "MillifaradPerMetre",
     "Milligal",
     "Milligauss",
@@ -1447,9 +1657,11 @@ __all__ = [
     "MilligrayPerHour",
     "MilligrayPerSecond",
     "Millihenry",
+    "MillihenryPerMeter",
     "MillihenryPerMetre",
     "Millihertz",
     "Millijoule",
+    "MillijoulePerSquareCentimeter",
     "MillijoulePerSquareCentimetre",
     "Millikatal",
     "Millikelvin",
@@ -1473,10 +1685,13 @@ __all__ = [
     "Millinewton",
     "MillinewtonMeter",
     "MillinewtonMetre",
+    "MillinewtonPerMeter",
     "MillinewtonPerMetre",
     "MillinewtonSecond",
     "Milliohm",
+    "MilliohmCentimeter",
     "MilliohmCentimetre",
+    "MilliohmPerMeter",
     "MilliohmPerMetre",
     "MillipascalSecond",
     "Millirad",
@@ -1490,6 +1705,7 @@ __all__ = [
     "MillisecondFourthPower",
     "MillisecondSquared",
     "Millisiemens",
+    "MillisiemensPerCentimeter",
     "MillisiemensPerCentimetre",
     "Millisievert",
     "MillisievertPerHour",
@@ -1498,13 +1714,17 @@ __all__ = [
     "Millivar",
     "Millivolt",
     "MillivoltAmpere",
+    "MillivoltPerMeter",
     "MillivoltPerMetre",
     "Milliwatt",
     "MilliwattHour",
     "MilliwattPerGram",
     "MilliwattPerKilogram",
+    "MilliwattPerMeterKelvin",
     "MilliwattPerMetreKelvin",
+    "MilliwattPerSquareCentimeter",
     "MilliwattPerSquareCentimetre",
+    "MilliwattPerSquareMeter",
     "MilliwattPerSquareMetre",
     "Milliweber",
     "Minute",
@@ -1533,18 +1753,23 @@ __all__ = [
     "Momentum",
     "Nanoampere",
     "Nanocoulomb",
+    "NanocoulombPerCubicMeter",
     "NanocoulombPerCubicMetre",
+    "NanocoulombPerMeter",
     "NanocoulombPerMetre",
+    "NanocoulombPerSquareMeter",
     "NanocoulombPerSquareMetre",
     "Nanocurie",
     "NanocuriePerGram",
     "Nanofarad",
+    "NanofaradPerMeter",
     "NanofaradPerMetre",
     "Nanogauss",
     "Nanogram",
     "Nanogray",
     "NanograyPerHour",
     "Nanohenry",
+    "NanohenryPerMeter",
     "NanohenryPerMetre",
     "Nanohertz",
     "Nanojoule",
@@ -1571,13 +1796,20 @@ __all__ = [
     "NewtonMeterSecond",
     "NewtonMetre",
     "NewtonMetreSecond",
+    "NewtonPerMeter",
     "NewtonPerMetre",
     "NewtonSecond",
     "Ohm",
+    "OhmCentimeter",
     "OhmCentimetre",
+    "OhmMeter",
     "OhmMetre",
+    "OhmPerKilometer",
     "OhmPerKilometre",
+    "OhmPerMeter",
     "OhmPerMetre",
+    "OhmSquareMillimeterPerMeter",
+    "OhmSquareMillimetrePerMeter",
     "OhmSquareMillimetrePerMetre",
     "Ounce",
     "OunceInch",
@@ -1604,11 +1836,14 @@ __all__ = [
     "Phot",
     "Picoampere",
     "Picocoulomb",
+    "PicocoulombPerMeter",
     "PicocoulombPerMetre",
     "Picocurie",
     "PicocuriePerGram",
+    "PicocuriePerLiter",
     "PicocuriePerLitre",
     "Picofarad",
+    "PicofaradPerMeter",
     "PicofaradPerMetre",
     "Picogauss",
     "Picogram",
@@ -1667,7 +1902,9 @@ __all__ = [
     "SecondFourthPower",
     "SecondSquared",
     "Siemens",
+    "SiemensPerCentimeter",
     "SiemensPerCentimetre",
+    "SiemensPerMeter",
     "SiemensPerMetre",
     "Sievert",
     "SievertPerHour",
@@ -1686,41 +1923,56 @@ __all__ = [
     "SquareArcMinute",
     "SquareArcSecond",
     "SquareCentimeter",
+    "SquareCentimeterPerSecond",
     "SquareCentimetre",
     "SquareCentimetrePerSecond",
     "SquareDegree",
     "SquareInch",
     "SquareKiloampere",
     "SquareKilometer",
+    "SquareKilometerPerSecondSquared",
     "SquareKilometre",
     "SquareKilometrePerSecondSquared",
     "SquareKilovolt",
+    "SquareKilovoltPerSquareCentimeter",
     "SquareKilovoltPerSquareCentimetre",
+    "SquareKilovoltPerSquareMeter",
     "SquareKilovoltPerSquareMetre",
+    "SquareKilovoltPerSquareMillimeter",
     "SquareKilovoltPerSquareMillimetre",
     "SquareMegaampere",
     "SquareMegavolt",
+    "SquareMegavoltPerSquareMeter",
     "SquareMegavoltPerSquareMetre",
     "SquareMeter",
+    "SquareMeterPerSecond",
+    "SquareMeterPerSecondSquared",
     "SquareMetre",
     "SquareMetrePerSecond",
     "SquareMetrePerSecondSquared",
     "SquareMicroampere",
+    "SquareMicrometerPerSecond",
     "SquareMicrometrePerSecond",
     "SquareMicrovolt",
+    "SquareMicrovoltPerSquareMeter",
     "SquareMicrovoltPerSquareMetre",
     "SquareMilliampere",
     "SquareMillimeter",
+    "SquareMillimeterPerSecond",
     "SquareMillimetre",
     "SquareMillimetrePerSecond",
     "SquareMillivolt",
+    "SquareMillivoltPerSquareMeter",
     "SquareMillivoltPerSquareMetre",
     "SquareNanoampere",
     "SquareNanovolt",
     "SquarePicoampere",
     "SquareVolt",
+    "SquareVoltPerSquareCentimeter",
     "SquareVoltPerSquareCentimetre",
+    "SquareVoltPerSquareMeter",
     "SquareVoltPerSquareMetre",
+    "SquareVoltPerSquareMillimeter",
     "SquareVoltPerSquareMillimetre",
     "Steradian",
     "Stilb",
@@ -1773,8 +2025,11 @@ __all__ = [
     "VelocitySquared",
     "Volt",
     "VoltAmpere",
+    "VoltPerCentimeter",
     "VoltPerCentimetre",
+    "VoltPerMeter",
     "VoltPerMetre",
+    "VoltPerMillimeter",
     "VoltPerMillimetre",
     "Voltage",
     "VoltageLevel",
@@ -1787,12 +2042,17 @@ __all__ = [
     "WattHourPerKilogram",
     "WattHourPerLiter",
     "WattHourPerLitre",
+    "WattHourPerSquareMeter",
     "WattHourPerSquareMetre",
+    "WattPerCentimeterKelvin",
     "WattPerCentimetreKelvin",
     "WattPerGram",
     "WattPerKilogram",
+    "WattPerMeterKelvin",
     "WattPerMetreKelvin",
+    "WattPerSquareCentimeter",
     "WattPerSquareCentimetre",
+    "WattPerSquareMeter",
     "WattPerSquareMetre",
     "Weber",
     "Week",

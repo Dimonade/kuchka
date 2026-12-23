@@ -120,7 +120,10 @@ SQUARE_PICOAMPERE = UnitDef(
     PICOAMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=powered("pA", 2),
-    words=("square picoampere", "picoampere squared", "picoamperes squared"),
+    words=(
+        "square picoampere",
+        "picoamperes squared",
+    ),
 )
 SQUARE_NANOAMPERE = UnitDef(
     "nanoampere_squared",
@@ -128,7 +131,10 @@ SQUARE_NANOAMPERE = UnitDef(
     NANOAMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=powered("nA", 2),
-    words=("square nanoampere", "nanoampere squared", "nanoamperes squared"),
+    words=(
+        "square nanoampere",
+        "nanoamperes squared",
+    ),
 )
 SQUARE_MICROAMPERE = UnitDef(
     "microampere_squared",
@@ -136,7 +142,10 @@ SQUARE_MICROAMPERE = UnitDef(
     MICROAMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=(*powered("uA", 2), *powered(f"{symbols.SMALL_MICRO}A", 2)),
-    words=("square microampere", "microampere squared", "microamperes squared"),
+    words=(
+        "square microampere",
+        "microamperes squared",
+    ),
 )
 SQUARE_MILLIAMPERE = UnitDef(
     "milliampere_squared",
@@ -144,7 +153,10 @@ SQUARE_MILLIAMPERE = UnitDef(
     MILLIAMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=powered("mA", 2),
-    words=("square milliampere", "milliampere squared", "milliamperes squared"),
+    words=(
+        "square milliampere",
+        "milliamperes squared",
+    ),
 )
 SQUARE_AMPERE = UnitDef(
     "ampere_squared",
@@ -152,7 +164,10 @@ SQUARE_AMPERE = UnitDef(
     AMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=powered("A", 2),
-    words=("square ampere", "ampere squared", "amperes squared"),
+    words=(
+        "square ampere",
+        "amperes squared",
+    ),
 )
 SQUARE_KILOAMPERE = UnitDef(
     "kiloampere_squared",
@@ -160,7 +175,10 @@ SQUARE_KILOAMPERE = UnitDef(
     KILOAMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=powered("kA", 2),
-    words=("square kiloampere", "kiloampere squared", "kiloamperes squared"),
+    words=(
+        "square kiloampere",
+        "kiloamperes squared",
+    ),
 )
 SQUARE_MEGAAMPERE = UnitDef(
     "megaampere_squared",
@@ -168,7 +186,10 @@ SQUARE_MEGAAMPERE = UnitDef(
     MEGAAMPERE.scale**2,
     CURRENT_SQUARED,
     aliases=powered("MA", 2),
-    words=("square megaampere", "megaampere squared", "megaamperes squared"),
+    words=(
+        "square megaampere",
+        "megaamperes squared",
+    ),
 )
 
 CurrentSquared.canonical_unit = SQUARE_AMPERE

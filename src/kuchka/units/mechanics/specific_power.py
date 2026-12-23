@@ -44,35 +44,30 @@ WATT_PER_KILOGRAM = UnitDef(
     "W/kg",
     1,
     SPECIFIC_POWER,
-    words=("watts per kilogram",),
 )
 MILLIWATT_PER_KILOGRAM = UnitDef(
     "milliwatt_per_kilogram",
     "mW/kg",
     Fraction(1, 1000),
     SPECIFIC_POWER,
-    words=("milliwatts per kilogram",),
 )
 KILOWATT_PER_KILOGRAM = UnitDef(
     "kilowatt_per_kilogram",
     "kW/kg",
     1000,
     SPECIFIC_POWER,
-    words=("kilowatts per kilogram",),
 )
 WATT_PER_GRAM = UnitDef(
     "watt_per_gram",
     "W/g",
     1000,
     SPECIFIC_POWER,
-    words=("watts per gram",),
 )
 MILLIWATT_PER_GRAM = UnitDef(
     "milliwatt_per_gram",
     "mW/g",
     1,
     SPECIFIC_POWER,
-    words=("milliwatts per gram",),
 )
 
 SpecificPower.canonical_unit = WATT_PER_KILOGRAM

@@ -31,21 +31,18 @@ JOULE_PER_MOLE = UnitDef(
     "J/mol",
     1,
     MOLAR_ENERGY,
-    words=("joule per mole", "joules per mole"),
 )
 KILOJOULE_PER_MOLE = UnitDef(
     "kilojoule_per_mole",
     "kJ/mol",
     KILOJOULE.scale,
     MOLAR_ENERGY,
-    words=("kilojoule per mole", "kilojoules per mole"),
 )
 KILOCALORIE_PER_MOLE = UnitDef(
     "kilocalorie_per_mole",
     "kcal/mol",
     KILOCALORIE.scale,
     MOLAR_ENERGY,
-    words=("kilocalorie per mole", "kilocalories per mole"),
 )
 
 MolarEnergy.canonical_unit = JOULE_PER_MOLE

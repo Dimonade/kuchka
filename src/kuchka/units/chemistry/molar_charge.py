@@ -29,14 +29,12 @@ COULOMB_PER_MOLE = UnitDef(
     "C/mol",
     1,
     MOLAR_CHARGE,
-    words=("coulomb per mole", "coulombs per mole"),
 )
 KILOCOULOMB_PER_MOLE = UnitDef(
     "kilocoulomb_per_mole",
     "kC/mol",
     1000,
     MOLAR_CHARGE,
-    words=("kilocoulomb per mole", "kilocoulombs per mole"),
 )
 
 MolarCharge.canonical_unit = COULOMB_PER_MOLE

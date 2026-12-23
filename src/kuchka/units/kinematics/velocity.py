@@ -215,7 +215,6 @@ METRE_PER_SECOND = UnitDef(
     Decimal(1),
     VELOCITY,
     aliases=("mps", "m/sec"),
-    words=("meter per second", "meters per second", "metres per second"),
 )
 KILOMETRE_PER_HOUR = UnitDef(
     "kilometre_per_hour",
@@ -223,7 +222,6 @@ KILOMETRE_PER_HOUR = UnitDef(
     Fraction(1000, 3600),
     VELOCITY,
     aliases=("kph", "kmh", "kmph", "km/hr"),
-    words=("kilometer per hour", "kilometers per hour", "kilometres per hour"),
 )
 
 METER_PER_SECOND = METRE_PER_SECOND
@@ -302,7 +300,6 @@ MILE_PER_HOUR = UnitDef(
     Decimal("0.44704"),
     VELOCITY,
     aliases=("mi/h", "mi/hr"),
-    words=("miles per hour",),
 )
 
 
@@ -385,6 +382,7 @@ VELOCITY_UNITS: Mapping[str, Callable[[Numeric], Velocity]] = unit_table(
 )
 
 __all__ = [
+    "KILOMETER_PER_HOUR",
     "KILOMETRE_PER_HOUR",
     "KNOT",
     "METER_PER_SECOND",

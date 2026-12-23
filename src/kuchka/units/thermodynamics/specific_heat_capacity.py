@@ -69,7 +69,6 @@ JOULE_PER_KILOGRAM_KELVIN = UnitDef(
         "J/(kg degC)",
         "J/(kg·degC)",
     ),
-    words=("joules per kilogram kelvin", "joule per kilogram kelvin"),
 )
 KILOJOULE_PER_KILOGRAM_KELVIN = UnitDef(
     "kilojoule_per_kilogram_kelvin",
@@ -87,7 +86,6 @@ KILOJOULE_PER_KILOGRAM_KELVIN = UnitDef(
         "kJ/(kg degC)",
         "kJ/(kg·degC)",
     ),
-    words=("kilojoules per kilogram kelvin", "kilojoule per kilogram kelvin"),
 )
 THERMOCHEMICAL_CALORIE_PER_GRAM_KELVIN = UnitDef(
     "thermochemical_calorie_per_gram_kelvin",
@@ -105,7 +103,7 @@ THERMOCHEMICAL_CALORIE_PER_GRAM_KELVIN = UnitDef(
         "cal/(g degC)",
         "cal/(g·degC)",
     ),
-    words=("calories per gram kelvin", "calorie per gram kelvin"),
+    words=("calorie per gram kelvin",),
 )
 
 SpecificHeatCapacity.canonical_unit = JOULE_PER_KILOGRAM_KELVIN

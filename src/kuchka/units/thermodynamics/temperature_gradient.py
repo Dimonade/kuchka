@@ -166,6 +166,7 @@ KELVIN_PER_MILLIMETRE = UnitDef(
     aliases=_inverse(("K",), "mm")[1:],
     words=_spoken(_KELVIN_WORDS, ("millimetre", "millimeter")),
 )
+KELVIN_PER_MILLIMETER = KELVIN_PER_MILLIMETRE
 KELVIN_PER_CENTIMETRE = UnitDef(
     "kelvin_per_centimetre",
     "K/cm",
@@ -174,6 +175,7 @@ KELVIN_PER_CENTIMETRE = UnitDef(
     aliases=_inverse(("K",), "cm")[1:],
     words=_spoken(_KELVIN_WORDS, ("centimetre", "centimeter")),
 )
+KELVIN_PER_CENTIMETER = KELVIN_PER_CENTIMETRE
 KELVIN_PER_METRE = UnitDef(
     "kelvin_per_metre",
     "K/m",
@@ -182,6 +184,7 @@ KELVIN_PER_METRE = UnitDef(
     aliases=_inverse(("K",), "m")[1:],
     words=_spoken(_KELVIN_WORDS, ("metre", "meter")),
 )
+KELVIN_PER_METER = KELVIN_PER_METRE
 KELVIN_PER_KILOMETRE = UnitDef(
     "kelvin_per_kilometre",
     "K/km",
@@ -190,6 +193,7 @@ KELVIN_PER_KILOMETRE = UnitDef(
     aliases=_inverse(("K",), "km")[1:],
     words=_spoken(_KELVIN_WORDS, ("kilometre", "kilometer")),
 )
+KELVIN_PER_KILOMETER = KELVIN_PER_KILOMETRE
 CELSIUS_PER_MILLIMETRE = UnitDef(
     "celsius_per_millimetre",
     f"{_DEGREE_C}/mm",
@@ -198,6 +202,7 @@ CELSIUS_PER_MILLIMETRE = UnitDef(
     aliases=_inverse((_DEGREE_C, "C", "degC"), "mm")[1:],
     words=_spoken(_CELSIUS_WORDS, ("millimetre", "millimeter")),
 )
+CELSIUS_PER_MILLIMETER = CELSIUS_PER_MILLIMETRE
 CELSIUS_PER_CENTIMETRE = UnitDef(
     "celsius_per_centimetre",
     f"{_DEGREE_C}/cm",
@@ -206,6 +211,7 @@ CELSIUS_PER_CENTIMETRE = UnitDef(
     aliases=_inverse((_DEGREE_C, "C", "degC"), "cm")[1:],
     words=_spoken(_CELSIUS_WORDS, ("centimetre", "centimeter")),
 )
+CELSIUS_PER_CENTIMETER = CELSIUS_PER_CENTIMETRE
 CELSIUS_PER_METRE = UnitDef(
     "celsius_per_metre",
     f"{_DEGREE_C}/m",
@@ -214,6 +220,7 @@ CELSIUS_PER_METRE = UnitDef(
     aliases=_inverse((_DEGREE_C, "C", "degC"), "m")[1:],
     words=_spoken(_CELSIUS_WORDS, ("metre", "meter")),
 )
+CELSIUS_PER_METER = CELSIUS_PER_METRE
 CELSIUS_PER_KILOMETRE = UnitDef(
     "celsius_per_kilometre",
     f"{_DEGREE_C}/km",
@@ -222,6 +229,7 @@ CELSIUS_PER_KILOMETRE = UnitDef(
     aliases=_inverse((_DEGREE_C, "C", "degC"), "km")[1:],
     words=_spoken(_CELSIUS_WORDS, ("kilometre", "kilometer")),
 )
+CELSIUS_PER_KILOMETER = CELSIUS_PER_KILOMETRE
 FAHRENHEIT_PER_INCH = UnitDef(
     "fahrenheit_per_inch",
     f"{_DEGREE_F}/in",
@@ -296,6 +304,9 @@ def KelvinPerMillimetre(value: Numeric) -> TemperatureGradient:
     return TemperatureGradient.of(value, KELVIN_PER_MILLIMETRE)
 
 
+KelvinPerMillimeter = KelvinPerMillimetre
+
+
 def KelvinPerCentimetre(value: Numeric) -> TemperatureGradient:
     """Construct a TemperatureGradient from a magnitude in kelvin per centimetre.
 
@@ -332,6 +343,9 @@ def KelvinPerCentimetre(value: Numeric) -> TemperatureGradient:
 
     """
     return TemperatureGradient.of(value, KELVIN_PER_CENTIMETRE)
+
+
+KelvinPerCentimeter = KelvinPerCentimetre
 
 
 def KelvinPerMetre(value: Numeric) -> TemperatureGradient:
@@ -374,6 +388,9 @@ def KelvinPerMetre(value: Numeric) -> TemperatureGradient:
     return TemperatureGradient.of(value, KELVIN_PER_METRE)
 
 
+KelvinPerMeter = KelvinPerMetre
+
+
 def KelvinPerKilometre(value: Numeric) -> TemperatureGradient:
     """Construct a TemperatureGradient from a magnitude in kelvin per kilometre.
 
@@ -405,6 +422,9 @@ def KelvinPerKilometre(value: Numeric) -> TemperatureGradient:
 
     """
     return TemperatureGradient.of(value, KELVIN_PER_KILOMETRE)
+
+
+KelvinPerKilometer = KelvinPerKilometre
 
 
 def CelsiusPerMillimetre(value: Numeric) -> TemperatureGradient:
@@ -443,6 +463,9 @@ def CelsiusPerMillimetre(value: Numeric) -> TemperatureGradient:
     return TemperatureGradient.of(value, CELSIUS_PER_MILLIMETRE)
 
 
+CelsiusPerMillimeter = CelsiusPerMillimetre
+
+
 def CelsiusPerCentimetre(value: Numeric) -> TemperatureGradient:
     """Construct a TemperatureGradient from a magnitude in degrees Celsius per cm.
 
@@ -479,6 +502,9 @@ def CelsiusPerCentimetre(value: Numeric) -> TemperatureGradient:
 
     """
     return TemperatureGradient.of(value, CELSIUS_PER_CENTIMETRE)
+
+
+CelsiusPerCentimeter = CelsiusPerCentimetre
 
 
 def CelsiusPerMetre(value: Numeric) -> TemperatureGradient:
@@ -522,6 +548,9 @@ def CelsiusPerMetre(value: Numeric) -> TemperatureGradient:
     return TemperatureGradient.of(value, CELSIUS_PER_METRE)
 
 
+CelsiusPerMeter = CelsiusPerMetre
+
+
 def CelsiusPerKilometre(value: Numeric) -> TemperatureGradient:
     """Construct a TemperatureGradient from a magnitude in degrees Celsius per km.
 
@@ -561,6 +590,9 @@ def CelsiusPerKilometre(value: Numeric) -> TemperatureGradient:
 
     """
     return TemperatureGradient.of(value, CELSIUS_PER_KILOMETRE)
+
+
+CelsiusPerKilometer = CelsiusPerKilometre
 
 
 def FahrenheitPerInch(value: Numeric) -> TemperatureGradient:
@@ -723,29 +755,45 @@ TEMPERATURE_GRADIENT_UNITS: Mapping[str, Callable[[Numeric], TemperatureGradient
 )
 
 __all__ = [
+    "CELSIUS_PER_CENTIMETER",
     "CELSIUS_PER_CENTIMETRE",
+    "CELSIUS_PER_KILOMETER",
     "CELSIUS_PER_KILOMETRE",
+    "CELSIUS_PER_METER",
     "CELSIUS_PER_METRE",
+    "CELSIUS_PER_MILLIMETER",
     "CELSIUS_PER_MILLIMETRE",
     "FAHRENHEIT_PER_FOOT",
     "FAHRENHEIT_PER_HUNDRED_FEET",
     "FAHRENHEIT_PER_INCH",
     "FAHRENHEIT_PER_THOUSAND_FEET",
+    "KELVIN_PER_CENTIMETER",
     "KELVIN_PER_CENTIMETRE",
+    "KELVIN_PER_KILOMETER",
     "KELVIN_PER_KILOMETRE",
+    "KELVIN_PER_METER",
     "KELVIN_PER_METRE",
+    "KELVIN_PER_MILLIMETER",
     "KELVIN_PER_MILLIMETRE",
     "TEMPERATURE_GRADIENT_UNITS",
+    "CelsiusPerCentimeter",
     "CelsiusPerCentimetre",
+    "CelsiusPerKilometer",
     "CelsiusPerKilometre",
+    "CelsiusPerMeter",
     "CelsiusPerMetre",
+    "CelsiusPerMillimeter",
     "CelsiusPerMillimetre",
     "FahrenheitPerFoot",
     "FahrenheitPerHundredFeet",
     "FahrenheitPerInch",
     "FahrenheitPerThousandFeet",
+    "KelvinPerCentimeter",
     "KelvinPerCentimetre",
+    "KelvinPerKilometer",
     "KelvinPerKilometre",
+    "KelvinPerMeter",
     "KelvinPerMetre",
+    "KelvinPerMillimeter",
     "KelvinPerMillimetre",
 ]

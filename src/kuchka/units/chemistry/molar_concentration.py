@@ -36,19 +36,23 @@ MOLE_PER_CUBIC_METRE = UnitDef(
     1,
     MOLAR_CONCENTRATION,
     aliases=("mol/m^3", "mol/m**3"),
-    words=("mole per cubic metre", "mole per cubic meter"),
 )
+MOLE_PER_CUBIC_METER = MOLE_PER_CUBIC_METRE
 MOLE_PER_LITRE = UnitDef(
     "mole_per_litre",
     "mol/L",
     1000,
     MOLAR_CONCENTRATION,
     aliases=("mol/l", "M"),
-    words=("molar", "mole per litre", "mole per liter"),
+    words=("molar",),
 )
+MOLE_PER_LITER = MOLE_PER_LITRE
 MILLIMOLE_PER_LITRE = with_prefix(prefixes.MILLI, MOLE_PER_LITRE)
+MILLIMOLE_PER_LITER = MILLIMOLE_PER_LITRE
 MICROMOLE_PER_LITRE = with_prefix(prefixes.MICRO, MOLE_PER_LITRE)
+MICROMOLE_PER_LITER = MICROMOLE_PER_LITRE
 NANOMOLE_PER_LITRE = with_prefix(prefixes.NANO, MOLE_PER_LITRE)
+NANOMOLE_PER_LITER = NANOMOLE_PER_LITRE
 
 MolarConcentration.canonical_unit = MOLE_PER_CUBIC_METRE
 
@@ -202,12 +206,17 @@ MOLAR_CONCENTRATION_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a molar concentration along, smallest first."""
 
 __all__ = [
+    "MICROMOLE_PER_LITER",
     "MICROMOLE_PER_LITRE",
+    "MILLIMOLE_PER_LITER",
     "MILLIMOLE_PER_LITRE",
     "MOLAR_CONCENTRATION_LADDERS",
     "MOLAR_CONCENTRATION_UNITS",
+    "MOLE_PER_CUBIC_METER",
     "MOLE_PER_CUBIC_METRE",
+    "MOLE_PER_LITER",
     "MOLE_PER_LITRE",
+    "NANOMOLE_PER_LITER",
     "NANOMOLE_PER_LITRE",
     "MicromolePerLiter",
     "MicromolePerLitre",

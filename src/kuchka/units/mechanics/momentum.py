@@ -92,8 +92,8 @@ KILOGRAM_METRE_PER_SECOND = UnitDef(
         "kg m/s",
         "kg.m/s",
     ),
-    words=("kilogram metres per second", "kilogram meters per second"),
 )
+KILOGRAM_METER_PER_SECOND = KILOGRAM_METRE_PER_SECOND
 GRAM_CENTIMETRE_PER_SECOND = UnitDef(
     "gram_centimetre_per_second",
     f"g{symbols.MIDDLE_DOT}cm/s",
@@ -104,8 +104,8 @@ GRAM_CENTIMETRE_PER_SECOND = UnitDef(
         "g cm/s",
         "g.cm/s",
     ),
-    words=("gram centimetres per second", "gram centimeters per second"),
 )
+GRAM_CENTIMETER_PER_SECOND = GRAM_CENTIMETRE_PER_SECOND
 POUND_FOOT_PER_SECOND = UnitDef(
     "pound_foot_per_second",
     f"lb{symbols.MIDDLE_DOT}ft/s",
@@ -152,6 +152,9 @@ def KilogramMetrePerSecond(value: Numeric) -> Momentum:
     return Momentum.of(value, KILOGRAM_METRE_PER_SECOND)
 
 
+KilogramMeterPerSecond = KilogramMetrePerSecond
+
+
 def GramCentimetrePerSecond(value: Numeric) -> Momentum:
     """Construct momentum from gram centimetres per second.
 
@@ -182,6 +185,9 @@ def GramCentimetrePerSecond(value: Numeric) -> Momentum:
 
     """
     return Momentum.of(value, GRAM_CENTIMETRE_PER_SECOND)
+
+
+GramCentimeterPerSecond = GramCentimetrePerSecond
 
 
 def PoundFootPerSecond(value: Numeric) -> Momentum:
@@ -226,11 +232,15 @@ MOMENTUM_UNITS: Mapping[str, Callable[[Numeric], Momentum]] = unit_table(
 )
 
 __all__ = [
+    "GRAM_CENTIMETER_PER_SECOND",
     "GRAM_CENTIMETRE_PER_SECOND",
+    "KILOGRAM_METER_PER_SECOND",
     "KILOGRAM_METRE_PER_SECOND",
     "MOMENTUM_UNITS",
     "POUND_FOOT_PER_SECOND",
+    "GramCentimeterPerSecond",
     "GramCentimetrePerSecond",
+    "KilogramMeterPerSecond",
     "KilogramMetrePerSecond",
     "PoundFootPerSecond",
 ]

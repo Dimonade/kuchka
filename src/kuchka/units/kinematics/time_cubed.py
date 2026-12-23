@@ -61,7 +61,7 @@ NANOSECOND_CUBED = UnitDef(
     NANOSECOND.scale**3,
     TIME_CUBED,
     aliases=powered("ns", 3),
-    words=("nanosecond cubed", "nanoseconds cubed"),
+    words=("nanoseconds cubed",),
 )
 MICROSECOND_CUBED = UnitDef(
     "microsecond_cubed",
@@ -69,7 +69,7 @@ MICROSECOND_CUBED = UnitDef(
     MICROSECOND.scale**3,
     TIME_CUBED,
     aliases=(*powered("us", 3), *powered(f"{symbols.SMALL_MICRO}s", 3)),
-    words=("microsecond cubed", "microseconds cubed"),
+    words=("microseconds cubed",),
 )
 MILLISECOND_CUBED = UnitDef(
     "millisecond_cubed",
@@ -77,7 +77,7 @@ MILLISECOND_CUBED = UnitDef(
     MILLISECOND.scale**3,
     TIME_CUBED,
     aliases=powered("ms", 3),
-    words=("millisecond cubed", "milliseconds cubed"),
+    words=("milliseconds cubed",),
 )
 SECOND_CUBED = UnitDef(
     "second_cubed",
@@ -85,7 +85,7 @@ SECOND_CUBED = UnitDef(
     SECOND.scale**3,
     TIME_CUBED,
     aliases=(*powered("s", 3), *powered("sec", 3)),
-    words=("second cubed", "seconds cubed"),
+    words=("seconds cubed",),
 )
 MINUTE_CUBED = UnitDef(
     "minute_cubed",
@@ -93,7 +93,7 @@ MINUTE_CUBED = UnitDef(
     MINUTE.scale**3,
     TIME_CUBED,
     aliases=powered("min", 3),
-    words=("minute cubed", "minutes cubed"),
+    words=("minutes cubed",),
 )
 HOUR_CUBED = UnitDef(
     "hour_cubed",
@@ -101,7 +101,7 @@ HOUR_CUBED = UnitDef(
     HOUR.scale**3,
     TIME_CUBED,
     aliases=(*powered("h", 3), *powered("hr", 3)),
-    words=("hour cubed", "hours cubed"),
+    words=("hours cubed",),
 )
 
 TimeCubed.canonical_unit = SECOND_CUBED

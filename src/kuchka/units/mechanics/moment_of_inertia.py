@@ -67,7 +67,6 @@ KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN = UnitDef(
     f"kg{symbols.MIDDLE_DOT}m{symbols.SUPERSCRIPT_TWO}/tr{symbols.SUPERSCRIPT_TWO}",
     1,
     MOMENT_OF_INERTIA,
-    words=("kilogram square metre per square turn",),
 )
 KILOGRAM_SQUARE_METRE = UnitDef(
     "kilogram_square_metre",
@@ -75,7 +74,6 @@ KILOGRAM_SQUARE_METRE = UnitDef(
     _PER_SQUARE_RADIAN,
     MOMENT_OF_INERTIA,
     aliases=(*powered("kg*m", 2), *powered("kg m", 2), "kg*m2", "kg m2"),
-    words=("kilogram square metre", "kilogram square meter"),
 )
 KILOGRAM_SQUARE_CENTIMETRE = UnitDef(
     "kilogram_square_centimetre",
@@ -83,7 +81,6 @@ KILOGRAM_SQUARE_CENTIMETRE = UnitDef(
     _PER_SQUARE_RADIAN / 10_000,
     MOMENT_OF_INERTIA,
     aliases=(*powered("kg*cm", 2), *powered("kg cm", 2), "kg*cm2", "kg cm2"),
-    words=("kilogram square centimetre", "kilogram square centimeter"),
 )
 GRAM_SQUARE_CENTIMETRE = UnitDef(
     "gram_square_centimetre",
@@ -91,7 +88,6 @@ GRAM_SQUARE_CENTIMETRE = UnitDef(
     _PER_SQUARE_RADIAN / 10_000_000,
     MOMENT_OF_INERTIA,
     aliases=(*powered("g*cm", 2), *powered("g cm", 2), "g*cm2", "g cm2"),
-    words=("gram square centimetre", "gram square centimeter"),
 )
 POUND_SQUARE_FOOT = UnitDef(
     "pound_square_foot",
@@ -99,7 +95,6 @@ POUND_SQUARE_FOOT = UnitDef(
     _PER_SQUARE_RADIAN * POUND.scale * FOOT.scale**2,
     MOMENT_OF_INERTIA,
     aliases=(*powered("lb*ft", 2), *powered("lb ft", 2), "lb*ft2", "lb ft2"),
-    words=("pound square foot",),
 )
 POUND_SQUARE_INCH = UnitDef(
     "pound_square_inch",
@@ -107,7 +102,6 @@ POUND_SQUARE_INCH = UnitDef(
     _PER_SQUARE_RADIAN * POUND.scale * INCH.scale**2,
     MOMENT_OF_INERTIA,
     aliases=(*powered("lb*in", 2), *powered("lb in", 2), "lb*in2", "lb in2"),
-    words=("pound square inch",),
 )
 
 KILOGRAM_SQUARE_METER_PER_SQUARE_TURN = KILOGRAM_SQUARE_METRE_PER_SQUARE_TURN

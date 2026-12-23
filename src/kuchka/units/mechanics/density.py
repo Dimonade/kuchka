@@ -223,16 +223,16 @@ MILLIGRAM_PER_LITRE = UnitDef(
     Decimal("0.001"),
     DENSITY,
     aliases=("mg/l",),
-    words=("milligram per liter", "milligram per litre"),
 )
+MILLIGRAM_PER_LITER = MILLIGRAM_PER_LITRE
 MICROGRAM_PER_LITRE = UnitDef(
     "microgram_per_litre",
     f"{symbols.MICRO}g/L",
     Decimal("0.000001"),
     DENSITY,
     aliases=("ug/L", "ug/l", f"{symbols.MICRO}g/l"),
-    words=("microgram per liter", "microgram per litre"),
 )
+MICROGRAM_PER_LITER = MICROGRAM_PER_LITRE
 KILOGRAM_PER_LITRE = UnitDef("kilogram_per_litre", "kg/L", Decimal(1000), DENSITY)
 
 POUND_PER_LITRE = UnitDef(
@@ -241,13 +241,8 @@ POUND_PER_LITRE = UnitDef(
     POUND.scale / LITRE.scale,
     DENSITY,
     aliases=("lb/l", "lbs/L", "lbs/l"),
-    words=(
-        "pound per liter",
-        "pound per litre",
-        "pounds per liter",
-        "pounds per litre",
-    ),
 )
+POUND_PER_LITER = POUND_PER_LITRE
 
 GRAM_PER_LITER = GRAM_PER_LITRE
 GRAM_PER_MILLILITER = GRAM_PER_MILLILITRE
@@ -452,8 +447,11 @@ __all__ = [
     "KILOGRAM_PER_CUBIC_METRE",
     "KILOGRAM_PER_LITER",
     "KILOGRAM_PER_LITRE",
+    "MICROGRAM_PER_LITER",
     "MICROGRAM_PER_LITRE",
+    "MILLIGRAM_PER_LITER",
     "MILLIGRAM_PER_LITRE",
+    "POUND_PER_LITER",
     "POUND_PER_LITRE",
     "GramPerCubicCentimeter",
     "GramPerCubicCentimetre",

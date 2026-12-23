@@ -47,7 +47,6 @@ COULOMB_PER_KILOGRAM = UnitDef(
     "C/kg",
     1,
     SPECIFIC_CHARGE,
-    words=("coulombs per kilogram",),
 )
 MILLICOULOMB_PER_KILOGRAM = with_prefix(
     prefixes.MILLI, COULOMB_PER_KILOGRAM, words=("millicoulombs per kilogram",)

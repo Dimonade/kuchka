@@ -31,7 +31,7 @@ PER_MOLE = UnitDef(
     1,
     ENTITIES_PER_AMOUNT,
     aliases=("1/mol", "/mol", "mol^-1", "mol**-1"),
-    words=("per mole", "reciprocal mole"),
+    words=("reciprocal mole",),
 )
 
 EntitiesPerAmount.canonical_unit = PER_MOLE

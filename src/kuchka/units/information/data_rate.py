@@ -100,7 +100,7 @@ BIT_PER_SECOND = UnitDef(
     1,
     DATA_RATE,
     aliases=("b/s", "bps"),
-    words=("bit per second", "bits per second", "bit/sec"),
+    words=("bit/sec",),
 )
 BYTE_PER_SECOND = UnitDef(
     "byte_per_second",
@@ -108,7 +108,10 @@ BYTE_PER_SECOND = UnitDef(
     8,
     DATA_RATE,
     aliases=("Bps",),
-    words=("byte per second", "bytes per second", "byte/sec", "octet per second"),
+    words=(
+        "byte/sec",
+        "octet per second",
+    ),
 )
 KILOBIT_PER_SECOND = with_prefix(prefixes.KILO, BIT_PER_SECOND)
 MEGABIT_PER_SECOND = with_prefix(prefixes.MEGA, BIT_PER_SECOND)

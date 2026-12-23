@@ -57,24 +57,24 @@ BECQUEREL_PER_SQUARE_METRE = UnitDef(
     1,
     SURFACE_ACTIVITY,
     aliases=("Bq/m2", "Bq/m^2"),
-    words=("becquerels per square metre", "becquerels per square meter"),
 )
+BECQUEREL_PER_SQUARE_METER = BECQUEREL_PER_SQUARE_METRE
 KILOBECQUEREL_PER_SQUARE_METRE = UnitDef(
     "kilobecquerel_per_square_metre",
     "kBq/m²",
     1000,
     SURFACE_ACTIVITY,
     aliases=("kBq/m2", "kBq/m^2"),
-    words=("kilobecquerels per square metre", "kilobecquerels per square meter"),
 )
+KILOBECQUEREL_PER_SQUARE_METER = KILOBECQUEREL_PER_SQUARE_METRE
 BECQUEREL_PER_SQUARE_CENTIMETRE = UnitDef(
     "becquerel_per_square_centimetre",
     "Bq/cm²",
     BECQUEREL.scale / SQUARE_CENTIMETRE.scale,
     SURFACE_ACTIVITY,
     aliases=("Bq/cm2", "Bq/cm^2"),
-    words=("becquerels per square centimetre", "becquerels per square centimeter"),
 )
+BECQUEREL_PER_SQUARE_CENTIMETER = BECQUEREL_PER_SQUARE_CENTIMETRE
 DPM_PER_100_SQUARE_CENTIMETRE = UnitDef(
     "dpm_per_100_square_centimetre",
     "dpm/100 cm²",
@@ -83,14 +83,15 @@ DPM_PER_100_SQUARE_CENTIMETRE = UnitDef(
     aliases=("dpm/100cm²", "dpm/100 cm2", "dpm/100cm2"),
     words=("disintegrations per minute per 100 square centimetres",),
 )
+DPM_PER_100_SQUARE_CENTIMETER = DPM_PER_100_SQUARE_CENTIMETRE
 CURIE_PER_SQUARE_KILOMETRE = UnitDef(
     "curie_per_square_kilometre",
     "Ci/km²",
     CURIE.scale / SQUARE_KILOMETRE.scale,
     SURFACE_ACTIVITY,
     aliases=("Ci/km2", "Ci/km^2"),
-    words=("curies per square kilometre", "curies per square kilometer"),
 )
+CURIE_PER_SQUARE_KILOMETER = CURIE_PER_SQUARE_KILOMETRE
 
 SurfaceActivity.canonical_unit = BECQUEREL_PER_SQUARE_METRE
 
@@ -112,6 +113,9 @@ def BecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:
     return SurfaceActivity.of(value, BECQUEREL_PER_SQUARE_METRE)
 
 
+BecquerelPerSquareMeter = BecquerelPerSquareMetre
+
+
 def KilobecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:
     """Construct a SurfaceActivity from a magnitude in kilobecquerels per square metre.
 
@@ -127,6 +131,9 @@ def KilobecquerelPerSquareMetre(value: Numeric) -> SurfaceActivity:
 
     """
     return SurfaceActivity.of(value, KILOBECQUEREL_PER_SQUARE_METRE)
+
+
+KilobecquerelPerSquareMeter = KilobecquerelPerSquareMetre
 
 
 def BecquerelPerSquareCentimetre(value: Numeric) -> SurfaceActivity:
@@ -146,6 +153,9 @@ def BecquerelPerSquareCentimetre(value: Numeric) -> SurfaceActivity:
     return SurfaceActivity.of(value, BECQUEREL_PER_SQUARE_CENTIMETRE)
 
 
+BecquerelPerSquareCentimeter = BecquerelPerSquareCentimetre
+
+
 def DpmPer100SquareCentimetre(value: Numeric) -> SurfaceActivity:
     """Construct a SurfaceActivity in dpm per 100 square centimetres.
 
@@ -163,6 +173,9 @@ def DpmPer100SquareCentimetre(value: Numeric) -> SurfaceActivity:
     return SurfaceActivity.of(value, DPM_PER_100_SQUARE_CENTIMETRE)
 
 
+DpmPer100SquareCentimeter = DpmPer100SquareCentimetre
+
+
 def CuriePerSquareKilometre(value: Numeric) -> SurfaceActivity:
     """Construct a SurfaceActivity from a magnitude in curies per square kilometre.
 
@@ -178,6 +191,9 @@ def CuriePerSquareKilometre(value: Numeric) -> SurfaceActivity:
 
     """
     return SurfaceActivity.of(value, CURIE_PER_SQUARE_KILOMETRE)
+
+
+CuriePerSquareKilometer = CuriePerSquareKilometre
 
 
 SURFACE_ACTIVITY_UNITS: Mapping[str, Callable[[Numeric], SurfaceActivity]] = unit_table(
@@ -200,16 +216,26 @@ SURFACE_ACTIVITY_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a surface activity along, smallest first."""
 
 __all__ = [
+    "BECQUEREL_PER_SQUARE_CENTIMETER",
     "BECQUEREL_PER_SQUARE_CENTIMETRE",
+    "BECQUEREL_PER_SQUARE_METER",
     "BECQUEREL_PER_SQUARE_METRE",
+    "CURIE_PER_SQUARE_KILOMETER",
     "CURIE_PER_SQUARE_KILOMETRE",
+    "DPM_PER_100_SQUARE_CENTIMETER",
     "DPM_PER_100_SQUARE_CENTIMETRE",
+    "KILOBECQUEREL_PER_SQUARE_METER",
     "KILOBECQUEREL_PER_SQUARE_METRE",
     "SURFACE_ACTIVITY_LADDERS",
     "SURFACE_ACTIVITY_UNITS",
+    "BecquerelPerSquareCentimeter",
     "BecquerelPerSquareCentimetre",
+    "BecquerelPerSquareMeter",
     "BecquerelPerSquareMetre",
+    "CuriePerSquareKilometer",
     "CuriePerSquareKilometre",
+    "DpmPer100SquareCentimeter",
     "DpmPer100SquareCentimetre",
+    "KilobecquerelPerSquareMeter",
     "KilobecquerelPerSquareMetre",
 ]

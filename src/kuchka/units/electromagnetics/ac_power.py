@@ -83,7 +83,10 @@ VOLT_AMPERE = UnitDef(
     "VA",
     1,
     POWER,
-    words=("volt ampere", "volt-ampere", "voltampere"),
+    words=(
+        "volt-ampere",
+        "voltampere",
+    ),
 )
 MILLIVOLT_AMPERE = with_prefix(prefixes.MILLI, VOLT_AMPERE)
 KILOVOLT_AMPERE = with_prefix(prefixes.KILO, VOLT_AMPERE)

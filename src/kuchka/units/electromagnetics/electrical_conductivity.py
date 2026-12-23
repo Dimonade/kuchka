@@ -138,16 +138,16 @@ SIEMENS_PER_METRE = UnitDef(
     1,
     ELECTRICAL_CONDUCTIVITY,
     aliases=("S m-1", "S·m-1", "S m^-1", "S·m^-1"),
-    words=("siemens per metre", "siemens per meter"),
 )
+SIEMENS_PER_METER = SIEMENS_PER_METRE
 SIEMENS_PER_CENTIMETRE = UnitDef(
     "siemens_per_centimetre",
     "S/cm",
     SIEMENS.scale / CENTIMETRE.scale,
     ELECTRICAL_CONDUCTIVITY,
     aliases=("S cm-1", "S·cm-1", "S cm^-1", "S·cm^-1", "mho/cm", "mhos/cm"),
-    words=("siemens per centimetre", "siemens per centimeter"),
 )
+SIEMENS_PER_CENTIMETER = SIEMENS_PER_CENTIMETRE
 METRE_PER_OHM_SQUARE_MILLIMETRE = UnitDef(
     "metre_per_ohm_square_millimetre",
     f"m/(Ω·mm{symbols.SUPERSCRIPT_TWO})",
@@ -161,10 +161,12 @@ METRE_PER_OHM_SQUARE_MILLIMETRE = UnitDef(
         "m/(ohm·mm2)",
         "m/(ohm*mm2)",
     ),
-    words=("metre per ohm square millimetre", "meter per ohm square millimeter"),
 )
+METER_PER_OHM_SQUARE_MILLIMETER = METRE_PER_OHM_SQUARE_MILLIMETRE
 MILLISIEMENS_PER_CENTIMETRE = with_prefix(prefixes.MILLI, SIEMENS_PER_CENTIMETRE)
+MILLISIEMENS_PER_CENTIMETER = MILLISIEMENS_PER_CENTIMETRE
 MICROSIEMENS_PER_CENTIMETRE = with_prefix(prefixes.MICRO, SIEMENS_PER_CENTIMETRE)
+MICROSIEMENS_PER_CENTIMETER = MICROSIEMENS_PER_CENTIMETRE
 
 ElectricalConductivity.canonical_unit = SIEMENS_PER_METRE
 
@@ -206,6 +208,9 @@ def SiemensPerMetre(value: Numeric) -> ElectricalConductivity:
 
     """
     return ElectricalConductivity.of(value, SIEMENS_PER_METRE)
+
+
+SiemensPerMeter = SiemensPerMetre
 
 
 def SiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
@@ -253,6 +258,9 @@ def SiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     return ElectricalConductivity.of(value, SIEMENS_PER_CENTIMETRE)
 
 
+SiemensPerCentimeter = SiemensPerCentimetre
+
+
 def MetrePerOhmSquareMillimetre(value: Numeric) -> ElectricalConductivity:
     """Construct an ElectricalConductivity from a magnitude in metres per ohm mm².
 
@@ -293,6 +301,12 @@ def MetrePerOhmSquareMillimetre(value: Numeric) -> ElectricalConductivity:
     return ElectricalConductivity.of(value, METRE_PER_OHM_SQUARE_MILLIMETRE)
 
 
+MeterPerOhmSquareMillimeter = MetrePerOhmSquareMillimetre
+
+
+MeterPerOhmSquareMillimetre = MetrePerOhmSquareMillimetre
+
+
 def MillisiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     """Construct an ElectricalConductivity from a magnitude in millisiemens per cm.
 
@@ -325,6 +339,9 @@ def MillisiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
 
     """
     return ElectricalConductivity.of(value, MILLISIEMENS_PER_CENTIMETRE)
+
+
+MillisiemensPerCentimeter = MillisiemensPerCentimetre
 
 
 def MicrosiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
@@ -367,6 +384,9 @@ def MicrosiemensPerCentimetre(value: Numeric) -> ElectricalConductivity:
     return ElectricalConductivity.of(value, MICROSIEMENS_PER_CENTIMETRE)
 
 
+MicrosiemensPerCentimeter = MicrosiemensPerCentimetre
+
+
 ELECTRICAL_CONDUCTIVITY_UNITS: Mapping[
     str, Callable[[Numeric], ElectricalConductivity]
 ] = unit_table(
@@ -395,14 +415,25 @@ The run is the siemens per centimetre and its prefixed forms, smallest first.
 __all__ = [
     "ELECTRICAL_CONDUCTIVITY_LADDERS",
     "ELECTRICAL_CONDUCTIVITY_UNITS",
+    "METER_PER_OHM_SQUARE_MILLIMETER",
     "METRE_PER_OHM_SQUARE_MILLIMETRE",
+    "MICROSIEMENS_PER_CENTIMETER",
     "MICROSIEMENS_PER_CENTIMETRE",
+    "MILLISIEMENS_PER_CENTIMETER",
     "MILLISIEMENS_PER_CENTIMETRE",
+    "SIEMENS_PER_CENTIMETER",
     "SIEMENS_PER_CENTIMETRE",
+    "SIEMENS_PER_METER",
     "SIEMENS_PER_METRE",
+    "MeterPerOhmSquareMillimeter",
+    "MeterPerOhmSquareMillimetre",
     "MetrePerOhmSquareMillimetre",
+    "MicrosiemensPerCentimeter",
     "MicrosiemensPerCentimetre",
+    "MillisiemensPerCentimeter",
     "MillisiemensPerCentimetre",
+    "SiemensPerCentimeter",
     "SiemensPerCentimetre",
+    "SiemensPerMeter",
     "SiemensPerMetre",
 ]
