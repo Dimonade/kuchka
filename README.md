@@ -1324,6 +1324,7 @@ The repository contains longer, task-oriented examples:
 - **[The phase of a filter, from an FFT][docs/examples/filter_phase_sweep/README.md]** - records a multisine through four RC sections, reads the wrapped phase of each FFT bin as an `Angle`, carries the readings into the accumulated phase with `Angle.unwrapped`, and takes the group delay as a `Time` and the frequency where the lag passes a limit.
 - **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
 - **[A stage move][docs/examples/stage_move/README.md]** - plans a straight move of a three-axis stage from a spec whose positions, speed limits, and drag are vectors: the path as a norm, the time as a length over a speed, the speed of each axis as a displacement over a time, and the work as a dot product, with the limits checked axis by axis and the spec refused where a unit or an axis is wrong.
+- **[Two Maya inscriptions][docs/examples/maya_long_count/README.md]** - takes the span between two Long Count inscriptions as a difference of `Time` values and writes it back in five places.
 - **[A function generator's amplitude][docs/examples/function_generator/README.md]** - one setting followed through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset: a signal kept as its exact mean square, power levels, a load as a voltage divider, and a limit that holds for every notation.
 
 These examples show `kuchka` in application code, with arithmetic serving the larger engineering task.
@@ -1448,6 +1449,7 @@ Deeper design material is kept separately:
 [docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
 [docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
 [docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
+[docs/examples/maya_long_count/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/maya_long_count/README.md
 [docs/examples/stage_move/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/stage_move/README.md
 [docs/examples/unrepresentable_dimensions/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/unrepresentable_dimensions/README.md
 [docs/how-to/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/how-to/README.md
