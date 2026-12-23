@@ -22,6 +22,7 @@ TYPING_CHECKS = CONSUMER_ROOT / "typing_checks"
 # The checkers the consumer code is checked with, at the versions `uv.lock` holds.
 MYPY = "mypy==2.4.0"
 PYRIGHT = "pyright==1.1.414"
+PYREFLY = "pyrefly==1.5.3"
 
 
 def run_step(
@@ -98,6 +99,25 @@ def run_typing_checks(consumer_directory: Path) -> None:
             python,
             "--project",
             str(TYPING_CHECKS / "pyrightconfig.json"),
+        ],
+        working_directory=consumer_directory,
+    )
+    run_step(
+        "Type-check the consumer code with pyrefly",
+        [
+            "uvx",
+            "--from",
+            PYREFLY,
+            "pyrefly",
+            "check",
+            "--preset",
+            "strict",
+            "--error",
+            "unused-type-ignore",
+            "--python-interpreter-path",
+            python,
+            str(TYPING_CHECKS / "good.py"),
+            str(TYPING_CHECKS / "bad.py"),
         ],
         working_directory=consumer_directory,
     )
