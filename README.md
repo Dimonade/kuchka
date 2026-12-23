@@ -11,11 +11,11 @@
 
 `kuchka` is a library of strongly-typed engineering quantities and units for Python.
 `Volt(5)` is a `Voltage`, `Kilogram(1000)` is a `Mass`, and the physics between them is built in: `Voltage / Resistance` is a `Current`, and `Mass * Acceleration` is a `Force`.
-A `Current` passed where a `Voltage` is expected is an error that `ty`, `mypy`, and `pyright` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
+A `Current` passed where a `Voltage` is expected is an error that `ty`, `mypy`, `pyright`, and `pyrefly` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
 It can be adopted one function signature at a time.
 Key features are:
 
-- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, and `pyright`, on ordinary Python types (see [Compatibility](#compatibility) for the tools).
+- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, `pyright`, and `pyrefly`, on ordinary Python types (see [Compatibility](#compatibility) for the tools).
 - **Physics in the arithmetic**: over 120 quantities in 5 quantity families and more than 770 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
 - **Exact**: magnitudes are rational numbers, so `Volt(0.1) + Volt(0.2) == Volt(0.3)`, and a conversion never rounds.
 - **Strict at the boundary**: `parse("2800 mV", Voltage)` reads text, a bare number is refused, no unit spelling can mean two units, and `Bounds` limits a range in any unit.
@@ -1377,6 +1377,7 @@ The types are written for code that other type checkers read, and what is promis
 | ty      | the newest release                                 |
 | mypy    | the oldest supported release, 1.11, and the newest |
 | pyright | the newest release                                 |
+| pyrefly | the newest release, on its `strict` preset         |
 
 On every change, each checker is asked about a representative set of operand pairs and every operator, and must infer the type the runtime returns and refuse what the runtime refuses, such as a quantity of another dimension, a plain number, or a comparison across types.
 An older checker may be weaker than the newest ones and is never wrong, and [Tooling guarantees][docs/concepts/tooling_guarantees.md] says what each tier is promised and where a checker is weaker today.
@@ -1405,7 +1406,7 @@ uv run coverage run -m pytest && uv run coverage report
 `just watch-tools` runs the `lint`, `ty`, `pyright`, and newest-Python environments that way, as an early warning for a new `ruff`, `mypy`, `ty`, or `pyright`: when it fails and `just check` passes, a tool moved, and the fix is a small change followed by `uv lock --upgrade-package <tool>`.
 Run it on a schedule, for example weekly.
 
-`tests/api/test_typing.py` exercises negative typing fixtures under `--strict` on mypy and on pyright, and `tests/contract/test_static_types_agree_with_runtime.py` compares what each checker infers with what the runtime returns.
+`tests/api/test_typing.py` exercises negative typing fixtures under `--strict` on mypy, pyright, and pyrefly, and `tests/contract/test_static_types_agree_with_runtime.py` compares what each checker infers with what the runtime returns.
 Ruff is configured with `select = ["ALL"]`; disabled rules in `pyproject.toml` carry inline explanations for why they do not fit the codebase.
 
 ## Further reading
