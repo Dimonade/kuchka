@@ -29,6 +29,24 @@ def fold(text: str) -> str:
     return normalize(text.replace("_", " ")).casefold()
 
 
+def readings(word: str) -> tuple[str, ...]:
+    """Return the forms under which the folded `word` may name a unit, itself first.
+
+    A unit is named in the singular and in the SI spelling, such as
+    `metre per second`.
+    Text may put the plural `s` at the end (`newton metres`) or before `per`
+    (`metres per second`), and may write `meter` and `liter`.
+    """
+    spelled = word.replace("meter", "metre").replace("liter", "litre")
+    forms = [word, spelled]
+    for form in (word, spelled):
+        numerator, per, denominator = form.partition(" per ")
+        if per:
+            forms.append(f"{numerator.removesuffix('s')}{per}{denominator}")
+        forms.append(form.removesuffix("s"))
+    return tuple(dict.fromkeys(forms))
+
+
 def powered(base: str, exponent: int) -> tuple[str, ...]:
     """Return the ASCII ways to write `base` raised to `exponent`: `m^2` and `m**2`.
 
@@ -38,4 +56,4 @@ def powered(base: str, exponent: int) -> tuple[str, ...]:
     return (f"{base}^{exponent}", f"{base}**{exponent}")
 
 
-__all__ = ["fold", "normalize", "powered"]
+__all__ = ["fold", "normalize", "powered", "readings"]

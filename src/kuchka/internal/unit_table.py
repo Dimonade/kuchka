@@ -8,8 +8,9 @@ What a table accepts is data on the unit definitions it is built from:
   the dalton), are compared exactly after `normalize`: case matters, because it carries
   meaning in a symbol (`mV` and `MV` differ).
 - `name`, such as `celsius`, and `words`, such as `degrees C`, are compared after
-  `fold`, ignoring letter case, and a trailing plural `s` is tolerated, so
-  `Degrees C` and `volts` both resolve.
+  `fold`, ignoring letter case, in each of their `readings`: a plural `s` and the
+  American `meter` and `liter` are tolerated, so `Degrees C`, `volts`, and
+  `volts per meter` all resolve.
 
 A table may name a bare unit, the unit a number is read in when no unit is written:
 `PROPORTION_UNITS` names the ratio, so `0.25` is a ratio of a quarter.
@@ -33,6 +34,7 @@ from typing import TypeVar
 
 from kuchka.internal.spelling import fold
 from kuchka.internal.spelling import normalize
+from kuchka.internal.spelling import readings
 from kuchka.internal.typing import override
 
 if TYPE_CHECKING:
@@ -146,12 +148,10 @@ class UnitTable(Mapping[str, Callable[["Numeric"], _QuantityT]]):
             exact = self._exact.get(normalize(spelling))
             if exact is not None:
                 return exact
-            word = fold(spelling)
-            found = self._words.get(word)
-            if found is None and word.endswith(_PLURAL):
-                found = self._words.get(word.removesuffix(_PLURAL))
-            if found is not None:
-                return found
+            for word in readings(fold(spelling)):
+                found = self._words.get(word)
+                if found is not None:
+                    return found
         raise KeyError(spelling)
 
     @override
