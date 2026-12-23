@@ -27,12 +27,12 @@ from kuchka.units import FREQUENCY_UNITS
 from kuchka.units import GIGAHERTZ
 from kuchka.units import HERTZ
 from kuchka.units import KILOHERTZ
-from kuchka.units import KILOSAMPLES_PER_SECOND
+from kuchka.units import KILOSAMPLE_PER_SECOND
 from kuchka.units import MEGAHERTZ
 from kuchka.units import MILLIHERTZ
 from kuchka.units import MILLISECOND
+from kuchka.units import SAMPLE_PER_SECOND
 from kuchka.units import SAMPLE_RATE_UNITS
-from kuchka.units import SAMPLES_PER_SECOND
 
 KILO_RATE = 48
 
@@ -47,7 +47,7 @@ def test_text_in_hertz_reads_as_a_sample_rate() -> None:
 
 @pytest.mark.parametrize("text", ["48 kHz", "48000 Hz", "0.048 MHz", "48 kSa/s"])
 def test_every_spelling_of_one_rate_is_the_same_rate(text: str) -> None:
-    assert parse(text, SampleRate) == SampleRate.of(48000, SAMPLES_PER_SECOND)
+    assert parse(text, SampleRate) == SampleRate.of(48000, SAMPLE_PER_SECOND)
 
 
 def test_every_unit_of_the_hertz_family_is_a_unit_of_a_sample_rate() -> None:
@@ -60,20 +60,20 @@ def test_every_unit_of_the_hertz_family_is_a_unit_of_a_sample_rate() -> None:
         assert constructor(5).unit is unit  # the frequency is as it was
 
 
-def test_the_samples_per_second_stay_a_sample_rate_alone() -> None:
+def test_the_sample_per_second_stay_a_sample_rate_alone() -> None:
     assert "Sa/s" not in FREQUENCY_UNITS
     with pytest.raises(UnknownUnitError, match="not a unit of Frequency"):
         parse("20 kSa/s", Frequency)
     with pytest.raises(InvalidConversionError):
-        Hertz(20000).to(KILOSAMPLES_PER_SECOND)
+        Hertz(20000).to(KILOSAMPLE_PER_SECOND)
 
 
 def test_a_sample_rate_is_displayed_in_hertz_and_back() -> None:
-    rate = SampleRate.of(48000, SAMPLES_PER_SECOND)
+    rate = SampleRate.of(48000, SAMPLE_PER_SECOND)
     assert rate.to(KILOHERTZ).unit is KILOHERTZ
     assert rate.to(KILOHERTZ).value_in(KILOHERTZ) == KILO_RATE
-    back = rate.to(KILOHERTZ).to(KILOSAMPLES_PER_SECOND)
-    assert back.value_in(KILOSAMPLES_PER_SECOND) == KILO_RATE
+    back = rate.to(KILOHERTZ).to(KILOSAMPLE_PER_SECOND)
+    assert back.value_in(KILOSAMPLE_PER_SECOND) == KILO_RATE
 
 
 def test_nothing_on_a_frequency_turns_into_a_sample_rate() -> None:
@@ -98,9 +98,9 @@ def test_a_sample_rate_in_hertz_scales_along_the_hertz_units() -> None:
     assert SampleRate.of(Fraction(1, 100), HERTZ).auto_scale().unit is MILLIHERTZ
 
 
-def test_a_sample_rate_in_samples_scales_along_the_samples_per_second() -> None:
-    assert SampleRate.of(20000, SAMPLES_PER_SECOND).auto_scale().unit is (
-        KILOSAMPLES_PER_SECOND
+def test_a_sample_rate_in_samples_scales_along_the_sample_per_second() -> None:
+    assert SampleRate.of(20000, SAMPLE_PER_SECOND).auto_scale().unit is (
+        KILOSAMPLE_PER_SECOND
     )
 
 

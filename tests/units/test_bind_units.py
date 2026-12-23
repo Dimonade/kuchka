@@ -80,13 +80,13 @@ def test_units_of_refuses_a_table_that_is_not_built_by_unit_table() -> None:
 def test_a_sample_rate_is_displayed_in_hertz_and_a_frequency_is_not_in_samples() -> (
     None
 ):
-    rate = SampleRate._make(Fraction(44100), sample_rate.SAMPLES_PER_SECOND)
+    rate = SampleRate._make(Fraction(44100), sample_rate.SAMPLE_PER_SECOND)
     assert rate.to(frequency.KILOHERTZ).unit is frequency.KILOHERTZ
     assert rate.to(frequency.KILOHERTZ).value_in(frequency.KILOHERTZ) == Fraction(
         441, 10
     )
     with pytest.raises(InvalidConversionError):
-        frequency.Hertz(44100).to(sample_rate.SAMPLES_PER_SECOND)
+        frequency.Hertz(44100).to(sample_rate.SAMPLE_PER_SECOND)
 
 
 def test_millisecond_constructor_still_builds_a_time() -> None:
