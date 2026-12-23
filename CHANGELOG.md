@@ -9,6 +9,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **American spellings throughout:**
+  Every unit constructor and constant spelled with `Metre` or `Litre` has a `Meter` or `Liter` alias, such as `CoulombPerMeter` and `FARAD_PER_METER`.
+  Parsing reads `meter` and `liter` for every unit, and a plural before `per` as well as at the end (`volt per meter`, `kilograms per cubic metre`).
+
 - **Mayan Long Count:**
   `kuchka.units.archaic.mayan.time` has `Kin`, `Winal`, `Tun`, `Katun`, and `Baktun`, and `long_count` splits a `Time` into the five places.
   [Two Maya inscriptions](docs/examples/maya_long_count/README.md) measures the span between them.

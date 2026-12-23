@@ -37,6 +37,10 @@ Leading and trailing whitespace is ignored.
 
 A trailing plural `s` is accepted on a name or a word, so `volts`, `Degrees C`, and `inches` resolve.
 It is never accepted on a symbol: `Vs` is not volts.
+In a unit with a denominator the plural may also stand before `per`, as it is spoken: `metres per second`.
+
+A unit's name follows the SI: singular, and spelled `metre` and `litre`.
+The American `meter` and `liter` read the same in text, and every constructor and constant has the American alias (`VoltPerMeter`).
 
 An SI prefix is known by its symbol and its keyboard alias, so micro is `µ`, `μ`, and `u`, and a prefixed unit accepts every pairing: `uV`, `µV`, `μV`.
 A base unit's other symbols pair the same way, so `kohm`, `kOhm`, and `kΩ` are all kilohms.
