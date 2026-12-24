@@ -13,11 +13,12 @@ Nothing here needs more than kuchka.
 from __future__ import annotations
 
 import tomllib
-from collections.abc import Iterator
+from collections.abc import Generator
 from collections.abc import Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
+from typing import cast
 
 from fixture import MAX_CURRENT
 from fixture import MAX_TEMPERATURE
@@ -43,7 +44,7 @@ class ConfigError(Exception):
 
 
 @contextmanager
-def _at(where: str) -> Iterator[None]:
+def _at(where: str) -> Generator[None]:
     """Name `where` in the `ValueError` raised inside: bad text, a bound, a swap."""
     try:
         yield
@@ -59,7 +60,7 @@ def _table(parent: Mapping[str, Any], key: str, where: str) -> Mapping[str, Any]
     if not isinstance(table, Mapping):
         msg = f"{here}: expected a table"
         raise ConfigError(msg)
-    return table
+    return cast("Mapping[str, Any]", table)
 
 
 def _only(table: Mapping[str, Any], names: set[str], where: str) -> None:

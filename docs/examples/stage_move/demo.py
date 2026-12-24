@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from stage import MoveError
 from stage import arrives
@@ -22,13 +23,16 @@ from kuchka import Vector3
 from kuchka import parse
 from kuchka import wire
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 HERE = Path(__file__).parent
 
 
-def _refused(what: str, action: object) -> None:
+def _refused(what: str, action: Callable[[], object]) -> None:
     """Print the message of the error that `action` raises, which it must."""
     try:
-        action()  # type: ignore[operator]
+        action()
     except (MoveError, ParseError, IncompatibleDimensionError) as error:
         print(f"  {what}:\n    {str(error).splitlines()[0]}")
     else:
@@ -83,7 +87,7 @@ def main() -> None:
         "a unit on each axis",
         lambda: wire.load("[250 mm, 190 mm, 5 mm]", Vector3[Length]),
     )
-    _refused("a position added to a velocity", lambda: move.start + planned.velocity)  # type: ignore[operator]
+    _refused("a position added to a velocity", lambda: move.start + planned.velocity)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 
 
 if __name__ == "__main__":

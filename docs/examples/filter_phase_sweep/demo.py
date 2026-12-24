@@ -62,7 +62,7 @@ def main() -> None:
         "the lag\nreads as a lead, and an Angle has no order to say which is further:"
     )
     try:
-        _ = readings[-1].phase < readings[0].phase  # type: ignore[operator]
+        _ = readings[-1].phase < readings[0].phase  # type: ignore[operator]  # ty: ignore[unsupported-operator]
     except TypeError as error:
         print(f"  TypeError: {str(error).split(':')[0]}.")
 

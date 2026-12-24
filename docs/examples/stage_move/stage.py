@@ -32,6 +32,7 @@ from kuchka import Velocity
 from kuchka import wire
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
 AXES = ("x", "y", "z")
@@ -123,7 +124,7 @@ def arrives(planned: Plan, move: Move) -> bool:
     return reached.is_close(move.target, tolerance=ARRIVED)
 
 
-def _read(table: dict[str, str], key: str, target: type[_VectorT]) -> _VectorT:
+def _read(table: dict[str, str], key: str, target: Callable[..., _VectorT]) -> _VectorT:
     """Read the `key` of `table` as a vector of the type `target`."""
     try:
         return wire.load(table[key], target)
