@@ -7,6 +7,7 @@ from typing import ClassVar
 from typing import Self
 
 from kuchka.errors import IncompatibleDimensionError
+from kuchka.internal.numpy_boundary import ElementwiseContainer
 from kuchka.internal.typing import override
 
 if TYPE_CHECKING:
@@ -45,21 +46,29 @@ class _OrderedScalarMixin:
         return hash((type(self), self._magnitude))
 
     def __lt__(self, other: Self) -> bool:
+        if isinstance(other, ElementwiseContainer):
+            return NotImplemented
         if not isinstance(other, _OrderedScalarMixin) or type(self) is not type(other):
             raise IncompatibleDimensionError("compare", self, other)
         return self._magnitude < other._magnitude
 
     def __le__(self, other: Self) -> bool:
+        if isinstance(other, ElementwiseContainer):
+            return NotImplemented
         if not isinstance(other, _OrderedScalarMixin) or type(self) is not type(other):
             raise IncompatibleDimensionError("compare", self, other)
         return self._magnitude <= other._magnitude
 
     def __gt__(self, other: Self) -> bool:
+        if isinstance(other, ElementwiseContainer):
+            return NotImplemented
         if not isinstance(other, _OrderedScalarMixin) or type(self) is not type(other):
             raise IncompatibleDimensionError("compare", self, other)
         return self._magnitude > other._magnitude
 
     def __ge__(self, other: Self) -> bool:
+        if isinstance(other, ElementwiseContainer):
+            return NotImplemented
         if not isinstance(other, _OrderedScalarMixin) or type(self) is not type(other):
             raise IncompatibleDimensionError("compare", self, other)
         return self._magnitude >= other._magnitude

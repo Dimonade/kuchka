@@ -67,6 +67,7 @@ from kuchka._vector_kinds import CROSS_RULES
 from kuchka._vector_kinds import KINDS
 from kuchka._vector_kinds import SCALES
 from kuchka.errors import IncompatibleDimensionError
+from kuchka.internal.numpy_boundary import array_ufunc
 from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
@@ -166,6 +167,10 @@ class _Vector(Generic[_LinearT]):
     """What `Vector2` and `Vector3` share: the algebra of the components."""
 
     __slots__ = ()
+
+    if not TYPE_CHECKING:
+        # Declared at run time only: it changes what NumPy does, and no signature.
+        __array_ufunc__ = array_ufunc
 
     @property
     def components(self) -> tuple[_LinearT, ...]:

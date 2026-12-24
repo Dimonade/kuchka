@@ -66,7 +66,12 @@ build-backend = "uv_build"
 
 [dependency-groups]
 # The libraries the integrations are tested and type-checked against.
-integrations = ["attrs>=26.1.0", "msgspec>=0.23.0", "pydantic>=2.14.4"]
+integrations = [
+  "attrs>=26.1.0",
+  "msgspec>=0.23.0",
+  "numpy>=2.0",
+  "pydantic>=2.14.4",
+]
 
 test = [
   { include-group = "integrations" },
@@ -261,7 +266,7 @@ description = "run the doctests and the test suite on Python {base_python}"
 # `typing` brings mypy in for the test that checks the static types agree with the runtime.
 dependency_groups = ["test", "typing", "ruff"]
 # The checkers an environment installs, and the libraries the integrations are tested against: a test that needs one fails, and does not skip, if it is missing.
-set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
@@ -329,7 +334,7 @@ base_python = ["3.11"]
 dependency_groups = ["test", "ruff"]
 # The floor of the type-checker policy in `README.md`: the oldest mypy that checks the library's own source cleanly.
 deps = ["mypy==1.11.2"]
-set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "mypy",
@@ -355,7 +360,7 @@ description = "check the consumer-side types on pyrefly"
 base_python = ["3.11"]
 # The container tests run the overload generator, which formats what it writes with ruff.
 dependency_groups = ["test", "pyrefly", "ruff"]
-set_env = { KUCHKA_CHECKERS = "pyrefly", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "pyrefly", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
@@ -373,7 +378,7 @@ commands = [
 description = "check the consumer-side types on pyright"
 base_python = ["3.11"]
 dependency_groups = ["test", "pyright", "ruff"]
-set_env = { KUCHKA_CHECKERS = "pyright", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "pyright", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
@@ -392,7 +397,7 @@ description = "check the consumer-side types on ty"
 base_python = ["3.11"]
 # The container tests run the overload generator, which formats what it writes with ruff.
 dependency_groups = ["test", "ty", "ruff"]
-set_env = { KUCHKA_CHECKERS = "ty", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "ty", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",

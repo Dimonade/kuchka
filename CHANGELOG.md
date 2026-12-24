@@ -31,6 +31,11 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Changed
 
+- **Arithmetic between a quantity and a NumPy array of numbers raises** (breaking):
+  `samples * Volt(1)` used to return an array of objects, with one `Voltage` per element, and now raises `TypeError`.
+  It is the same for a vector, and for a pandas column of numbers.
+  NumPy numbers, arrays of objects, and comparisons behave as before.
+
 - **Sample rate units are named in the singular,** like every other unit (breaking):
   `SamplesPerSecond`, `KilosamplesPerSecond`, and `MegasamplesPerSecond` are now `SamplePerSecond`, `KilosamplePerSecond`, and `MegasamplePerSecond`, and the constants are `SAMPLE_PER_SECOND` and its prefixed forms.
   The old names are removed. Text such as `5 samples per second` and `48 kSa/s` reads as before.
