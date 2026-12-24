@@ -49,8 +49,10 @@ license-files = ["LICENSE-APACHE"]
 # The integrations import their library only where they need it.
 # Therefore, `import kuchka` does not load any of them.
 # `kuchka.pedantic` needs pydantic.
+# `kuchka.numpy` needs numpy.
 # `kuchka.attrs` does not need anything.
 msgspec = ["msgspec>=0.18.5"]
+numpy = ["numpy>=2.0"]
 pydantic = ["pydantic>=2.9"]
 
 [project.urls]
@@ -256,6 +258,7 @@ env_list = [
   "3.15",
   "lint",
   "typing-min",
+  "numpy-min",
   "ty",
   "pyright",
   "pyrefly",
@@ -352,6 +355,29 @@ commands = [
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
+  ],
+]
+
+[tool.tox.env.numpy-min]
+description = "test and type-check on the oldest NumPy that `kuchka[numpy]` allows"
+base_python = ["3.11"]
+dependency_groups = ["test", "typing"]
+# The floor of `numpy` in `[project.optional-dependencies]`.
+deps = ["numpy==2.0.0"]
+set_env = { KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
+commands = [
+  [
+    "mypy",
+    "--strict",
+    "--python-version",
+    "3.11",
+    "src/kuchka",
+  ],
+  [
+    "pytest",
+    "-q",
+    "tests/behaviour/test_numpy_operands.py",
+    "tests/contract/test_numpy_is_optional.py",
   ],
 ]
 

@@ -448,6 +448,10 @@ dependencies = [
 msgspec = [
     { name = "msgspec" },
 ]
+numpy = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
 pydantic = [
     { name = "pydantic" },
 ]
@@ -521,10 +525,11 @@ typing = [
 [package.metadata]
 requires-dist = [
     { name = "msgspec", marker = "extra == 'msgspec'", specifier = ">=0.18.5" },
+    { name = "numpy", marker = "extra == 'numpy'", specifier = ">=2.0" },
     { name = "pydantic", marker = "extra == 'pydantic'", specifier = ">=2.9" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'", specifier = ">=4.4" },
 ]
-provides-extras = ["msgspec", "pydantic"]
+provides-extras = ["msgspec", "numpy", "pydantic"]
 
 [package.metadata.requires-dev]
 dev = [

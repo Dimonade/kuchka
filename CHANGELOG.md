@@ -9,6 +9,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **The `numpy` extra:**
+  `pip install "kuchka[numpy]"` installs NumPy 2.0 or later for `kuchka.numpy`, the module of the array quantities.
+  `import kuchka` imports no NumPy.
+
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.
 
