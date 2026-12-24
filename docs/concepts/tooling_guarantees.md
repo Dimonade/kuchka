@@ -27,7 +27,18 @@ An older tool may be weaker than the newest ones and may not be wrong.
 The two ways to differ are not the same:
 
 - **A refusal is missing.** The tool accepts something the runtime refuses, such as `abs` of a quantity that has none. The runtime still raises, so the safety is weaker and nothing breaks. This is allowed below the held tier, and is recorded below.
-- **A valid use is refused or the tool fails.** The tool reports an error on code the library says is valid, or crashes on an annotation. This is not allowed in any tier, because it keeps a user from adopting the library at all.
+- **A valid use is refused or the tool fails.** The tool reports an error on code that is right when it runs, or crashes on an annotation. Nothing at run time can undo that, so it is held to the rule below.
+
+### Valid code
+
+**The documented API is accepted by every held and kept checker.**
+The documented API is what the reference and the guides show a reader to write: the modules under `docs/examples` and the accepted lines of the typing fixtures, which the tests run through the checkers.
+A refusal of it blocks a release.
+
+**A limit of a checker is acceptable when another documented spelling passes it.**
+It is then listed below with the releases it applies to, held by a test, and the spelling that passes is given.
+A spelling that every held checker accepts is preferred to an ignore comment.
+A limit that has no such spelling blocks a release.
 
 A floor never takes a feature away. A feature ships when the held tools enforce it, and a tool below the held tier gets the same annotations and enforces what it can.
 
@@ -38,12 +49,19 @@ A floor never takes a feature away. A feature ships when the held tools enforce 
 | `ty`      | 1.x           | `a + b`, `a - b`, `a < b`, `a >= b`    | two different quantities are accepted          | an expected failure                   |
 | `mypy`    | 1.11 to 2.4   | a method with a constrained `self`     | accepted on types it is not constrained to     | refusals tested on `ty` and `pyright` |
 | `mypy`    | every release | `x: Vector3[Time] = wire.load(...)`    | an annotation of another vector type passes    | an expected failure                   |
+| `mypy`    | every release | `converter=parse_field(Voltage)`       | valid code is refused                          | an expected failure                   |
 | `pyrefly` | 1.5.3         | the constructor of a Pydantic model    | an argument of another type is accepted        | an expected failure                   |
-| `pyrefly` | 1.5.3         | `type(x).of(...)` on a bound `x`       | valid code is refused                          | an ignore in `vectors.py`             |
+| `pyrefly` | 1.5.3         | `type(x).of(...)` on a bound `x`       | valid code is refused                          | the library names the class first     |
 | `pyrefly` | 1.5.3, strict | `isinstance(x, Vector2 \| Vector3)`     | valid code is refused; a tuple is accepted     | the library passes a tuple            |
 
-The refusals of valid code are gaps of `pyrefly` in generic Python and not in a claim of the library, and each has a way past it: a tuple of classes for `isinstance`, and `# pyrefly: ignore[...]` on the line otherwise.
-`pyrefly` reports the comment once the release in use no longer needs it, when `unused-ignore` is enabled.
+The refusals of valid code each have a spelling that passes:
+
+| Refused                                 | Passes every held checker                               |
+| --------------------------------------- | ------------------------------------------------------- |
+| `converter=parse_field(Voltage)`        | a [named converter](wire_form.md#in-an-attrs-class)     |
+| `type(x).of(...)`                       | `cls: type[Q] = type(x)`, then `cls.of(...)`            |
+| `isinstance(x, Vector2 \| Vector3)`     | `isinstance(x, (Vector2, Vector3))`                     |
+
 An expected failure is a strict `xfail` in a contract test, which fails once the checker refuses the line, so that the row is removed when the gap is closed.
 
 **`ty` and the sum of two quantities.**

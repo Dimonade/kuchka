@@ -76,7 +76,7 @@ class RcLadder:
 
     def gain(self, frequency: Frequency) -> float:
         """Return the amplitude of the output over that of the input."""
-        return (1 + self._angle_per_tau(frequency) ** 2) ** (-self.sections / 2)
+        return math.pow(1 + self._angle_per_tau(frequency) ** 2, -self.sections / 2)
 
     def group_delay(self, frequency: Frequency) -> Time:
         """Return the delay of the envelope, `-d(phase) / d(omega)`."""
@@ -208,7 +208,7 @@ def measure(spec: SweepSpec, capture: Capture) -> list[Reading]:
     """
     stimulus = fft([complex(sample) for sample in capture.stimulus])
     response = fft([complex(sample) for sample in capture.response])
-    readings = []
+    readings: list[Reading] = []
     for k in spec.bins:
         transfer = response[k] / stimulus[k]
         readings.append(
@@ -229,7 +229,7 @@ def accumulated_phase(readings: Sequence[Reading]) -> list[AngularDisplacement]:
     while the phase moves less than half a turn between neighbouring bins.
     """
     total = RadianDisplacement(0)
-    phases = []
+    phases: list[AngularDisplacement] = []
     for reading in readings:
         total = reading.phase.unwrapped(total)
         phases.append(total)
@@ -244,7 +244,7 @@ def group_delays(
     The group delay is `-d(phase) / d(omega)`, here the change of phase over the change
     of angular frequency between two bins, which is a `Time`.
     """
-    delays = []
+    delays: list[Time] = []
     for i in range(len(readings) - 1):
         step = readings[i + 1].frequency - readings[i].frequency
         delays.append(-(phases[i + 1] - phases[i]) / step.to_angular_velocity())

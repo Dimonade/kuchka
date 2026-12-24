@@ -189,10 +189,11 @@ The point of a typed limit is what the application does with it.
 A window is a range of measurements, and a measurement is checked against it in whatever unit the instrument speaks:
 
 ```python
-        accepted = Bounds(ge=window.minimum, le=window.maximum)
+        accepted: Bounds[Any] = Bounds(ge=window.minimum, le=window.maximum)
         name = f"{led}.{field.removeprefix('accepted_')}"
         try:
-            accepted.check(parse(text, type(window.minimum)))
+            minimum: Voltage | Current | Temperature = window.minimum
+            accepted.check(parse(text, type(minimum)))
 ```
 
 Board 1042 comes off the line, and the instruments answer in their own units:
