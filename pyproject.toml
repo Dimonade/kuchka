@@ -346,6 +346,7 @@ commands = [
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
+    "tests/docs/test_examples_type_check.py",
   ],
 ]
 
@@ -364,6 +365,7 @@ commands = [
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
+    "tests/docs/test_examples_type_check.py",
   ],
 ]
 
@@ -381,6 +383,7 @@ commands = [
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
+    "tests/docs/test_examples_type_check.py",
   ],
 ]
 
@@ -398,6 +401,7 @@ commands = [
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
+    "tests/docs/test_examples_type_check.py",
   ],
 ]
 

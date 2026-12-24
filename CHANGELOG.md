@@ -12,6 +12,9 @@ See the `Stability` section in `README.md` for what versioning means.
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.
 
+- **The examples are type-checked:**
+  Every held checker runs, strictly, over the modules under `docs/examples`, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) says which refusals of valid code are acceptable and what to write instead.
+
 - **American spellings throughout:**
   Every unit constructor and constant spelled with `Metre` or `Litre` has a `Meter` or `Liter` alias, such as `CoulombPerMeter` and `FARAD_PER_METER`.
   Parsing reads `meter` and `liter` for every unit, and a plural before `per` as well as at the end (`volt per meter`, `kilograms per cubic metre`).
