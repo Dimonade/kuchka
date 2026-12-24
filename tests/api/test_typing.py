@@ -10,6 +10,7 @@ That is what the mypy test checks.
 Pyright is held to the same rule, in strict mode with
 ``reportUnnecessaryTypeIgnoreComment``, since it honours ``# type: ignore`` comments of
 any code.
+Pyrefly is held on its strict preset with `unused-type-ignore`, which does the same.
 """
 
 from __future__ import annotations
@@ -23,29 +24,47 @@ from pathlib import Path
 import pytest
 
 from tests.support import libraries
+from tests.support.static_checkers import pyrefly_command
 from tests.support.static_checkers import require_or_skip
 
 _FIXTURES = Path(__file__).parent / "typing_fixtures"
 FIXTURES: dict[str, tuple[Path, str | None, tuple[str, ...]]] = {
-    "should_fail": (_FIXTURES / "should_fail.py", None, ("mypy", "pyright")),
-    "attrs_converter": (_FIXTURES / "attrs_converter.py", None, ("mypy", "pyright")),
+    "should_fail": (_FIXTURES / "should_fail.py", None, ("mypy", "pyright", "pyrefly")),
+    "attrs_converter": (
+        _FIXTURES / "attrs_converter.py",
+        None,
+        ("mypy", "pyright", "pyrefly"),
+    ),
     "attrs_named_converter": (
         _FIXTURES / "attrs_named_converter.py",
         "attrs",
-        ("mypy", "pyright"),
+        ("mypy", "pyright", "pyrefly"),
     ),
-    "attrs_fields": (_FIXTURES / "attrs_fields.py", "attrs", ("mypy", "pyright")),
+    "attrs_fields": (
+        _FIXTURES / "attrs_fields.py",
+        "attrs",
+        ("mypy", "pyright", "pyrefly"),
+    ),
     "pydantic_fields": (
         _FIXTURES / "pydantic_fields.py",
         "pydantic",
-        ("mypy", "pyright"),
+        ("mypy", "pyright", "pyrefly"),
     ),
-    "wire_mapping": (_FIXTURES / "wire_mapping.py", None, ("mypy", "pyright")),
-    "vectors": (_FIXTURES / "vectors.py", None, ("mypy", "pyright")),
+    "pydantic_constructors": (
+        _FIXTURES / "pydantic_constructors.py",
+        "pydantic",
+        ("mypy", "pyright", "pyrefly"),
+    ),
+    "wire_mapping": (
+        _FIXTURES / "wire_mapping.py",
+        None,
+        ("mypy", "pyright", "pyrefly"),
+    ),
+    "vectors": (_FIXTURES / "vectors.py", None, ("mypy", "pyright", "pyrefly")),
     "msgspec_fields": (
         _FIXTURES / "msgspec_fields.py",
         "msgspec",
-        ("mypy", "pyright"),
+        ("mypy", "pyright", "pyrefly"),
     ),
 }
 """Each fixture, the library it needs installed, and the checkers it is held to."""
@@ -60,6 +79,11 @@ def _fixture(name: str) -> Path:
 
 
 KNOWN_GAPS: dict[tuple[str, str], str] = {
+    ("pyrefly", "pydantic_constructors"): (
+        "pyrefly types the `__init__` of a pydantic model loosely, so an argument of "
+        "another type than the field's is accepted. When this test starts to pass, "
+        "remove the entry and the row in docs/concepts/tooling_guarantees.md."
+    ),
     ("mypy", "attrs_fields"): (
         "mypy's attrs plugin reads only named functions, types, and lambdas as "
         "converters, so `converter=parse_field(Voltage)` is reported as unsupported "
@@ -122,5 +146,21 @@ def test_pyright_agrees_with_runtime_on_the_fixture(name: str, tmp_path: Path) -
     )
     assert result.returncode == 0, (
         "pyright did not cleanly accept/reject exactly the lines the fixture "
+        f"expects it to.\n\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+    )
+
+
+@pytest.mark.parametrize("name", _for("pyrefly"))
+def test_pyrefly_agrees_with_runtime_on_the_fixture(name: str) -> None:
+    require_or_skip("pyrefly")
+    fixture = _fixture(name)
+    result = subprocess.run(
+        pyrefly_command("--error", "unused-type-ignore", str(fixture)),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, (
+        "pyrefly did not cleanly accept/reject exactly the lines the fixture "
         f"expects it to.\n\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}"
     )

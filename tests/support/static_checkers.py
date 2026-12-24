@@ -25,12 +25,56 @@ import pytest
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-CHECKERS = ("ty", "mypy", "pyright")
+CHECKERS = ("ty", "mypy", "pyright", "pyrefly")
 """The type checkers every static claim of the library is held against."""
 
 TY_CONFIG = Path(__file__).with_name("ty.toml")
 """An empty configuration: the rules of the project are for its own source, and a
 file of a test is asked what the checker reports by default."""
+
+PYREFLY_CONFIG = Path(__file__).with_name("pyrefly.toml")
+"""The strict preset that pyrefly is held on, apart from the project's configuration."""
+
+
+def pyrefly_command(*arguments: str) -> list[str]:
+    """Return the `pyrefly check` call of a test, on this environment's packages."""
+    return [
+        "pyrefly",
+        "check",
+        "--config",
+        str(PYREFLY_CONFIG),
+        "--python-interpreter-path",
+        sys.executable,
+        "--output-format",
+        "min-text",
+        *arguments,
+    ]
+
+
+def _pyrefly_diagnostics(path: Path) -> list[tuple[str, int, str]]:
+    """Return the severity, first line, and message of each diagnostic on `path`."""
+    result = subprocess.run(
+        pyrefly_command(str(path)), capture_output=True, text=True, check=False
+    )
+    pattern = re.compile(r"\s*(ERROR|WARN|INFO) .*?:(\d+):\d+(?:-[\d:]+)?: (.*)")
+    return [
+        (m.group(1), int(m.group(2)), m.group(3))
+        for m in map(pattern.match, result.stdout.splitlines())
+        if m
+    ]
+
+
+def _reveal_with_pyrefly(
+    path: Path, reduce: Callable[[str], str]
+) -> dict[int, str | None]:
+    verdicts: dict[int, str | None] = {}
+    for severity, number, message in _pyrefly_diagnostics(path):
+        if severity == "ERROR":
+            verdicts[number] = None
+        elif number not in verdicts and message.startswith("revealed type: "):
+            revealed = message.removeprefix("revealed type: ")
+            verdicts[number] = reduce(revealed.removesuffix(" [reveal-type]"))
+    return verdicts
 
 
 def available(checker: str) -> bool:
@@ -79,6 +123,8 @@ def reveal(
         return _reveal_with_mypy(path, reduce)
     if checker == "ty":
         return _reveal_with_ty(path, reduce)
+    if checker == "pyrefly":
+        return _reveal_with_pyrefly(path, reduce)
     return _reveal_with_pyright(path, reduce)
 
 
@@ -188,6 +234,9 @@ def weaker_than(checker: str, release: tuple[int, ...]) -> bool:
 
 def error_lines(checker: str, path: Path) -> set[int]:
     """Return the lines of the file at `path` on which `checker` reports an error."""
+    if checker == "pyrefly":
+        found = _pyrefly_diagnostics(path)
+        return {number for severity, number, _ in found if severity == "ERROR"}
     if checker == "mypy":
         command = [sys.executable, "-m", "mypy", "--strict", str(path)]
     elif checker == "pyright":

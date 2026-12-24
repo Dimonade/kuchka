@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of the `kuchka.msgspec` hooks: a decoded struct is the struct that
 was asked for, the field is the exact quantity type, and the constructor takes the

@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of `kuchka.attrs.parse_field` in an `attrs` class: the attribute is
 the exact quantity type, the `__init__` takes what the converter reads, and a bare

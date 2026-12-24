@@ -142,6 +142,7 @@ def _shown_in(component: _LinearT, unit: UnitDef) -> _LinearT:
     """Return `component` shown in `unit`, which does not change what it measures."""
     if component.unit == unit:
         return component
+    # pyrefly: ignore[missing-attribute]
     return type(component).of(component.value_in(unit), unit)
 
 
@@ -382,11 +383,13 @@ class _Vector(Generic[_LinearT]):
         The norm is shown in the unit of the vector.
         """
         first = self.components[0]
+        # pyrefly: ignore[missing-attribute]
         canonical = type(first).canonical_unit
         squares = sum(
             (c.value_in(canonical) ** 2 for c in self.components), start=Fraction(0)
         )
         root = square_root(squares, what="the sum of the squares of the components")
+        # pyrefly: ignore[missing-attribute]
         return _shown_in(type(first).of(root, canonical), first.unit)
 
     @override

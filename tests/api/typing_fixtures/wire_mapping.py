@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of `kuchka.wire.to_dict` and `kuchka.wire.from_dict`: a measurement
 is written as a mapping of JSON values, and a mapping, and only a mapping, is read as

@@ -81,6 +81,8 @@ pyright = ["pyright>=1.1.414"]
 
 ty = ["ty>=1.4.0"]
 
+pyrefly = ["pyrefly>=1.5.3"]
+
 # The overload generator formats what it writes with ruff, and a test runs it.
 ruff = ["ruff>=0.17.7"]
 
@@ -92,6 +94,7 @@ lint = [
   "pylsp-mypy>=0.8.2",
   "python-lsp-server>=1.15.0",
   { include-group = "ty" },
+  { include-group = "pyrefly" },
 ]
 
 dev = [{ include-group = "test" }, { include-group = "lint" }, "tox>=4.69.0"]
@@ -126,6 +129,17 @@ disallow_untyped_defs = false
 [[tool.mypy.overrides]]
 module = ["kuchka._vector2_operators", "kuchka._vector3_operators"]
 ignore_errors = true
+
+# Pyrefly has its own configuration here: without one it takes the settings of mypy and
+# its looser `legacy` preset.
+[tool.pyrefly]
+preset = "strict"
+project-includes = ["src/kuchka"]
+
+[tool.pyrefly.errors]
+# A gap of pyrefly is silenced on its own line, and the comment is reported once the gap
+# is closed. `# type: ignore` comments are left alone, since mypy needs some of them.
+unused-ignore = true
 
 [tool.ruff]
 exclude = [
@@ -239,6 +253,7 @@ env_list = [
   "typing-min",
   "ty",
   "pyright",
+  "pyrefly",
 ]
 
 [tool.tox.env_run_base]
@@ -261,7 +276,7 @@ commands = [
 ]
 
 [tool.tox.env.lint]
-description = "check the code standards: generated API, overloads and contents, ruff, mypy, and ty"
+description = "check the code standards: generated API, overloads and contents, ruff, mypy, ty, and pyrefly"
 base_python = ["3.11"]
 dependency_groups = ["lint"]
 commands = [
@@ -301,6 +316,10 @@ commands = [
     "check",
     "src/kuchka",
   ],
+  [
+    "pyrefly",
+    "check",
+  ],
 ]
 
 [tool.tox.env.typing-min]
@@ -319,6 +338,24 @@ commands = [
     "3.11",
     "src/kuchka",
   ],
+  [
+    "pytest",
+    "-q",
+    "tests/api/test_typing.py",
+    "tests/contract/test_static_types_agree_with_runtime.py",
+    "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_vector_overloads.py",
+    "tests/contract/test_vector_static_gaps.py",
+  ],
+]
+
+[tool.tox.env.pyrefly]
+description = "check the consumer-side types on pyrefly"
+base_python = ["3.11"]
+# The container tests run the overload generator, which formats what it writes with ruff.
+dependency_groups = ["test", "pyrefly", "ruff"]
+set_env = { KUCHKA_CHECKERS = "pyrefly", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+commands = [
   [
     "pytest",
     "-q",

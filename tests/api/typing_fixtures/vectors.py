@@ -48,9 +48,8 @@ Vector3(Kilogram(1), Kilogram(1), Kilogram(1)) * Second(1)  # type: ignore[opera
 Vector3(Newton(1), Newton(1), Newton(1)).cross(force)  # type: ignore[misc]  # ty: ignore[no-matching-overload]
 force.cross(position)  # type: ignore[misc]  # ty: ignore[no-matching-overload]
 position.dot(plane)  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
-wrong_square: Area = Vector3(
-    MetrePerSecond(1), MetrePerSecond(1), MetrePerSecond(1)
-).norm_squared()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+speeds = Vector3(MetrePerSecond(1), MetrePerSecond(1), MetrePerSecond(1))
+wrong_square: Area = speeds.norm_squared()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 position + force  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 Vector3(Celsius(1), Celsius(2), Celsius(3))  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
 Vector2(1, 2)  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]

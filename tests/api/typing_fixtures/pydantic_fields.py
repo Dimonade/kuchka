@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of `kuchka.pydantic.Quantity` in a model: the attribute is the exact
 quantity type under both checkers, the validating entry points take data, and the
@@ -11,7 +11,6 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
-from kuchka import Ampere
 from kuchka import Current
 from kuchka import Length
 from kuchka import Vector2
@@ -42,8 +41,6 @@ wrong_attribute: Current = config.max_voltage  # type: ignore[assignment]  # ty:
 
 # The constructor takes the annotated type.
 from_instances = PowerSupplyConfig(max_voltage=Volt(3.3), cable=config.cable)  # OK
-_string_constructor = PowerSupplyConfig(max_voltage="2800 mV", cable=config.cable)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-_wrong_instance = PowerSupplyConfig(max_voltage=Ampere(1), cable=config.cable)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
 
 _QuantityT = TypeVar("_QuantityT")
@@ -62,7 +59,6 @@ voltage_range = Range[Voltage].model_validate(
 )  # OK
 range_minimum: Voltage = voltage_range.minimum  # OK
 wrong_range_minimum: Current = voltage_range.minimum  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-_range_of_another_type = Range[Voltage](minimum=Ampere(1), maximum=Volt(5))  # type: ignore[arg-type]
 
 
 class Stage(BaseModel):

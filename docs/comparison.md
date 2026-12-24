@@ -135,7 +135,7 @@ The defensible claim is narrow:
 That is a different optimization target from a general-purpose unit system.
 It does not require the established libraries to be wrong, and it does not imply that `kuchka` is a replacement for them.
 
-That claim is checkable, because the mechanism is explicit and held by tests: on every change, ty, mypy, and pyright must infer what the runtime returns for a representative set of operand pairs, and refuse what the runtime refuses, with the tiers and the known gaps in [Tooling guarantees](concepts/tooling_guarantees.md).
+That claim is checkable, because the mechanism is explicit and held by tests: on every change, ty, mypy, pyright, and pyrefly must infer what the runtime returns for a representative set of operand pairs, and refuse what the runtime refuses, with the tiers and the known gaps in [Tooling guarantees](concepts/tooling_guarantees.md).
 The two designs differ in what they optimize for:
 
 ```text

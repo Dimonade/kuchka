@@ -7,7 +7,7 @@ This page says which tools a claim covers, what a tool may get wrong without the
 
 | Tier         | Releases                               | Valid code | Refusals       | Checked         |
 | ------------ | -------------------------------------- | ---------- | -------------- | --------------- |
-| Held         | The newest `ty`, `mypy`, and `pyright` | accepted   | all of them    | on every change |
+| Held         | The newest `ty`, `mypy`, `pyright`, and `pyrefly` | accepted   | all of them    | on every change |
 | Kept         | Older releases, down to the floor      | accepted   | may be missing | on every change |
 | Runtime only | Anything older                         | no promise | no promise     | not checked     |
 
@@ -15,7 +15,9 @@ The held tier has every claim of the library, with the gaps listed below as the 
 A tool in the kept tier is not allowed to fail on the library, and a refusal that the newest tools make may be missing.
 The library works at run time in every tier, and only the static promise differs.
 
-The floor is `mypy` 1.11 today; `ty` and `pyright` are held on their newest release only.
+The floor is `mypy` 1.11 today; `ty`, `pyright`, and `pyrefly` are held on their newest release only.
+`pyrefly` is held on its `strict` preset.
+A project that runs it with no configuration of its own gets the settings of its `mypy` configuration and the looser `legacy` preset, so name the preset in `[tool.pyrefly]`.
 The floor is reviewed at every minor release and only moves forward, so that it is a release no more than about a year old, and a move is a changelog line.
 The oldest supported Python is the oldest minor version that has not reached the end of its life, which is 3.11 until October 2027.
 
@@ -29,15 +31,19 @@ The two ways to differ are not the same:
 
 A floor never takes a feature away. A feature ships when the held tools enforce it, and a tool below the held tier gets the same annotations and enforces what it can.
 
-## Where a checker is weaker today
+## Where a checker differs today
 
-| Checker | Releases      | Where                               | What is accepted                     | Held by                               |
-| ------- | ------------- | ----------------------------------- | ------------------------------------ | ------------------------------------- |
-| `ty`    | 1.x           | `a + b`, `a - b`, `a < b`, `a >= b` | two different quantities             | an expected failure                   |
-| `mypy`  | 1.11 to 2.4   | a method with a constrained `self`  | the types it is constrained against  | refusals tested on `ty` and `pyright` |
-| `mypy`  | every release | `x: Vector3[Time] = wire.load(...)` | an annotation of another vector type | an expected failure                   |
+| Checker   | Releases      | Where                                  | What happens                                   | Held by                               |
+| --------- | ------------- | -------------------------------------- | ---------------------------------------------- | ------------------------------------- |
+| `ty`      | 1.x           | `a + b`, `a - b`, `a < b`, `a >= b`    | two different quantities are accepted          | an expected failure                   |
+| `mypy`    | 1.11 to 2.4   | a method with a constrained `self`     | accepted on types it is not constrained to     | refusals tested on `ty` and `pyright` |
+| `mypy`    | every release | `x: Vector3[Time] = wire.load(...)`    | an annotation of another vector type passes    | an expected failure                   |
+| `pyrefly` | 1.5.3         | the constructor of a Pydantic model    | an argument of another type is accepted        | an expected failure                   |
+| `pyrefly` | 1.5.3         | `type(x).of(...)` on a bound `x`       | valid code is refused                          | an ignore in `vectors.py`             |
+| `pyrefly` | 1.5.3, strict | `isinstance(x, Vector2 \| Vector3)`     | valid code is refused; a tuple is accepted     | the library passes a tuple            |
 
-Each is a refusal that is missing, and none is a refusal of valid code.
+The refusals of valid code are gaps of `pyrefly` in generic Python and not in a claim of the library, and each has a way past it: a tuple of classes for `isinstance`, and `# pyrefly: ignore[...]` on the line otherwise.
+`pyrefly` reports the comment once the release in use no longer needs it, when `unused-ignore` is enabled.
 An expected failure is a strict `xfail` in a contract test, which fails once the checker refuses the line, so that the row is removed when the gap is closed.
 
 **`ty` and the sum of two quantities.**

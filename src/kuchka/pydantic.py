@@ -142,7 +142,7 @@ def _to_json(value: object) -> object:
     A default is serialized into the JSON Schema before it is validated, and a text
     is already the written form.
     """
-    if isinstance(value, ScalarQuantity | Vector2 | Vector3):
+    if isinstance(value, (ScalarQuantity, Vector2, Vector3)):
         return dump(value)
     if isinstance(value, str):
         return value

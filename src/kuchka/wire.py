@@ -235,7 +235,7 @@ def dump(quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any]) -> str:
     '-40 °C'
 
     """
-    if isinstance(quantity, Vector2 | Vector3):
+    if isinstance(quantity, (Vector2, Vector3)):
         return _dump_vector(quantity)
     if not isinstance(quantity, ScalarQuantity):
         msg = f"dump writes a measurement, not {type(quantity).__name__}."
@@ -420,7 +420,7 @@ def to_dict(
     {'value': 2.8, 'unit': 'V'}
 
     """
-    if isinstance(quantity, Vector2 | Vector3):
+    if isinstance(quantity, (Vector2, Vector3)):
         parts = [to_dict(c, unit=unit, form=form) for c in quantity.components]
         return {"value": [p["value"] for p in parts], "unit": parts[0]["unit"]}
     if not isinstance(quantity, ScalarQuantity):
@@ -549,7 +549,7 @@ def _load_vector(
     vector, component = parts
     name = name_of(vector, component)
     if (
-        isinstance(value, Vector2 | Vector3)
+        isinstance(value, (Vector2, Vector3))
         and type(value) is vector
         and all(type(c) is component for c in value.components)
     ):
@@ -558,7 +558,7 @@ def _load_vector(
         return parse(value, target, policy, require_unit=presence)
     if isinstance(value, Mapping):
         return _vector_from_mapping(value, parts, policy, presence)
-    if isinstance(value, Vector2 | Vector3 | ScalarQuantity):
+    if isinstance(value, (Vector2, Vector3, ScalarQuantity)):
         msg = (
             f"a {type(value).__name__} ({value!r}) is no {name}: "
             f"the field holds a {name}."
@@ -589,7 +589,7 @@ def _vector_from_mapping(
         raise ParseError(msg)
     values = value.get("value")
     arity = ARITY[vector]
-    if not isinstance(values, Sequence) or isinstance(values, str | bytes):
+    if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):
         msg = f"the 'value' of a {name} is a list of {arity} numbers, not {values!r}."
         raise ParseError(msg)
     if len(values) != arity:
