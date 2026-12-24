@@ -18,6 +18,17 @@ class ElementwiseContainer:
     __slots__ = ()
 
 
+def defers_ordering_to(other: object) -> bool:
+    """Return whether an ordering comparison of a quantity is for `other` to make.
+
+    It is for an `ElementwiseContainer`, and for an array with at least one dimension,
+    such as a NumPy array or a pandas column, so that `Volt(2) > readings` is the
+    mask that `readings < Volt(2)` is.
+    A number of NumPy has no dimension and is no container.
+    """
+    return isinstance(other, ElementwiseContainer) or bool(getattr(other, "ndim", 0))
+
+
 def array_ufunc(
     operand: object,
     ufunc: Any,  # noqa: ANN401 -- a NumPy ufunc, and NumPy is optional

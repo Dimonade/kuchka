@@ -40,6 +40,9 @@ See the `Stability` section in `README.md` for what versioning means.
   It is the same for a vector, and for a pandas column of numbers.
   NumPy numbers, arrays of objects, and comparisons behave as before.
 
+- **An ordering works with the quantity on either side of an array:**
+  `Volt(2) > readings` gives the mask that `readings < Volt(2)` gives, where it used to raise.
+
 - **Sample rate units are named in the singular,** like every other unit (breaking):
   `SamplesPerSecond`, `KilosamplesPerSecond`, and `MegasamplesPerSecond` are now `SamplePerSecond`, `KilosamplePerSecond`, and `MegasamplePerSecond`, and the constants are `SAMPLE_PER_SECOND` and its prefixed forms.
   The old names are removed. Text such as `5 samples per second` and `48 kSa/s` reads as before.
