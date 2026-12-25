@@ -1420,6 +1420,7 @@ Deeper design material is kept separately:
 - **[Where the radian meets a length][docs/concepts/angle_bridges.md]** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
 - **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
 - **[Vectors][docs/concepts/vectors.md]** - `Vector2` and `Vector3`: the components as exact quantities of one type, the one approximation in the norm, the dot product, and the cross products that are declared and why they are not the products of the quantities.
+- **[Array quantities][docs/concepts/arrays.md]** - `QuantityArray`: captures as one NumPy buffer that keeps its quantity type, where precision changes, and how numbers get in and out.
 - **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
 - **[The wire form][docs/concepts/wire_form.md]** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
 - **[Unit spellings][docs/concepts/unit_spellings.md]** - what the `*_UNITS` tables accept, how case and plurals are treated, and why no spelling can mean two units.
@@ -1435,6 +1436,7 @@ Deeper design material is kept separately:
 [docs/comparison.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md
 [docs/concepts/angle_bridges.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md
 [docs/concepts/angles.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angles.md
+[docs/concepts/arrays.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/arrays.md
 [docs/concepts/auto_scaling.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md
 [docs/concepts/bounds.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md
 [docs/concepts/dimensional_algebra.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md
