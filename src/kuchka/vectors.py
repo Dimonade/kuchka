@@ -71,12 +71,9 @@ from kuchka.internal.numpy_boundary import array_ufunc
 from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
-from kuchka.quantities.base import AffineQuantity
 from kuchka.quantities.base import LinearQuantity
-from kuchka.quantities.base import ModularQuantity
-from kuchka.quantities.base import PureLogarithmicQuantity
-from kuchka.quantities.base import ReferencedLogarithmicQuantity
 from kuchka.quantities.base.linear import _LinearT
+from kuchka.quantities.base.shapes import shape_of
 from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.quantities.mechanics.torque import Torque
 from kuchka.quantities.proportion import Proportion
@@ -95,13 +92,6 @@ _KindT = TypeVar("_KindT", bound=LinearQuantity)
 
 __all__ = ["Vector2", "Vector3"]
 
-_SHAPES = (
-    (AffineQuantity, "an affine quantity, a point on a scale"),
-    (ModularQuantity, "a modular quantity, a point on a circle"),
-    (PureLogarithmicQuantity, "a logarithmic quantity, a ratio on a log scale"),
-    (ReferencedLogarithmicQuantity, "a logarithmic level against a reference"),
-)
-
 
 def _require_linear(owner: str, component: object) -> LinearQuantity:
     """Return `component` if a vector can hold it, and raise `TypeError` if not.
@@ -117,10 +107,7 @@ def _require_linear(owner: str, component: object) -> LinearQuantity:
         raise TypeError(msg)
     if isinstance(component, LinearQuantity):
         return component
-    shape = next(
-        (what for base, what in _SHAPES if isinstance(component, base)),
-        "not a linear quantity",
-    )
+    shape = shape_of(type(component))
     msg = (
         f"a {owner} holds linear quantities, the ones that add and scale, and "
         f"{type(component).__name__} is {shape}."

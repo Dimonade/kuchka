@@ -60,6 +60,7 @@ FIXTURES: dict[str, tuple[Path, str | None, tuple[str, ...]]] = {
         None,
         ("mypy", "pyright", "pyrefly"),
     ),
+    "arrays": (_FIXTURES / "arrays.py", "numpy", ("mypy", "pyright", "pyrefly")),
     "vectors": (_FIXTURES / "vectors.py", None, ("mypy", "pyright", "pyrefly")),
     "msgspec_fields": (
         _FIXTURES / "msgspec_fields.py",

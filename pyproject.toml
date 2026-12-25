@@ -378,6 +378,13 @@ commands = [
     "-q",
     "tests/behaviour/test_numpy_operands.py",
     "tests/contract/test_numpy_is_optional.py",
+    "tests/behaviour/arrays",
+  ],
+  [
+    "pytest",
+    "-q",
+    "--doctest-modules",
+    "src/kuchka/numpy.py",
   ],
 ]
 
