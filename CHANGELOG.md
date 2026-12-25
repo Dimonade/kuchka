@@ -16,6 +16,8 @@ See the `Stability` section in `README.md` for what versioning means.
 - **`QuantityArray[Q]`:**
   Many readings of one linear quantity in one read-only `float64` buffer, built with `QuantityArray.of(Voltage, samples, MILLIVOLT)` or `from_canonical`.
   It shows in its unit, gives a sample as a quantity and a slice or a mask as an array, and hands out numbers with `float_in`.
+  `min`, `max`, `sum`, `mean`, `std`, `rms` and `peak_to_peak` return a quantity, comparisons and `is_close` return a mask.
+  See [Array quantities](docs/concepts/arrays.md).
 
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.

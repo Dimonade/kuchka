@@ -17,7 +17,9 @@ A conversion on the way in rounds once when the scale of the unit, or its recipr
 is a whole number that a `float` holds, such as a prefix up to `10**22`, and twice
 otherwise, so the last bit of a sample can differ from the exact conversion.
 A sample that is read out as a scalar is taken at its shortest decimal form, as
-`Volt(0.1 + 0.2)` is.
+`Volt(0.1 + 0.2)` is, and so is the result of a reduction.
+A comparison is made between floats: the quantity on the other side is rounded to the
+nearest one.
 
 `import kuchka` imports no NumPy; this module does, so it is imported by name.
 
@@ -35,6 +37,7 @@ QuantityArray(Voltage, [3297, 3304, 3300] mV)
 
 from __future__ import annotations
 
+from numbers import Number
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Generic
@@ -50,12 +53,14 @@ except ImportError as exc:  # pragma: no cover -- the module is for installs wit
     msg = "Install kuchka[numpy] to use array quantities"
     raise ImportError(msg) from exc
 
+from kuchka.errors import IncompatibleDimensionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.numpy_boundary import ElementwiseContainer
 from kuchka.internal.typing import override
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.linear import _LinearT
 from kuchka.quantities.base.shapes import shape_of
+from kuchka.quantities.base.storage import ScalarQuantity
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -180,6 +185,9 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
     the canonical unit of the quantity.
     The array shows in the unit it was built with, and so does every quantity read
     from it.
+
+    A comparison with a quantity of its type, or with another such array, gives a
+    boolean mask, and a comparison with a number or with another quantity raises.
 
     It has no truth value, no hash, and no iteration, and NumPy functions refuse it.
     Numbers leave it through `float_in` and `canonical`.
@@ -449,6 +457,186 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
             raise TypeError(msg)
         return cast("Self", self._make(self._kind, data, self._unit))
 
+    def min(self) -> _LinearT:
+        """Return the smallest sample.
+
+        Every reduction returns a quantity in the unit of the array.
+        It raises `InvalidMeasurementError` for an empty array, and where the result
+        is not finite.
+
+        Examples
+        --------
+        >>> from kuchka import Voltage
+        >>> from kuchka.units import MILLIVOLT
+        >>> rail = QuantityArray.of(Voltage, [3297, 3310, 3293, 3300], MILLIVOLT)
+        >>> rail.min(), rail.max(), rail.mean()
+        (3293 mV, 3310 mV, 3300 mV)
+        >>> rail.argmax()
+        1
+
+        A difference of two floats carries their rounding with it, and the quantity
+        shows it, so give a report the digits it needs:
+
+        >>> ripple = rail.peak_to_peak()
+        >>> ripple
+        16.999999999999904 mV
+        >>> f"{ripple:.1f}"
+        '17.0 mV'
+
+        """
+        return self._reduced(np.min)
+
+    def max(self) -> _LinearT:
+        """Return the largest sample."""
+        return self._reduced(np.max)
+
+    def sum(self) -> _LinearT:
+        """Return the sum of the samples."""
+        return self._reduced(np.sum)
+
+    def mean(self) -> _LinearT:
+        """Return the arithmetic mean of the samples."""
+        return self._reduced(np.mean)
+
+    def std(self) -> _LinearT:
+        """Return the standard deviation of the samples as a whole population.
+
+        The sum of squared deviations is divided by the number of samples, which is
+        NumPy's `ddof=0`.
+        """
+        return self._reduced(np.std)
+
+    def rms(self) -> _LinearT:
+        """Return the root mean square of the samples.
+
+        Examples
+        --------
+        >>> from kuchka import Current
+        >>> from kuchka.units import AMPERE
+        >>> QuantityArray.of(Current, [3, -3, 3, -3], AMPERE).rms()
+        3 A
+
+        """
+        return self._reduced(lambda data: np.sqrt(np.mean(np.square(data))))
+
+    def peak_to_peak(self) -> _LinearT:
+        """Return the largest sample less the smallest."""
+        return self._reduced(np.ptp)
+
+    def argmin(self) -> int:
+        """Return the index of the first smallest sample.
+
+        Raises `InvalidMeasurementError` for an empty array, and for one that holds
+        a NaN.
+        """
+        return self._position(np.argmin)
+
+    def argmax(self) -> int:
+        """Return the index of the first largest sample.
+
+        Raises `InvalidMeasurementError` as `argmin` does.
+        """
+        return self._position(np.argmax)
+
+    def _require_samples(self) -> None:
+        """Raise `InvalidMeasurementError` for an array with nothing to reduce."""
+        if not len(self):
+            msg = "an empty array has no minimum, mean, or other reduction."
+            raise InvalidMeasurementError(msg)
+
+    def _reduced(
+        self, reduction: Callable[[NDArray[np.float64]], np.floating[Any]]
+    ) -> _LinearT:
+        """Return a reduction of the samples as a quantity."""
+        self._require_samples()
+        # A result that is not finite is refused by the quantity it becomes.
+        with np.errstate(over="ignore", invalid="ignore"):
+            value = float(reduction(self._data))
+        return self._scalar(value)
+
+    def _position(self, search: Callable[[NDArray[np.float64]], np.intp]) -> int:
+        """Return the index that `search` finds."""
+        self._require_samples()
+        index = int(search(self._data))
+        if np.isnan(self._data[index]):
+            msg = f"sample {index} is not a number, so no sample is the extreme one."
+            raise InvalidMeasurementError(msg)
+        return index
+
+    def _operand(self, other: object, operation: str) -> NDArray[np.float64] | float:
+        """Return the other side of a comparison in the canonical unit.
+
+        Raises `IncompatibleDimensionError` for a number or for another quantity, and
+        `ValueError` for an array of another length.
+        """
+        if isinstance(other, QuantityArray) and other.kind is self._kind:
+            if len(other) != len(self):
+                msg = f"the arrays hold {len(self)} and {len(other)} samples."
+                raise ValueError(msg)
+            return other.canonical
+        if isinstance(other, LinearQuantity) and type(other) is self._kind:
+            return other.float_in(self._kind.canonical_unit)
+        left = self._kind.of(0, self._unit)
+        right = (
+            other.kind.of(0, other.unit) if isinstance(other, QuantityArray) else other
+        )
+        raise IncompatibleDimensionError(operation, left, right)
+
+    def __lt__(self, other: _LinearT | QuantityArray[_LinearT]) -> NDArray[np.bool_]:
+        return np.less(self._data, self._operand(other, "compare"))
+
+    def __le__(self, other: _LinearT | QuantityArray[_LinearT]) -> NDArray[np.bool_]:
+        return np.less_equal(self._data, self._operand(other, "compare"))
+
+    def __gt__(self, other: _LinearT | QuantityArray[_LinearT]) -> NDArray[np.bool_]:
+        return np.greater(self._data, self._operand(other, "compare"))
+
+    def __ge__(self, other: _LinearT | QuantityArray[_LinearT]) -> NDArray[np.bool_]:
+        return np.greater_equal(self._data, self._operand(other, "compare"))
+
+    @override
+    def __eq__(  # type: ignore[override]  # ty: ignore[incompatible-method-override]
+        self, other: _LinearT | QuantityArray[_LinearT]
+    ) -> NDArray[np.bool_]:
+        if not isinstance(other, _COMPARED):
+            return NotImplemented
+        return np.equal(self._data, self._operand(other, "compare"))
+
+    @override
+    def __ne__(  # type: ignore[override]  # ty: ignore[incompatible-method-override]
+        self, other: _LinearT | QuantityArray[_LinearT]
+    ) -> NDArray[np.bool_]:
+        if not isinstance(other, _COMPARED):
+            return NotImplemented
+        return np.not_equal(self._data, self._operand(other, "compare"))
+
+    def is_close(
+        self, other: _LinearT | QuantityArray[_LinearT], *, tolerance: _LinearT
+    ) -> NDArray[np.bool_]:
+        """Return which samples are within `tolerance` of `other`, inclusive.
+
+        The tolerance is a quantity of the same type with no default, as it is for a
+        scalar, and the distances are taken between floats.
+        A sample that is not finite is close to nothing.
+
+        Examples
+        --------
+        >>> from kuchka import Millivolt
+        >>> from kuchka import Voltage
+        >>> from kuchka.units import MILLIVOLT
+        >>> rail = QuantityArray.of(Voltage, [3297, 3362, 3300], MILLIVOLT)
+        >>> rail.is_close(Millivolt(3300), tolerance=Millivolt(50)).tolist()
+        [True, False, True]
+
+        """
+        zero = self._kind.of(0, self._unit)
+        zero.is_close(zero, tolerance=tolerance)  # refuses what a scalar refuses
+        limit = tolerance.float_in(self._kind.canonical_unit)
+        with np.errstate(invalid="ignore"):
+            distance = np.abs(self._data - self._operand(other, "compare"))
+        within: NDArray[np.bool_] = np.less_equal(distance, limit)
+        return within
+
     def _refuse(self, what: str) -> NoReturn:
         msg = (
             f"{what} of a QuantityArray is not defined: take the numbers with "
@@ -507,6 +695,10 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
     def _numbers_shown(self) -> str:
         """Return the samples in `unit`, to the digits a reader needs."""
         return ", ".join(f"{x:.12g}" for x in self.float_in(self._unit).tolist())
+
+
+_COMPARED = (ScalarQuantity, QuantityArray, Number, np.ndarray, np.generic)
+"""What `==` judges: the rest is left to Python, as `None` is."""
 
 
 def _restore(
