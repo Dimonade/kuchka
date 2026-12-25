@@ -9,6 +9,13 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **A length-temperature product:**
+  `LengthTemperature` represents the algebraic intermediate `Length * TemperatureDelta`,
+  and also closes equivalent operations such as `Area * TemperatureGradient` and
+  `Power / ThermalConductivity`.
+  Thermal conductivity can now be constructed directly as
+  `Watt(5) / (Centimetre(1) * DeltaKelvin(3))`.
+
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.
 
