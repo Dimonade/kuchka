@@ -650,8 +650,11 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
     def __reversed__(self) -> NoReturn:
         self._refuse("iteration")
 
-    def __array__(self, *args: object, **kwargs: object) -> NoReturn:
-        self._refuse("a plain NumPy array")
+    if not TYPE_CHECKING:
+        # Declared at run time only, for the message: to NumPy's stubs a class with
+        # `__array__` is array-like, and a checker would accept what raises.
+        def __array__(self, *args: object, **kwargs: object) -> NoReturn:
+            self._refuse("a plain NumPy array")
 
     def __bool__(self) -> NoReturn:
         msg = (
