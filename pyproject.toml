@@ -134,7 +134,11 @@ disallow_untyped_defs = false
 # Each generated module is listed here, and a test holds the list to `CONTAINERS` in
 # `tools/generate_overloads.py`.
 [[tool.mypy.overrides]]
-module = ["kuchka._vector2_operators", "kuchka._vector3_operators"]
+module = [
+  "kuchka._array_operators",
+  "kuchka._vector2_operators",
+  "kuchka._vector3_operators",
+]
 ignore_errors = true
 
 # Pyrefly has its own configuration here: without one it takes the settings of mypy and
@@ -352,6 +356,7 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -383,6 +388,13 @@ commands = [
   [
     "pytest",
     "-q",
+    "-k",
+    "scalars",
+    "tests/contract/test_array_overloads.py",
+  ],
+  [
+    "pytest",
+    "-q",
     "--doctest-modules",
     "src/kuchka/numpy.py",
   ],
@@ -401,6 +413,7 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -419,6 +432,7 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -437,6 +451,7 @@ commands = [
     "-q",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",

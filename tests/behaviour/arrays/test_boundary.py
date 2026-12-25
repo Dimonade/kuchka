@@ -9,7 +9,6 @@ from fractions import Fraction
 
 import pytest
 
-from kuchka import Ampere
 from kuchka import Angle
 from kuchka import Length
 from kuchka import Millivolt
@@ -188,10 +187,8 @@ def test_other_keys_are_refused(key):
         np.sqrt,
         lambda a: np.concatenate([a, a]),
         lambda a: Volt(1) in a,
-        lambda a: a + a,
-        lambda a: a * 2,
         lambda a: np.ones(1) * a,
-        lambda a: Ampere(1) * a,
+        lambda a: a * np.ones(1),
         QuantityArray,
     ],
 )

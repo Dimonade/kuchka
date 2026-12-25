@@ -42,6 +42,28 @@ np.median(rail.float_in(VOLT))  # median of plain volts
 
 A plain array of numbers takes no unit by arithmetic either: `samples * Volt(1)` raises, and `QuantityArray.of` is the way in.
 
+## Arithmetic
+
+Arrays have the algebra of their quantities, element by element:
+
+```python
+from kuchka import Current
+from kuchka.units import AMPERE
+
+current = QuantityArray.of(Current, [2, 2, 2, 2], AMPERE)
+dissipated = rail * current  # QuantityArray(Power, [6.594, 6.62, 6.586, 6.6] W)
+load = rail / current  # a QuantityArray[Resistance]
+sag = rail - rail.max()  # QuantityArray(Voltage, [-13, 0, -17, -10] mV)
+```
+
+- `+`, `-`, unary `-`, and `abs` keep the type and the unit of the left operand, between arrays of one quantity or with one quantity of it.
+- `*`, `/`, and `**` (2, 3, or 4) have the type the scalars have, with an array, a quantity, a number, or a `Proportion` on the other side. A pair that the scalars refuse is refused.
+- A dimensionless result is what it is for the scalars, so a ratio of two voltages is a `QuantityArray[Proportion]`.
+- Two arrays have to be of one length. Nothing broadcasts, and a plain NumPy array is no operand.
+
+A result that leaves the floats raises `InvalidMeasurementError`, and a zero among divisors raises `DivisionByZeroError`.
+A NaN kept with `allow_nonfinite=True` propagates.
+
 ## Masks
 
 A comparison with a quantity of the same type gives a boolean mask, which indexes the array:
