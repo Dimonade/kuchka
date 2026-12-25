@@ -1,23 +1,38 @@
-"""Length-temperature product units.
+"""LengthTemperature constructors: metre-kelvin and its decimal relatives.
 
-``m·K`` is the coherent unit of ``LengthTemperature``.
-The quantity is useful as an intermediate in thermal-conductivity and thermal-expansion
-formulas, even though it has no separate conventional name.
+`LengthTemperature` is the product of a length and a temperature difference.
+It is an algebraic intermediate, not an independently measured physical quantity.
+Its coherent unit is the metre-kelvin (`m·K`); centimetre-kelvin and millimetre-kelvin
+express the same product at the scales of the length used in an expression.
 
 Examples
 --------
-Build the product from a length and a temperature difference:
+A formula gives the same result whether its length-temperature product is explicit
+or formed from its factors:
 
->>> from kuchka import DeltaKelvin, Metre
->>> Metre(2) * DeltaKelvin(3)
-6 m·K
-
-Convert an explicitly constructed value to centimetre-kelvin:
-
+>>> from kuchka import DeltaKelvin
+>>> from kuchka import Metre
 >>> from kuchka import MetreKelvin
+>>> from kuchka import Watt
+>>> Watt(5) / (Metre(1) * DeltaKelvin(3)) == Watt(5) / MetreKelvin(3)
+True
+
+A metre-kelvin converts to one hundred centimetre-kelvin:
+
 >>> from kuchka.units import CENTIMETRE_KELVIN
 >>> MetreKelvin(1).to(CENTIMETRE_KELVIN)
 100 cm·K
+
+Notes
+-----
+The dimension is `LENGTH * TEMPERATURE_DELTA`.
+`LengthTemperature` has no independent conventional physical name.
+It preserves dimensional closure when expressions are regrouped:
+`Power / (Length * TemperatureDelta)` and `Power / LengthTemperature` both
+produce `ThermalConductivity`.
+
+`LENGTH_TEMPERATURE_UNITS` maps the `m·K`, `cm·K`, and `mm·K` units, including
+their plain ASCII spellings, for parsing and boundary code.
 
 """
 
@@ -83,6 +98,20 @@ def MetreKelvin(value: Numeric) -> LengthTemperature:
     LengthTemperature
         The product represented in metre-kelvin.
 
+    Examples
+    --------
+    A one-metre length factor across a one-kelvin difference gives one metre-kelvin:
+
+    >>> MetreKelvin(1)
+    1 m·K
+
+    A five-watt term divided by that product has thermal-conductivity dimensions:
+
+    >>> from kuchka import Watt
+    >>> from kuchka.units import WATT_PER_METRE_KELVIN
+    >>> (Watt(5) / MetreKelvin(1)).to(WATT_PER_METRE_KELVIN)
+    5 W/(m·K)
+
     """
     return LengthTemperature.of(value, METRE_KELVIN)
 
@@ -103,6 +132,20 @@ def CentimetreKelvin(value: Numeric) -> LengthTemperature:
     LengthTemperature
         The product represented in centimetre-kelvin.
 
+    Examples
+    --------
+    Ten centimetres across a one-kelvin difference gives ten centimetre-kelvin:
+
+    >>> CentimetreKelvin(10)
+    10 cm·K
+
+    A one-watt term divided by that product has thermal-conductivity dimensions:
+
+    >>> from kuchka import Watt
+    >>> from kuchka.units import WATT_PER_METRE_KELVIN
+    >>> (Watt(1) / CentimetreKelvin(10)).to(WATT_PER_METRE_KELVIN)
+    10 W/(m·K)
+
     """
     return LengthTemperature.of(value, CENTIMETRE_KELVIN)
 
@@ -122,6 +165,21 @@ def MillimetreKelvin(value: Numeric) -> LengthTemperature:
     -------
     LengthTemperature
         The product represented in millimetre-kelvin.
+
+    Examples
+    --------
+    One hundred millimetres across a one-kelvin difference gives one hundred
+    millimetre-kelvin:
+
+    >>> MillimetreKelvin(100)
+    100 mm·K
+
+    A one-watt term divided by that product has thermal-conductivity dimensions:
+
+    >>> from kuchka import Watt
+    >>> from kuchka.units import WATT_PER_METRE_KELVIN
+    >>> (Watt(1) / MillimetreKelvin(100)).to(WATT_PER_METRE_KELVIN)
+    10 W/(m·K)
 
     """
     return LengthTemperature.of(value, MILLIMETRE_KELVIN)
