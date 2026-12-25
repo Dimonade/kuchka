@@ -9,6 +9,16 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **The `numpy` extra:**
+  `pip install "kuchka[numpy]"` installs NumPy 2.0 or later for `kuchka.numpy`, the module of the array quantities.
+  `import kuchka` imports no NumPy.
+
+- **`QuantityArray[Q]`:**
+  Many readings of one linear quantity in one read-only `float64` buffer, built with `QuantityArray.of(Voltage, samples, MILLIVOLT)` or `from_canonical`.
+  It shows in its unit, gives a sample as a quantity and a slice or a mask as an array, and hands out numbers with `float_in`.
+  `min`, `max`, `sum`, `mean`, `std`, `rms` and `peak_to_peak` return a quantity, comparisons and `is_close` return a mask.
+  See [Array quantities](docs/concepts/arrays.md).
+
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.
 
@@ -30,6 +40,14 @@ See the `Stability` section in `README.md` for what versioning means.
   [Vectors](docs/concepts/vectors.md) sets it out, and [a stage move](docs/examples/stage_move/README.md) plans a move with them.
 
 ### Changed
+
+- **Arithmetic between a quantity and a NumPy array of numbers raises** (breaking):
+  `samples * Volt(1)` used to return an array of objects, with one `Voltage` per element, and now raises `TypeError`.
+  It is the same for a vector, and for a pandas column of numbers.
+  NumPy numbers, arrays of objects, and comparisons behave as before.
+
+- **An ordering works with the quantity on either side of an array:**
+  `Volt(2) > readings` gives the mask that `readings < Volt(2)` gives, where it used to raise.
 
 - **Sample rate units are named in the singular,** like every other unit (breaking):
   `SamplesPerSecond`, `KilosamplesPerSecond`, and `MegasamplesPerSecond` are now `SamplePerSecond`, `KilosamplePerSecond`, and `MegasamplePerSecond`, and the constants are `SAMPLE_PER_SECOND` and its prefixed forms.

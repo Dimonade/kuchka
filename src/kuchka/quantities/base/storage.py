@@ -26,6 +26,7 @@ from kuchka.errors import IncompatibleDimensionError
 from kuchka.errors import InvalidConversionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.display import render
+from kuchka.internal.numpy_boundary import array_ufunc
 from kuchka.internal.typing import override
 from kuchka.numeric import to_exact
 from kuchka.numeric import to_float
@@ -161,6 +162,10 @@ class ScalarQuantity(Generic[_UnitT]):
 
     _extension_tables: ClassVar[tuple[UnitTable[Any], ...]]
     """The tables `extend_units` was given, in the order added; absent until then."""
+
+    if not TYPE_CHECKING:
+        # Declared at run time only: it changes what NumPy does, and no signature.
+        __array_ufunc__ = array_ufunc
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         """Check that a concrete quantity type is set up completely.
