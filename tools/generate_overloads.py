@@ -317,6 +317,9 @@ class Container:
     dimensionless: str | None = None
     """What a container of a dimensionless result is written as, or `None` if the pair
     is not declared (and a type checker refuses it)."""
+    imports: tuple[str, ...] = ()
+    """The import lines that the forms above need, such as one for `dimensionless`,
+    written under `TYPE_CHECKING` in the module of the mixin."""
 
 
 def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
@@ -338,6 +341,17 @@ def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
 
 
 CONTAINERS: tuple[Container, ...] = (
+    Container(
+        module="kuchka.numpy",
+        name="QuantityArray",
+        operators="kuchka._array_operators",
+        with_containers=True,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        powers=True,
+        dimensionless="NDArray[np.float64]",
+        imports=("import numpy as np", "from numpy.typing import NDArray"),
+    ),
     _vector("Vector2", "cross_z", wrapped=False),
     _vector("Vector3", "cross", wrapped=True),
 )
@@ -573,7 +587,7 @@ operators return at run time: edit the specification of the container, not this 
 `{name}` derives from `{mixin}`
 and implements `_operate`, which each operator calls.
 """
-# ruff: noqa: ANN401, PYI018
+# ruff: noqa: {ignored}
 
 from __future__ import annotations
 
@@ -589,13 +603,13 @@ from {variable_module} import {variable}
 
 if TYPE_CHECKING:
     from fractions import Fraction
-
+{imports}
     from {module} import {name}
     from kuchka.numeric import Numeric
 {constructor}
 
 class {mixin}(Generic[{variable}]):
-    """The operators of `{name}`, which the container implements in `_operate`."""
+    """The operators of `{name}`, implemented by its `_operate`."""
 
     __slots__ = ()
 
@@ -636,6 +650,9 @@ def render_operators(spec: Container, types: list[type[ScalarQuantity]]) -> str:
         variable=spec.variable,
         variable_module=spec.variable_module,
         constructor=constructor,
+        # PYI018 is for the type variable of a constructor, which only some have.
+        ignored="ANN401" if spec.constructor is None else "ANN401, PYI018",
+        imports="".join(f"    {line}\n" for line in spec.imports),
         body="\n".join(body),
     )
 
