@@ -61,6 +61,7 @@ from kuchka.quantities import Instant
 from kuchka.quantities import Jerk
 from kuchka.quantities import KinematicViscosity
 from kuchka.quantities import Length
+from kuchka.quantities import LengthTemperature
 from kuchka.quantities import LinearChargeDensity
 from kuchka.quantities import LogarithmicRatio
 from kuchka.quantities import Luminance
@@ -187,7 +188,9 @@ from kuchka.units import CelsiusPerSecond
 from kuchka.units import Centigray
 from kuchka.units import CentigrayPerMinute
 from kuchka.units import Centimeter
+from kuchka.units import CentimeterKelvin
 from kuchka.units import Centimetre
+from kuchka.units import CentimetreKelvin
 from kuchka.units import Centipoise
 from kuchka.units import Centistokes
 from kuchka.units import Centivolt
@@ -549,6 +552,7 @@ from kuchka.units import Megawatt
 from kuchka.units import MegawattPerSquareMeter
 from kuchka.units import MegawattPerSquareMetre
 from kuchka.units import Meter
+from kuchka.units import MeterKelvin
 from kuchka.units import MeterPerOhmSquareMillimeter
 from kuchka.units import MeterPerOhmSquareMillimetre
 from kuchka.units import MeterPerSecond
@@ -556,6 +560,7 @@ from kuchka.units import MeterPerSecondCubed
 from kuchka.units import MeterPerSecondFourthPower
 from kuchka.units import MeterPerSecondSquared
 from kuchka.units import Metre
+from kuchka.units import MetreKelvin
 from kuchka.units import MetrePerOhmSquareMillimetre
 from kuchka.units import MetrePerSecond
 from kuchka.units import MetrePerSecondCubed
@@ -698,9 +703,11 @@ from kuchka.units import MillilitrePerMinute
 from kuchka.units import Millilumen
 from kuchka.units import Millilux
 from kuchka.units import Millimeter
+from kuchka.units import MillimeterKelvin
 from kuchka.units import MillimeterPerSecondCubed
 from kuchka.units import MillimeterPerSecondFourthPower
 from kuchka.units import Millimetre
+from kuchka.units import MillimetreKelvin
 from kuchka.units import MillimetrePerSecondCubed
 from kuchka.units import MillimetrePerSecondFourthPower
 from kuchka.units import Millimole
@@ -1109,7 +1116,9 @@ __all__ = [
     "Centigray",
     "CentigrayPerMinute",
     "Centimeter",
+    "CentimeterKelvin",
     "Centimetre",
+    "CentimetreKelvin",
     "Centipoise",
     "Centistokes",
     "Centivolt",
@@ -1450,6 +1459,7 @@ __all__ = [
     "KinematicViscosity",
     "Knot",
     "Length",
+    "LengthTemperature",
     "LightYear",
     "LinearChargeDensity",
     "Liter",
@@ -1523,6 +1533,7 @@ __all__ = [
     "MegawattPerSquareMeter",
     "MegawattPerSquareMetre",
     "Meter",
+    "MeterKelvin",
     "MeterPerOhmSquareMillimeter",
     "MeterPerOhmSquareMillimetre",
     "MeterPerSecond",
@@ -1530,6 +1541,7 @@ __all__ = [
     "MeterPerSecondFourthPower",
     "MeterPerSecondSquared",
     "Metre",
+    "MetreKelvin",
     "MetrePerOhmSquareMillimetre",
     "MetrePerSecond",
     "MetrePerSecondCubed",
@@ -1672,9 +1684,11 @@ __all__ = [
     "Millilumen",
     "Millilux",
     "Millimeter",
+    "MillimeterKelvin",
     "MillimeterPerSecondCubed",
     "MillimeterPerSecondFourthPower",
     "Millimetre",
+    "MillimetreKelvin",
     "MillimetrePerSecondCubed",
     "MillimetrePerSecondFourthPower",
     "Millimole",

@@ -165,6 +165,7 @@ from kuchka.units.thermodynamics.entropy import *
 from kuchka.units.thermodynamics.heat_capacity import *
 from kuchka.units.thermodynamics.heat_flux import *
 from kuchka.units.thermodynamics.heating_rate import *
+from kuchka.units.thermodynamics.length_temperature import *
 from kuchka.units.thermodynamics.specific_entropy import *
 from kuchka.units.thermodynamics.specific_heat_capacity import *
 from kuchka.units.thermodynamics.temperature_gradient import *
@@ -246,6 +247,7 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.Instant: INSTANT_UNITS,
     quantities.Jerk: JERK_UNITS,
     quantities.Length: LENGTH_UNITS,
+    quantities.LengthTemperature: LENGTH_TEMPERATURE_UNITS,
     quantities.LinearChargeDensity: LINEAR_CHARGE_DENSITY_UNITS,
     quantities.LogarithmicRatio: LOGARITHMIC_RATIO_UNITS,
     quantities.PowerLevel: POWER_LEVEL_UNITS,
@@ -353,6 +355,7 @@ _LADDERS_OF = {
     quantities.Inductance: INDUCTANCE_LADDERS,
     quantities.Jerk: JERK_LADDERS,
     quantities.Length: LENGTH_LADDERS,
+    quantities.LengthTemperature: LENGTH_TEMPERATURE_LADDERS,
     quantities.LinearChargeDensity: LINEAR_CHARGE_DENSITY_LADDERS,
     quantities.Luminance: LUMINANCE_LADDERS,
     quantities.LuminousExposure: LUMINOUS_EXPOSURE_LADDERS,

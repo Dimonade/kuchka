@@ -17,8 +17,10 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
+    from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
@@ -37,6 +39,8 @@ class ThermalConductivity(LinearQuantity):
     __slots__ = ()
 
     # BEGIN GENERATED __mul__
+    @overload
+    def __mul__(self, other: LengthTemperature) -> Power: ...
     @overload
     def __mul__(self, other: Proportion) -> ThermalConductivity: ...
     @overload
