@@ -9,9 +9,13 @@ from numpy.typing import NDArray
 
 from kuchka import Ampere
 from kuchka import Current
+from kuchka import Power
+from kuchka import Proportion
+from kuchka import Resistance
 from kuchka import Temperature
 from kuchka import Volt
 from kuchka import Voltage
+from kuchka import VoltageSquared
 from kuchka.numpy import QuantityArray
 from kuchka.units import MILLIVOLT
 from kuchka.units import VOLT
@@ -28,6 +32,7 @@ picked: QuantityArray[Voltage] = capture[capture.canonical > 0]
 numbers: NDArray[np.float64] = capture.float_in(VOLT)
 kind: type[Voltage] = capture.kind
 size: int = len(capture) + capture.nbytes
+currents: QuantityArray[Current] = QuantityArray.from_canonical(Current, [1.0])
 lowest: Voltage = capture.min()
 middle: Voltage = capture.mean()
 ripple: Voltage = capture.peak_to_peak()
@@ -36,6 +41,14 @@ above: NDArray[np.bool_] = capture > Volt(1)
 mirrored: NDArray[np.bool_] = Volt(1) < capture
 same: NDArray[np.bool_] = capture == shown
 near: NDArray[np.bool_] = capture.is_close(Volt(1), tolerance=Volt(1))
+total: QuantityArray[Voltage] = capture + capture - Volt(1)
+mirrored_total: QuantityArray[Voltage] = Volt(1) - abs(-capture)
+power: QuantityArray[Power] = capture * currents
+ohms: QuantityArray[Resistance] = capture / currents
+squared: QuantityArray[VoltageSquared] = capture**2
+doubled: QuantityArray[Voltage] = 2 * capture
+scalar_first: QuantityArray[Power] = Volt(1) * currents
+gain: QuantityArray[Proportion] = capture / capture
 
 
 # What is wrong.
@@ -44,7 +57,9 @@ def takes_currents(currents: QuantityArray[Current]) -> None: ...
 
 takes_currents(capture)  # type: ignore[arg-type]
 current: Current = capture[0]  # type: ignore[assignment]
-capture + capture  # type: ignore[operator]
+capture + currents  # type: ignore[operator]
+capture + 1  # type: ignore[operator]
+capture * capture.canonical  # type: ignore[operator]
 wrong = capture > Ampere(1)  # type: ignore[operator]
 capture.is_close(Volt(1), tolerance=Ampere(1))  # type: ignore[arg-type]
 QuantityArray.from_canonical(Temperature, [1.0])  # type: ignore[type-var]
