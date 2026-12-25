@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
@@ -25,6 +26,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
@@ -51,6 +53,8 @@ class TemperatureGradient(LinearQuantity):
     __slots__ = ()
 
     # BEGIN GENERATED __mul__
+    @overload
+    def __mul__(self, other: Area) -> LengthTemperature: ...
     @overload
     def __mul__(self, other: HeatCapacity) -> Force: ...
     @overload

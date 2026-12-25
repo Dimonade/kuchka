@@ -55,6 +55,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.thermal_conductivity import (
+        ThermalConductivity,
+    )
 
 
 class Power(LinearQuantity):
@@ -123,6 +127,8 @@ class Power(LinearQuantity):
     @overload
     def __truediv__(self, other: KinematicViscosity) -> SurfaceTension: ...
     @overload
+    def __truediv__(self, other: LengthTemperature) -> ThermalConductivity: ...
+    @overload
     def __truediv__(self, other: Mass) -> SpecificPower: ...
     @overload
     def __truediv__(self, other: MolarEnergy) -> MolarFlowRate: ...
@@ -144,6 +150,8 @@ class Power(LinearQuantity):
     def __truediv__(self, other: SpecificPower) -> Mass: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> KinematicViscosity: ...
+    @overload
+    def __truediv__(self, other: ThermalConductivity) -> LengthTemperature: ...
     @overload
     def __truediv__(self, other: Torque) -> AngularVelocity: ...
     @overload

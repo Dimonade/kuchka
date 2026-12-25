@@ -87,6 +87,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermal import TemperatureDelta
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
@@ -159,6 +160,8 @@ class Length(LinearQuantity):
     def __mul__(self, other: SurfaceChargeDensity) -> LinearChargeDensity: ...
     @overload
     def __mul__(self, other: SurfaceTension) -> Force: ...
+    @overload
+    def __mul__(self, other: TemperatureDelta) -> LengthTemperature: ...
     @overload
     def __mul__(self, other: TemperatureGradient) -> TemperatureDelta: ...
     @overload

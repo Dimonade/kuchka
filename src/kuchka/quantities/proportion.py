@@ -162,6 +162,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
@@ -289,6 +290,8 @@ class Proportion(LinearQuantity):
     def __mul__(self, other: KinematicViscosity) -> KinematicViscosity: ...
     @overload
     def __mul__(self, other: Length) -> Length: ...
+    @overload
+    def __mul__(self, other: LengthTemperature) -> LengthTemperature: ...
     @overload
     def __mul__(self, other: LinearChargeDensity) -> LinearChargeDensity: ...
     @overload
