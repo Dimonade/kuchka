@@ -23,12 +23,12 @@ rail = QuantityArray.of(Voltage, [3297, 3310, 3293, 3300], MILLIVOLT)
 rail  # QuantityArray(Voltage, [3297, 3310, 3293, 3300] mV)
 rail[1]  # 3310 mV
 rail.mean()  # 3300 mV
-rail.peak_to_peak()  # 16.999999999999904 mV
+rail.peak_to_peak()  # 17 mV
 rail.float_in(VOLT).tolist()  # [3.297, 3.31, 3.293, 3.3]
 ```
 
 The array shows in the unit it was built with, and so do its samples and reductions.
-`to(unit)` changes what is shown and copies nothing.
+The samples are stored in that unit; `to(unit)` converts them.
 
 Numbers leave through `float_in(unit)` and `canonical`.
 The array is no sequence and no NumPy array: iterating it, `np.asarray`, and NumPy functions raise, because each would make one object per sample or drop the unit.
@@ -78,23 +78,42 @@ bool((rail > Millivolt(3305)).any())  # True
 
 ## Where precision changes
 
-Inside, the samples are `float64` in the canonical unit, and nothing is exact.
+The samples are `float64` in the unit they were given in.
 
-- On the way in, a conversion rounds once where the scale of the unit, or its reciprocal, is a whole number that a float holds, such as a prefix up to `10**22`. It rounds twice otherwise, as for inches.
-- A sample or a reduction comes out as a quantity at the shortest decimal form of its float.
-- A comparison rounds the quantity on the other side to the nearest float.
-- Arithmetic inside a reduction keeps the rounding of the floats, which shows in a difference such as `peak_to_peak`. Format the result to the digits a report needs, as in `f"{ripple:.1f}"`.
+- Nothing is converted on the way in. A sample reads back as the quantity it was, and `==`, `<=`, and the other comparisons with a quantity agree with the scalars, whichever unit the quantity is written in. Integers beyond `2**53` are the exception, since a float does not hold them.
+- `to` and `float_in` in a unit of another scale round each sample.
+- Arithmetic and reductions round as floats do, which the quantity shows. Format a result to the digits a report needs, as in `f"{ripple:.1f}"`.
+- Two arrays meet in the finer of their two units for a comparison.
 
-Two conversions can differ in the last bit, so compare measurements with `is_close` and a tolerance:
+Compare computed values with `is_close` and a tolerance:
 
 ```python
-rail.is_close(
-    Millivolt(3300), tolerance=Millivolt(5)
-).tolist()  # [True, False, False, True]
+rail.is_close(Millivolt(3300), tolerance=Millivolt(5)).tolist()  # [True, False, False, True]
 ```
+
+The first design of the array stored samples in the canonical unit of the quantity.
+It divided them in binary on the way in, while a scalar converts exactly and rounds once, so a sample sitting on a limit could compare as beyond it.
+
+## Samples that are not finite
+
+A NaN or an infinity is refused on the way in.
+`allow_nonfinite=True` keeps them, for a log with dropouts, and then every comparison, `is_close`, and reduction raises: a mask cannot say anything about a dropout, and a limit check must not pass over one.
+Leave them out first:
+
+```python
+log = QuantityArray.of(Voltage, [3.3, float("nan")], VOLT, allow_nonfinite=True)
+log[log.isfinite()]  # QuantityArray(Voltage, [3.3] V)
+```
+
+Arithmetic carries a NaN through.
+
+## What NumPy still does with a single quantity
+
+Operators and universal functions between a quantity and an array of numbers raise.
+Other NumPy functions, such as `np.dot`, `np.where`, and `np.full`, treat a quantity as any Python object, and can build an array of objects.
 
 ## Borrowing a buffer
 
 `QuantityArray.of` copies.
-With `copy=False` it borrows a `float64` array whose unit has a scale of one, and the owner of that array can still change it.
-NaN and infinity are refused on the way in; `allow_nonfinite=True` keeps them and skips the scan, which is the larger part of a borrowed ingestion.
+With `copy=False` it borrows a `float64` array, and the owner of that array can still change it.
+The scan for NaN and infinity is the larger part of a borrowed ingestion.

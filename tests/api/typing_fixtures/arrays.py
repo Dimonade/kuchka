@@ -41,6 +41,7 @@ above: NDArray[np.bool_] = capture > Volt(1)
 mirrored: NDArray[np.bool_] = Volt(1) < capture
 same: NDArray[np.bool_] = capture == shown
 near: NDArray[np.bool_] = capture.is_close(Volt(1), tolerance=Volt(1))
+finite: NDArray[np.bool_] = capture.isfinite()
 total: QuantityArray[Voltage] = capture + capture - Volt(1)
 mirrored_total: QuantityArray[Voltage] = Volt(1) - abs(-capture)
 power: QuantityArray[Power] = capture * currents
