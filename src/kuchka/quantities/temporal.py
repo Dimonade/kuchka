@@ -149,6 +149,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
 
 
 class Time(LinearQuantity):
@@ -538,6 +541,8 @@ class Frequency(LinearQuantity):
     @overload
     def __truediv__(self, other: Frequency) -> Proportion: ...
     @overload
+    def __truediv__(self, other: HeatingRate) -> ReciprocalTemperature: ...
+    @overload
     def __truediv__(self, other: MagneticFluxDensity) -> SpecificCharge: ...
     @overload
     def __truediv__(self, other: Mass) -> SpecificActivity: ...
@@ -545,6 +550,8 @@ class Frequency(LinearQuantity):
     def __truediv__(self, other: MolarFlowRate) -> EntitiesPerAmount: ...
     @overload
     def __truediv__(self, other: Proportion) -> Frequency: ...
+    @overload
+    def __truediv__(self, other: ReciprocalTemperature) -> HeatingRate: ...
     @overload
     def __truediv__(self, other: SpecificActivity) -> Mass: ...
     @overload

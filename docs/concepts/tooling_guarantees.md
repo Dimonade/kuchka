@@ -5,11 +5,11 @@ This page says which tools a claim covers, what a tool may get wrong without the
 
 ## What is promised
 
-| Tier         | Releases                               | Valid code | Refusals       | Checked         |
-| ------------ | -------------------------------------- | ---------- | -------------- | --------------- |
+| Tier         | Releases                                          | Valid code | Refusals       | Checked         |
+| ------------ | ------------------------------------------------- | ---------- | -------------- | --------------- |
 | Held         | The newest `ty`, `mypy`, `pyright`, and `pyrefly` | accepted   | all of them    | on every change |
-| Kept         | Older releases, down to the floor      | accepted   | may be missing | on every change |
-| Runtime only | Anything older                         | no promise | no promise     | not checked     |
+| Kept         | Older releases, down to the floor                 | accepted   | may be missing | on every change |
+| Runtime only | Anything older                                    | no promise | no promise     | not checked     |
 
 The held tier has every claim of the library, with the gaps listed below as the only exceptions.
 A tool in the kept tier is not allowed to fail on the library, and a refusal that the newest tools make may be missing.
@@ -44,23 +44,23 @@ A floor never takes a feature away. A feature ships when the held tools enforce 
 
 ## Where a checker differs today
 
-| Checker   | Releases      | Where                                  | What happens                                   | Held by                               |
-| --------- | ------------- | -------------------------------------- | ---------------------------------------------- | ------------------------------------- |
-| `ty`      | 1.x           | `a + b`, `a - b`, `a < b`, `a >= b`    | two different quantities are accepted          | an expected failure                   |
-| `mypy`    | 1.11 to 2.4   | a method with a constrained `self`     | accepted on types it is not constrained to     | refusals tested on `ty` and `pyright` |
-| `mypy`    | every release | `x: Vector3[Time] = wire.load(...)`    | an annotation of another vector type passes    | an expected failure                   |
-| `mypy`    | every release | `converter=parse_field(Voltage)`       | valid code is refused                          | an expected failure                   |
-| `pyrefly` | 1.5.3         | the constructor of a Pydantic model    | an argument of another type is accepted        | an expected failure                   |
-| `pyrefly` | 1.5.3         | `type(x).of(...)` on a bound `x`       | valid code is refused                          | the library names the class first     |
-| `pyrefly` | 1.5.3, strict | `isinstance(x, Vector2 \| Vector3)`     | valid code is refused; a tuple is accepted     | the library passes a tuple            |
+| Checker   | Releases      | Where                               | What happens                                | Held by                               |
+| --------- | ------------- | ----------------------------------- | ------------------------------------------- | ------------------------------------- |
+| `ty`      | 1.x           | `a + b`, `a - b`, `a < b`, `a >= b` | two different quantities are accepted       | an expected failure                   |
+| `mypy`    | 1.11 to 2.4   | a method with a constrained `self`  | accepted on types it is not constrained to  | refusals tested on `ty` and `pyright` |
+| `mypy`    | every release | `x: Vector3[Time] = wire.load(...)` | an annotation of another vector type passes | an expected failure                   |
+| `mypy`    | every release | `converter=parse_field(Voltage)`    | valid code is refused                       | an expected failure                   |
+| `pyrefly` | 1.5.3         | the constructor of a Pydantic model | an argument of another type is accepted     | an expected failure                   |
+| `pyrefly` | 1.5.3         | `type(x).of(...)` on a bound `x`    | valid code is refused                       | the library names the class first     |
+| `pyrefly` | 1.5.3, strict | `isinstance(x, Vector2 \| Vector3)` | valid code is refused; a tuple is accepted  | the library passes a tuple            |
 
 The refusals of valid code each have a spelling that passes:
 
-| Refused                                 | Passes every held checker                               |
-| --------------------------------------- | ------------------------------------------------------- |
-| `converter=parse_field(Voltage)`        | a [named converter](wire_form.md#in-an-attrs-class)     |
-| `type(x).of(...)`                       | `cls: type[Q] = type(x)`, then `cls.of(...)`            |
-| `isinstance(x, Vector2 \| Vector3)`     | `isinstance(x, (Vector2, Vector3))`                     |
+| Refused                             | Passes every held checker                           |
+| ----------------------------------- | --------------------------------------------------- |
+| `converter=parse_field(Voltage)`    | a [named converter](wire_form.md#in-an-attrs-class) |
+| `type(x).of(...)`                   | `cls: type[Q] = type(x)`, then `cls.of(...)`        |
+| `isinstance(x, Vector2 \| Vector3)` | `isinstance(x, (Vector2, Vector3))`                 |
 
 An expected failure is a strict `xfail` in a contract test, which fails once the checker refuses the line, so that the row is removed when the gap is closed.
 

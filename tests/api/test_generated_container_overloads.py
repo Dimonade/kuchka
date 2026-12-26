@@ -539,5 +539,7 @@ def test_a_constructor_variable_is_constrained_to_every_linear_type_by_default()
 ):
     spec = _spec(constructor="_ComponentT")
     text = generator.render_operators(spec, generator.quantity_types())
-    assert "Temperature," not in text.split("_ComponentT = TypeVar(")[1].split(")")[0]
-    assert "Voltage," in text.split("_ComponentT = TypeVar(")[1].split(")")[0]
+    constraints = text.split("_ComponentT = TypeVar(", 1)[1].split(")", 1)[0]
+    names = {name.strip() for name in constraints.split(",")[1:]}
+    assert "Temperature" not in names
+    assert "Voltage" in names

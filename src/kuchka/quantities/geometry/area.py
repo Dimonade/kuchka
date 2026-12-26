@@ -76,6 +76,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.temperature_gradient import (
+        TemperatureGradient,
+    )
 
 
 class Area(LinearQuantity):
@@ -123,6 +127,8 @@ class Area(LinearQuantity):
     def __mul__(self, other: SurfaceChargeDensity) -> Charge: ...
     @overload
     def __mul__(self, other: SurfaceTension) -> Energy: ...
+    @overload
+    def __mul__(self, other: TemperatureGradient) -> LengthTemperature: ...
     @overload
     def __mul__(self, other: Velocity) -> VolumetricFlowRate: ...
     @overload
