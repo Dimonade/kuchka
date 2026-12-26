@@ -81,7 +81,6 @@ kuchka.units.temporal.time
 kuchka.units.thermodynamics.entropy
 kuchka.units.thermodynamics.heat_capacity
 kuchka.units.thermodynamics.heat_flux
-kuchka.units.thermodynamics.reciprocal_temperature
 kuchka.units.thermodynamics.specific_entropy
 kuchka.units.thermodynamics.specific_heat_capacity
 kuchka.units.thermodynamics.thermal_conductivity
