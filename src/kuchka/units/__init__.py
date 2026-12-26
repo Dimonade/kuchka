@@ -166,6 +166,7 @@ from kuchka.units.thermodynamics.heat_capacity import *
 from kuchka.units.thermodynamics.heat_flux import *
 from kuchka.units.thermodynamics.heating_rate import *
 from kuchka.units.thermodynamics.length_temperature import *
+from kuchka.units.thermodynamics.reciprocal_temperature import *
 from kuchka.units.thermodynamics.specific_entropy import *
 from kuchka.units.thermodynamics.specific_heat_capacity import *
 from kuchka.units.thermodynamics.temperature_gradient import *
@@ -279,6 +280,7 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.SurfaceTension: SURFACE_TENSION_UNITS,
     quantities.Stress: STRESS_UNITS,
     quantities.Proportion: PROPORTION_UNITS,
+    quantities.ReciprocalTemperature: RECIPROCAL_TEMPERATURE_UNITS,
     quantities.Reactance: REACTANCE_UNITS,
     quantities.Resistance: RESISTANCE_UNITS,
     quantities.SampleRate: SAMPLE_RATE_UNITS,

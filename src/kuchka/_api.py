@@ -95,6 +95,7 @@ from kuchka.quantities import Pressure
 from kuchka.quantities import Proportion
 from kuchka.quantities import Reactance
 from kuchka.quantities import ReactivePower
+from kuchka.quantities import ReciprocalTemperature
 from kuchka.quantities import Resistance
 from kuchka.quantities import ResistancePerLength
 from kuchka.quantities import SampleRate
@@ -842,8 +843,12 @@ from kuchka.units import Pebibit
 from kuchka.units import PebibitPerSecond
 from kuchka.units import Pebibyte
 from kuchka.units import PebibytePerSecond
+from kuchka.units import PerCelsius
 from kuchka.units import Percent
+from kuchka.units import PerFahrenheit
+from kuchka.units import PerKelvin
 from kuchka.units import PerMole
+from kuchka.units import PerRankine
 from kuchka.units import Petabit
 from kuchka.units import PetabitPerSecond
 from kuchka.units import Petabyte
@@ -1834,7 +1839,11 @@ __all__ = [
     "PebibitPerSecond",
     "Pebibyte",
     "PebibytePerSecond",
+    "PerCelsius",
+    "PerFahrenheit",
+    "PerKelvin",
     "PerMole",
+    "PerRankine",
     "Percent",
     "Permeability",
     "Permittivity",
@@ -1898,6 +1907,7 @@ __all__ = [
     "Ratio",
     "Reactance",
     "ReactivePower",
+    "ReciprocalTemperature",
     "Rem",
     "RemPerHour",
     "Resistance",
