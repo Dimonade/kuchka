@@ -149,7 +149,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
-    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
 
 
 class Time(LinearQuantity):

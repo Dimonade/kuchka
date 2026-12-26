@@ -26,7 +26,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
-    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
@@ -75,9 +77,9 @@ class MolarHeatCapacity(LinearQuantity):
     @overload
     def __truediv__(self, other: EntitiesPerAmount) -> HeatCapacity: ...
     @overload
-    def __truediv__(self, other: MolarEnergy) -> ReciprocalTemperature: ...
-    @overload
     def __truediv__(self, other: HeatCapacity) -> EntitiesPerAmount: ...
+    @overload
+    def __truediv__(self, other: MolarEnergy) -> ReciprocalTemperature: ...
     @overload
     def __truediv__(self, other: MolarHeatCapacity) -> Proportion: ...
     @overload
@@ -85,7 +87,7 @@ class MolarHeatCapacity(LinearQuantity):
     @overload
     def __truediv__(self, other: Proportion) -> MolarHeatCapacity: ...
     @overload
-    def __mul__(self, other: ReciprocalTemperature) -> ReciprocalTemperature: ...
+    def __truediv__(self, other: ReciprocalTemperature) -> MolarEnergy: ...
     @overload
     def __truediv__(self, other: SpecificHeatCapacity) -> MolarMass: ...
     @overload

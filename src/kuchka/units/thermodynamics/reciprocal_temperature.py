@@ -82,16 +82,16 @@ def PerRankine(value: Numeric) -> ReciprocalTemperature:
     return ReciprocalTemperature.of(value, PER_RANKINE)
 
 
-RECIPROCAL_TEMPERATURE_UNITS: Mapping[str, Callable[[Numeric], ReciprocalTemperature]] = (
-    unit_table(
-        "RECIPROCAL_TEMPERATURE_UNITS",
-        {
-            PER_KELVIN: PerKelvin,
-            PER_CELSIUS: PerCelsius,
-            PER_FAHRENHEIT: PerFahrenheit,
-            PER_RANKINE: PerRankine,
-        },
-    )
+RECIPROCAL_TEMPERATURE_UNITS: Mapping[
+    str, Callable[[Numeric], ReciprocalTemperature]
+] = unit_table(
+    "RECIPROCAL_TEMPERATURE_UNITS",
+    {
+        PER_KELVIN: PerKelvin,
+        PER_CELSIUS: PerCelsius,
+        PER_FAHRENHEIT: PerFahrenheit,
+        PER_RANKINE: PerRankine,
+    },
 )
 
 __all__ = [

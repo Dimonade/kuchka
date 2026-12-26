@@ -157,6 +157,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
     from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
@@ -256,6 +259,7 @@ if TYPE_CHECKING:
         Proportion,
         Reactance,
         ReactivePower,
+        ReciprocalTemperature,
         Resistance,
         ResistancePerLength,
         SampleRate,

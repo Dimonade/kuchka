@@ -31,7 +31,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
-    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
@@ -98,7 +100,7 @@ class HeatCapacity(LinearQuantity):
     @overload
     def __truediv__(self, other: Proportion) -> HeatCapacity: ...
     @overload
-    def __mul__(self, other: ReciprocalTemperature) -> ReciprocalTemperature: ...
+    def __truediv__(self, other: ReciprocalTemperature) -> Energy: ...
     @overload
     def __truediv__(self, other: SpecificHeatCapacity) -> Mass: ...
     @overload

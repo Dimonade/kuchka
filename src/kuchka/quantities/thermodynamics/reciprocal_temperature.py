@@ -81,7 +81,9 @@ class ReciprocalTemperature(LinearQuantity):
     @overload
     def __truediv__(self, other: Numeric) -> ReciprocalTemperature: ...
     @overload
-    def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction: ...
+    def __truediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
 
     # END GENERATED
 
@@ -93,7 +95,9 @@ class ReciprocalTemperature(LinearQuantity):
     @overload
     def __rtruediv__(self, other: Numeric) -> TemperatureDelta: ...
     @overload
-    def __rtruediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction: ...
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
 
     # END GENERATED
 

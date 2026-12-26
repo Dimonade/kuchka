@@ -21,9 +21,7 @@ def test_the_reciprocal_of_a_temperature_delta_is_reciprocal_temperature() -> No
 def test_reciprocal_temperature_can_be_built_from_a_thermal_expansion_formula() -> None:
     from kuchka.units import length
 
-    coefficient = length.Metre(1) / (
-        length.Metre(1) * thermal.DeltaKelvin(4)
-    )
+    coefficient = length.Metre(1) / (length.Metre(1) * thermal.DeltaKelvin(4))
     assert type(coefficient) is ReciprocalTemperature
     assert coefficient == rt.PerKelvin(Fraction(1, 4))
 

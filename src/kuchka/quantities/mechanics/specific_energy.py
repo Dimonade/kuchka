@@ -44,8 +44,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
-    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
-    from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificHeatCapacity
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
 
 
 class SpecificEnergy(LinearQuantity):
@@ -79,7 +80,7 @@ class SpecificEnergy(LinearQuantity):
     @overload
     def __mul__(self, other: Proportion) -> SpecificEnergy: ...
     @overload
-    def __mul__(self, other: ReciprocalTemperature) -> ReciprocalTemperature: ...
+    def __mul__(self, other: ReciprocalTemperature) -> SpecificHeatCapacity: ...
     @overload
     def __mul__(self, other: Time) -> KinematicViscosity: ...
     @overload

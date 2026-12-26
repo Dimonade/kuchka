@@ -32,7 +32,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.velocity_squared import VelocitySquared
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
-    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
 
 
 class MolarEnergy(LinearQuantity):
