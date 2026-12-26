@@ -53,9 +53,10 @@ def volts(*samples: float) -> QuantityArray[Voltage]:
 
 @pytest.mark.parametrize("name", REDUCTIONS)
 def test_a_reduction_is_the_quantity_of_what_numpy_returns(name):
-    array = QuantityArray.from_canonical(Voltage, SAMPLES).to(MILLIVOLT)
+    samples = SAMPLES * 1000
+    array = QuantityArray.of(Voltage, samples, MILLIVOLT)
     result = getattr(array, name)()
-    assert result == Volt(float(REDUCTIONS[name](SAMPLES)))
+    assert result == Voltage.of(float(REDUCTIONS[name](samples)), MILLIVOLT)
     assert result.unit == MILLIVOLT
 
 
@@ -73,7 +74,7 @@ def test_an_empty_array_has_no_reduction(name):
 @pytest.mark.parametrize("name", [*REDUCTIONS, "argmin", "argmax"])
 def test_a_nan_is_never_reduced_away(name):
     array = QuantityArray.of(Voltage, [1, np.nan], VOLT, allow_nonfinite=True)
-    with pytest.raises(InvalidMeasurementError):
+    with pytest.raises(InvalidMeasurementError, match="sample 1 "):
         getattr(array, name)()
 
 

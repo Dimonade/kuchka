@@ -21,6 +21,7 @@ from kuchka.quantities.base import LinearQuantity
 from kuchka.units import AMPERE
 from kuchka.units import INCH
 from kuchka.units import KILOVOLT
+from kuchka.units import MICROVOLT
 from kuchka.units import MILLIVOLT
 from kuchka.units import VOLT
 from tests.support.libraries import require_or_skip
@@ -34,29 +35,6 @@ from kuchka.numpy import QuantityArray
 
 def volts(*samples: float) -> QuantityArray[Voltage]:
     return QuantityArray.of(Voltage, list(samples), VOLT)
-
-
-@pytest.mark.parametrize("dtype", [np.float64, np.float32, np.int16, np.uint64])
-def test_real_numbers_are_stored_as_float64_in_the_canonical_unit(dtype):
-    array = QuantityArray.of(Voltage, np.array([1500, 250], dtype=dtype), MILLIVOLT)
-    assert array.canonical.dtype == np.float64
-    assert array.canonical.tolist() == [1.5, 0.25]
-    assert array.unit == MILLIVOLT
-    assert array.kind is Voltage
-    assert array.nbytes == 2 * np.float64().itemsize
-
-
-def test_a_prefix_is_converted_with_one_rounding():
-    samples = np.linspace(-10, 10, 2001)
-    exact = [float(Fraction(x) / 1000) for x in samples.tolist()]
-    assert QuantityArray.of(Voltage, samples, MILLIVOLT).canonical.tolist() == exact
-
-
-def test_a_scale_that_is_no_whole_number_is_within_a_bit():
-    samples = np.linspace(1, 10, 500)
-    exact = [float(Fraction(x) * INCH.scale) for x in samples.tolist()]
-    stored = QuantityArray.of(Length, samples, INCH).canonical
-    np.testing.assert_array_max_ulp(stored, np.array(exact), maxulp=1)
 
 
 def test_the_array_owns_a_copy_that_cannot_be_unlocked():
@@ -91,11 +69,6 @@ def test_only_a_float64_array_is_borrowed(buffer):
         QuantityArray.from_canonical(Voltage, buffer, copy=False)
 
 
-def test_a_conversion_cannot_borrow():
-    with pytest.raises(ValueError, match="writes a new buffer"):
-        QuantityArray.of(Voltage, np.array([1.0]), MILLIVOLT, copy=False)
-
-
 @pytest.mark.parametrize("bad", [np.nan, np.inf, -np.inf])
 def test_a_sample_that_is_not_finite_is_refused_at_its_index(bad):
     with pytest.raises(InvalidMeasurementError, match="sample 2 "):
@@ -104,12 +77,6 @@ def test_a_sample_that_is_not_finite_is_refused_at_its_index(bad):
     assert kept.canonical.size == len([1, bad])
     with pytest.raises(InvalidMeasurementError):
         kept[1]
-
-
-@pytest.mark.parametrize("allow_nonfinite", [False, True])
-def test_a_conversion_that_overflows_is_refused(allow_nonfinite):
-    with pytest.raises(InvalidMeasurementError, match="range of a float"):
-        QuantityArray.of(Voltage, [1e308], KILOVOLT, allow_nonfinite=allow_nonfinite)
 
 
 @pytest.mark.parametrize(
@@ -231,3 +198,96 @@ def test_a_million_samples_make_no_object_each():
     assert sys.getallocatedblocks() - before < KIBIBYTE
     assert millivolts.dtype == np.float64
     assert sys.getsizeof(array) < KIBIBYTE
+
+
+@pytest.mark.parametrize("dtype", [np.float64, np.float32, np.int16, np.uint64])
+def test_real_numbers_are_stored_as_float64_in_their_unit(dtype):
+    array = QuantityArray.of(Voltage, np.array([1500, 250], dtype=dtype), MILLIVOLT)
+    assert array.float_in(MILLIVOLT).tolist() == [1500, 250]
+    assert array.canonical.tolist() == [1.5, 0.25]
+    assert array.unit == MILLIVOLT
+    assert array.kind is Voltage
+    assert array.nbytes == 2 * np.float64().itemsize
+
+
+def test_a_buffer_in_any_unit_is_borrowed():
+    samples = np.array([1500.0])
+    array = QuantityArray.of(Voltage, samples, MILLIVOLT, copy=False)
+    assert np.shares_memory(array.float_in(MILLIVOLT), samples)
+
+
+@pytest.mark.parametrize("scale", [1, -1])
+def test_a_conversion_out_of_the_floats_is_refused(scale):
+    large = QuantityArray.of(Voltage, [scale * 1e308], KILOVOLT)
+    tiny = QuantityArray.of(Voltage, [scale * 5e-324], VOLT)
+    for array, unit in ((large, VOLT), (tiny, KILOVOLT)):
+        with pytest.raises(InvalidMeasurementError, match="range of a float"):
+            array.to(unit)
+
+
+def test_a_bool_among_numbers_is_refused():
+    with pytest.raises(TypeError, match="bool"):
+        QuantityArray.of(Voltage, [True, 2.0], VOLT)
+
+
+@pytest.mark.parametrize("unit", [MILLIVOLT, MICROVOLT, KILOVOLT])
+def test_a_sample_equals_the_quantity_it_was_given_as(unit):
+    values = [i / 10 for i in range(1, 2001)]
+    array = QuantityArray.of(Voltage, values, unit)
+    for value in values[::7]:
+        same = Voltage.of(value, unit)
+        for written in (same, same.to(VOLT)):
+            hits = array == written
+            assert hits.sum() == 1
+            assert array[hits][0] == written
+            assert (array <= written).sum() == (array < written).sum() + 1
+            tight = array.is_close(written, tolerance=Volt(0))
+            assert tight.tolist() == hits.tolist()
+
+
+def test_a_length_in_inches_equals_the_scalar_in_inches():
+    values = [i / 10 for i in range(1, 500)]
+    array = QuantityArray.of(Length, values, INCH)
+    assert all((array == Length.of(v, INCH)).sum() == 1 for v in values[::9])
+
+
+def test_two_arrays_compare_the_same_from_both_sides():
+    volts = QuantityArray.of(Voltage, [i / 1000 for i in range(1, 500)], VOLT)
+    milli = QuantityArray.of(Voltage, list(range(1, 500)), MILLIVOLT)
+    assert (volts == milli).tolist() == (milli == volts).tolist()
+    assert (volts < milli).tolist() == (milli > volts).tolist()
+
+
+def test_a_tolerance_limit_is_inside():
+    array = QuantityArray.of(Voltage, [1.05, 0.95, 1.0500001], VOLT)
+    near = array.is_close(Volt(1), tolerance=Millivolt(50))
+    assert near.tolist() == [True, True, False]
+
+
+@pytest.mark.parametrize(
+    "judge",
+    [
+        lambda a: a == Volt(1),
+        lambda a: a != Volt(1),
+        lambda a: a > Volt(1),
+        lambda a: Volt(1) > a,
+        lambda a: a == a,  # noqa: PLR0124 -- two arrays is what is asked
+        lambda a: a.is_close(Volt(1), tolerance=Volt(1)),
+        lambda a: a.is_close(a, tolerance=Volt(1)),
+        lambda a: a.min(),
+        lambda a: a.max(),
+        lambda a: a.argmax(),
+    ],
+)
+@pytest.mark.parametrize("bad", [np.nan, np.inf, -np.inf])
+def test_nothing_judges_a_sample_that_is_not_finite(judge, bad):
+    log = QuantityArray.of(Voltage, [1, bad], VOLT, allow_nonfinite=True)
+    with pytest.raises(InvalidMeasurementError, match="sample 1 "):
+        judge(log)
+    assert judge(log[log.isfinite()]) is not None
+
+
+def test_a_format_spec_applies_to_each_sample():
+    array = QuantityArray.of(Voltage, [1.25, np.nan], VOLT, allow_nonfinite=True)
+    assert f"{array:.1f}" == "QuantityArray(Voltage, [1.3, nan] V)"
+    assert str(array) == "QuantityArray(Voltage, [1.25, nan] V)"

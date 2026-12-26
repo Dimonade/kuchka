@@ -65,8 +65,8 @@ def array_ufunc(
                 msg = (
                     f"cannot apply NumPy `{ufunc.__name__}` to a {name} and an array "
                     f"of {array.dtype}: it would make one Python object per element. "
-                    "Do the arithmetic on plain numbers, and put the unit on the "
-                    "scalar result."
+                    "Give the samples their unit first, with "
+                    "`kuchka.numpy.QuantityArray.of(kind, samples, unit)`."
                 )
                 raise TypeError(msg)
 

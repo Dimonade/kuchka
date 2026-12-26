@@ -15,8 +15,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 - **`QuantityArray[Q]`:**
   Many readings of one linear quantity in one read-only `float64` buffer, built with `QuantityArray.of(Voltage, samples, MILLIVOLT)` or `from_canonical`.
-  It shows in its unit, gives a sample as a quantity and a slice or a mask as an array, and hands out numbers with `float_in`.
-  `min`, `max`, `sum`, `mean`, `std`, `rms` and `peak_to_peak` return a quantity, comparisons and `is_close` return a mask.
+  It keeps the samples in that unit, so they read back as the quantities they were, gives a sample as a quantity and a slice or a mask as an array, and hands out numbers with `float_in`.
+  `min`, `max`, `sum`, `mean`, `std`, `rms` and `peak_to_peak` return a quantity, comparisons and `is_close` return a mask, and all of them refuse samples that are not finite.
   See [Array quantities](docs/concepts/arrays.md).
 
 - **Array algebra:**
@@ -46,6 +46,7 @@ See the `Stability` section in `README.md` for what versioning means.
 ### Changed
 
 - **Arithmetic between a quantity and a NumPy array of numbers raises** (breaking):
+  This covers operators and universal functions; functions such as `np.dot` and `np.where` treat a quantity as any object.
   `samples * Volt(1)` used to return an array of objects, with one `Voltage` per element, and now raises `TypeError`.
   It is the same for a vector, and for a pandas column of numbers.
   NumPy numbers, arrays of objects, and comparisons behave as before.
