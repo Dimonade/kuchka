@@ -19,6 +19,10 @@ See the `Stability` section in `README.md` for what versioning means.
   `min`, `max`, `sum`, `mean`, `std`, `rms` and `peak_to_peak` return a quantity, comparisons and `is_close` return a mask.
   See [Array quantities](docs/concepts/arrays.md).
 
+- **Array algebra:**
+  `+`, `-`, `abs` and `*`, `/`, `**` work element by element, with the result type that the registry gives the scalars, so `voltages * currents` is a `QuantityArray[Power]`.
+  The signatures are generated, and a type checker refuses the pairs that raise.
+
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.
 

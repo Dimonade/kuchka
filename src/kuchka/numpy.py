@@ -37,6 +37,8 @@ QuantityArray(Voltage, [3297, 3304, 3300] mV)
 
 from __future__ import annotations
 
+import operator
+from fractions import Fraction
 from numbers import Number
 from typing import TYPE_CHECKING
 from typing import Any
@@ -53,14 +55,18 @@ except ImportError as exc:  # pragma: no cover -- the module is for installs wit
     msg = "Install kuchka[numpy] to use array quantities"
     raise ImportError(msg) from exc
 
+from kuchka._array_operators import _QuantityArrayOperators
+from kuchka.errors import DivisionByZeroError
 from kuchka.errors import IncompatibleDimensionError
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.numpy_boundary import ElementwiseContainer
 from kuchka.internal.typing import override
+from kuchka.numeric import Numeric
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.linear import _LinearT
 from kuchka.quantities.base.shapes import shape_of
 from kuchka.quantities.base.storage import ScalarQuantity
+from kuchka.quantities.proportion import Proportion
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -178,7 +184,9 @@ def _require_finite(data: NDArray[np.float64], unit: UnitDef) -> None:
     raise InvalidMeasurementError(msg)
 
 
-class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
+class QuantityArray(
+    ElementwiseContainer, _QuantityArrayOperators[_LinearT], Generic[_LinearT]
+):
     """Readings of one linear quantity, in one read-only buffer of `float64`.
 
     Build one with `of` for samples in a unit, or with `from_canonical` for samples in
@@ -188,6 +196,11 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
 
     A comparison with a quantity of its type, or with another such array, gives a
     boolean mask, and a comparison with a number or with another quantity raises.
+
+    Arrays of one quantity add and subtract, and products, quotients, and powers have
+    the type that the registry gives the scalars, in one new buffer.
+    A dimensionless result is a read-only NumPy array.
+    Arrays of two lengths do not combine, and nothing broadcasts.
 
     It has no truth value, no hash, and no iteration, and NumPy functions refuse it.
     Numbers leave it through `float_in` and `canonical`.
@@ -637,6 +650,145 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
         within: NDArray[np.bool_] = np.less_equal(distance, limit)
         return within
 
+    # Sums keep the type, so they are written here; the products, whose type the
+    # registry gives, are the generated overloads of `_QuantityArrayOperators`.
+
+    def __add__(self, other: _LinearT | Self) -> Self:
+        """Return the elementwise sum, shown in the unit of the left operand.
+
+        `other` is an array of the same type and length, or one quantity of it.
+
+        Examples
+        --------
+        >>> from kuchka import Millivolt
+        >>> from kuchka import Voltage
+        >>> from kuchka.units import MILLIVOLT
+        >>> raw = QuantityArray.of(Voltage, [1252, 1248], MILLIVOLT)
+        >>> raw - Millivolt(1250)
+        QuantityArray(Voltage, [2, -2] mV)
+
+        """
+        return cast("Self", self._summed(np.add, "add", other, reflected=False))
+
+    def __radd__(self, other: _LinearT) -> Self:
+        return cast("Self", self._summed(np.add, "add", other, reflected=True))
+
+    def __sub__(self, other: _LinearT | Self) -> Self:
+        return cast(
+            "Self", self._summed(np.subtract, "subtract", other, reflected=False)
+        )
+
+    def __rsub__(self, other: _LinearT) -> Self:
+        return cast(
+            "Self", self._summed(np.subtract, "subtract", other, reflected=True)
+        )
+
+    def __neg__(self) -> Self:
+        return self._holding(_locked(np.negative(self._data)))
+
+    def __pos__(self) -> Self:
+        return self
+
+    def __abs__(self) -> Self:
+        return self._holding(_locked(np.abs(self._data)))
+
+    def _holding(self, data: NDArray[np.float64], unit: UnitDef | None = None) -> Self:
+        """Return an array of the same type over `data`."""
+        made = self._make(self._kind, data, self._unit if unit is None else unit)
+        return cast("Self", made)
+
+    def _summed(
+        self, ufunc: np.ufunc, operation: str, other: object, *, reflected: bool
+    ) -> Any:  # noqa: ANN401 -- an array, or `NotImplemented`
+        """Return the sum or the difference with an array or a quantity."""
+        if not isinstance(other, _COMPARED):
+            return NotImplemented
+        numbers = self._operand(other, operation)
+        unit = self._unit
+        if reflected and isinstance(other, LinearQuantity):
+            unit = other.unit
+        left, right = (numbers, self._data) if reflected else (self._data, numbers)
+        return self._holding(_computed(operation, ufunc, left, right), unit)
+
+    @override
+    def _operate(self, method: str, other: object) -> Any:  # noqa: ANN401
+        """Return a product, a quotient, or a power, which the registry types.
+
+        One scalar operation on a sample of one gives the type of the result, the
+        unit it shows in, the factor of the rule, and the error of a refused pair.
+        """
+        if method == "__pow__":
+            return self._powered(other)
+        if isinstance(other, np.integer | np.floating):
+            other = other.item()
+        reflected = method in {"__rmul__", "__rtruediv__"}
+        divides = method in {"__truediv__", "__rtruediv__"}
+        values: NDArray[np.float64] | None = None
+        # The unit the other side contributes to the factor, per unit of this one.
+        theirs = Fraction(1)
+        beside: object = other
+        if isinstance(other, QuantityArray):
+            if len(other) != len(self):
+                msg = f"the arrays hold {len(self)} and {len(other)} samples."
+                raise ValueError(msg)
+            beside, values = other.kind.of(1, other.unit), other.canonical
+            theirs = 1 / other.unit.scale if divides else other.unit.scale
+        elif not isinstance(other, LinearQuantity | Proportion | Numeric):
+            return NotImplemented
+        sample = self._kind.of(1, self._unit)
+        left, right = (beside, sample) if reflected else (sample, beside)
+        apply = operator.truediv if divides else operator.mul
+        result = apply(cast("Any", left), cast("Any", right))
+        if divides:
+            self._require_divisor(other, reflected=reflected)
+        if reflected and divides:
+            # `other / array`: the samples divide the factor.
+            factor = _canonical(result) * self._unit.scale
+            data = _computed("divide", np.true_divide, _as_float(factor), self._data)
+            return _wrapped(result, data)
+        factor = _canonical(result) / (self._unit.scale * theirs)
+        data = self._data
+        if values is not None:
+            ufunc = np.true_divide if divides else np.multiply
+            operation = "divide" if divides else "multiply"
+            data = _computed(operation, ufunc, data, values)
+        if factor != 1 or values is None:
+            data = _rescaled(data, factor)
+        return _wrapped(result, data)
+
+    def _require_divisor(self, other: object, *, reflected: bool) -> None:
+        """Raise `DivisionByZeroError` if a divisor among the samples is zero.
+
+        A divisor that is one quantity or number has been refused by the scalars.
+        """
+        if reflected:
+            divisors = self
+        elif isinstance(other, QuantityArray):
+            divisors = other
+        else:
+            return
+        if divisors.canonical.all():
+            return
+        index = int(np.argmin(divisors.canonical != 0))
+        dividend = other
+        if not reflected:
+            # A sample that is not finite has no quantity to name it with.
+            mine = self._data[index]
+            dividend = self[index] if np.isfinite(mine) else mine
+        raise DivisionByZeroError(dividend, divisors[index])
+
+    def _powered(self, exponent: object) -> Any:  # noqa: ANN401
+        """Return each sample to the power of `exponent`, for 2, 3, or 4."""
+        if type(exponent) is not int or exponent not in _POWERS:
+            msg = f"an array is raised to 2, 3, or 4, not to {exponent!r}."
+            raise TypeError(msg)
+        result = cast("Any", self._kind.of(1, self._unit)) ** exponent
+        factor = _canonical(result) / self._unit.scale**exponent
+        data = _computed("raise to a power", np.power, self._data, exponent)
+        if factor != 1:
+            data = _rescaled(data, factor)
+        return _wrapped(result, data)
+
     def _refuse(self, what: str) -> NoReturn:
         msg = (
             f"{what} of a QuantityArray is not defined: take the numbers with "
@@ -650,8 +802,11 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
     def __reversed__(self) -> NoReturn:
         self._refuse("iteration")
 
-    def __array__(self, *args: object, **kwargs: object) -> NoReturn:
-        self._refuse("a plain NumPy array")
+    if not TYPE_CHECKING:
+        # Declared at run time only, for the message: to NumPy's stubs a class with
+        # `__array__` is array-like, and a checker would accept what raises.
+        def __array__(self, *args: object, **kwargs: object) -> NoReturn:
+            self._refuse("a plain NumPy array")
 
     def __bool__(self) -> NoReturn:
         msg = (
@@ -695,6 +850,60 @@ class QuantityArray(ElementwiseContainer, Generic[_LinearT]):
     def _numbers_shown(self) -> str:
         """Return the samples in `unit`, to the digits a reader needs."""
         return ", ".join(f"{x:.12g}" for x in self.float_in(self._unit).tolist())
+
+
+_POWERS = (2, 3, 4)
+"""The exponents an array takes."""
+
+
+def _computed(
+    operation: str, ufunc: np.ufunc, *operands: object
+) -> NDArray[np.float64]:
+    """Return one ufunc of the operands in a new read-only buffer.
+
+    A result that leaves the floats raises, so no value that is not finite comes out
+    of finite samples.
+    """
+    try:
+        with np.errstate(over="raise", invalid="raise", divide="raise"):
+            return _locked(ufunc(*operands, dtype=_DTYPE))
+    except FloatingPointError as exc:
+        msg = f"cannot {operation} the samples: {exc}."
+        raise InvalidMeasurementError(msg) from exc
+
+
+def _as_float(factor: Fraction) -> float:
+    """Return an exact factor as the nearest float, or raise if it is beyond them."""
+    try:
+        return float(factor)
+    except OverflowError as exc:
+        msg = "the other operand is beyond the range of a float."
+        raise InvalidMeasurementError(msg) from exc
+
+
+def _rescaled(data: NDArray[np.float64], factor: Fraction) -> NDArray[np.float64]:
+    """Return `data` times an exact factor, rounded once where a float allows it."""
+    scale = _as_float(factor)
+    if factor.numerator == 1:
+        return _computed("scale", np.true_divide, data, float(factor.denominator))
+    return _computed("scale", np.multiply, data, scale)
+
+
+def _canonical(result: object) -> Fraction:
+    """Return the canonical magnitude of the result of a scalar operation."""
+    if isinstance(result, Fraction):
+        return result
+    quantity = cast("LinearQuantity", result)
+    _require_kind(type(quantity))
+    return quantity.value_in(type(quantity).canonical_unit)
+
+
+def _wrapped(result: object, data: NDArray[np.float64]) -> Any:  # noqa: ANN401
+    """Return `data` as the container of what `result` is a sample of."""
+    if isinstance(result, Fraction):
+        return data
+    quantity = cast("LinearQuantity", result)
+    return QuantityArray._make(type(quantity), data, quantity.unit)
 
 
 _COMPARED = (ScalarQuantity, QuantityArray, Number, np.ndarray, np.generic)

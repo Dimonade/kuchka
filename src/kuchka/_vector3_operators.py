@@ -290,7 +290,7 @@ if TYPE_CHECKING:
 
 
 class _Vector3Operators(Generic[_LinearT]):
-    """The operators of `Vector3`, which the container implements in `_operate`."""
+    """The operators of `Vector3`, implemented by its `_operate`."""
 
     __slots__ = ()
 
