@@ -46,6 +46,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
     from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
@@ -71,6 +72,8 @@ class TemperatureDelta(LinearQuantity):
     def __mul__(self, other: MolarHeatCapacity) -> MolarEnergy: ...
     @overload
     def __mul__(self, other: Proportion) -> TemperatureDelta: ...
+    @overload
+    def __mul__(self, other: ReciprocalTemperature) -> Fraction: ...
     @overload
     def __mul__(self, other: SpecificHeatCapacity) -> SpecificEnergy: ...
     @overload
@@ -109,6 +112,22 @@ class TemperatureDelta(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    # BEGIN GENERATED __rtruediv__
+    @overload
+    def __rtruediv__(self, other: Numeric) -> ReciprocalTemperature: ...
+    @overload
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction:
+        return super().__rtruediv__(other)
 
 
 _register(TEMPERATURE_DELTA, TemperatureDelta)

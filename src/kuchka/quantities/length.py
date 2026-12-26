@@ -88,6 +88,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
@@ -193,7 +194,11 @@ class Length(LinearQuantity):
     @overload
     def __truediv__(self, other: Length) -> Proportion: ...
     @overload
+    def __truediv__(self, other: LengthTemperature) -> ReciprocalTemperature: ...
+    @overload
     def __truediv__(self, other: Proportion) -> Length: ...
+    @overload
+    def __truediv__(self, other: ReciprocalTemperature) -> LengthTemperature: ...
     @overload
     def __truediv__(self, other: Snap) -> TimeFourthPower: ...
     @overload

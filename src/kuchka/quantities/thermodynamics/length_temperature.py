@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import ReciprocalTemperature
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
@@ -51,6 +52,8 @@ class LengthTemperature(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: Proportion) -> LengthTemperature: ...
+    @overload
+    def __mul__(self, other: ReciprocalTemperature) -> Length: ...
     @overload
     def __mul__(self, other: ThermalConductivity) -> Power: ...
     @overload
