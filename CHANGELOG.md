@@ -9,6 +9,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **British thermal units:** `BritishThermalUnit` is the International Table default;
+  `ThermochemicalBritishThermalUnit` names the thermochemical definition.
+  Heat capacity and specific heat capacity include the corresponding per-Fahrenheit units.
+
 - **Reciprocal temperature:**
   `ReciprocalTemperature` represents the inverse of a temperature difference, with units such as `K⁻¹`, `°C⁻¹`, and `°F⁻¹`.
   `1 / DeltaKelvin(5)` now produces `PerKelvin(0.2)`, and common dimensional equivalents such as `Proportion / TemperatureDelta` resolve to the same type.

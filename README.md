@@ -935,7 +935,7 @@ The units of `kuchka.units.mechanics`.
 | Pressure             | `Pascal`, `Hectopascal`, `Kilopascal`, `Megapascal`, `Gigapascal`, `Bar`, `Millibar`, `Atmosphere`, `PoundPerSquareInch`, `KilopoundPerSquareInch`            |
 | Stress               | the units of Pressure, reached with `Pressure.to_stress()`                                                                                                    |
 | Energy               | `Picojoule` through `Petajoule`, `Electronvolt` through `Teraelectronvolt`, `MilliwattHour` through `KilowattHour`                                            |
-| _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `TonneOfTNT` through `MegatonneOfTNT`                                                                                        |
+| _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `BritishThermalUnit`, `TonneOfTNT` through `MegatonneOfTNT`                                                                  |
 | Power                | `Picowatt` through `Petawatt`, `Horsepower`, `MetricHorsepower`, `JoulePerMinute`, `JoulePerHour`, `KilojoulePerHour`, `MegajoulePerHour`, `GigajoulePerHour` |
 | Power level          | `DecibelWatt`, `DecibelMilliwatt`                                                                                                                             |
 | Torque               | `NewtonMetre`, `MillinewtonMetre`, `KilonewtonMetre`, `PoundForceFoot`, `PoundForceInch`, `JoulePerTurn`                                                      |
@@ -1001,16 +1001,16 @@ The units of `kuchka.units.temporal`.
 
 The units of `kuchka.units.thermodynamics`.
 
-| Quantity             | Representative units                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Heating Rate         | `KelvinPerSecond`, `CelsiusPerMinute`, `FahrenheitPerMinute`, and the per-second, per-minute, and per-hour units |
-| Heat capacity        | `JoulePerKelvin`, `KilojoulePerKelvin`, `ThermochemicalCaloriePerKelvin`, `KilocaloriePerKelvin`                 |
-| Specific heat        | `JoulePerKilogramKelvin`, `KilojoulePerKilogramKelvin`, `ThermochemicalCaloriePerGramKelvin`                     |
-| Heat flux            | `WattPerSquareMetre`, `KilowattPerSquareMetre`, `MilliwattPerSquareCentimetre`                                   |
-| Thermal conductivity | `WattPerMetreKelvin`, `MilliwattPerMetreKelvin`, `WattPerCentimetreKelvin`                                       |
-| Temperature gradient | `KelvinPerMetre`, `KelvinPerKilometre`, `CelsiusPerKilometre`, `FahrenheitPerFoot`, and the per-length family    |
-| Entropy              | `HeatCapacity.to_entropy()`, and `ENTROPY_UNITS` for the same units as text                                      |
-| Specific entropy     | `SpecificHeatCapacity.to_specific_entropy()`, and `SPECIFIC_ENTROPY_UNITS`                                       |
+| Quantity             | Representative units                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Heating Rate         | `KelvinPerSecond`, `CelsiusPerMinute`, `FahrenheitPerMinute`, and the per-second, per-minute, and per-hour units                     |
+| Heat capacity        | `JoulePerKelvin`, `KilojoulePerKelvin`, `ThermochemicalCaloriePerKelvin`, `KilocaloriePerKelvin`, `BritishThermalUnitPerFahrenheit`  |
+| Specific heat        | `JoulePerKilogramKelvin`, `KilojoulePerKilogramKelvin`, `ThermochemicalCaloriePerGramKelvin`, `BritishThermalUnitPerPoundFahrenheit` |
+| Heat flux            | `WattPerSquareMetre`, `KilowattPerSquareMetre`, `MilliwattPerSquareCentimetre`                                                       |
+| Thermal conductivity | `WattPerMetreKelvin`, `MilliwattPerMetreKelvin`, `WattPerCentimetreKelvin`                                                           |
+| Temperature gradient | `KelvinPerMetre`, `KelvinPerKilometre`, `CelsiusPerKilometre`, `FahrenheitPerFoot`, and the per-length family                        |
+| Entropy              | `HeatCapacity.to_entropy()`, and `ENTROPY_UNITS` for the same units as text                                                          |
+| Specific entropy     | `SpecificHeatCapacity.to_specific_entropy()`, and `SPECIFIC_ENTROPY_UNITS`                                                           |
 
 Most SI-derived families expose a selected set of SI prefixes appropriate to their engineering use.
 The README does not list every prefix individually; the API reference contains the complete constructor and unit vocabulary.
