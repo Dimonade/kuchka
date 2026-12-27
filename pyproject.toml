@@ -384,6 +384,7 @@ commands = [
     "tests/behaviour/test_numpy_operands.py",
     "tests/contract/test_numpy_is_optional.py",
     "tests/behaviour/arrays",
+    "tests/docs/test_operations_chart.py",
   ],
   [
     "pytest",

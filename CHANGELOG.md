@@ -9,6 +9,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **[Operations by shape](docs/concepts/operations.md):** a chart of what each operation gives for a quantity, a vector, and an array, with every cell run by a test.
+
 - **The `numpy` extra:**
   `pip install "kuchka[numpy]"` installs NumPy 2.0 or later for `kuchka.numpy`, the module of the array quantities.
   `import kuchka` imports no NumPy.

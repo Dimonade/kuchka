@@ -435,6 +435,20 @@ class QuantityArray(
         """Raise `InvalidConversionError` unless `unit` is a unit of `kind`."""
         self._kind.of(0, self._kind.canonical_unit).value_in(unit)
 
+    def format_parts(self, format_spec: str = "") -> tuple[tuple[str, ...], str]:
+        """Return the formatted magnitude of every sample, and their unit symbol.
+
+        Examples
+        --------
+        >>> from kuchka import Voltage
+        >>> from kuchka.units import MILLIVOLT
+        >>> QuantityArray.of(Voltage, [3297, 3310], MILLIVOLT).format_parts(".1f")
+        (('3297.0', '3310.0'), 'mV')
+
+        """
+        parts = tuple(self._number(x, format_spec) for x in self._data.tolist())
+        return parts, self._unit.symbol
+
     def _scalar(self, value: float) -> _LinearT:
         """Return a number in the unit of the array as a quantity."""
         return self._kind.of(value, self._unit)

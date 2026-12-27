@@ -89,7 +89,9 @@ The samples are `float64` in the unit they were given in.
 Compare computed values with `is_close` and a tolerance:
 
 ```python
-rail.is_close(Millivolt(3300), tolerance=Millivolt(5)).tolist()  # [True, False, False, True]
+rail.is_close(
+    Millivolt(3300), tolerance=Millivolt(5)
+).tolist()  # [True, False, False, True]
 ```
 
 The first design of the array stored samples in the canonical unit of the quantity.
