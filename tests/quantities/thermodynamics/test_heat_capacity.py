@@ -112,6 +112,21 @@ def test_a_heat_capacity_does_not_mix_with_other_kinds() -> None:
         hc.JoulePerKelvin(1) + Joule(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 
 
+def test_british_thermal_unit_heat_capacities_are_exact() -> None:
+    assert hc.BritishThermalUnitPerFahrenheit(1) == hc.JoulePerKelvin(
+        Fraction(474775133679, 250000000)
+    )
+    assert hc.ThermochemicalBritishThermalUnitPerFahrenheit(1) == hc.JoulePerKelvin(
+        Fraction(23722880951, 12500000)
+    )
+    assert shc.BritishThermalUnitPerPoundFahrenheit(1) == (
+        shc.JoulePerKilogramKelvin(Fraction(20934, 5))
+    )
+    assert shc.ThermochemicalBritishThermalUnitPerPoundFahrenheit(1) == (
+        shc.JoulePerKilogramKelvin(4184)
+    )
+
+
 def test_the_units_are_exact() -> None:
     assert hc.KilojoulePerKelvin(1) == hc.JoulePerKelvin(1000)
     assert shc.KilojoulePerKilogramKelvin(1) == shc.JoulePerKilogramKelvin(1000)
