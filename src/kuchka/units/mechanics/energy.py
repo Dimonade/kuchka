@@ -221,6 +221,7 @@ See Also
 from __future__ import annotations
 
 from decimal import Decimal
+from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from kuchka.dimensions import ENERGY
@@ -1049,6 +1050,63 @@ def ThermochemicalCalorie(value: Numeric) -> Energy:
     return Energy.of(value, THERMOCHEMICAL_CALORIE)
 
 
+# British thermal units:
+# - International Table is the default,
+# - thermochemical must be specified explicitly.
+# This follows the Calorie and Thermal Calorie precedent.
+
+BRITISH_THERMAL_UNIT = UnitDef(
+    "international_table_british_thermal_unit",
+    "btu",
+    Decimal("1055.05585262"),
+    ENERGY,
+)
+THERMOCHEMICAL_BRITISH_THERMAL_UNIT = UnitDef(
+    "thermochemical_british_thermal_unit",
+    "btu th",
+    # 4184 J/(kg·K) × 0.45359237 kg/lb × 5/9 K/°F.
+    Fraction(4184) * Fraction(45359237, 100_000_000) * Fraction(5, 9),
+    ENERGY,
+    words=("btu thermochemical",),
+)
+
+
+def BritishThermalUnit(value: Numeric) -> Energy:
+    """Construct an Energy from the International Table British thermal unit.
+
+    The International Table definition is the default, at exactly 1055.05585262 J.
+
+    Parameters
+    ----------
+    value : Numeric
+        Energy magnitude in International Table British thermal units.
+
+    Returns
+    -------
+    Energy
+        Energy represented in International Table British thermal units.
+
+    """
+    return Energy.of(value, BRITISH_THERMAL_UNIT)
+
+
+def ThermochemicalBritishThermalUnit(value: Numeric) -> Energy:
+    """Construct an Energy from thermochemical British thermal units.
+
+    Parameters
+    ----------
+    value : Numeric
+        Energy magnitude in thermochemical British thermal units.
+
+    Returns
+    -------
+    Energy
+        Energy represented in thermochemical British thermal units.
+
+    """
+    return Energy.of(value, THERMOCHEMICAL_BRITISH_THERMAL_UNIT)
+
+
 # TNT Equivalent.
 
 TONNE_OF_TNT = UnitDef(
@@ -1185,6 +1243,8 @@ ENERGY_UNITS: Mapping[str, Callable[[Numeric], Energy]] = unit_table(
         KILOWATT_HOUR: KilowattHour,
         ERG: Erg,
         THERMOCHEMICAL_CALORIE: ThermochemicalCalorie,
+        BRITISH_THERMAL_UNIT: BritishThermalUnit,
+        THERMOCHEMICAL_BRITISH_THERMAL_UNIT: ThermochemicalBritishThermalUnit,
         KILOCALORIE: Kilocalorie,
         TONNE_OF_TNT: TonneOfTNT,
         KILOTONNE_OF_TNT: KilotonneOfTNT,
@@ -1233,6 +1293,7 @@ There is one run for each family of prefixed units, smallest first.
 """
 
 __all__ = [
+    "BRITISH_THERMAL_UNIT",
     "ELECTRONVOLT",
     "ENERGY_LADDERS",
     "ENERGY_UNITS",
@@ -1259,9 +1320,11 @@ __all__ = [
     "PICOJOULE",
     "TERAELECTRONVOLT",
     "TERAJOULE",
+    "THERMOCHEMICAL_BRITISH_THERMAL_UNIT",
     "THERMOCHEMICAL_CALORIE",
     "TONNE_OF_TNT",
     "WATT_HOUR",
+    "BritishThermalUnit",
     "Calorie",
     "Electronvolt",
     "Erg",
@@ -1287,6 +1350,7 @@ __all__ = [
     "Picojoule",
     "Teraelectronvolt",
     "Terajoule",
+    "ThermochemicalBritishThermalUnit",
     "ThermochemicalCalorie",
     "TonneOfTNT",
     "WattHour",
