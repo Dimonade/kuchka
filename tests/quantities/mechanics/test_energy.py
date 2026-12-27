@@ -7,6 +7,7 @@ the `Power * Time` relationship, its inverses, and pulse-scale prefix arithmetic
 """
 
 from decimal import Decimal
+from fractions import Fraction
 
 from kuchka import Energy
 from kuchka.units.mechanics import energy as energy_units
@@ -73,6 +74,15 @@ def test_calorie_matches_joules():
 def test_thermochemical_calorie_is_smaller_than_the_food_calorie():
     assert energy_units.ThermochemicalCalorie(1) == energy_units.Joule(Decimal("4.184"))
     assert energy_units.ThermochemicalCalorie(1000) == energy_units.Calorie(1)
+
+
+def test_british_thermal_unit_definitions_are_exact() -> None:
+    assert energy_units.BritishThermalUnit(1) == energy_units.Joule(
+        Decimal("1055.05585262")
+    )
+    assert energy_units.ThermochemicalBritishThermalUnit(1) == energy_units.Joule(
+        Fraction(23722880951, 22500000)
+    )
 
 
 def test_gigajoule_and_terajoule_scale_correctly():

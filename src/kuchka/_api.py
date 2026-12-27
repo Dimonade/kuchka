@@ -168,6 +168,9 @@ from kuchka.units import BecquerelPerSquareMetre
 from kuchka.units import Bel
 from kuchka.units import Bit
 from kuchka.units import BitPerSecond
+from kuchka.units import BritishThermalUnit
+from kuchka.units import BritishThermalUnitPerFahrenheit
+from kuchka.units import BritishThermalUnitPerPoundFahrenheit
 from kuchka.units import Byte
 from kuchka.units import BytePerSecond
 from kuchka.units import Calorie
@@ -998,6 +1001,9 @@ from kuchka.units import Terajoule
 from kuchka.units import Teravolt
 from kuchka.units import Terawatt
 from kuchka.units import Tesla
+from kuchka.units import ThermochemicalBritishThermalUnit
+from kuchka.units import ThermochemicalBritishThermalUnitPerFahrenheit
+from kuchka.units import ThermochemicalBritishThermalUnitPerPoundFahrenheit
 from kuchka.units import ThermochemicalCalorie
 from kuchka.units import ThermochemicalCaloriePerGramKelvin
 from kuchka.units import ThermochemicalCaloriePerKelvin
@@ -1098,6 +1104,9 @@ __all__ = [
     "Bel",
     "Bit",
     "BitPerSecond",
+    "BritishThermalUnit",
+    "BritishThermalUnitPerFahrenheit",
+    "BritishThermalUnitPerPoundFahrenheit",
     "Byte",
     "BytePerSecond",
     "Calorie",
@@ -2024,6 +2033,9 @@ __all__ = [
     "Terawatt",
     "Tesla",
     "ThermalConductivity",
+    "ThermochemicalBritishThermalUnit",
+    "ThermochemicalBritishThermalUnitPerFahrenheit",
+    "ThermochemicalBritishThermalUnitPerPoundFahrenheit",
     "ThermochemicalCalorie",
     "ThermochemicalCaloriePerGramKelvin",
     "ThermochemicalCaloriePerKelvin",
