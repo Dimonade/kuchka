@@ -51,6 +51,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Changed
 
+- **A quantity scaled by a `Proportion` stays in its own unit,** as when a number scales it: `Millivolt(500) * Percent(50)` is `250 mV`, and used to show as `0.25 V`.
+  It is the same for a vector, an array, and a trace.
+
 - **A vector scales by any quantity its components scale by** (with `*` and `/`), not only by a time, a mass, a charge, or a frequency, so `voltages * Ampere(2)` is a vector of `Power`.
 
 - **A vector has `to`, `float_in`, and `format_parts`,** as a quantity has.
