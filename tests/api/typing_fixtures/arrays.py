@@ -9,14 +9,19 @@ from numpy.typing import NDArray
 
 from kuchka import Ampere
 from kuchka import Current
+from kuchka import Hertz
 from kuchka import Power
 from kuchka import Proportion
 from kuchka import Resistance
+from kuchka import SamplePerSecond
+from kuchka import Second
 from kuchka import Temperature
+from kuchka import Time
 from kuchka import Volt
 from kuchka import Voltage
 from kuchka import VoltageSquared
 from kuchka.numpy import QuantityArray
+from kuchka.numpy import Trace
 from kuchka.units import MILLIVOLT
 from kuchka.units import VOLT
 
@@ -65,3 +70,26 @@ wrong = capture > Ampere(1)  # type: ignore[operator]
 capture.is_close(Volt(1), tolerance=Ampere(1))  # type: ignore[arg-type]
 QuantityArray.from_canonical(Temperature, [1.0])  # type: ignore[type-var]
 np.median(capture)  # type: ignore[call-overload]
+
+# A trace: what is accepted, and what it is.
+record: Trace[Voltage] = Trace.at_rate(capture, SamplePerSecond(10))
+logged: Trace[Voltage] = Trace.at_interval(
+    capture, Second(1).to_sampling_period(), start=Second(-1)
+)
+cut: Trace[Voltage] = record[1:].between(Second(0), Second(1))
+first: Voltage = record[0]
+at: Time = record.time_at(0)
+found: int = record.index_at(at, rounding="floor")
+combined: Trace[Voltage] = Volt(1) - record + logged * 2 - Volt(1)
+multiplied: Trace[Power] = record.with_samples(record.samples * currents)
+axis: QuantityArray[Time] = record.times()
+
+# And what is wrong.
+amperes: Trace[Current] = record.with_samples(currents)
+record + amperes  # type: ignore[operator]
+record * Ampere(1)  # type: ignore[operator]
+record * record  # type: ignore[operator]
+record.index_at(at, rounding="up")  # type: ignore[arg-type]
+Trace.at_rate(capture, Hertz(1))  # type: ignore[arg-type]
+Trace.at_interval(capture, Second(1))  # type: ignore[arg-type]
+masked = record > Volt(1)  # type: ignore[operator]

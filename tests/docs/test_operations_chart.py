@@ -19,17 +19,23 @@ import numpy as np
 
 import kuchka
 from kuchka.numpy import QuantityArray
+from kuchka.numpy import Trace
 from kuchka.units import AMPERE
 from kuchka.units import MILLIVOLT
 from kuchka.units import VOLT
 
 CHART = Path(__file__).parents[2] / "docs" / "concepts" / "operations.md"
 ROW = re.compile(r"^\| `([^`]+)` \|(.+)\|$")
-SHAPES = ("scalar", "vector", "array")
+SHAPES = ("scalar", "vector", "array", "trace")
 
 
 def _namespace(shape: str) -> dict[str, object]:
     """Return `x`, `y`, a current `i`, and the constants of one column."""
+
+    def on_a_grid(values: list[int]) -> Trace[kuchka.Voltage]:
+        samples = QuantityArray.of(kuchka.Voltage, values, VOLT)
+        return Trace.at_interval(samples, kuchka.Second(1).to_sampling_period())
+
     x, y, i = {
         "scalar": (kuchka.Volt(2), kuchka.Volt(1), kuchka.Ampere(2)),
         "vector": (
@@ -42,6 +48,11 @@ def _namespace(shape: str) -> dict[str, object]:
             QuantityArray.of(kuchka.Voltage, [1, 1, 1], VOLT),
             QuantityArray.of(kuchka.Current, [1, 1, 1], AMPERE),
         ),
+        "trace": (
+            on_a_grid([1, 2, 3]),
+            on_a_grid([1, 1, 1]),
+            QuantityArray.of(kuchka.Current, [1, 1, 1], AMPERE),
+        ),
     }[shape]
     return {
         "x": x,
@@ -51,6 +62,7 @@ def _namespace(shape: str) -> dict[str, object]:
         "Volt": kuchka.Volt,
         "Ampere": kuchka.Ampere,
         "Percent": kuchka.Percent,
+        "Second": kuchka.Second,
         "VOLT": VOLT,
         "MILLIVOLT": MILLIVOLT,
     }
@@ -62,6 +74,8 @@ def describe(expression: str, shape: str) -> str:  # noqa: PLR0911 -- one per wo
         result = eval(expression, _namespace(shape))  # noqa: S307 -- our own page
     except Exception as error:  # noqa: BLE001 -- the error is what is described
         return type(error).__name__
+    if isinstance(result, Trace):
+        return f"trace[{result.kind.__name__}]"
     if isinstance(result, QuantityArray):
         return f"array[{result.kind.__name__}]"
     if isinstance(result, kuchka.Vector3):
@@ -91,7 +105,7 @@ CELLS = _cells()
 
 
 def test_the_chart_is_read():
-    assert len(CELLS) > 100  # noqa: PLR2004 -- many rows of three
+    assert len(CELLS) > 100  # noqa: PLR2004 -- many rows, one cell for each shape
 
 
 @pytest.mark.parametrize(
