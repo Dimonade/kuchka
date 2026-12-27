@@ -733,11 +733,27 @@ class QuantityArray(
     def __neg__(self) -> Self:
         return self._holding(_locked(np.negative(self._data)))
 
-    def __pos__(self) -> Self:
-        return self
-
     def __abs__(self) -> Self:
         return self._holding(_locked(np.abs(self._data)))
+
+    if not TYPE_CHECKING:
+        # Declared at run time only, for the message: a type checker rejects them.
+
+        def _refuse_floor(self, other: object) -> NoReturn:  # noqa: ARG002
+            """Refuse `//`, `%`, and `divmod`, which floats answer wrongly.
+
+            `0.3 // 0.1` is 2 in floating point and 3 exactly: a rounding in the
+            last bit moves a floor by a whole step.
+            """
+            msg = (
+                "a QuantityArray has no `//`, `%`, or `divmod`: on floats a sample "
+                "on a step boundary can land one step off. Use the scalars for an "
+                "exact answer, or `float_in(unit)` and NumPy."
+            )
+            raise TypeError(msg)
+
+        __floordiv__ = __rfloordiv__ = __mod__ = __rmod__ = _refuse_floor
+        __divmod__ = __rdivmod__ = _refuse_floor
 
     def _holding(self, data: NDArray[np.float64], unit: UnitDef | None = None) -> Self:
         """Return an array of the same type over `data`."""
@@ -751,6 +767,10 @@ class QuantityArray(
 
         The result is in the unit of the left operand.
         """
+        if isinstance(other, Numeric | np.integer | np.floating):
+            # The words of a scalar, which refuses a plain number in the same way.
+            zero = self._kind.of(0, self._unit)
+            zero._reject_naked_number(operation, other)  # noqa: SLF001
         if not isinstance(other, _COMPARED):
             return NotImplemented
         theirs: NDArray[np.float64] | float

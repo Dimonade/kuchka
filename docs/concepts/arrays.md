@@ -56,6 +56,7 @@ load = rail / current  # a QuantityArray[Resistance]
 sag = rail - rail.max()  # QuantityArray(Voltage, [-13, 0, -17, -10] mV)
 ```
 
+- There is no `//`, `%`, or `divmod`: on floats a sample on a step boundary can land one step off, as `0.3 // 0.1` is 2.
 - `+`, `-`, unary `-`, and `abs` keep the type and the unit of the left operand, between arrays of one quantity or with one quantity of it.
 - `*`, `/`, and `**` (2, 3, or 4) have the type the scalars have, with an array, a quantity, a number, or a `Proportion` on the other side. A pair that the scalars refuse is refused.
 - A dimensionless result is what it is for the scalars, so a ratio of two voltages is a `QuantityArray[Proportion]`.
