@@ -28,6 +28,7 @@ from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.display import render
 from kuchka.internal.numpy_boundary import array_ufunc
 from kuchka.internal.typing import override
+from kuchka.numeric import Numeric
 from kuchka.numeric import to_exact
 from kuchka.numeric import to_float
 from kuchka.quantities.base.units import _DisplayUnit
@@ -42,7 +43,6 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from kuchka.internal.unit_table import UnitTable
-    from kuchka.numeric import Numeric
 
 
 def _concrete_types(base: type | None = None) -> Iterator[type]:
@@ -166,6 +166,15 @@ class ScalarQuantity(Generic[_UnitT]):
     if not TYPE_CHECKING:
         # Declared at run time only: it changes what NumPy does, and no signature.
         __array_ufunc__ = array_ufunc
+
+        def __rsub__(self, other: object) -> object:
+            """Refuse `number - quantity` as `number + quantity` is refused.
+
+            Declared at run time only, so a type checker rejects both.
+            """
+            if isinstance(other, Numeric):
+                self._reject_naked_number("subtract", other)
+            return NotImplemented
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         """Check that a concrete quantity type is set up completely.

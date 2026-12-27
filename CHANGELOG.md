@@ -45,6 +45,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Changed
 
+- **`2 - Volt(1)` raises `InvalidMeasurementError`,** as `2 + Volt(1)` does, instead of `TypeError`, for every kind of quantity.
+
+- **A quantity is built from a NumPy integer** as from an `int`: `Volt(np.int16(3))` used to raise, although `Volt(1) * np.int16(3)` worked.
+
 - **Arithmetic between a quantity and a NumPy array of numbers raises** (breaking):
   This covers operators and universal functions; functions such as `np.dot` and `np.where` treat a quantity as any object.
   `samples * Volt(1)` used to return an array of objects, with one `Voltage` per element, and now raises `TypeError`.
