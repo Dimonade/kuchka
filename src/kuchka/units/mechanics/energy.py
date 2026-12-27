@@ -1064,7 +1064,7 @@ BRITISH_THERMAL_UNIT = UnitDef(
 THERMOCHEMICAL_BRITISH_THERMAL_UNIT = UnitDef(
     "thermochemical_british_thermal_unit",
     "btu th",
-    # 4184 J/(kg·K) × 0.45359237 kg/lb × 5/9 K/°F.
+    # 4184 J/(kg·K) x 0.45359237 kg/lb x 5/9 K/°F.
     Fraction(4184) * Fraction(45359237, 100_000_000) * Fraction(5, 9),
     ENERGY,
     words=("btu thermochemical",),
