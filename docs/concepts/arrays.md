@@ -115,6 +115,30 @@ Arithmetic carries a NaN through.
 Operators and universal functions between a quantity and an array of numbers raise.
 Other NumPy functions, such as `np.dot`, `np.where`, and `np.full`, treat a quantity as any Python object, and can build an array of objects.
 
+## Traces
+
+A `Trace` is an array with the times its samples were taken: a start, a sampling period, and their number, all must be exact.
+
+```python
+from kuchka import MegasamplePerSecond
+from kuchka import Microsecond
+from kuchka.numpy import Trace
+
+edge = Trace.at_rate(rail, MegasamplePerSecond(1), start=Microsecond(-2))
+edge.time_at(2)  # 0 µs
+edge.index_at(Microsecond(1))  # 3
+edge.between(
+    Microsecond(-1), Microsecond(1)
+).samples  # QuantityArray(Voltage, [3310, 3293] mV)
+edge[::2].sample_rate  # 500000 Sa/s
+```
+
+- `index_at` refuses a time between two samples unless `rounding` says what to take, and raises `IndexError` outside the record.
+- `between` takes the half-open window, which has to lie inside the record.
+- A slice with a step keeps every `k`-th sample with no filter against aliasing.
+- Traces add and subtract on one grid, else `GridMismatchError`; they take an offset of their quantity and scale by a number or a `Proportion`.
+- A trace has no comparisons: compare `samples`. Put a result back on the grid with `with_samples`, as in `edge.with_samples(edge.samples * current)`.
+
 ## Borrowing a buffer
 
 `QuantityArray.of` copies.

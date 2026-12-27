@@ -9,6 +9,10 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **`Trace[Q]`:**
+  A `QuantityArray` on an exact time grid, built with `Trace.at_rate` or `Trace.at_interval`, with `time_at`, `index_at`, `between`, slicing, decimation and `with_samples`.
+  Traces on two grids raise `GridMismatchError`.
+
 - **[Operations by shape](docs/concepts/operations.md):** a chart of what each operation gives for a quantity, a vector, and an array, with every cell run by a test.
 
 - **The `numpy` extra:**

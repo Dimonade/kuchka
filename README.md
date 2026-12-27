@@ -1265,6 +1265,7 @@ Application-level measurement errors derive from `MeasurementError`:
 | `AmbiguousKindError`            | arithmetic produces a dimension shared by several kinds, none of them principal                                 |
 | `BoundsError`                   | `Bounds` receives a measurement outside its range; also a `ValueError`                                          |
 | `ParseError`                    | `parse` receives text that is no measurement of the type, or a unit that two tables claim; also a `ValueError`  |
+| `GridMismatchError`             | two trace records of samples are not on the same time grid, happens when adding or substracting traces          |
 | `UnknownUnitError`              | `parse` receives a unit that the quantity type does not have                                                    |
 
 Catching `MeasurementError` handles the whole family at once.
