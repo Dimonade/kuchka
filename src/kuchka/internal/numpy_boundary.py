@@ -9,7 +9,7 @@ from typing import Any
 
 
 class ElementwiseContainer:
-    """A container that compares its elements with a quantity, one by one.
+    """A container that answers an ordering with a quantity itself.
 
     A quantity leaves an ordering comparison with such a container to the container,
     so `Volt(5) < samples` and `samples > Volt(5)` are the same question.
@@ -46,6 +46,14 @@ def array_ufunc(
     Python object.
     """
     import numpy as np  # noqa: PLC0415 -- NumPy is optional, and it is what calls this
+
+    # A reduction of one object returns it, so `np.max(vector)` would be the vector.
+    if method != "__call__" and hasattr(operand, "components"):
+        msg = (
+            f"cannot reduce a {type(operand).__name__} with NumPy: take the numbers "
+            "with `float_in(unit)`."
+        )
+        raise TypeError(msg)
 
     comparisons = (
         np.equal,

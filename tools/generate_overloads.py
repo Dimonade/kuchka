@@ -329,7 +329,6 @@ def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
         name=name,
         operators=f"kuchka._{name.lower()}_operators",
         kinds=_vector_kinds.KINDS,
-        operands=_vector_kinds.SCALES,
         with_quantities=True,
         scale_operand="Numeric | Proportion",
         reciprocals=False,

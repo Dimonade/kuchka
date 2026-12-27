@@ -60,14 +60,11 @@ def test_negation_and_absolute_value_keep_the_type_and_unit():
     array = millivolts(-3, 4)
     assert (-array).canonical.tolist() == [0.003, -0.004]
     assert abs(array).canonical.tolist() == [0.003, 0.004]
-    assert (+array) is array
     assert abs(array).unit == MILLIVOLT
 
 
 @pytest.mark.parametrize("operation", SUMS)
-@pytest.mark.parametrize(
-    "other", [Ampere(1), QuantityArray.of(Current, [1], AMPERE), 1]
-)
+@pytest.mark.parametrize("other", [Ampere(1), QuantityArray.of(Current, [1], AMPERE)])
 def test_only_the_same_quantity_is_added(operation, other):
     for left, right in ((millivolts(1), other), (other, millivolts(1))):
         with pytest.raises(IncompatibleDimensionError):
@@ -189,3 +186,24 @@ def test_a_quantity_beside_an_array_gives_arrays():
     assert (lengths / Time.of(2, Time.canonical_unit))[0] == Velocity.of(
         3, METRE_PER_SECOND
     )
+
+
+@pytest.mark.parametrize("operation", SUMS)
+@pytest.mark.parametrize("number", [0, 2.5, np.float64(1), np.int16(1)])
+def test_a_plain_number_in_a_sum_raises_as_with_a_quantity(operation, number):
+    for left, right in ((millivolts(1), number), (number, millivolts(1))):
+        with pytest.raises(InvalidMeasurementError, match="plain number"):
+            operation(left, right)
+
+
+@pytest.mark.parametrize("operation", [operator.floordiv, operator.mod, divmod])
+def test_there_is_no_floor_of_floats(operation):
+    array = millivolts(3)
+    for left, right in ((array, Millivolt(1)), (Millivolt(1), array), (array, array)):
+        with pytest.raises(TypeError, match="step boundary"):
+            operation(left, right)
+
+
+def test_an_array_has_no_unary_plus_as_a_quantity_has_none():
+    with pytest.raises(TypeError):
+        +millivolts(1)

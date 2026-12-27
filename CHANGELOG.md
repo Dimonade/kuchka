@@ -9,6 +9,8 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **[Operations by shape](docs/concepts/operations.md):** a chart of what each operation gives for a quantity, a vector, and an array, with every cell run by a test.
+
 - **The `numpy` extra:**
   `pip install "kuchka[numpy]"` installs NumPy 2.0 or later for `kuchka.numpy`, the module of the array quantities.
   `import kuchka` imports no NumPy.
@@ -44,6 +46,18 @@ See the `Stability` section in `README.md` for what versioning means.
   [Vectors](docs/concepts/vectors.md) sets it out, and [a stage move](docs/examples/stage_move/README.md) plans a move with them.
 
 ### Changed
+
+- **A vector scales by any quantity its components scale by** (with `*` and `/`), not only by a time, a mass, a charge, or a frequency, so `voltages * Ampere(2)` is a vector of `Power`.
+
+- **A vector has `to`, `float_in`, and `format_parts`,** as a quantity has.
+
+- **NumPy functions refuse a vector** (breaking): `np.max(v)` and `np.sum(v)` returned the whole vector.
+
+- **A plain number in a sum with a vector raises `InvalidMeasurementError`,** as with a quantity, and an ordering raises `TypeError` that says a vector has no order.
+
+- **`2 - Volt(1)` raises `InvalidMeasurementError`,** as `2 + Volt(1)` does, instead of `TypeError`, for every kind of quantity.
+
+- **A quantity is built from a NumPy integer** as from an `int`: `Volt(np.int16(3))` used to raise, although `Volt(1) * np.int16(3)` worked.
 
 - **Arithmetic between a quantity and a NumPy array of numbers raises** (breaking):
   This covers operators and universal functions; functions such as `np.dot` and `np.where` treat a quantity as any object.
