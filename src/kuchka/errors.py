@@ -135,6 +135,14 @@ class BoundsError(InvalidMeasurementError, ValueError):
     """
 
 
+class GridMismatchError(MeasurementError, ValueError):
+    """Two records of samples are not on the same time grid.
+
+    Traces add and subtract sample by sample, which means something only where the
+    samples were taken at the same times.
+    """
+
+
 class UnrepresentableDimensionError(MeasurementError):
     """Arithmetic produced a dimension with no registered engineering type.
 
@@ -205,6 +213,7 @@ __all__ = [
     "AmbiguousKindError",
     "BoundsError",
     "DivisionByZeroError",
+    "GridMismatchError",
     "IncompatibleDimensionError",
     "InvalidConversionError",
     "InvalidMeasurementError",
