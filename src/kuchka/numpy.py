@@ -599,7 +599,13 @@ class QuantityArray(
         return self._data, other.float_in(self._unit)
 
     def _refuse_operand(self, other: object, operation: str) -> NoReturn:
-        """Raise `IncompatibleDimensionError` for what is not this quantity."""
+        """Raise `IncompatibleDimensionError` for what is not this quantity.
+
+        What is no quantity, array, or number, such as a vector, raises `TypeError`.
+        """
+        if not isinstance(other, _COMPARED):
+            msg = f"cannot {operation} a QuantityArray and a {type(other).__name__}."
+            raise TypeError(msg)
         left = self._kind.of(0, self._unit)
         right = (
             other.kind.of(0, other.unit) if isinstance(other, QuantityArray) else other

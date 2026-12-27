@@ -65,8 +65,8 @@ from kuchka._vector2_operators import _Vector2Operators
 from kuchka._vector3_operators import _Vector3Operators
 from kuchka._vector_kinds import CROSS_RULES
 from kuchka._vector_kinds import KINDS
-from kuchka._vector_kinds import SCALES
 from kuchka.errors import IncompatibleDimensionError
+from kuchka.internal.numpy_boundary import ElementwiseContainer
 from kuchka.internal.numpy_boundary import array_ufunc
 from kuchka.internal.roots import square_root
 from kuchka.internal.typing import override
@@ -150,7 +150,7 @@ def _settle(owner: str, given: tuple[_LinearT, ...]) -> tuple[_LinearT, ...]:
     return tuple(_shown_in(c, first.unit) for c in given)
 
 
-class _Vector(Generic[_LinearT]):
+class _Vector(ElementwiseContainer, Generic[_LinearT]):
     """What `Vector2` and `Vector3` share: the algebra of the components."""
 
     __slots__ = ()
@@ -158,6 +158,37 @@ class _Vector(Generic[_LinearT]):
     if not TYPE_CHECKING:
         # Declared at run time only: it changes what NumPy does, and no signature.
         __array_ufunc__ = array_ufunc
+
+        # Declared at run time only, so that a type checker rejects what raises.
+
+        def __array__(self, *args: object, **kwargs: object) -> NoReturn:
+            """Refuse the NumPy functions that would treat a vector as one object.
+
+            `np.max(vector)` would return the vector itself, not its largest
+            component.
+            """
+            msg = (
+                f"a {type(self).__name__} is no NumPy array: take the numbers with "
+                "`float_in(unit)`."
+            )
+            raise TypeError(msg)
+
+        def _refuse_order(self, other: object) -> NoReturn:  # noqa: ARG002
+            msg = (
+                f"a {type(self).__name__} has no order: compare `norm()`, or one "
+                "component."
+            )
+            raise TypeError(msg)
+
+        __lt__ = __le__ = __gt__ = __ge__ = _refuse_order
+
+        def __radd__(self, other: object) -> object:
+            self._reject_number("add", other)
+            return NotImplemented
+
+        def __rsub__(self, other: object) -> object:
+            self._reject_number("subtract", other)
+            return NotImplemented
 
     @property
     def components(self) -> tuple[_LinearT, ...]:
@@ -193,6 +224,53 @@ class _Vector(Generic[_LinearT]):
     def __reduce__(self) -> tuple[type, tuple[_LinearT, ...]]:
         """Pickle and copy by the components, so that a restored vector is checked."""
         return type(self), self.components
+
+    def _reject_number(self, operation: str, other: object) -> None:
+        """Raise for a plain number in a sum, as a component of the vector does."""
+        if isinstance(other, Numeric):
+            self.components[0]._reject_naked_number(operation, other)  # noqa: SLF001
+
+    def to(self, unit: UnitDef) -> Self:
+        """Return the vector shown in `unit`.
+
+        The components are exact, so nothing is rounded.
+        Raises `InvalidConversionError` if `unit` is no unit of their type.
+
+        Examples
+        --------
+        >>> from kuchka import Metre
+        >>> from kuchka.units import MILLIMETRE
+        >>> Vector2(Metre(1), Metre(2)).to(MILLIMETRE)
+        Vector2(1000 mm, 2000 mm)
+
+        """
+        return self._from([c.to(unit) for c in self.components])
+
+    def float_in(self, unit: UnitDef) -> tuple[float, ...]:
+        """Return the components as floats in `unit`, as a quantity gives its own.
+
+        Examples
+        --------
+        >>> from kuchka import Metre
+        >>> from kuchka.units import MILLIMETRE
+        >>> Vector2(Metre(1), Metre(2)).float_in(MILLIMETRE)
+        (1000.0, 2000.0)
+
+        """
+        return tuple(c.float_in(unit) for c in self.components)
+
+    def format_parts(self, format_spec: str = "") -> tuple[tuple[str, ...], str]:
+        """Return the formatted magnitudes of the components, and their unit symbol.
+
+        Examples
+        --------
+        >>> from kuchka import Metre
+        >>> Vector2(Metre(1), Metre(2)).format_parts(".1f")
+        (('1.0', '2.0'), 'm')
+
+        """
+        parts = [c.format_parts(format_spec) for c in self.components]
+        return tuple(magnitude for magnitude, _ in parts), parts[0][1]
 
     @property
     def unit(self) -> UnitDef:
@@ -239,6 +317,7 @@ class _Vector(Generic[_LinearT]):
         """Return the sum, component by component; the types must be the same."""
         right = self._alongside("add", other)
         if right is None:
+            self._reject_number("add", other)
             return NotImplemented
         return self._from(
             [a + b for a, b in zip(self.components, right.components, strict=True)]
@@ -248,6 +327,7 @@ class _Vector(Generic[_LinearT]):
         """Return the difference, component by component; the types must be the same."""
         right = self._alongside("subtract", other)
         if right is None:
+            self._reject_number("subtract", other)
             return NotImplemented
         return self._from(
             [a - b for a, b in zip(self.components, right.components, strict=True)]
@@ -296,26 +376,24 @@ class _Vector(Generic[_LinearT]):
             scaled.append(result)
         return self._from(scaled)
 
-    def _declared(self, what: str, other: object = None) -> None:
-        """Raise `TypeError` unless `what` is declared for this type and `other`.
+    def _declared(self, what: str) -> None:
+        """Raise `TypeError` unless `what` is declared for this type.
 
         What a type checker is told is what runs: the types a vector has products for
         are the ones of `kuchka._vector_kinds`, and nothing else is accepted here.
         """
         kind = type(self.components[0]).__name__
-        named = None if other is None else type(other).__name__
-        if kind in KINDS and (named is None or named in SCALES):
+        if kind in KINDS:
             return
-        with_ = "" if named is None else f" with `{named}`"
         msg = (
-            f"{what} of a {type(self).__name__} of `{kind}`{with_} is not declared: "
-            "the types of a vector with products are listed in `kuchka._vector_kinds`."
+            f"{what} of a {type(self).__name__} of `{kind}` is not declared: the types "
+            "of a vector with products are listed in `kuchka._vector_kinds`."
         )
         raise TypeError(msg)
 
     def _with_quantity(self, method: str, other: LinearQuantity) -> Self:
         """Return the vector times or over a quantity, as a vector of the result."""
-        self._declared("the product", other)
+        self._declared("the product")
         apply = _OPERATORS[method]
         results = [apply(component, other) for component in self.components]
         return self._from(_quantities(results))

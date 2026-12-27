@@ -694,8 +694,9 @@ class ScalarQuantity(Generic[_UnitT]):
         names the `start=` that `sum()` needs.
         """
         unit_name = self.canonical_unit.name.capitalize()
+        preposition = "from" if operation == "subtract" else "to"
         msg = (
-            f"cannot {operation} a plain number ({other!r}) to a "
+            f"cannot {operation} a plain number ({other!r}) {preposition} a "
             f"{type(self).__name__}; wrap it in a unit constructor first, "
             f"e.g. {unit_name}({other!r})"
         )

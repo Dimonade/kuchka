@@ -171,7 +171,8 @@ class AffineQuantity(
     def _reject_offset(self, operation: str, other: object) -> NoReturn:
         """Raise `InvalidMeasurementError` for a plain number as an offset."""
         msg = (
-            f"cannot {operation} a plain number ({other!r}) to a "
+            f"cannot {operation} a plain number ({other!r}) "
+            f"{'from' if operation == 'subtract' else 'to'} a "
             f"{type(self).__name__}: give the offset as a "
             f"{self._delta_type.__name__}."
         )
