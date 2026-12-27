@@ -45,6 +45,14 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Changed
 
+- **A vector scales by any quantity its components scale by** (with `*` and `/`), not only by a time, a mass, a charge, or a frequency, so `voltages * Ampere(2)` is a vector of `Power`.
+
+- **A vector has `to`, `float_in`, and `format_parts`,** as a quantity has.
+
+- **NumPy functions refuse a vector** (breaking): `np.max(v)` and `np.sum(v)` returned the whole vector.
+
+- **A plain number in a sum with a vector raises `InvalidMeasurementError`,** as with a quantity, and an ordering raises `TypeError` that says a vector has no order.
+
 - **`2 - Volt(1)` raises `InvalidMeasurementError`,** as `2 + Volt(1)` does, instead of `TypeError`, for every kind of quantity.
 
 - **A quantity is built from a NumPy integer** as from an `int`: `Volt(np.int16(3))` used to raise, although `Volt(1) * np.int16(3)` worked.
