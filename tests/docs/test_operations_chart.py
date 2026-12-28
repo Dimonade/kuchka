@@ -25,7 +25,8 @@ from kuchka.units import MILLIVOLT
 from kuchka.units import VOLT
 
 CHART = Path(__file__).parents[2] / "docs" / "concepts" / "operations.md"
-ROW = re.compile(r"^\| `([^`]+)` \|(.+)\|$")
+# A formatter pads the columns of a table, so no number of spaces is assumed.
+ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|(.+)\|\s*$")
 SHAPES = ("scalar", "vector", "array", "trace")
 
 
@@ -104,8 +105,17 @@ def _cells() -> list[tuple[str, str, str]]:
 CELLS = _cells()
 
 
-def test_the_chart_is_read():
-    assert len(CELLS) > 100  # noqa: PLR2004 -- many rows, one cell for each shape
+def test_every_row_of_every_operation_table_is_read():
+    rows, inside = 0, False
+    for line in CHART.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            inside = False
+        elif re.match(r"\|\s*Operation\s*\|", line):
+            inside = True
+        elif inside and not set(line) <= set("|-: "):
+            rows += 1
+    assert rows
+    assert len(CELLS) == rows * len(SHAPES)
 
 
 @pytest.mark.parametrize(
