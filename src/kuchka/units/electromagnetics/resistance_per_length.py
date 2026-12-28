@@ -1,17 +1,20 @@
-"""Resistance per length constructors: ohms per metre and per kilometre.
+"""Resistance per length constructors: ohms per metre, kilometre, and kft.
 
 `ResistancePerLength` is the resistance of a conductor for each unit of its length, the
 figure of cable datasheets, wire tables, busbars, and printed traces.
 Its canonical unit is the ohm per metre (`Ω/m`).
-The module provides it with the ohm per kilometre of cable datasheets and the micro,
-milli, and kilo forms of the ohm per metre:
+The module also provides the ohm per kilometre used by cable datasheets, the ohm per
+thousand feet (kft) used by US wire tables, and the micro, milli, and kilo forms of the
+ohm per metre:
 
 >>> from kuchka import MilliohmPerMetre
 >>> from kuchka import OhmPerKilometre
 >>> from kuchka import OhmPerMetre
+>>> from kuchka import OhmPerKft
 >>> heating_wire = OhmPerMetre(2.2)
 >>> mains_cable = MilliohmPerMetre(6.72)
 >>> data_cable = OhmPerKilometre(93.8)
+>>> awg_wire_table_value = OhmPerKft(1.59)
 
 The scale follows the size of the conductor:
 
@@ -76,9 +79,9 @@ The resistance per length of a metal conductor rises with temperature like its
 resistivity, by about 0.4 % per kelvin for copper, so a value belongs to a
 temperature, and 20 °C is the usual reference.
 
-`RESISTANCE_PER_LENGTH_UNITS` maps symbols such as ``"Ω/m"``, ``"mohm/m"``, and
-``"ohm/km"`` to their constructors, for boundary code that reads a unit from a
-datasheet or an instrument report.
+`RESISTANCE_PER_LENGTH_UNITS` maps symbols such as ``"Ω/m"``, ``"mohm/m"``,
+``"ohm/km"``, ``"Ω/kft"``, and ``"Ω/1000ft"`` to their constructors, for boundary
+code that reads a unit from a datasheet or an instrument report.
 
 References
 ----------
@@ -98,15 +101,18 @@ See Also
 
 from __future__ import annotations
 
+from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from kuchka.dimensions import RESISTANCE_PER_LENGTH
 from kuchka.internal import prefixes
+from kuchka.internal import symbols
 from kuchka.internal.prefixes import with_prefix
 from kuchka.internal.unit_table import unit_table
 from kuchka.quantities import ResistancePerLength
 from kuchka.quantities import UnitDef
 from kuchka.units.electromagnetics.resistance import OHM
+from kuchka.units.length import FOOT
 from kuchka.units.length import KILOMETRE
 from kuchka.units.length import METRE
 
@@ -132,6 +138,21 @@ OHM_PER_KILOMETRE = UnitDef(
     aliases=("ohm/km", "Ω km-1", "Ω·km-1", "Ω km^-1", "Ω·km^-1"),
 )
 OHM_PER_KILOMETER = OHM_PER_KILOMETRE
+OHM_PER_THOUSAND_FEET = UnitDef(
+    "ohm_per_thousand_feet",
+    f"{symbols.OMEGA}/kft",
+    Fraction(1, 1000) / FOOT.scale,
+    RESISTANCE_PER_LENGTH,
+    aliases=(
+        "Ω/1000ft",
+        "Ω/1000 ft",
+        "ohm/1000ft",
+        "ohm/1000 ft",
+        "ohm/kft",
+    ),
+    words=("ohm per 1000 feet", "ohm per thousand feet", "ohm per kft"),
+)
+OHM_PER_KFT = OHM_PER_THOUSAND_FEET
 MICROOHM_PER_METRE = with_prefix(prefixes.MICRO, OHM_PER_METRE)
 MICROOHM_PER_METER = MICROOHM_PER_METRE
 MILLIOHM_PER_METRE = with_prefix(prefixes.MILLI, OHM_PER_METRE)
@@ -334,6 +355,54 @@ def KiloohmPerMetre(value: Numeric) -> ResistancePerLength:
 
 KiloohmPerMeter = KiloohmPerMetre
 
+def OhmPerThousandFeet(value: Numeric) -> ResistancePerLength:
+    """Construct a ResistancePerLength from ohms per 1000 feet.
+
+    Parameters
+    ----------
+    value : Numeric
+        Resistance per length magnitude in ohms per 1000 feet.
+
+    Returns
+    -------
+    ResistancePerLength
+        ResistancePerLength represented in ohms per 1000 feet.
+
+    Examples
+    --------
+    Resistance per length of No. 12 AWG standard annealed copper is given as
+    1.59 Ω/1000ft at 20 °C.
+    A 50 ft one-way run has 100 ft of conductor in its loop.
+    At 10 A, estimate the resistive voltage drop and conductor loss:
+
+    >>> from kuchka import Ampere
+    >>> from kuchka import Foot
+    >>> wire = OhmPerThousandFeet(1.59)
+    >>> one_way_run = Foot(50)
+    >>> circuit_resistance = wire * (2 * one_way_run)
+    >>> circuit_resistance
+    0.159 Ω
+    >>> load_current = Ampere(10)
+    >>> voltage_drop = circuit_resistance * load_current
+    >>> voltage_drop
+    1.59 V
+    >>> voltage_drop * load_current
+    15.9 W
+
+    The 1.59 V drop is about 1.3 % of a 120 V supply.
+
+    Notes
+    -----
+    AWG identifies a conductor size; it does not determine resistance without a
+    material, construction, and temperature.
+    Use the resistance stated by the relevant wire table or cable datasheet.
+
+    """
+    return ResistancePerLength.of(value, OHM_PER_THOUSAND_FEET)
+
+
+OhmPerKft = OhmPerThousandFeet
+
 
 RESISTANCE_PER_LENGTH_UNITS: Mapping[str, Callable[[Numeric], ResistancePerLength]] = (
     unit_table(
@@ -341,6 +410,7 @@ RESISTANCE_PER_LENGTH_UNITS: Mapping[str, Callable[[Numeric], ResistancePerLengt
         {
             OHM_PER_METRE: OhmPerMetre,
             OHM_PER_KILOMETRE: OhmPerKilometre,
+            OHM_PER_THOUSAND_FEET: OhmPerKft,
             MICROOHM_PER_METRE: MicroohmPerMetre,
             MILLIOHM_PER_METRE: MilliohmPerMetre,
             KILOOHM_PER_METRE: KiloohmPerMetre,
@@ -363,10 +433,12 @@ __all__ = [
     "MICROOHM_PER_METRE",
     "MILLIOHM_PER_METER",
     "MILLIOHM_PER_METRE",
+    "OHM_PER_KFT",
     "OHM_PER_KILOMETER",
     "OHM_PER_KILOMETRE",
     "OHM_PER_METER",
     "OHM_PER_METRE",
+    "OHM_PER_THOUSAND_FEET",
     "RESISTANCE_PER_LENGTH_LADDERS",
     "RESISTANCE_PER_LENGTH_UNITS",
     "KiloohmPerMeter",
@@ -376,7 +448,9 @@ __all__ = [
     "MilliohmPerMeter",
     "MilliohmPerMetre",
     "OhmPerKilometer",
+    "OhmPerKft",
     "OhmPerKilometre",
     "OhmPerMeter",
     "OhmPerMetre",
+    "OhmPerThousandFeet",
 ]

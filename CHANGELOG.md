@@ -19,6 +19,9 @@ See the `Stability` section in `README.md` for what versioning means.
 - **[Operations by shape](docs/concepts/operations.md):**
   summary (or an overview) of what each operation gives for a quantity, a vector, an array, and a trace, with every cell run by a test.
 
+- **AWG wire-table resistance:** `OhmPerKft` (`Ω/kft`) represents the resistance column used by US wire tables; `OhmPerThousandFeet` is its descriptive alias.
+  `AWG` remains a conductor-size designation, and the material, construction, and reference temperature belong to the source table.
+
 - **British thermal units:** `BritishThermalUnit` is the International Table default;
   `ThermochemicalBritishThermalUnit` names the thermochemical definition.
   Heat capacity and specific heat capacity include the corresponding per-Fahrenheit units.

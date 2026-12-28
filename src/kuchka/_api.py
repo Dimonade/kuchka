@@ -831,9 +831,11 @@ from kuchka.units import OhmCentimetre
 from kuchka.units import OhmMeter
 from kuchka.units import OhmMetre
 from kuchka.units import OhmPerKilometer
+from kuchka.units import OhmPerKft
 from kuchka.units import OhmPerKilometre
 from kuchka.units import OhmPerMeter
 from kuchka.units import OhmPerMetre
+from kuchka.units import OhmPerThousandFeet
 from kuchka.units import OhmSquareMillimeterPerMeter
 from kuchka.units import OhmSquareMillimetrePerMeter
 from kuchka.units import OhmSquareMillimetrePerMetre
@@ -1833,9 +1835,11 @@ __all__ = [
     "OhmMeter",
     "OhmMetre",
     "OhmPerKilometer",
+    "OhmPerKft",
     "OhmPerKilometre",
     "OhmPerMeter",
     "OhmPerMetre",
+    "OhmPerThousandFeet",
     "OhmSquareMillimeterPerMeter",
     "OhmSquareMillimetrePerMeter",
     "OhmSquareMillimetrePerMetre",
