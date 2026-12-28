@@ -355,6 +355,7 @@ def KiloohmPerMetre(value: Numeric) -> ResistancePerLength:
 
 KiloohmPerMeter = KiloohmPerMetre
 
+
 def OhmPerThousandFeet(value: Numeric) -> ResistancePerLength:
     """Construct a ResistancePerLength from ohms per 1000 feet.
 
@@ -390,12 +391,6 @@ def OhmPerThousandFeet(value: Numeric) -> ResistancePerLength:
     15.9 W
 
     The 1.59 V drop is about 1.3 % of a 120 V supply.
-
-    Notes
-    -----
-    AWG identifies a conductor size; it does not determine resistance without a
-    material, construction, and temperature.
-    Use the resistance stated by the relevant wire table or cable datasheet.
 
     """
     return ResistancePerLength.of(value, OHM_PER_THOUSAND_FEET)
@@ -447,8 +442,8 @@ __all__ = [
     "MicroohmPerMetre",
     "MilliohmPerMeter",
     "MilliohmPerMetre",
-    "OhmPerKilometer",
     "OhmPerKft",
+    "OhmPerKilometer",
     "OhmPerKilometre",
     "OhmPerMeter",
     "OhmPerMetre",

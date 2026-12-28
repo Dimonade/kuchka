@@ -211,18 +211,18 @@ Comparisons and reductions first look for samples that are not finite, which is 
 
 Python 3.11.15, NumPy 2.4.6, x86_64.
 
-| Case | `kuchka`, ms | NumPy, ms | Ratio | Spread |
-| --- | ---: | ---: | ---: | ---: |
-| ingestion, copy and scan | 0.946 | 0.557 | 1.7 | 25 % |
-| ingestion, borrowed with scan | 0.369 | 0.346 | 1.1 | 16 % |
-| ingestion, borrowed without scan | 0.005 | 0.000 | n/a | 148 % |
-| conversion, V to mV | 0.598 | 0.560 | 1.1 | 14 % |
-| product, V times A | 0.911 | 0.840 | 1.1 | 5 % |
-| sum of two arrays | 0.605 | 0.556 | 1.1 | 5 % |
-| read-out, same unit | 0.006 | 0.000 | n/a | 196 % |
-| mask against a limit | 0.700 | 0.315 | 2.2 | 10 % |
-| mean | 0.683 | 0.297 | 2.3 | 12 % |
-| rms | 1.229 | 0.870 | 1.4 | 16 % |
+| Case                             | `kuchka`, ms | NumPy, ms | Ratio | Spread |
+| -------------------------------- | -----------: | --------: | ----: | -----: |
+| ingestion, copy and scan         |        0.946 |     0.557 |   1.7 |   25 % |
+| ingestion, borrowed with scan    |        0.369 |     0.346 |   1.1 |   16 % |
+| ingestion, borrowed without scan |        0.005 |     0.000 |   n/a |  148 % |
+| conversion, V to mV              |        0.598 |     0.560 |   1.1 |   14 % |
+| product, V times A               |        0.911 |     0.840 |   1.1 |    5 % |
+| sum of two arrays                |        0.605 |     0.556 |   1.1 |    5 % |
+| read-out, same unit              |        0.006 |     0.000 |   n/a |  196 % |
+| mask against a limit             |        0.700 |     0.315 |   2.2 |   10 % |
+| mean                             |        0.683 |     0.297 |   2.3 |   12 % |
+| rms                              |        1.229 |     0.870 |   1.4 |   16 % |
 
 <!-- arrays:end -->
 
