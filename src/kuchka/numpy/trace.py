@@ -388,6 +388,7 @@ class Trace(ElementwiseContainer, Generic[_LinearT]):
         over = math.lcm(first.denominator, step.denominator)
         a, b = int(first * over), int(step * over)
         count = np.arange(len(self), dtype=np.int64)
+        values: NDArray[np.floating[Any]]
         if max(abs(a), abs(a + b * len(self)), over) < _EXACT_INTEGERS:
             values = (a + b * count) / float(over)
         else:
