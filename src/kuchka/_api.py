@@ -61,6 +61,7 @@ from kuchka.quantities import Instant
 from kuchka.quantities import Jerk
 from kuchka.quantities import KinematicViscosity
 from kuchka.quantities import Length
+from kuchka.quantities import LengthTemperature
 from kuchka.quantities import LinearChargeDensity
 from kuchka.quantities import LogarithmicRatio
 from kuchka.quantities import Luminance
@@ -94,6 +95,7 @@ from kuchka.quantities import Pressure
 from kuchka.quantities import Proportion
 from kuchka.quantities import Reactance
 from kuchka.quantities import ReactivePower
+from kuchka.quantities import ReciprocalTemperature
 from kuchka.quantities import Resistance
 from kuchka.quantities import ResistancePerLength
 from kuchka.quantities import SampleRate
@@ -166,6 +168,9 @@ from kuchka.units import BecquerelPerSquareMetre
 from kuchka.units import Bel
 from kuchka.units import Bit
 from kuchka.units import BitPerSecond
+from kuchka.units import BritishThermalUnit
+from kuchka.units import BritishThermalUnitPerFahrenheit
+from kuchka.units import BritishThermalUnitPerPoundFahrenheit
 from kuchka.units import Byte
 from kuchka.units import BytePerSecond
 from kuchka.units import Calorie
@@ -187,7 +192,9 @@ from kuchka.units import CelsiusPerSecond
 from kuchka.units import Centigray
 from kuchka.units import CentigrayPerMinute
 from kuchka.units import Centimeter
+from kuchka.units import CentimeterKelvin
 from kuchka.units import Centimetre
+from kuchka.units import CentimetreKelvin
 from kuchka.units import Centipoise
 from kuchka.units import Centistokes
 from kuchka.units import Centivolt
@@ -549,6 +556,7 @@ from kuchka.units import Megawatt
 from kuchka.units import MegawattPerSquareMeter
 from kuchka.units import MegawattPerSquareMetre
 from kuchka.units import Meter
+from kuchka.units import MeterKelvin
 from kuchka.units import MeterPerOhmSquareMillimeter
 from kuchka.units import MeterPerOhmSquareMillimetre
 from kuchka.units import MeterPerSecond
@@ -556,6 +564,7 @@ from kuchka.units import MeterPerSecondCubed
 from kuchka.units import MeterPerSecondFourthPower
 from kuchka.units import MeterPerSecondSquared
 from kuchka.units import Metre
+from kuchka.units import MetreKelvin
 from kuchka.units import MetrePerOhmSquareMillimetre
 from kuchka.units import MetrePerSecond
 from kuchka.units import MetrePerSecondCubed
@@ -698,9 +707,11 @@ from kuchka.units import MillilitrePerMinute
 from kuchka.units import Millilumen
 from kuchka.units import Millilux
 from kuchka.units import Millimeter
+from kuchka.units import MillimeterKelvin
 from kuchka.units import MillimeterPerSecondCubed
 from kuchka.units import MillimeterPerSecondFourthPower
 from kuchka.units import Millimetre
+from kuchka.units import MillimetreKelvin
 from kuchka.units import MillimetrePerSecondCubed
 from kuchka.units import MillimetrePerSecondFourthPower
 from kuchka.units import Millimole
@@ -835,8 +846,12 @@ from kuchka.units import Pebibit
 from kuchka.units import PebibitPerSecond
 from kuchka.units import Pebibyte
 from kuchka.units import PebibytePerSecond
+from kuchka.units import PerCelsius
 from kuchka.units import Percent
+from kuchka.units import PerFahrenheit
+from kuchka.units import PerKelvin
 from kuchka.units import PerMole
+from kuchka.units import PerRankine
 from kuchka.units import Petabit
 from kuchka.units import PetabitPerSecond
 from kuchka.units import Petabyte
@@ -986,6 +1001,9 @@ from kuchka.units import Terajoule
 from kuchka.units import Teravolt
 from kuchka.units import Terawatt
 from kuchka.units import Tesla
+from kuchka.units import ThermochemicalBritishThermalUnit
+from kuchka.units import ThermochemicalBritishThermalUnitPerFahrenheit
+from kuchka.units import ThermochemicalBritishThermalUnitPerPoundFahrenheit
 from kuchka.units import ThermochemicalCalorie
 from kuchka.units import ThermochemicalCaloriePerGramKelvin
 from kuchka.units import ThermochemicalCaloriePerKelvin
@@ -1086,6 +1104,9 @@ __all__ = [
     "Bel",
     "Bit",
     "BitPerSecond",
+    "BritishThermalUnit",
+    "BritishThermalUnitPerFahrenheit",
+    "BritishThermalUnitPerPoundFahrenheit",
     "Byte",
     "BytePerSecond",
     "Calorie",
@@ -1109,7 +1130,9 @@ __all__ = [
     "Centigray",
     "CentigrayPerMinute",
     "Centimeter",
+    "CentimeterKelvin",
     "Centimetre",
+    "CentimetreKelvin",
     "Centipoise",
     "Centistokes",
     "Centivolt",
@@ -1450,6 +1473,7 @@ __all__ = [
     "KinematicViscosity",
     "Knot",
     "Length",
+    "LengthTemperature",
     "LightYear",
     "LinearChargeDensity",
     "Liter",
@@ -1523,6 +1547,7 @@ __all__ = [
     "MegawattPerSquareMeter",
     "MegawattPerSquareMetre",
     "Meter",
+    "MeterKelvin",
     "MeterPerOhmSquareMillimeter",
     "MeterPerOhmSquareMillimetre",
     "MeterPerSecond",
@@ -1530,6 +1555,7 @@ __all__ = [
     "MeterPerSecondFourthPower",
     "MeterPerSecondSquared",
     "Metre",
+    "MetreKelvin",
     "MetrePerOhmSquareMillimetre",
     "MetrePerSecond",
     "MetrePerSecondCubed",
@@ -1672,9 +1698,11 @@ __all__ = [
     "Millilumen",
     "Millilux",
     "Millimeter",
+    "MillimeterKelvin",
     "MillimeterPerSecondCubed",
     "MillimeterPerSecondFourthPower",
     "Millimetre",
+    "MillimetreKelvin",
     "MillimetrePerSecondCubed",
     "MillimetrePerSecondFourthPower",
     "Millimole",
@@ -1820,7 +1848,11 @@ __all__ = [
     "PebibitPerSecond",
     "Pebibyte",
     "PebibytePerSecond",
+    "PerCelsius",
+    "PerFahrenheit",
+    "PerKelvin",
     "PerMole",
+    "PerRankine",
     "Percent",
     "Permeability",
     "Permittivity",
@@ -1884,6 +1916,7 @@ __all__ = [
     "Ratio",
     "Reactance",
     "ReactivePower",
+    "ReciprocalTemperature",
     "Rem",
     "RemPerHour",
     "Resistance",
@@ -2000,6 +2033,9 @@ __all__ = [
     "Terawatt",
     "Tesla",
     "ThermalConductivity",
+    "ThermochemicalBritishThermalUnit",
+    "ThermochemicalBritishThermalUnitPerFahrenheit",
+    "ThermochemicalBritishThermalUnitPerPoundFahrenheit",
     "ThermochemicalCalorie",
     "ThermochemicalCaloriePerGramKelvin",
     "ThermochemicalCaloriePerKelvin",

@@ -45,6 +45,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermal import TemperatureDelta
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
@@ -81,6 +84,8 @@ class VelocitySquared(LinearQuantity):
     def __mul__(self, other: MolarMass) -> MolarEnergy: ...
     @overload
     def __mul__(self, other: Proportion) -> VelocitySquared: ...
+    @overload
+    def __mul__(self, other: ReciprocalTemperature) -> SpecificHeatCapacity: ...
     @overload
     def __mul__(self, other: Time) -> KinematicViscosity: ...
     @overload

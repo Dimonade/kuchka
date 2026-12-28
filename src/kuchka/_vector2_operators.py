@@ -156,6 +156,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
@@ -223,6 +227,7 @@ if TYPE_CHECKING:
         Jerk,
         KinematicViscosity,
         Length,
+        LengthTemperature,
         LinearChargeDensity,
         Luminance,
         LuminousEfficacy,
@@ -254,6 +259,7 @@ if TYPE_CHECKING:
         Proportion,
         Reactance,
         ReactivePower,
+        ReciprocalTemperature,
         Resistance,
         ResistancePerLength,
         SampleRate,
@@ -770,6 +776,10 @@ class _Vector2Operators(Generic[_LinearT]):
     ) -> Vector2[Force]: ...
     @overload
     def __mul__(
+        self: _Vector2Operators[Length], other: TemperatureDelta
+    ) -> Vector2[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _Vector2Operators[Length], other: TemperatureGradient
     ) -> Vector2[TemperatureDelta]: ...
     @overload
@@ -908,6 +918,10 @@ class _Vector2Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector2Operators[Snap], other: TimeSquared
     ) -> Vector2[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _Vector2Operators[TemperatureGradient], other: Area
+    ) -> Vector2[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _Vector2Operators[TemperatureGradient], other: HeatCapacity
@@ -1573,6 +1587,10 @@ class _Vector2Operators(Generic[_LinearT]):
     ) -> Vector2[Force]: ...
     @overload
     def __rmul__(
+        self: _Vector2Operators[Length], other: TemperatureDelta
+    ) -> Vector2[LengthTemperature]: ...
+    @overload
+    def __rmul__(
         self: _Vector2Operators[Length], other: TemperatureGradient
     ) -> Vector2[TemperatureDelta]: ...
     @overload
@@ -1711,6 +1729,10 @@ class _Vector2Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector2Operators[Snap], other: TimeSquared
     ) -> Vector2[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _Vector2Operators[TemperatureGradient], other: Area
+    ) -> Vector2[LengthTemperature]: ...
     @overload
     def __rmul__(
         self: _Vector2Operators[TemperatureGradient], other: HeatCapacity
@@ -2518,8 +2540,16 @@ class _Vector2Operators(Generic[_LinearT]):
     ) -> Vector2[Proportion]: ...
     @overload
     def __truediv__(
+        self: _Vector2Operators[Length], other: LengthTemperature
+    ) -> Vector2[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _Vector2Operators[Length], other: Proportion
     ) -> Vector2[Length]: ...
+    @overload
+    def __truediv__(
+        self: _Vector2Operators[Length], other: ReciprocalTemperature
+    ) -> Vector2[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _Vector2Operators[Length], other: Snap

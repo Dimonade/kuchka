@@ -1,4 +1,4 @@
-"""Heat capacity constructors: joules, kilojoules, and calories per kelvin.
+"""Heat capacity constructors: joules, kilojoules, calories, and Btu per degree.
 
     from kuchka import JoulePerKelvin
     from kuchka import KilojoulePerKelvin
@@ -11,6 +11,8 @@
 Its canonical unit is the joule per kelvin (`J/K`), which is also the unit of `Entropy`.
 The calorie and kilocalorie per kelvin are the thermochemical ones, as a calorimeter is
 rated in.
+The unqualified British thermal unit per Fahrenheit uses the International Table
+definition; the thermochemical form is named explicitly.
 A degree Celsius in the denominator is a difference, so `J/°C` is the same unit.
 
 Examples
@@ -40,10 +42,13 @@ from kuchka.dimensions import HEAT_CAPACITY
 from kuchka.internal.unit_table import unit_table
 from kuchka.quantities import HeatCapacity
 from kuchka.quantities import UnitDef
+from kuchka.units.mechanics.energy import BRITISH_THERMAL_UNIT
 from kuchka.units.mechanics.energy import JOULE
 from kuchka.units.mechanics.energy import KILOCALORIE
 from kuchka.units.mechanics.energy import KILOJOULE
+from kuchka.units.mechanics.energy import THERMOCHEMICAL_BRITISH_THERMAL_UNIT
 from kuchka.units.mechanics.energy import THERMOCHEMICAL_CALORIE
+from kuchka.units.thermal import DELTA_FAHRENHEIT
 
 if TYPE_CHECKING:
     from kuchka.internal.unit_table import UnitTable
@@ -151,6 +156,59 @@ def KilocaloriePerKelvin(value: Numeric) -> HeatCapacity:
     return HeatCapacity.of(value, KILOCALORIE_PER_KELVIN)
 
 
+BRITISH_THERMAL_UNIT_PER_FAHRENHEIT = UnitDef(
+    "british_thermal_unit_per_fahrenheit",
+    "btu/°F",
+    BRITISH_THERMAL_UNIT.scale / DELTA_FAHRENHEIT.scale,
+    HEAT_CAPACITY,
+    aliases=("btu/degF",),
+)
+THERMOCHEMICAL_BRITISH_THERMAL_UNIT_PER_FAHRENHEIT = UnitDef(
+    "thermochemical_british_thermal_unit_per_fahrenheit",
+    "btu th/°F",
+    THERMOCHEMICAL_BRITISH_THERMAL_UNIT.scale / DELTA_FAHRENHEIT.scale,
+    HEAT_CAPACITY,
+    aliases=("btu th/degF", "btu thermochemical/°F"),
+)
+
+
+def BritishThermalUnitPerFahrenheit(value: Numeric) -> HeatCapacity:
+    """Construct a HeatCapacity in International Table British thermal units per °F.
+
+    Parameters
+    ----------
+    value : Numeric
+        Magnitude in International Table British thermal units per Fahrenheit degree.
+
+    Returns
+    -------
+    HeatCapacity
+        Heat capacity represented in International Table British thermal units per °F.
+
+    """
+    return HeatCapacity.of(value, BRITISH_THERMAL_UNIT_PER_FAHRENHEIT)
+
+
+def ThermochemicalBritishThermalUnitPerFahrenheit(value: Numeric) -> HeatCapacity:
+    """Construct a HeatCapacity in thermochemical British thermal units per °F.
+
+    Parameters
+    ----------
+    value : Numeric
+        Magnitude in thermochemical British thermal units per Fahrenheit degree.
+
+    Returns
+    -------
+    HeatCapacity
+        Heat capacity represented in thermochemical British thermal units per °F.
+
+    """
+    return HeatCapacity.of(
+        value,
+        THERMOCHEMICAL_BRITISH_THERMAL_UNIT_PER_FAHRENHEIT,
+    )
+
+
 HEAT_CAPACITY_UNITS: UnitTable[HeatCapacity] = unit_table(
     "HEAT_CAPACITY_UNITS",
     {
@@ -158,6 +216,10 @@ HEAT_CAPACITY_UNITS: UnitTable[HeatCapacity] = unit_table(
         KILOJOULE_PER_KELVIN: KilojoulePerKelvin,
         THERMOCHEMICAL_CALORIE_PER_KELVIN: ThermochemicalCaloriePerKelvin,
         KILOCALORIE_PER_KELVIN: KilocaloriePerKelvin,
+        BRITISH_THERMAL_UNIT_PER_FAHRENHEIT: BritishThermalUnitPerFahrenheit,
+        THERMOCHEMICAL_BRITISH_THERMAL_UNIT_PER_FAHRENHEIT: (
+            ThermochemicalBritishThermalUnitPerFahrenheit
+        ),
     },
 )
 
@@ -177,14 +239,18 @@ There is one run for each family of prefixed units, smallest first.
 """
 
 __all__ = [
+    "BRITISH_THERMAL_UNIT_PER_FAHRENHEIT",
     "HEAT_CAPACITY_LADDERS",
     "HEAT_CAPACITY_UNITS",
     "JOULE_PER_KELVIN",
     "KILOCALORIE_PER_KELVIN",
     "KILOJOULE_PER_KELVIN",
+    "THERMOCHEMICAL_BRITISH_THERMAL_UNIT_PER_FAHRENHEIT",
     "THERMOCHEMICAL_CALORIE_PER_KELVIN",
+    "BritishThermalUnitPerFahrenheit",
     "JoulePerKelvin",
     "KilocaloriePerKelvin",
     "KilojoulePerKelvin",
+    "ThermochemicalBritishThermalUnitPerFahrenheit",
     "ThermochemicalCaloriePerKelvin",
 ]

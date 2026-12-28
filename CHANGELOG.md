@@ -29,6 +29,18 @@ See the `Stability` section in `README.md` for what versioning means.
   `+`, `-`, `abs` and `*`, `/`, `**` work element by element, with the result type that the registry gives the scalars, so `voltages * currents` is a `QuantityArray[Power]`.
   The signatures are generated, and a type checker refuses the pairs that raise.
 
+- **British thermal units:** `BritishThermalUnit` is the International Table default;
+  `ThermochemicalBritishThermalUnit` names the thermochemical definition.
+  Heat capacity and specific heat capacity include the corresponding per-Fahrenheit units.
+
+- **Reciprocal temperature:**
+  `ReciprocalTemperature` represents the inverse of a temperature difference, with units such as `K⁻¹`, `°C⁻¹`, and `°F⁻¹`.
+  `1 / DeltaKelvin(5)` now produces `PerKelvin(0.2)`, and common dimensional equivalents such as `Proportion / TemperatureDelta` resolve to the same type.
+
+- **A length-temperature product:**
+  `LengthTemperature` represents the algebraic intermediate `Length * TemperatureDelta`, and also closes equivalent operations such as `Area * TemperatureGradient` and `Power / ThermalConductivity`.
+  Thermal conductivity can now be constructed directly as `Watt(5) / (Centimetre(1) * DeltaKelvin(3))`.
+
 - **`pyrefly` is a held type checker:**
   It is asked about every operand pair and every typing fixture on its `strict` preset, and [Tooling guarantees](docs/concepts/tooling_guarantees.md) records where it differs.
 

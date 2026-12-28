@@ -160,6 +160,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
@@ -547,6 +551,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[Area], other: QuantityArray[SurfaceTension]
     ) -> QuantityArray[Energy]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Area], other: QuantityArray[TemperatureGradient]
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Area], other: QuantityArray[Velocity]
@@ -1080,6 +1088,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[Energy], other: QuantityArray[SpecificActivity]
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -1476,6 +1489,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[HeatingRate],
         other: QuantityArray[SpecificHeatCapacity],
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -1767,6 +1785,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[Length], other: QuantityArray[TemperatureDelta]
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[Length], other: QuantityArray[TemperatureGradient]
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
@@ -1777,6 +1799,21 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[Length], other: QuantityArray[VolumeChargeDensity]
     ) -> QuantityArray[SurfaceChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[Proportion],
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[ThermalConductivity],
+    ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
@@ -2251,6 +2288,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[Proportion]
     ) -> QuantityArray[MolarEnergy]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarEntropy],
@@ -2785,6 +2827,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[LengthTemperature],
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Proportion],
         other: QuantityArray[LinearChargeDensity],
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
@@ -2914,6 +2961,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[Proportion], other: QuantityArray[ReactivePower]
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion], other: QuantityArray[Resistance]
@@ -3059,6 +3111,46 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[ReactivePower], other: QuantityArray[Proportion]
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[Energy],
+    ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[HeatingRate],
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[LengthTemperature],
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[MolarEnergy],
+    ) -> QuantityArray[MolarHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[Proportion],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[SpecificEnergy],
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[TemperatureDelta],
+    ) -> NDArray[np.float64]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[VelocitySquared],
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Resistance], other: QuantityArray[Capacitance]
@@ -3320,6 +3412,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Time]
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
@@ -3520,6 +3617,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: QuantityArray[Length]
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
         other: QuantityArray[MolarHeatCapacity],
     ) -> QuantityArray[MolarEnergy]: ...
@@ -3531,8 +3632,17 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> NDArray[np.float64]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TemperatureDelta],
         other: QuantityArray[SpecificHeatCapacity],
     ) -> QuantityArray[SpecificEnergy]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TemperatureGradient], other: QuantityArray[Area]
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient],
@@ -3562,6 +3672,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
         self: _QuantityArrayOperators[TemperatureGradient],
         other: QuantityArray[Velocity],
     ) -> QuantityArray[HeatingRate]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ThermalConductivity],
+        other: QuantityArray[LengthTemperature],
+    ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ThermalConductivity],
@@ -4009,6 +4124,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Proportion]
     ) -> QuantityArray[VelocitySquared]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Time]
@@ -4559,6 +4679,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[Area], other: TemperatureGradient
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[Area], other: Velocity
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
@@ -5043,6 +5167,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[Energy], other: ReciprocalTemperature
+    ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[Energy], other: SpecificActivity
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -5419,6 +5547,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[HeatingRate], other: ReciprocalTemperature
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[HeatingRate], other: SpecificHeatCapacity
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -5695,6 +5827,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[Length], other: TemperatureDelta
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[Length], other: TemperatureGradient
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
@@ -5705,6 +5841,18 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[Length], other: VolumeChargeDensity
     ) -> QuantityArray[SurfaceChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Proportion
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[LengthTemperature], other: ReciprocalTemperature
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[LengthTemperature], other: ThermalConductivity
+    ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: ElectricFieldStrength
@@ -6132,6 +6280,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[MolarEnergy], other: Proportion
     ) -> QuantityArray[MolarEnergy]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[MolarEnergy], other: ReciprocalTemperature
+    ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarEntropy], other: AmountOfSubstance
@@ -6626,6 +6778,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[Proportion], other: LengthTemperature
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[Proportion], other: LinearChargeDensity
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
@@ -6748,6 +6904,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[Proportion], other: ReactivePower
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Proportion], other: ReciprocalTemperature
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion], other: Resistance
@@ -6884,6 +7044,38 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[ReactivePower], other: Proportion
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Energy
+    ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: HeatingRate
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: LengthTemperature
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: MolarEnergy
+    ) -> QuantityArray[MolarHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Proportion
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: SpecificEnergy
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: TemperatureDelta
+    ) -> NDArray[np.float64]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: VelocitySquared
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Resistance], other: Capacitance
@@ -7130,6 +7322,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[SpecificEnergy], other: ReciprocalTemperature
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[SpecificEnergy], other: Time
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
@@ -7310,6 +7506,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: Length
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta], other: MolarHeatCapacity
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
@@ -7318,8 +7518,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: ReciprocalTemperature
+    ) -> NDArray[np.float64]: ...
+    @overload
+    def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta], other: SpecificHeatCapacity
     ) -> QuantityArray[SpecificEnergy]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TemperatureGradient], other: Area
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient], other: HeatCapacity
@@ -7344,6 +7552,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient], other: Velocity
     ) -> QuantityArray[HeatingRate]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[ThermalConductivity], other: LengthTemperature
+    ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ThermalConductivity], other: Proportion
@@ -7780,6 +7992,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared], other: Proportion
     ) -> QuantityArray[VelocitySquared]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VelocitySquared], other: ReciprocalTemperature
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared], other: Time
@@ -8374,6 +8590,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[Area], other: TemperatureGradient
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[Area], other: Velocity
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
@@ -8858,6 +9078,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[Energy], other: ReciprocalTemperature
+    ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[Energy], other: SpecificActivity
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -9234,6 +9458,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[HeatingRate], other: ReciprocalTemperature
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[HeatingRate], other: SpecificHeatCapacity
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -9510,6 +9738,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Force]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[Length], other: TemperatureDelta
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[Length], other: TemperatureGradient
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
@@ -9520,6 +9752,18 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Length], other: VolumeChargeDensity
     ) -> QuantityArray[SurfaceChargeDensity]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Proportion
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[LengthTemperature], other: ReciprocalTemperature
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[LengthTemperature], other: ThermalConductivity
+    ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: ElectricFieldStrength
@@ -9947,6 +10191,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[MolarEnergy], other: Proportion
     ) -> QuantityArray[MolarEnergy]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[MolarEnergy], other: ReciprocalTemperature
+    ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[MolarEntropy], other: AmountOfSubstance
@@ -10441,6 +10689,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Length]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[Proportion], other: LengthTemperature
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[Proportion], other: LinearChargeDensity
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
@@ -10563,6 +10815,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Proportion], other: ReactivePower
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[Proportion], other: ReciprocalTemperature
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Proportion], other: Resistance
@@ -10699,6 +10955,38 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[ReactivePower], other: Proportion
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Energy
+    ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: HeatingRate
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: LengthTemperature
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: MolarEnergy
+    ) -> QuantityArray[MolarHeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Proportion
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: SpecificEnergy
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: TemperatureDelta
+    ) -> NDArray[np.float64]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: VelocitySquared
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Resistance], other: Capacitance
@@ -10945,6 +11233,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[SpecificEnergy], other: ReciprocalTemperature
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[SpecificEnergy], other: Time
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
@@ -11125,6 +11417,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: Length
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[TemperatureDelta], other: MolarHeatCapacity
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
@@ -11133,8 +11429,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __rmul__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: ReciprocalTemperature
+    ) -> NDArray[np.float64]: ...
+    @overload
+    def __rmul__(
         self: _QuantityArrayOperators[TemperatureDelta], other: SpecificHeatCapacity
     ) -> QuantityArray[SpecificEnergy]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[TemperatureGradient], other: Area
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[TemperatureGradient], other: HeatCapacity
@@ -11159,6 +11463,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[TemperatureGradient], other: Velocity
     ) -> QuantityArray[HeatingRate]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[ThermalConductivity], other: LengthTemperature
+    ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[ThermalConductivity], other: Proportion
@@ -11595,6 +11903,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[VelocitySquared], other: Proportion
     ) -> QuantityArray[VelocitySquared]: ...
+    @overload
+    def __rmul__(
+        self: _QuantityArrayOperators[VelocitySquared], other: ReciprocalTemperature
+    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[VelocitySquared], other: Time
@@ -12096,6 +12408,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Area], other: KinematicViscosity
     ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[Area], other: LengthTemperature
+    ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Area], other: LinearChargeDensity
@@ -12628,6 +12944,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[Energy], other: HeatCapacity
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[Energy], other: HeatFlux
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
@@ -13040,6 +13360,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[HeatingRate], other: Frequency
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[HeatingRate], other: HeatingRate
     ) -> QuantityArray[Proportion]: ...
     @overload
@@ -13276,6 +13600,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[Length], other: LengthTemperature
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[Length], other: LinearChargeDensity
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
@@ -13346,6 +13674,18 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Length], other: VolumetricFlowRate
     ) -> QuantityArray[KinematicViscosity]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Length
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: LengthTemperature
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Power
+    ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: Charge
@@ -13824,6 +14164,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[MolarEnergy], other: MolarEnergy
     ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[MolarEnergy], other: MolarHeatCapacity
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MolarEnergy], other: Power
@@ -14338,6 +14682,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Length]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[Proportion], other: LengthTemperature
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[Proportion], other: LinearChargeDensity
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
@@ -14460,6 +14808,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Proportion], other: ReactivePower
     ) -> QuantityArray[ReactivePower]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[Proportion], other: ReciprocalTemperature
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Proportion], other: Resistance
@@ -14595,6 +14947,31 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ReactivePower], other: ReactivePower
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Frequency
+    ) -> QuantityArray[HeatingRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: HeatCapacity
+    ) -> QuantityArray[Energy]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Length
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: MolarHeatCapacity
+    ) -> QuantityArray[MolarEnergy]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Proportion
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: ReciprocalTemperature,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
@@ -14858,6 +15235,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificHeatCapacity
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[SpecificEnergy], other: SpecificPower
     ) -> QuantityArray[Frequency]: ...
     @overload
@@ -15055,8 +15436,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: LengthTemperature
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[TemperatureDelta], other: MolarEnergy
     ) -> QuantityArray[MolarHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: Proportion
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[TemperatureDelta], other: SpecificEnergy
@@ -15087,6 +15476,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[TemperatureGradient], other: LengthTemperature
+    ) -> QuantityArray[Area]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[TemperatureGradient], other: TemperatureDelta
     ) -> QuantityArray[Length]: ...
     @overload
@@ -15097,6 +15490,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[ThermalConductivity], other: HeatFlux
     ) -> QuantityArray[TemperatureGradient]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[ThermalConductivity], other: Power
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ThermalConductivity], other: ThermalConductivity
@@ -15495,6 +15892,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[VelocitySquared], other: SpecificHeatCapacity
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[VelocitySquared], other: SpecificPower
     ) -> QuantityArray[Frequency]: ...
     @overload
@@ -15747,6 +16148,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __rtruediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Numeric
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
         self: _QuantityArrayOperators[Resistance], other: Numeric
     ) -> QuantityArray[Conductance]: ...
     @overload
@@ -15757,6 +16162,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[SamplingPeriod], other: Numeric
     ) -> QuantityArray[SampleRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _QuantityArrayOperators[TemperatureDelta], other: Numeric
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Time], other: Numeric
@@ -17292,6 +17701,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[HeatingRate]
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Frequency],
         other: QuantityArray[MagneticFluxDensity],
     ) -> QuantityArray[SpecificCharge]: ...
@@ -17307,6 +17720,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Frequency], other: QuantityArray[Proportion]
     ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Frequency], other: QuantityArray[SpecificActivity]
@@ -17330,6 +17748,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Energy]
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[HeatCapacity]
     ) -> QuantityArray[Proportion]: ...
     @overload
@@ -17345,6 +17767,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Proportion]
     ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[HeatCapacity],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity],
@@ -17718,8 +18145,17 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Length], other: QuantityArray[LengthTemperature]
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Length], other: QuantityArray[Proportion]
     ) -> QuantityArray[Length]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Length], other: QuantityArray[Snap]
@@ -17744,6 +18180,34 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Length], other: QuantityArray[Velocity]
     ) -> QuantityArray[Time]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: QuantityArray[Area]
+    ) -> QuantityArray[TemperatureGradient]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: QuantityArray[Length]
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[LengthTemperature],
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[Proportion],
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[TemperatureDelta],
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[TemperatureGradient],
+    ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: QuantityArray[Area]
@@ -18470,6 +18934,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
+        other: QuantityArray[MolarEnergy],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[MolarHeatCapacity],
         other: QuantityArray[MolarHeatCapacity],
     ) -> QuantityArray[Proportion]: ...
     @overload
@@ -18482,6 +18951,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
         self: _QuantityArrayOperators[MolarHeatCapacity],
         other: QuantityArray[Proportion],
     ) -> QuantityArray[MolarHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[MolarHeatCapacity],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
@@ -18728,6 +19202,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Power], other: QuantityArray[LengthTemperature]
+    ) -> QuantityArray[ThermalConductivity]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Power], other: QuantityArray[Mass]
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -18770,6 +19248,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Power], other: QuantityArray[SurfaceTension]
     ) -> QuantityArray[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Power], other: QuantityArray[ThermalConductivity]
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Power], other: QuantityArray[Torque]
@@ -18928,6 +19410,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[ReciprocalTemperature],
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Proportion], other: QuantityArray[Resistance]
     ) -> QuantityArray[Conductance]: ...
     @overload
@@ -18938,6 +19425,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Proportion], other: QuantityArray[SamplingPeriod]
     ) -> QuantityArray[SampleRate]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[TemperatureDelta],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion], other: QuantityArray[Time]
@@ -18958,6 +19450,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[ReactivePower],
         other: QuantityArray[ReactivePower],
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[Proportion],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature],
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
@@ -19225,8 +19727,18 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
+        other: QuantityArray[SpecificEnergy],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[SpecificHeatCapacity],
         other: QuantityArray[SpecificHeatCapacity],
     ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[SpecificHeatCapacity],
+        other: QuantityArray[VelocitySquared],
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Acceleration]
@@ -21425,6 +21937,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Frequency], other: HeatingRate
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Frequency], other: MagneticFluxDensity
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
@@ -21439,6 +21955,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Frequency], other: Proportion
     ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Frequency], other: ReciprocalTemperature
+    ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Frequency], other: SpecificActivity
@@ -21461,6 +21981,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[HeatCapacity], other: Energy
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity], other: HeatCapacity
     ) -> QuantityArray[Proportion]: ...
     @overload
@@ -21475,6 +21999,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity], other: Proportion
     ) -> QuantityArray[HeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[HeatCapacity], other: ReciprocalTemperature
+    ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity], other: SpecificHeatCapacity
@@ -21825,8 +22353,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Length], other: LengthTemperature
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Length], other: Proportion
     ) -> QuantityArray[Length]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Length], other: ReciprocalTemperature
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Length], other: Snap
@@ -21851,6 +22387,30 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Length], other: Velocity
     ) -> QuantityArray[Time]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Area
+    ) -> QuantityArray[TemperatureGradient]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Length
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: LengthTemperature
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: Proportion
+    ) -> QuantityArray[LengthTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: TemperatureDelta
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[LengthTemperature], other: TemperatureGradient
+    ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: Area
@@ -22498,6 +23058,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[MolarHeatCapacity], other: MolarEnergy
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity], other: MolarHeatCapacity
     ) -> QuantityArray[Proportion]: ...
     @overload
@@ -22508,6 +23072,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity], other: Proportion
     ) -> QuantityArray[MolarHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[MolarHeatCapacity], other: ReciprocalTemperature
+    ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity], other: SpecificHeatCapacity
@@ -22746,6 +23314,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Power], other: LengthTemperature
+    ) -> QuantityArray[ThermalConductivity]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Power], other: Mass
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -22788,6 +23360,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Power], other: SurfaceTension
     ) -> QuantityArray[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Power], other: ThermalConductivity
+    ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Power], other: Torque
@@ -22934,6 +23510,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[Proportion], other: ReciprocalTemperature
+    ) -> QuantityArray[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[Proportion], other: Resistance
     ) -> QuantityArray[Conductance]: ...
     @overload
@@ -22944,6 +23524,10 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __truediv__(
         self: _QuantityArrayOperators[Proportion], other: SamplingPeriod
     ) -> QuantityArray[SampleRate]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Proportion], other: TemperatureDelta
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion], other: Time
@@ -22963,6 +23547,15 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ReactivePower], other: ReactivePower
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature], other: Proportion
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: ReciprocalTemperature,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
@@ -23202,8 +23795,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
+        self: _QuantityArrayOperators[SpecificHeatCapacity], other: SpecificEnergy
+    ) -> QuantityArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity], other: SpecificHeatCapacity
     ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[SpecificHeatCapacity], other: VelocitySquared
+    ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower], other: Acceleration
