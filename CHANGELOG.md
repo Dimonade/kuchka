@@ -9,15 +9,15 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
-- **Array quantities** (`pip install "kuchka[numpy]"`):
+- **Array quantities** (`uv add "kuchka[numpy]"`):
   one-dimensional captures of one quantity, with the quantity type checked statically.
-  `import kuchka` imports no NumPy.
+  `import kuchka` does not import NumPy.
   `QuantityArray` keeps the samples in the unit they were given in, with algebra typed as the scalars are, masks, and reductions that return quantities.
   `Trace` adds an exact time grid: `time_at`, `index_at`, `between`, slicing, and `with_samples`.
   See [Array quantities](docs/concepts/arrays.md) and the [supply rail example](docs/examples/supply_rail/README.md).
 
 - **[Operations by shape](docs/concepts/operations.md):**
-  what each operation gives for a quantity, a vector, an array, and a trace, with every cell run by a test.
+  summary (or an overview) of what each operation gives for a quantity, a vector, an array, and a trace, with every cell run by a test.
 
 - **British thermal units:** `BritishThermalUnit` is the International Table default;
   `ThermochemicalBritishThermalUnit` names the thermochemical definition.
