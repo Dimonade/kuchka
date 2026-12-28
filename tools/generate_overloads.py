@@ -343,7 +343,7 @@ CONTAINERS: tuple[Container, ...] = (
     Container(
         module="kuchka.numpy",
         name="QuantityArray",
-        operators="kuchka._array_operators",
+        operators="kuchka.numpy._array_operators",
         with_containers=True,
         with_quantities=True,
         scale_operand="Numeric | Proportion",

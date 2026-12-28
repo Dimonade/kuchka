@@ -135,7 +135,7 @@ disallow_untyped_defs = false
 # `tools/generate_overloads.py`.
 [[tool.mypy.overrides]]
 module = [
-  "kuchka._array_operators",
+  "kuchka.numpy._array_operators",
   "kuchka._vector2_operators",
   "kuchka._vector3_operators",
 ]
@@ -397,7 +397,7 @@ commands = [
     "pytest",
     "-q",
     "--doctest-modules",
-    "src/kuchka/numpy.py",
+    "src/kuchka/numpy",
   ],
 ]
 

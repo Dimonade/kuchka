@@ -28,8 +28,8 @@ require_library("numpy")
 
 import numpy as np
 
-from kuchka._array_operators import _QuantityArrayOperators
 from kuchka.numpy import QuantityArray
+from kuchka.numpy._array_operators import _QuantityArrayOperators
 
 if TYPE_CHECKING:
     from pathlib import Path
