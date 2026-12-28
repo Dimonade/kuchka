@@ -109,8 +109,9 @@ This keeps common relationships visible to mypy and ty at the cost of a type-lev
 
 Array computing is another deliberate boundary.
 Astropy, physipy, and unyt are designed to work with array data, and Pint provides NumPy-oriented integration.
-`kuchka` is intentionally aimed at scalar engineering values at application and data boundaries, where explicit Python types and static checking are useful.
-It is not an array-oriented numerical framework.
+`kuchka` is aimed at engineering values at application and data boundaries, where explicit Python types and static checking are useful.
+Its `numpy` extra holds one-dimensional captures of one quantity, as `QuantityArray` and `Trace`, with the quantity type checked statically.
+It is not an array-oriented numerical framework: an array refuses NumPy functions and hands out plain numbers, there are no multidimensional arrays, and pandas and SciPy are not wrapped.
 
 ## Where the niche is
 
@@ -124,7 +125,7 @@ That includes code such as:
 - test infrastructure and reporting, where measurements move through several stages and should not revert to unexplained numbers;
 - ordinary application APIs where `Voltage`, `Current`, `Pressure`, or `SamplingPeriod` are useful function contracts.
 
-It is much less suited to applications whose primary need is arbitrary unit parsing, user-defined units, equivalency systems, or array-native scientific computation.
+It is much less suited to applications whose primary need is arbitrary unit parsing, user-defined units, equivalency systems, or multidimensional array computation that carries units through NumPy functions.
 
 ## So is `kuchka` actually useful?
 

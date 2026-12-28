@@ -9,25 +9,15 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
-- **`Trace[Q]`:**
-  A `QuantityArray` on an exact time grid, built with `Trace.at_rate` or `Trace.at_interval`, with `time_at`, `index_at`, `between`, slicing, decimation and `with_samples`.
-  Traces on two grids raise `GridMismatchError`.
-
-- **[Operations by shape](docs/concepts/operations.md):** a chart of what each operation gives for a quantity, a vector, and an array, with every cell run by a test.
-
-- **The `numpy` extra:**
-  `pip install "kuchka[numpy]"` installs NumPy 2.0 or later for `kuchka.numpy`, the module of the array quantities.
+- **Array quantities** (`pip install "kuchka[numpy]"`):
+  one-dimensional captures of one quantity, with the quantity type checked statically.
   `import kuchka` imports no NumPy.
+  `QuantityArray` keeps the samples in the unit they were given in, with algebra typed as the scalars are, masks, and reductions that return quantities.
+  `Trace` adds an exact time grid: `time_at`, `index_at`, `between`, slicing, and `with_samples`.
+  See [Array quantities](docs/concepts/arrays.md) and the [supply rail example](docs/examples/supply_rail/README.md).
 
-- **`QuantityArray[Q]`:**
-  Many readings of one linear quantity in one read-only `float64` buffer, built with `QuantityArray.of(Voltage, samples, MILLIVOLT)` or `from_canonical`.
-  It keeps the samples in that unit, so they read back as the quantities they were, gives a sample as a quantity and a slice or a mask as an array, and hands out numbers with `float_in`.
-  `min`, `max`, `sum`, `mean`, `std`, `rms` and `peak_to_peak` return a quantity, comparisons and `is_close` return a mask, and all of them refuse samples that are not finite.
-  See [Array quantities](docs/concepts/arrays.md).
-
-- **Array algebra:**
-  `+`, `-`, `abs` and `*`, `/`, `**` work element by element, with the result type that the registry gives the scalars, so `voltages * currents` is a `QuantityArray[Power]`.
-  The signatures are generated, and a type checker refuses the pairs that raise.
+- **[Operations by shape](docs/concepts/operations.md):**
+  what each operation gives for a quantity, a vector, an array, and a trace, with every cell run by a test.
 
 - **British thermal units:** `BritishThermalUnit` is the International Table default;
   `ThermochemicalBritishThermalUnit` names the thermochemical definition.
@@ -60,19 +50,13 @@ See the `Stability` section in `README.md` for what versioning means.
   They add, subtract, scale, and divide by a quantity (`Vector3[Length] / Time` is a `Vector3[Velocity]`), have a `norm()` and an exact `norm_squared()`, a `dot` product, and a `cross` product for the pairs that have one (a `Length` and a `Force` give a `Torque`), and a type checker refuses what the vector refuses.
   A vector is written as `[1, 2, 0] m`, and `parse`, `wire`, Pydantic, `msgspec`, and `attrs` read it as a measurement, with `Vector3[Length]` as the type.
   [Vectors](docs/concepts/vectors.md) sets it out, and [a stage move](docs/examples/stage_move/README.md) plans a move with them.
+  A vector scales by any quantity that its components scale by, converts with `to` and `float_in`, and formats with `format_parts`.
+  NumPy functions refuse a vector, and an ordering says that a vector has no order.
 
 ### Changed
 
 - **A quantity scaled by a `Proportion` stays in its own unit,** as when a number scales it: `Millivolt(500) * Percent(50)` is `250 mV`, and used to show as `0.25 V`.
   It is the same for a vector, an array, and a trace.
-
-- **A vector scales by any quantity its components scale by** (with `*` and `/`), not only by a time, a mass, a charge, or a frequency, so `voltages * Ampere(2)` is a vector of `Power`.
-
-- **A vector has `to`, `float_in`, and `format_parts`,** as a quantity has.
-
-- **NumPy functions refuse a vector** (breaking): `np.max(v)` and `np.sum(v)` returned the whole vector.
-
-- **A plain number in a sum with a vector raises `InvalidMeasurementError`,** as with a quantity, and an ordering raises `TypeError` that says a vector has no order.
 
 - **`2 - Volt(1)` raises `InvalidMeasurementError`,** as `2 + Volt(1)` does, instead of `TypeError`, for every kind of quantity.
 

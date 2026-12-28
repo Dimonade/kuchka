@@ -12,11 +12,8 @@ A `QuantityArray[Q]` keeps them as one buffer of `float64` in the unit they were
 in, with `Q` in its static type, so a voltage capture cannot be passed where currents
 are expected.
 
-Nothing is converted on the way in, so a sample reads back as the quantity it was:
-3297.3 mV stays `Millivolt(3297.3)`, and compares equal to it in any unit.
-Arithmetic is floating point, and rounds as floats do, so compare computed values
-with `is_close`.
-A conversion to a unit of another scale, with `to` or `float_in`, rounds each sample.
+The array is floating point where a scalar is exact.
+The concept page on array quantities says where precision changes.
 
 `import kuchka` imports no NumPy; this module does, so it is imported by name.
 
