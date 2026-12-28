@@ -6,11 +6,11 @@ The test report wants the ripple, the deepest droop and when it happened, and wh
 The capture is a `Trace[Voltage]`: two thousand samples in millivolts on an exact time grid.
 The limits are typed quantities, so a limit written in volts is checked against samples in millivolts without a conversion in the code.
 
-| File              | What it is                                         |
-| ----------------- | -------------------------------------------------- |
-| `capture.py`      | The acquisition, computed here, and the analysis   |
-| `demo.py`         | Run this: prints the report                        |
-| `test_capture.py` | Tests for `capture.py`                             |
+| File              | What it is                                       |
+| ----------------- | ------------------------------------------------ |
+| `capture.py`      | The acquisition, computed here, and the analysis |
+| `demo.py`         | Run this: prints the report                      |
+| `test_capture.py` | Tests for `capture.py`                           |
 
 The example needs the `numpy` extra.
 

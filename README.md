@@ -897,7 +897,7 @@ The units of `kuchka.units.electromagnetics`.
 | Current density                 | `AmperePerSquareMetre`, `AmperePerSquareMillimetre`, `MilliamperePerSquareCentimetre`                                              |
 | Electrical conductivity         | `SiemensPerMetre`, `SiemensPerCentimetre`, `MillisiemensPerCentimetre`, `MicrosiemensPerCentimetre`, `MetrePerOhmSquareMillimetre` |
 | Electrical resistivity          | `OhmMetre`, `OhmCentimetre`, `MicroohmCentimetre` through `MegaohmCentimetre`, `OhmSquareMillimetrePerMetre`                       |
-| Resistance per length           | `OhmPerMetre`, `OhmPerKilometre`, `MicroohmPerMetre`, `MilliohmPerMetre`, `KiloohmPerMetre`                                        |
+| Resistance per length           | `OhmPerMetre`, `OhmPerKilometre`, `MicroohmPerMetre`, `MilliohmPerMetre`, `KiloohmPerMetre`, `OhmPerKft` (`OhmPerThousandFeet`)    |
 | Linear charge density           | `CoulombPerMetre`, `NanocoulombPerMetre`, `PicocoulombPerMetre`                                                                    |
 | Surface charge density          | `CoulombPerSquareMetre`, `MicrocoulombPerSquareCentimetre`, `MilliampereHourPerSquareCentimetre`                                   |
 | Volume charge density           | `CoulombPerCubicMetre`, `CoulombPerCubicCentimetre`, `AmpereHourPerLitre`                                                          |
