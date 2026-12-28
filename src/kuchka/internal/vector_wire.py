@@ -25,7 +25,7 @@ from kuchka.vectors import Vector2
 from kuchka.vectors import Vector3
 
 if TYPE_CHECKING:
-    from kuchka.vectors import _Vector
+    from kuchka.vectors._base import _Vector
 
 ARITY: dict[type[Any], int] = {Vector2: 2, Vector3: 3}
 """The number of components of each vector type."""

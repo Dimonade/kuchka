@@ -1,7 +1,7 @@
 """What a type checker is told about a vector is what the vector does.
 
 The operators of `Vector2` and `Vector3` are declared by generated overloads, one for
-each pair the registry has a result for among the types of `kuchka._vector_kinds`.
+each pair the registry has a result for among the types of `kuchka.vectors._kinds`.
 Each is run, and its result has the type that is declared, and each checker infers
 the same type for it.
 Every other pair of those types is refused when it runs, because it is refused by a
@@ -23,8 +23,8 @@ from kuchka import MeasurementError
 from kuchka import Vector2
 from kuchka import Vector3
 from kuchka import quantities
-from kuchka._vector_kinds import CROSS_RULES
-from kuchka._vector_kinds import KINDS
+from kuchka.vectors._kinds import CROSS_RULES
+from kuchka.vectors._kinds import KINDS
 from tests.support.families import FAMILIES
 from tests.support.static_checkers import CHECKERS
 from tests.support.static_checkers import plain

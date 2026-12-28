@@ -53,11 +53,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT / "src"))
 
-from kuchka import _vector_kinds
 from kuchka import quantities
 from kuchka.errors import MeasurementError
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.storage import ScalarQuantity
+from kuchka.vectors import _kinds as _vector_kinds
 
 BEGIN = "# BEGIN GENERATED"
 END = "# END GENERATED"
@@ -270,7 +270,7 @@ class Container:
     module: str
     name: str
     operators: str
-    """The module the mixin is written into, such as `kuchka._vector_operators`."""
+    """The module the mixin is written into, such as `kuchka.numpy._array_operators`."""
     variable: str = "_LinearT"
     """The type variable the container is generic over, which is bound to the quantity
     types it holds."""
@@ -327,7 +327,7 @@ def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
     return Container(
         module="kuchka.vectors",
         name=name,
-        operators=f"kuchka._{name.lower()}_operators",
+        operators=f"kuchka.vectors._{name.lower()}_operators",
         kinds=_vector_kinds.KINDS,
         with_quantities=True,
         scale_operand="Numeric | Proportion",

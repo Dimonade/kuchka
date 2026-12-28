@@ -3,7 +3,7 @@
 A vector of lengths over a time is a vector of velocities, a force dotted with a length
 is an energy, and the cross product of a length and a force is a torque, which is not
 what the two multiply into.
-The types a vector has these for are the ones of `kuchka._vector_kinds`, and anything
+The types a vector has these for are the ones of `kuchka.vectors._kinds`, and anything
 else is refused, so what a type checker is told is what runs.
 """
 
