@@ -9,6 +9,16 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Array quantities** (`uv add "kuchka[numpy]"`):
+  one-dimensional captures of one quantity, with the quantity type checked statically.
+  `import kuchka` does not import NumPy.
+  `QuantityArray` keeps the samples in the unit they were given in, with algebra typed as the scalars are, masks, and reductions that return quantities.
+  `Trace` adds an exact time grid: `time_at`, `index_at`, `between`, slicing, and `with_samples`.
+  See [Array quantities](docs/concepts/arrays.md) and the [supply rail example](docs/examples/supply_rail/README.md).
+
+- **[Operations by shape](docs/concepts/operations.md):**
+  summary (or an overview) of what each operation gives for a quantity, a vector, an array, and a trace, with every cell run by a test.
+
 - **British thermal units:** `BritishThermalUnit` is the International Table default;
   `ThermochemicalBritishThermalUnit` names the thermochemical definition.
   Heat capacity and specific heat capacity include the corresponding per-Fahrenheit units.
@@ -40,8 +50,26 @@ See the `Stability` section in `README.md` for what versioning means.
   They add, subtract, scale, and divide by a quantity (`Vector3[Length] / Time` is a `Vector3[Velocity]`), have a `norm()` and an exact `norm_squared()`, a `dot` product, and a `cross` product for the pairs that have one (a `Length` and a `Force` give a `Torque`), and a type checker refuses what the vector refuses.
   A vector is written as `[1, 2, 0] m`, and `parse`, `wire`, Pydantic, `msgspec`, and `attrs` read it as a measurement, with `Vector3[Length]` as the type.
   [Vectors](docs/concepts/vectors.md) sets it out, and [a stage move](docs/examples/stage_move/README.md) plans a move with them.
+  A vector scales by any quantity that its components scale by, converts with `to` and `float_in`, and formats with `format_parts`.
+  NumPy functions refuse a vector, and an ordering says that a vector has no order.
 
 ### Changed
+
+- **A quantity scaled by a `Proportion` stays in its own unit,** as when a number scales it: `Millivolt(500) * Percent(50)` is `250 mV`, and used to show as `0.25 V`.
+  It is the same for a vector, an array, and a trace.
+
+- **`2 - Volt(1)` raises `InvalidMeasurementError`,** as `2 + Volt(1)` does, instead of `TypeError`, for every kind of quantity.
+
+- **A quantity is built from a NumPy integer** as from an `int`: `Volt(np.int16(3))` used to raise, although `Volt(1) * np.int16(3)` worked.
+
+- **Arithmetic between a quantity and a NumPy array of numbers raises** (breaking):
+  This covers operators and universal functions; functions such as `np.dot` and `np.where` treat a quantity as any object.
+  `samples * Volt(1)` used to return an array of objects, with one `Voltage` per element, and now raises `TypeError`.
+  It is the same for a vector, and for a pandas column of numbers.
+  NumPy numbers, arrays of objects, and comparisons behave as before.
+
+- **An ordering works with the quantity on either side of an array:**
+  `Volt(2) > readings` gives the mask that `readings < Volt(2)` gives, where it used to raise.
 
 - **Sample rate units are named in the singular,** like every other unit (breaking):
   `SamplesPerSecond`, `KilosamplesPerSecond`, and `MegasamplesPerSecond` are now `SamplePerSecond`, `KilosamplePerSecond`, and `MegasamplePerSecond`, and the constants are `SAMPLE_PER_SECOND` and its prefixed forms.

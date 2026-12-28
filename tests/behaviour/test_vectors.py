@@ -117,7 +117,7 @@ def test_vectors_of_other_arity_or_type_are_not_equal() -> None:
 def test_a_vector_has_no_truth_value_and_no_order() -> None:
     with pytest.raises(TypeError, match="ambiguous"):
         bool(_stage())
-    with pytest.raises(TypeError, match="not supported"):
+    with pytest.raises(TypeError, match="no order"):
         _ = _stage() < _stage()  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 
 

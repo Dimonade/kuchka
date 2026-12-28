@@ -93,7 +93,8 @@ So each pair that has a cross product is written down, and every other pair is r
 A cross product in a plane has no vector to be, so `Vector2.cross_z` returns the component out of the plane, a quantity of the same result type.
 Adding a pair is described in [adding a cross rule](../how-to/adding_a_cross_rule.md).
 
-A vector has these products for the types of a physical vector, a length, a velocity, a force, or a field, and for the quantities that scale them, a time, a mass, a charge, or a frequency.
+A vector has these products for the types of a physical vector, a length, a velocity, a force, or a field.
+Such a vector scales by any quantity that its components scale by, and the result is a vector of the type the scalars give.
 A pair that is not declared is refused when it runs and by a type checker, so what a checker is told is what happens.
 A vector of any other linear type still adds, subtracts, scales by a number, and has a norm.
 
@@ -107,6 +108,13 @@ That is the physics of the pair and not something a type can hold here.
 
 A `Vector3[Length]` is a displacement, or a position measured from an origin that the caller keeps, and there is no point type that cannot be added to another.
 A position on a scale that does have such a rule, a temperature or an instant, is an affine quantity, and a vector of those is refused.
+
+## Units and NumPy
+
+`to(unit)` shows a vector in another unit, and `float_in(unit)` gives its components as a tuple of floats.
+
+A vector is no NumPy array: `np.max(v)` and the other NumPy functions that would treat it as one object raise, so take `float_in(unit)` first.
+A NumPy number still scales a vector.
 
 ## Reading, writing, and checking
 

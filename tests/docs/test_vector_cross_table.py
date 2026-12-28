@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from kuchka._vector_kinds import CROSS_RULES
+from kuchka.vectors._kinds import CROSS_RULES
 
 PAGE = Path(__file__).resolve().parents[2] / "docs" / "concepts" / "vectors.md"
 ROW = re.compile(r"^\| `(\w+)`\s*\| `(\w+)`\s*\| `(\w+)`\s*\|$", re.MULTILINE)

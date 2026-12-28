@@ -49,8 +49,10 @@ license-files = ["LICENSE-APACHE"]
 # The integrations import their library only where they need it.
 # Therefore, `import kuchka` does not load any of them.
 # `kuchka.pedantic` needs pydantic.
+# `kuchka.numpy` needs numpy.
 # `kuchka.attrs` does not need anything.
 msgspec = ["msgspec>=0.18.5"]
+numpy = ["numpy>=2.0"]
 pydantic = ["pydantic>=2.9"]
 
 [project.urls]
@@ -66,7 +68,12 @@ build-backend = "uv_build"
 
 [dependency-groups]
 # The libraries the integrations are tested and type-checked against.
-integrations = ["attrs>=26.1.0", "msgspec>=0.23.0", "pydantic>=2.14.4"]
+integrations = [
+  "attrs>=26.1.0",
+  "msgspec>=0.23.0",
+  "numpy>=2.0",
+  "pydantic>=2.14.4",
+]
 
 test = [
   { include-group = "integrations" },
@@ -127,7 +134,11 @@ disallow_untyped_defs = false
 # Each generated module is listed here, and a test holds the list to `CONTAINERS` in
 # `tools/generate_overloads.py`.
 [[tool.mypy.overrides]]
-module = ["kuchka._vector2_operators", "kuchka._vector3_operators"]
+module = [
+  "kuchka.numpy._array_operators",
+  "kuchka.vectors._vector2_operators",
+  "kuchka.vectors._vector3_operators",
+]
 ignore_errors = true
 
 # Pyrefly has its own configuration here: without one it takes the settings of mypy and
@@ -251,6 +262,7 @@ env_list = [
   "3.15",
   "lint",
   "typing-min",
+  "numpy-min",
   "ty",
   "pyright",
   "pyrefly",
@@ -261,7 +273,7 @@ description = "run the doctests and the test suite on Python {base_python}"
 # `typing` brings mypy in for the test that checks the static types agree with the runtime.
 dependency_groups = ["test", "typing", "ruff"]
 # The checkers an environment installs, and the libraries the integrations are tested against: a test that needs one fails, and does not skip, if it is missing.
-set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
@@ -329,7 +341,7 @@ base_python = ["3.11"]
 dependency_groups = ["test", "ruff"]
 # The floor of the type-checker policy in `README.md`: the oldest mypy that checks the library's own source cleanly.
 deps = ["mypy==1.11.2"]
-set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "mypy", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "mypy",
@@ -344,9 +356,48 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
+  ],
+]
+
+[tool.tox.env.numpy-min]
+description = "test and type-check on the oldest NumPy that `kuchka[numpy]` allows"
+base_python = ["3.11"]
+dependency_groups = ["test", "typing"]
+# The floor of `numpy` in `[project.optional-dependencies]`.
+deps = ["numpy==2.0.0"]
+set_env = { KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
+commands = [
+  [
+    "mypy",
+    "--strict",
+    "--python-version",
+    "3.11",
+    "src/kuchka",
+  ],
+  [
+    "pytest",
+    "-q",
+    "tests/behaviour/test_numpy_operands.py",
+    "tests/contract/test_numpy_is_optional.py",
+    "tests/behaviour/arrays",
+    "tests/docs/test_operations_chart.py",
+  ],
+  [
+    "pytest",
+    "-q",
+    "-k",
+    "scalars",
+    "tests/contract/test_array_overloads.py",
+  ],
+  [
+    "pytest",
+    "-q",
+    "--doctest-modules",
+    "src/kuchka/numpy",
   ],
 ]
 
@@ -355,7 +406,7 @@ description = "check the consumer-side types on pyrefly"
 base_python = ["3.11"]
 # The container tests run the overload generator, which formats what it writes with ruff.
 dependency_groups = ["test", "pyrefly", "ruff"]
-set_env = { KUCHKA_CHECKERS = "pyrefly", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "pyrefly", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
@@ -363,6 +414,7 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -373,7 +425,7 @@ commands = [
 description = "check the consumer-side types on pyright"
 base_python = ["3.11"]
 dependency_groups = ["test", "pyright", "ruff"]
-set_env = { KUCHKA_CHECKERS = "pyright", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "pyright", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
@@ -381,6 +433,7 @@ commands = [
     "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -392,13 +445,14 @@ description = "check the consumer-side types on ty"
 base_python = ["3.11"]
 # The container tests run the overload generator, which formats what it writes with ruff.
 dependency_groups = ["test", "ty", "ruff"]
-set_env = { KUCHKA_CHECKERS = "ty", KUCHKA_LIBRARIES = "attrs,msgspec,pydantic" }
+set_env = { KUCHKA_CHECKERS = "ty", KUCHKA_LIBRARIES = "attrs,msgspec,numpy,pydantic" }
 commands = [
   [
     "pytest",
     "-q",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
+    "tests/contract/test_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",

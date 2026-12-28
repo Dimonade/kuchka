@@ -48,6 +48,7 @@ To learn more, take the [Quick start](#quick-start), read how `kuchka` compares 
   - [Modular quantities](#modular-quantities)
   - [Logarithmic quantities](#logarithmic-quantities)
 - [Vectors](#vectors)
+- [Arrays](#arrays)
 - [What's included](#whats-included)
   - [Core](#core)
   - [Chemistry](#chemistry)
@@ -194,7 +195,8 @@ If the program needs one quantity and no arithmetic, a `NewType` is the right to
 `kuchka` is aimed at engineering application code where the physical vocabulary is known ahead of time and correctness matters more than arbitrary unit flexibility.
 Typical examples include device configuration, hardware interfaces, control logic, protocol handling, test infrastructure, and reports.
 
-Currently, it is less suited to scientific workloads where quantities are primarily NumPy arrays, units are user-defined or discovered at runtime, or arbitrary compound units need to be parsed.
+Arrays of one quantity are covered by the `numpy` extra, for captures and records; it is not an array framework.
+It is less suited to scientific workloads built on multidimensional arrays, to units that are user-defined or discovered at runtime, and to parsing arbitrary compound units.
 In those cases, an established general-purpose library may fit the problem better.
 See [Comparison with existing tools][docs/comparison.md] for the trade-offs.
 
@@ -213,6 +215,8 @@ pip install kuchka
 `kuchka` is pure Python and imports only the standard library at runtime.
 On Python 3.11 it also installs `typing_extensions`, the backport that provides `override`; from Python 3.12 it has no dependencies at all.
 The development toolchain described later is separate from the package's runtime dependencies.
+
+Array quantities are an extra, which brings NumPy 2.0 or later: `uv add "kuchka[numpy]"`, or `pip install "kuchka[numpy]"`.
 
 Application code should normally import from the top-level `kuchka` package.
 
@@ -807,6 +811,29 @@ The norm of a vector is the one approximation, the root of a sum of exact square
 Vectors read and write as `[1, 2, 0] m`, in `parse`, `wire`, Pydantic, `msgspec`, and `attrs`.
 [Vectors][docs/concepts/vectors.md] says what a vector holds and why the cross product has its own rule, and [a stage move][docs/examples/stage_move/README.md] plans the move of a three-axis stage with them.
 
+## Arrays
+
+With the `numpy` extra, a capture of many readings stays one NumPy buffer and keeps its quantity type:
+
+```python
+from kuchka import Current
+from kuchka import Millivolt
+from kuchka import Voltage
+from kuchka.numpy import QuantityArray
+from kuchka.units import AMPERE
+from kuchka.units import MILLIVOLT
+
+rail = QuantityArray.of(Voltage, [3297, 3310, 3293], MILLIVOLT)
+load = QuantityArray.of(Current, [2, 2, 2], AMPERE)
+power = rail * load  # a QuantityArray[Power]
+over = rail > Millivolt(3300)  # a mask, one answer for each sample
+rail.max()  # 3310 mV
+```
+
+An array is floating point where a scalar is exact: samples keep the unit they were given in, a comparison with a quantity agrees with the scalars, and arithmetic rounds as floats do.
+[Array quantities][docs/concepts/arrays.md] says where precision changes, and covers `Trace`, a capture on an exact time grid.
+[Operations by shape][docs/concepts/operations.md] sets the scalar, vector, array, and trace side by side.
+
 ## What's included
 
 `kuchka` currently covers a growing vocabulary of engineering and scientific quantities.
@@ -1265,6 +1292,7 @@ Application-level measurement errors derive from `MeasurementError`:
 | `AmbiguousKindError`            | arithmetic produces a dimension shared by several kinds, none of them principal                                 |
 | `BoundsError`                   | `Bounds` receives a measurement outside its range; also a `ValueError`                                          |
 | `ParseError`                    | `parse` receives text that is no measurement of the type, or a unit that two tables claim; also a `ValueError`  |
+| `GridMismatchError`             | two trace records of samples are not on the same time grid, happens when adding or substracting traces          |
 | `UnknownUnitError`              | `parse` receives a unit that the quantity type does not have                                                    |
 
 Catching `MeasurementError` handles the whole family at once.
@@ -1318,6 +1346,7 @@ See [Readable units][docs/concepts/auto_scaling.md] for the ladders, the rule th
 
 The repository contains longer, task-oriented examples:
 
+- **[A supply rail through a load step][docs/examples/supply_rail/README.md]** - an oscilloscope capture as a `Trace[Voltage]`: ripple, RMS, the time of the deepest droop, and the checks against typed limits (needs the `numpy` extra).
 - **[A heated beaker on a stepper-driven lever][docs/examples/heated_beaker/README.md]** - reads a TOML spec and a CSV run log whose cells mix `V`, `mV`, `°C`, and `°F`, then measures the run with angles that wrap, temperature differences, tolerances, and power into energy.
 - **[A limits file, read four ways][docs/examples/config_migration/README.md]** - one realistic configuration for an LED test fixture, read with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from; every rung refuses the same mistakes, and the limits are checked against what the hardware can do.
 - **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
@@ -1343,21 +1372,22 @@ Measured on CPython 3.11, on one machine:
 
 That is far above the rate at which measurements enter and leave an application: an instrument polled at kilohertz rates, a PLC scan, a control loop, a configuration file, a test report, a REST or gRPC service.
 The price of exactness is real next to a bare `float` multiplication, which takes 0.015 µs and carries no unit, and it buys results that are correct to the last digit.
-A stream of millions of samples per second belongs in an array, not in one Python object per sample.
+A stream of millions of samples per second belongs in an array, not in one Python object per sample: `QuantityArray` and `Trace`, from the `numpy` extra, keep the quantity type on a NumPy buffer.
 
 See [`benchmarks`][benchmarks/README.md] for the method and every case.
 
 ## What this is not yet
 
-The vocabulary is intentionally curated and will remain finite, and `kuchka` is a library of scalar quantities.
+The vocabulary is intentionally curated and will remain finite.
 Current gaps include:
 
-- There is no NumPy or Pandas integration, and no array of quantities.
+- Arrays are one-dimensional captures of one linear quantity, in floating point: no multidimensional arrays, FFT or complex samples, resampling, or arrays of vectors.
+- There is no Pandas or SciPy integration.
 - There are no complex or phasor quantities and no measurement uncertainty.
 - Of the levels against a reference, the power levels dBW and dBm and the voltage levels dBV, dBmV, dBµV, and dBu are provided, beside the pure decibel; dBFS and the sound pressure level are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
-Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]` and `Uncertain[Q]`.
 
 ## Stability
 
@@ -1420,6 +1450,8 @@ Deeper design material is kept separately:
 - **[Where the radian meets a length][docs/concepts/angle_bridges.md]** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
 - **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
 - **[Vectors][docs/concepts/vectors.md]** - `Vector2` and `Vector3`: the components as exact quantities of one type, the one approximation in the norm, the dot product, and the cross products that are declared and why they are not the products of the quantities.
+- **[Array quantities][docs/concepts/arrays.md]** - `QuantityArray`: captures as one NumPy buffer that keeps its quantity type, where precision changes, and how numbers get in and out.
+- **[Operations by shape][docs/concepts/operations.md]** - what each operator, comparison, method, and NumPy function gives for a quantity, a vector, and an array.
 - **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
 - **[The wire form][docs/concepts/wire_form.md]** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
 - **[Unit spellings][docs/concepts/unit_spellings.md]** - what the `*_UNITS` tables accept, how case and plurals are treated, and why no spelling can mean two units.
@@ -1435,7 +1467,9 @@ Deeper design material is kept separately:
 [docs/comparison.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md
 [docs/concepts/angle_bridges.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md
 [docs/concepts/angles.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angles.md
+[docs/concepts/arrays.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/arrays.md
 [docs/concepts/auto_scaling.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md
+[docs/concepts/operations.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/operations.md
 [docs/concepts/bounds.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md
 [docs/concepts/dimensional_algebra.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md
 [docs/concepts/exactness.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/exactness.md
@@ -1448,6 +1482,7 @@ Deeper design material is kept separately:
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
 [docs/examples/filter_phase_sweep/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/filter_phase_sweep/README.md
 [docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
+[docs/examples/supply_rail/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/supply_rail/README.md
 [docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
 [docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
 [docs/examples/maya_long_count/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/maya_long_count/README.md

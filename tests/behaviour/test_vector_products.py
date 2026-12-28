@@ -3,7 +3,7 @@
 A vector of lengths over a time is a vector of velocities, a force dotted with a length
 is an energy, and the cross product of a length and a force is a torque, which is not
 what the two multiply into.
-The types a vector has these for are the ones of `kuchka._vector_kinds`, and anything
+The types a vector has these for are the ones of `kuchka.vectors._kinds`, and anything
 else is refused, so what a type checker is told is what runs.
 """
 
@@ -82,9 +82,8 @@ def test_a_pair_the_registry_has_no_type_for_is_refused_by_the_registry() -> Non
     ("vector", "operand"),
     [
         (Vector3(Kilogram(1), Kilogram(1), Kilogram(1)), Second(1)),
-        (Vector3(Metre(1), Metre(1), Metre(1)), Metre(1)),
     ],
-    ids=["a type of vector that has no products", "a type that is no scale"],
+    ids=["a type of vector that has no products"],
 )
 def test_a_pair_that_is_not_declared_is_refused_and_says_where_they_are_listed(
     vector: Vector3[Length], operand: object

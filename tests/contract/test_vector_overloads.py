@@ -1,7 +1,7 @@
 """What a type checker is told about a vector is what the vector does.
 
 The operators of `Vector2` and `Vector3` are declared by generated overloads, one for
-each pair the registry has a result for among the types of `kuchka._vector_kinds`.
+each pair the registry has a result for among the types of `kuchka.vectors._kinds`.
 Each is run, and its result has the type that is declared, and each checker infers
 the same type for it.
 Every other pair of those types is refused when it runs, because it is refused by a
@@ -23,9 +23,8 @@ from kuchka import MeasurementError
 from kuchka import Vector2
 from kuchka import Vector3
 from kuchka import quantities
-from kuchka._vector_kinds import CROSS_RULES
-from kuchka._vector_kinds import KINDS
-from kuchka._vector_kinds import SCALES
+from kuchka.vectors._kinds import CROSS_RULES
+from kuchka.vectors._kinds import KINDS
 from tests.support.families import FAMILIES
 from tests.support.static_checkers import CHECKERS
 from tests.support.static_checkers import plain
@@ -87,7 +86,7 @@ class Declared:
 def _declared() -> list[Declared]:
     found = []
     for name, vector in VECTORS.items():
-        mixin = vector.__mro__[2]
+        mixin = next(c for c in vector.__mro__ if c.__name__.endswith("Operators"))
         for method in METHODS:
             if method not in vars(mixin):
                 continue
@@ -159,12 +158,18 @@ def test_each_overload_returns_what_it_declares(declared: Declared) -> None:
         assert type(result) is getattr(quantities, declared.expected)
 
 
+OPERANDS = sorted(
+    {d.operand for d in DECLARED if d.operand and hasattr(quantities, d.operand)}
+)
+"""Every quantity type that some vector is scaled or divided by."""
+
+
 def _pairs() -> list[tuple[str, str, str]]:
     return [
         (vector, kind, scale)
         for vector in VECTORS
         for kind in KINDS
-        for scale in SCALES
+        for scale in OPERANDS
     ]
 
 
@@ -179,7 +184,9 @@ def _runs(apply: object, vector: object, operand: object) -> bool:
 
 def test_a_pair_that_is_not_declared_is_refused_when_it_runs() -> None:
     declared = {
-        (d.vector, d.method, d.kind, d.operand) for d in DECLARED if d.operand in SCALES
+        (d.vector, d.method, d.kind, d.operand)
+        for d in DECLARED
+        if d.operand in OPERANDS
     }
     accepted = [
         f"{vector}[{kind}] {method} {scale}"

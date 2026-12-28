@@ -16,7 +16,7 @@ and every other pair is refused.
 
 from __future__ import annotations
 
-__all__ = ["CROSS_RULES", "KINDS", "SCALES"]
+__all__ = ["CROSS_RULES", "KINDS"]
 
 KINDS = (
     "Acceleration",
@@ -43,10 +43,6 @@ KINDS = (
     "Voltage",
 )
 """The types a vector with products is declared for."""
-
-SCALES = ("Charge", "Frequency", "Mass", "Time")
-"""The types of a quantity that scales a vector or divides it, besides a number and a
-`Proportion`, which scale a vector of any type."""
 
 CROSS_RULES = (
     ("AngularVelocity", "Length", "Velocity"),

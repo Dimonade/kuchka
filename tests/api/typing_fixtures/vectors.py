@@ -41,9 +41,10 @@ square: Area = position.norm_squared()
 turn: Torque = plane.cross_z(Vector2(Newton(0), Newton(1)))
 
 # What is refused.
+areas: Vector3[Area] = position * Metre(1)
 Vector3(Metre(1), Second(1), Metre(0))  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
 Second(1) / position  # type: ignore[operator]  # ty: ignore[unsupported-operator]
-position * Metre(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+position * Celsius(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 Vector3(Kilogram(1), Kilogram(1), Kilogram(1)) * Second(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 Vector3(Newton(1), Newton(1), Newton(1)).cross(force)  # type: ignore[misc]  # ty: ignore[no-matching-overload]
 force.cross(position)  # type: ignore[misc]  # ty: ignore[no-matching-overload]
