@@ -14,6 +14,7 @@ See the `Stability` section in `README.md` for what versioning means.
   `import kuchka` does not import NumPy.
   `QuantityArray` keeps the samples in the unit they were given in, with algebra typed as the scalars are, masks, and reductions that return quantities.
   `Trace` adds an exact time grid: `time_at`, `index_at`, `between`, slicing, and `with_samples`.
+  With one value on the other side, a trace multiplies, divides, and takes powers as an array does.
   See [Array quantities](docs/concepts/arrays.md) and the [supply rail example](docs/examples/supply_rail/README.md).
 
 - **[Operations by shape](docs/concepts/operations.md):**

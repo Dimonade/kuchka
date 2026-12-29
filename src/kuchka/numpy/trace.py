@@ -40,6 +40,7 @@ if TYPE_CHECKING:
 
     from kuchka.quantities.base import UnitDef
 from kuchka.numpy._base import _COMPARED
+from kuchka.numpy._trace_operators import _TraceOperators
 from kuchka.numpy.quantity_array import QuantityArray
 
 __all__: list[str] = []
@@ -72,7 +73,7 @@ def _require(value: object, kind: type, what: str, hint: str = "") -> None:
         raise TypeError(msg)
 
 
-class Trace(ElementwiseContainer, Generic[_LinearT]):
+class Trace(ElementwiseContainer, _TraceOperators[_LinearT], Generic[_LinearT]):
     """A uniformly sampled record: the samples, and the exact times they were taken.
 
     The samples are a `QuantityArray`, in floating point.
@@ -80,9 +81,12 @@ class Trace(ElementwiseContainer, Generic[_LinearT]):
     samples, so the time of a sample is exact however long the record is.
 
     Build one with `at_rate` or `at_interval`.
-    Traces of one quantity on one grid add and subtract, a trace takes an offset of
-    its quantity, and it scales by a number or a `Proportion`.
-    Everything else goes through `samples` and `with_samples`, which keeps the grid.
+    Traces of one quantity on one grid add and subtract, and a trace takes an offset
+    of its quantity.
+    With one value on the other side, a number or a quantity, it multiplies,
+    divides, and takes powers as an array does.
+    Arithmetic between samples goes through `samples` and `with_samples`, which
+    keeps the grid.
 
     It has no comparisons, truth value, hash, or iteration: compare `samples`.
 
@@ -504,24 +508,40 @@ class Trace(ElementwiseContainer, Generic[_LinearT]):
     def __abs__(self) -> Self:
         return self._holding(abs(self._samples))
 
-    def __mul__(self, other: Numeric | Proportion) -> Self:
-        self._require_factor(other)
-        return self._holding(self._samples * other)
+    @override
+    def _operate(self, method: str, other: object) -> Any:  # noqa: ANN401
+        """Return a product, a quotient, or a power, sample by sample, on this grid.
 
-    def __rmul__(self, other: Numeric | Proportion) -> Self:
-        return self.__mul__(other)
-
-    def __truediv__(self, other: Numeric | Proportion) -> Self:
-        self._require_factor(other)
-        return self._holding(self._samples / other)
-
-    def _require_factor(self, other: object) -> None:
-        if not isinstance(other, Numeric | Proportion | np.integer | np.floating):
+        A trace takes what an array takes with a single value on the other side, and
+        the registry types the result, so `trace / Ohm(0.1)` is a trace of currents.
+        """
+        if method == "__pow__":
+            return self._on_grid(self._samples ** cast("Any", other))
+        if isinstance(other, (Trace, *_SEQUENCES)):
             msg = (
-                f"a trace scales by a number or a Proportion, not by {other!r}: do "
-                "the arithmetic on `samples`, and keep the grid with `with_samples`."
+                "a trace takes one value on the other side, not samples: do the "
+                "arithmetic on `samples`, and keep the grid with `with_samples`."
             )
             raise TypeError(msg)
+        if not isinstance(
+            other, LinearQuantity | Proportion | Numeric | np.integer | np.floating
+        ):
+            return NotImplemented
+        mine, theirs = cast("Any", self._samples), cast("Any", other)
+        divides = method in {"__truediv__", "__rtruediv__"}
+        apply = operator.truediv if divides else operator.mul
+        reflected = method in {"__rmul__", "__rtruediv__"}
+        return self._on_grid(apply(theirs, mine) if reflected else apply(mine, theirs))
+
+    def _on_grid(self, result: object) -> Any:  # noqa: ANN401
+        """Return the samples of a result as a trace on this grid."""
+        if not isinstance(result, QuantityArray):
+            msg = (
+                "the result is a plain number for each sample, which a trace does "
+                "not hold: do the arithmetic on `samples`."
+            )
+            raise TypeError(msg)
+        return self._make(result, self._rate, self._period, self._start)
 
     @override
     def __eq__(self, other: object) -> bool:

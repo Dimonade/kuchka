@@ -140,7 +140,9 @@ edge[::2].sample_rate  # 500000 Sa/s
 - `index_at` refuses a time between two samples unless `rounding` says what to take, and raises `IndexError` outside the record.
 - `between` takes the half-open window, which has to lie inside the record.
 - A slice with a step keeps every `k`-th sample with no filter against aliasing.
-- Traces add and subtract on one grid, else `GridMismatchError`; they take an offset of their quantity and scale by a number or a `Proportion`.
+- Traces add and subtract on one grid, else `GridMismatchError`; they take an offset of their quantity.
+- With one value on the other side, a number or a quantity, a trace multiplies, divides, and takes powers as an array does: `edge / Ohm(10)` is a trace of currents.
+    A result that would be plain numbers, such as hertz times seconds, stays with `samples`.
 - A trace has no comparisons or reductions: use `samples`. Put a result back on the grid with `with_samples`, as in `edge.with_samples(edge.samples * current)`.
 
 ## What an array does not do

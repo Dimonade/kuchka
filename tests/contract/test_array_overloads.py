@@ -1,4 +1,4 @@
-"""What a type checker is told about a `QuantityArray` is what the array does.
+"""What a type checker is told about an array or a trace is what it does.
 
 The products, quotients, and powers are declared by generated overloads.
 Each is run, its result has the declared type and holds what the scalars give element
@@ -17,6 +17,7 @@ from typing import Any
 
 import pytest
 
+from kuchka import SamplePerSecond
 from kuchka import quantities
 from tests.support.libraries import require_or_skip as require_library
 from tests.support.static_checkers import CHECKERS
@@ -29,7 +30,9 @@ require_library("numpy")
 import numpy as np
 
 from kuchka.numpy import QuantityArray
+from kuchka.numpy import Trace
 from kuchka.numpy._array_operators import _QuantityArrayOperators
+from kuchka.numpy._trace_operators import _TraceOperators
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -39,7 +42,8 @@ SAMPLES = (-2.5, 0.0, 3.0, 1e-9, 1e9)
 """Negative, zero, tiny, and large. A divisor takes `DIVISORS`."""
 DIVISORS = (-2.5, 0.5, 3.0, 1e-9, 1e9)
 TOLERANCE = 1e-12
-SELF = re.compile(r"_QuantityArrayOperators\[(\w+)\]")
+MIXINS = {"QuantityArray": _QuantityArrayOperators, "Trace": _TraceOperators}
+SELF = re.compile(r"_(?:QuantityArray|Trace)Operators\[(\w+)\]")
 ARRAY = re.compile(r"QuantityArray\[(\w+)\]")
 LITERAL = re.compile(r"Literal\[(\d)\]")
 NUMBER = "Numeric | Proportion"
@@ -48,8 +52,9 @@ DIMENSIONLESS = "NDArray[np.float64]"
 
 @dataclass(frozen=True)
 class Declared:
-    """One generated overload, read back from the mixin."""
+    """One generated overload, read back from a mixin."""
 
+    container: str
     method: str
     kind: str | None
     operand: str
@@ -63,21 +68,29 @@ class Declared:
     @property
     def expected(self) -> str:
         """What the overload declares and a checker infers."""
-        return f"QuantityArray[{self.own}]" if self.result == "Self" else self.result
+        return f"{self.container}[{self.own}]" if self.result == "Self" else self.result
 
     def __str__(self) -> str:
-        return f"[{self.kind}].{self.method}({self.operand}) -> {self.result}"
+        return (
+            f"{self.container}[{self.kind}].{self.method}({self.operand}) "
+            f"-> {self.result}"
+        )
 
 
 def _declared() -> list[Declared]:
     found = []
-    for method in METHODS:
-        for overload in typing.get_overloads(getattr(_QuantityArrayOperators, method)):
-            notes = overload.__annotations__
-            of_self = SELF.fullmatch(notes.get("self", ""))
-            operand = next(v for k, v in notes.items() if k not in {"self", "return"})
-            kind = of_self[1] if of_self else None
-            found.append(Declared(method, kind, operand, notes["return"]))
+    for container, mixin in MIXINS.items():
+        for method in METHODS:
+            for overload in typing.get_overloads(getattr(mixin, method, None)):
+                notes = overload.__annotations__
+                of_self = SELF.fullmatch(notes.get("self", ""))
+                operand = next(
+                    v for k, v in notes.items() if k not in {"self", "return"}
+                )
+                kind = of_self[1] if of_self else None
+                found.append(
+                    Declared(container, method, kind, operand, notes["return"])
+                )
     return found
 
 
@@ -108,6 +121,8 @@ def _run(case: Declared) -> tuple[object, list[object]]:
     mine = DIVISORS if case.method == "__rtruediv__" else SAMPLES
     theirs = DIVISORS if case.method == "__truediv__" else SAMPLES[::-1]
     array, scalars = _side(case.own, mine)
+    if case.container == "Trace":
+        array = Trace.at_rate(array, SamplePerSecond(1))
     if exponent := LITERAL.fullmatch(case.operand):
         power = int(exponent[1])
         return array**power, [s**power for s in scalars]
@@ -139,7 +154,11 @@ def test_every_declared_overload_gives_what_the_scalars_give(method):
     assert cases
     for case in cases:
         result, expected = _run(case)
-        if isinstance(result, QuantityArray):
+        if isinstance(result, Trace):
+            result = result.samples
+            name = f"Trace[{result.kind.__name__}]"
+            numbers, types = result.canonical, {result.kind}
+        elif isinstance(result, QuantityArray):
             name, numbers = f"QuantityArray[{result.kind.__name__}]", result.canonical
             types = {result.kind}
         else:
@@ -166,15 +185,20 @@ def _module(path: Path) -> dict[int, Declared]:
     lines = [
         "from typing_extensions import reveal_type",
         "from kuchka.numpy import QuantityArray",
+        "from kuchka.numpy import Trace",
         *(f"from kuchka.quantities import {name}" for name in names),
         "",
         "def probe(",
-        *(f"    a{name}: QuantityArray[{name}], q{name}: {name}," for name in names),
+        *(
+            f"    a{name}: QuantityArray[{name}], t{name}: Trace[{name}], "
+            f"q{name}: {name},"
+            for name in names
+        ),
         ") -> None:",
     ]
     cases = {}
     for case in DECLARED:
-        mine = f"a{case.own}"
+        mine = f"{'t' if case.container == 'Trace' else 'a'}{case.own}"
         if literal := LITERAL.fullmatch(case.operand):
             expression = f"{mine} ** {literal[1]}"
         else:
