@@ -19,6 +19,7 @@ from kuchka import Hertz
 from kuchka import Microsecond
 from kuchka import Millisecond
 from kuchka import Millivolt
+from kuchka import Ohm
 from kuchka import Percent
 from kuchka import SampleRate
 from kuchka import Second
@@ -209,11 +210,8 @@ def test_a_trace_scales(scale):
         reversed,
         np.asarray,
         np.max,
-        lambda t: t * Ampere(1),
-        lambda t: Ampere(1) * t,
         lambda t: t * t,
         lambda t: t / t,
-        lambda t: 1 / t,
         lambda t: t * t.samples,
         lambda t: t + t.samples,
         lambda t: t.samples + t,
@@ -299,3 +297,20 @@ def test_a_trace_is_immutable_and_small():
     part = record[10:]
     assert sys.getallocatedblocks() - before < 100  # noqa: PLR2004
     assert sys.getsizeof(part) < 1024  # noqa: PLR2004
+
+
+def test_one_quantity_on_the_other_side_keeps_the_grid():
+    record = trace()
+    for result in (record * Ampere(2), Ampere(2) * record):
+        assert result.kind.__name__ == "Power"
+        assert result.time_at(3) == record.time_at(3)
+        assert result[3] == record[3] * Ampere(2)
+    assert (record / Ohm(2))[4] == record[4] / Ohm(2)
+    assert (Volt(1) / record[1:])[0] == Volt(1) / record[1]
+    assert (record**2)[3] == record[3] ** 2
+
+
+def test_a_result_of_plain_numbers_is_not_a_trace():
+    cycles = Trace.at_rate(QuantityArray.of(Frequency, [1, 2], HERTZ), THIRD)
+    with pytest.raises(TypeError, match="plain number"):
+        cycles * Second(1)

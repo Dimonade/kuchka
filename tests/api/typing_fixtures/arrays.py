@@ -10,6 +10,7 @@ from numpy.typing import NDArray
 from kuchka import Ampere
 from kuchka import Current
 from kuchka import Hertz
+from kuchka import Ohm
 from kuchka import Power
 from kuchka import Proportion
 from kuchka import Resistance
@@ -83,11 +84,13 @@ found: int = record.index_at(at, rounding="floor")
 combined: Trace[Voltage] = Volt(1) - record + logged * 2 - Volt(1)
 multiplied: Trace[Power] = record.with_samples(record.samples * currents)
 axis: QuantityArray[Time] = record.times()
+drawn: Trace[Current] = record / Ohm(1)
+dissipation: Trace[Power] = Ampere(1) * record
+energy: Trace[VoltageSquared] = record**2
 
 # And what is wrong.
 amperes: Trace[Current] = record.with_samples(currents)
 record + amperes  # type: ignore[operator]
-record * Ampere(1)  # type: ignore[operator]
 record * record  # type: ignore[operator]
 record.index_at(at, rounding="up")  # type: ignore[arg-type]
 Trace.at_rate(capture, Hertz(1))  # type: ignore[arg-type]
