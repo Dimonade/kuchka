@@ -58,6 +58,9 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Changed
 
+- **A product or a power of a `Proportion` stays in its unit,** as a sum does: `Percent(50) * Percent(50)` is `25 %`, and used to show as `0.25`.
+  A ratio, such as `Percent(50) / Percent(50)` or `Volt(5) / Volt(2)`, is shown as a plain ratio.
+
 - **A quantity scaled by a `Proportion` stays in its own unit,** as when a number scales it: `Millivolt(500) * Percent(50)` is `250 mV`, and used to show as `0.25 V`.
   It is the same for a vector, an array, and a trace.
 
