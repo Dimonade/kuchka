@@ -29,7 +29,7 @@ from kuchka import Millivolt
 from kuchka import Ohm
 from kuchka import RadianPerSecond
 from kuchka import Ratio
-from kuchka import SamplesPerSecond
+from kuchka import SampleRate
 from kuchka import Second
 from kuchka import SquareMetre
 from kuchka import UnrepresentableDimensionError
@@ -281,7 +281,10 @@ def test_integer_powers_cover_positive_zero_one_and_negative_exponents() -> None
 def test_products_that_cancel_to_plain_numbers_are_refused() -> None:
     frequency = plus_minus(Hertz(10), Hertz(1))
     duration = plus_minus(Second(2), Millisecond(100))
-    sample_rate = plus_minus(SamplesPerSecond(1000), SamplesPerSecond(1))
+    sample_rate = plus_minus(
+        SampleRate.of(1000, SampleRate.canonical_unit),
+        SampleRate.of(1, SampleRate.canonical_unit),
+    )
     baud_rate = plus_minus(Baud(9600), Baud(10))
 
     for call in (

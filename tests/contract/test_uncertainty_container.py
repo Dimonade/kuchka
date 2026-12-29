@@ -134,7 +134,10 @@ def test_every_point_type_has_its_own_overload_on_the_uncertainty_descriptor() -
 
 
 def test_the_type_variable_is_constrained_to_every_type_that_is_not_a_point() -> None:
-    constrained = {constraint.__forward_arg__ for constraint in _S.__constraints__}
+    constrained = {
+        constraint if isinstance(constraint, str) else constraint.__forward_arg__
+        for constraint in _S.__constraints__
+    }
 
     assert constrained == {
         cls.__name__ for cls in QUANTITY_TYPES if cls not in POINT_TYPES

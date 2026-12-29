@@ -41,16 +41,6 @@ FIXTURES: dict[str, tuple[Path, str | None, tuple[str, ...]]] = {
         ("mypy", "pyright"),
     ),
     "wire_mapping": (_FIXTURES / "wire_mapping.py", None, ("mypy", "pyright")),
-    "uncertainty_container": (
-        _FIXTURES / "uncertainty_container.py",
-        None,
-        ("mypy", "pyright"),
-    ),
-    "uncertainty_propagation": (
-        _FIXTURES / "uncertainty_propagation.py",
-        None,
-        ("mypy", "pyright"),
-    ),
     "msgspec_fields": (
         _FIXTURES / "msgspec_fields.py",
         "msgspec",
@@ -90,6 +80,14 @@ def _for(checker: str) -> list[object]:
         marks = [pytest.mark.xfail(strict=True, reason=reason)] if reason else []
         params.append(pytest.param(name, marks=marks))
     return params
+
+
+for _uncertainty_fixture in ("uncertainty_container", "uncertainty_propagation"):
+    FIXTURES[_uncertainty_fixture] = (
+        _FIXTURES / f"{_uncertainty_fixture}.py",
+        None,
+        FIXTURES["should_fail"][2],
+    )
 
 
 @pytest.mark.parametrize("name", _for("mypy"))
