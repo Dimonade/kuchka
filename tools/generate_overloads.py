@@ -351,6 +351,17 @@ CONTAINERS: tuple[Container, ...] = (
         dimensionless="NDArray[np.float64]",
         imports=("import numpy as np", "from numpy.typing import NDArray"),
     ),
+    Container(
+        module="kuchka.numpy",
+        name="Trace",
+        operators="kuchka.numpy._trace_operators",
+        with_containers=False,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        powers=True,
+        # No `Trace` of plain numbers: a pair with such a result is not declared.
+        dimensionless=None,
+    ),
     _vector("Vector2", "cross_z", wrapped=False),
     _vector("Vector3", "cross", wrapped=True),
 )
