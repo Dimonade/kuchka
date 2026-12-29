@@ -284,6 +284,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.specific_heat_capacity import SpecificEntropy
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
@@ -371,6 +375,7 @@ _S = TypeVar(
     "Jerk",
     "KinematicViscosity",
     "Length",
+    "LengthTemperature",
     "LinearChargeDensity",
     "LogarithmicRatio",
     "Luminance",
@@ -403,6 +408,7 @@ _S = TypeVar(
     "Proportion",
     "Reactance",
     "ReactivePower",
+    "ReciprocalTemperature",
     "Resistance",
     "ResistancePerLength",
     "SampleRate",
@@ -1199,6 +1205,11 @@ class Uncertain(Generic[_Q]):
     ) -> Uncertain[Length]: ...
     @overload
     def __add__(
+        self: Uncertain[LengthTemperature],
+        other: Uncertain[LengthTemperature] | LengthTemperature,
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __add__(
         self: Uncertain[LinearChargeDensity],
         other: Uncertain[LinearChargeDensity] | LinearChargeDensity,
     ) -> Uncertain[LinearChargeDensity]: ...
@@ -1336,6 +1347,11 @@ class Uncertain(Generic[_Q]):
     def __add__(
         self: Uncertain[ReactivePower], other: Uncertain[ReactivePower] | ReactivePower
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __add__(
+        self: Uncertain[ReciprocalTemperature],
+        other: Uncertain[ReciprocalTemperature] | ReciprocalTemperature,
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __add__(
         self: Uncertain[Resistance], other: Uncertain[Resistance] | Resistance
@@ -1718,6 +1734,10 @@ class Uncertain(Generic[_Q]):
     def __radd__(self: Uncertain[Length], other: Length) -> Uncertain[Length]: ...
     @overload
     def __radd__(
+        self: Uncertain[LengthTemperature], other: LengthTemperature
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __radd__(
         self: Uncertain[LinearChargeDensity], other: LinearChargeDensity
     ) -> Uncertain[LinearChargeDensity]: ...
     @overload
@@ -1834,6 +1854,10 @@ class Uncertain(Generic[_Q]):
     def __radd__(
         self: Uncertain[ReactivePower], other: ReactivePower
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __radd__(
+        self: Uncertain[ReciprocalTemperature], other: ReciprocalTemperature
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __radd__(
         self: Uncertain[Resistance], other: Resistance
@@ -2229,6 +2253,11 @@ class Uncertain(Generic[_Q]):
     ) -> Uncertain[Length]: ...
     @overload
     def __sub__(
+        self: Uncertain[LengthTemperature],
+        other: Uncertain[LengthTemperature] | LengthTemperature,
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __sub__(
         self: Uncertain[LinearChargeDensity],
         other: Uncertain[LinearChargeDensity] | LinearChargeDensity,
     ) -> Uncertain[LinearChargeDensity]: ...
@@ -2366,6 +2395,11 @@ class Uncertain(Generic[_Q]):
     def __sub__(
         self: Uncertain[ReactivePower], other: Uncertain[ReactivePower] | ReactivePower
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __sub__(
+        self: Uncertain[ReciprocalTemperature],
+        other: Uncertain[ReciprocalTemperature] | ReciprocalTemperature,
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __sub__(
         self: Uncertain[Resistance], other: Uncertain[Resistance] | Resistance
@@ -2748,6 +2782,10 @@ class Uncertain(Generic[_Q]):
     def __rsub__(self: Uncertain[Length], other: Length) -> Uncertain[Length]: ...
     @overload
     def __rsub__(
+        self: Uncertain[LengthTemperature], other: LengthTemperature
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __rsub__(
         self: Uncertain[LinearChargeDensity], other: LinearChargeDensity
     ) -> Uncertain[LinearChargeDensity]: ...
     @overload
@@ -2864,6 +2902,10 @@ class Uncertain(Generic[_Q]):
     def __rsub__(
         self: Uncertain[ReactivePower], other: ReactivePower
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __rsub__(
+        self: Uncertain[ReciprocalTemperature], other: ReciprocalTemperature
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __rsub__(
         self: Uncertain[Resistance], other: Resistance
@@ -3150,6 +3192,8 @@ class Uncertain(Generic[_Q]):
     @overload
     def __neg__(self: Uncertain[Length]) -> Uncertain[Length]: ...
     @overload
+    def __neg__(self: Uncertain[LengthTemperature]) -> Uncertain[LengthTemperature]: ...
+    @overload
     def __neg__(
         self: Uncertain[LinearChargeDensity],
     ) -> Uncertain[LinearChargeDensity]: ...
@@ -3221,6 +3265,10 @@ class Uncertain(Generic[_Q]):
     def __neg__(self: Uncertain[Reactance]) -> Uncertain[Reactance]: ...
     @overload
     def __neg__(self: Uncertain[ReactivePower]) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __neg__(
+        self: Uncertain[ReciprocalTemperature],
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __neg__(self: Uncertain[Resistance]) -> Uncertain[Resistance]: ...
     @overload
@@ -3493,6 +3541,10 @@ class Uncertain(Generic[_Q]):
     def __mul__(self: Uncertain[Length], other: Numeric) -> Uncertain[Length]: ...
     @overload
     def __mul__(
+        self: Uncertain[LengthTemperature], other: Numeric
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __mul__(
         self: Uncertain[LinearChargeDensity], other: Numeric
     ) -> Uncertain[LinearChargeDensity]: ...
     @overload
@@ -3603,6 +3655,10 @@ class Uncertain(Generic[_Q]):
     def __mul__(
         self: Uncertain[ReactivePower], other: Numeric
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __mul__(
+        self: Uncertain[ReciprocalTemperature], other: Numeric
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __mul__(
         self: Uncertain[Resistance], other: Numeric
@@ -3929,6 +3985,10 @@ class Uncertain(Generic[_Q]):
     def __rmul__(self: Uncertain[Length], other: Numeric) -> Uncertain[Length]: ...
     @overload
     def __rmul__(
+        self: Uncertain[LengthTemperature], other: Numeric
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __rmul__(
         self: Uncertain[LinearChargeDensity], other: Numeric
     ) -> Uncertain[LinearChargeDensity]: ...
     @overload
@@ -4045,6 +4105,10 @@ class Uncertain(Generic[_Q]):
     def __rmul__(
         self: Uncertain[ReactivePower], other: Numeric
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __rmul__(
+        self: Uncertain[ReciprocalTemperature], other: Numeric
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __rmul__(
         self: Uncertain[Resistance], other: Numeric
@@ -4376,6 +4440,10 @@ class Uncertain(Generic[_Q]):
     def __truediv__(self: Uncertain[Length], other: Numeric) -> Uncertain[Length]: ...
     @overload
     def __truediv__(
+        self: Uncertain[LengthTemperature], other: Numeric
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __truediv__(
         self: Uncertain[LinearChargeDensity], other: Numeric
     ) -> Uncertain[LinearChargeDensity]: ...
     @overload
@@ -4498,6 +4566,10 @@ class Uncertain(Generic[_Q]):
     def __truediv__(
         self: Uncertain[ReactivePower], other: Numeric
     ) -> Uncertain[ReactivePower]: ...
+    @overload
+    def __truediv__(
+        self: Uncertain[ReciprocalTemperature], other: Numeric
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: Uncertain[Resistance], other: Numeric
@@ -4694,6 +4766,10 @@ class Uncertain(Generic[_Q]):
     ) -> Uncertain[MolarConcentration]: ...
     @overload
     def __rtruediv__(
+        self: Uncertain[ReciprocalTemperature], other: Numeric
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
         self: Uncertain[Resistance], other: Numeric
     ) -> Uncertain[Conductance]: ...
     @overload
@@ -4704,6 +4780,10 @@ class Uncertain(Generic[_Q]):
     def __rtruediv__(
         self: Uncertain[SamplingPeriod], other: Numeric
     ) -> Uncertain[SampleRate]: ...
+    @overload
+    def __rtruediv__(
+        self: Uncertain[TemperatureDelta], other: Numeric
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(self: Uncertain[Time], other: Numeric) -> Uncertain[Frequency]: ...
     @overload
@@ -4966,6 +5046,10 @@ class Uncertain(Generic[_Q]):
     def __pow__(self: Uncertain[Length], exponent: Literal[3]) -> Uncertain[Volume]: ...
     @overload
     def __pow__(
+        self: Uncertain[LengthTemperature], exponent: Literal[1]
+    ) -> Uncertain[LengthTemperature]: ...
+    @overload
+    def __pow__(
         self: Uncertain[LinearChargeDensity], exponent: Literal[1]
     ) -> Uncertain[LinearChargeDensity]: ...
     @overload
@@ -5102,6 +5186,14 @@ class Uncertain(Generic[_Q]):
     ) -> Uncertain[ReactivePower]: ...
     @overload
     def __pow__(
+        self: Uncertain[ReciprocalTemperature], exponent: Literal[1]
+    ) -> Uncertain[ReciprocalTemperature]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[ReciprocalTemperature], exponent: Literal[-1]
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __pow__(
         self: Uncertain[Resistance], exponent: Literal[1]
     ) -> Uncertain[Resistance]: ...
     @overload
@@ -5180,6 +5272,10 @@ class Uncertain(Generic[_Q]):
     def __pow__(
         self: Uncertain[TemperatureDelta], exponent: Literal[1]
     ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __pow__(
+        self: Uncertain[TemperatureDelta], exponent: Literal[-1]
+    ) -> Uncertain[ReciprocalTemperature]: ...
     @overload
     def __pow__(
         self: Uncertain[TemperatureGradient], exponent: Literal[1]
