@@ -31,6 +31,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from fractions import Fraction
+from numbers import Integral
 
 from kuchka.errors import DivisionByZeroError
 from kuchka.errors import InvalidMeasurementError
@@ -91,6 +92,9 @@ def to_exact(value: object) -> Fraction:
     if isinstance(value, int):
         _check_integer(value, f"an int of {value.bit_length()} bits")
         return Fraction(value)
+    if isinstance(value, Integral):
+        # An integer of another library, such as `numpy.int16`; `bool` is refused above.
+        return to_exact(int(value))
     if isinstance(value, Decimal):
         if not value.is_finite():
             raise InvalidMeasurementError(

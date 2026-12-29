@@ -92,6 +92,7 @@ NANOHENRY_PER_METRE = prefixed_unit(
     PERMEABILITY,
     base_words=HENRY_PER_METRE_WORDS,
 )
+NANOHENRY_PER_METER = NANOHENRY_PER_METRE
 MICROHENRY_PER_METRE = prefixed_unit(
     prefixes.MICRO,
     HENRY_PER_METRE_NAME,
@@ -99,6 +100,7 @@ MICROHENRY_PER_METRE = prefixed_unit(
     PERMEABILITY,
     base_words=HENRY_PER_METRE_WORDS,
 )
+MICROHENRY_PER_METER = MICROHENRY_PER_METRE
 MILLIHENRY_PER_METRE = prefixed_unit(
     prefixes.MILLI,
     HENRY_PER_METRE_NAME,
@@ -106,6 +108,7 @@ MILLIHENRY_PER_METRE = prefixed_unit(
     PERMEABILITY,
     base_words=HENRY_PER_METRE_WORDS,
 )
+MILLIHENRY_PER_METER = MILLIHENRY_PER_METRE
 HENRY_PER_METRE = prefixed_unit(
     prefixes.UNIT,
     HENRY_PER_METRE_NAME,
@@ -113,6 +116,7 @@ HENRY_PER_METRE = prefixed_unit(
     PERMEABILITY,
     base_words=HENRY_PER_METRE_WORDS,
 )
+HENRY_PER_METER = HENRY_PER_METRE
 
 Permeability.canonical_unit = HENRY_PER_METRE
 
@@ -159,6 +163,9 @@ def NanohenryPerMetre(value: Numeric) -> Permeability:
     return Permeability.of(value, NANOHENRY_PER_METRE)
 
 
+NanohenryPerMeter = NanohenryPerMetre
+
+
 def MicrohenryPerMetre(value: Numeric) -> Permeability:
     """Construct magnetic permeability from microhenries per metre.
 
@@ -189,6 +196,9 @@ def MicrohenryPerMetre(value: Numeric) -> Permeability:
 
     """
     return Permeability.of(value, MICROHENRY_PER_METRE)
+
+
+MicrohenryPerMeter = MicrohenryPerMetre
 
 
 def MillihenryPerMetre(value: Numeric) -> Permeability:
@@ -231,6 +241,9 @@ def MillihenryPerMetre(value: Numeric) -> Permeability:
 
     """
     return Permeability.of(value, MILLIHENRY_PER_METRE)
+
+
+MillihenryPerMeter = MillihenryPerMetre
 
 
 def HenryPerMetre(value: Numeric) -> Permeability:
@@ -276,6 +289,9 @@ def HenryPerMetre(value: Numeric) -> Permeability:
     return Permeability.of(value, HENRY_PER_METRE)
 
 
+HenryPerMeter = HenryPerMetre
+
+
 PERMEABILITY_UNITS: Mapping[str, Callable[[Numeric], Permeability]] = unit_table(
     "PERMEABILITY_UNITS",
     {
@@ -297,14 +313,22 @@ PERMEABILITY_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a permeability along, smallest first."""
 
 __all__ = [
+    "HENRY_PER_METER",
     "HENRY_PER_METRE",
+    "MICROHENRY_PER_METER",
     "MICROHENRY_PER_METRE",
+    "MILLIHENRY_PER_METER",
     "MILLIHENRY_PER_METRE",
+    "NANOHENRY_PER_METER",
     "NANOHENRY_PER_METRE",
     "PERMEABILITY_LADDERS",
     "PERMEABILITY_UNITS",
+    "HenryPerMeter",
     "HenryPerMetre",
+    "MicrohenryPerMeter",
     "MicrohenryPerMetre",
+    "MillihenryPerMeter",
     "MillihenryPerMetre",
+    "NanohenryPerMeter",
     "NanohenryPerMetre",
 ]

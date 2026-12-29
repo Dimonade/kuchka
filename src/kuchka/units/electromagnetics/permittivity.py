@@ -101,6 +101,7 @@ PICOFARAD_PER_METRE = prefixed_unit(
     PERMITTIVITY,
     base_words=FARAD_PER_METRE_WORDS,
 )
+PICOFARAD_PER_METER = PICOFARAD_PER_METRE
 NANOFARAD_PER_METRE = prefixed_unit(
     prefixes.NANO,
     FARAD_PER_METRE_NAME,
@@ -108,6 +109,7 @@ NANOFARAD_PER_METRE = prefixed_unit(
     PERMITTIVITY,
     base_words=FARAD_PER_METRE_WORDS,
 )
+NANOFARAD_PER_METER = NANOFARAD_PER_METRE
 MICROFARAD_PER_METRE = prefixed_unit(
     prefixes.MICRO,
     FARAD_PER_METRE_NAME,
@@ -115,6 +117,7 @@ MICROFARAD_PER_METRE = prefixed_unit(
     PERMITTIVITY,
     base_words=FARAD_PER_METRE_WORDS,
 )
+MICROFARAD_PER_METER = MICROFARAD_PER_METRE
 MILLIFARAD_PER_METRE = prefixed_unit(
     prefixes.MILLI,
     FARAD_PER_METRE_NAME,
@@ -122,6 +125,7 @@ MILLIFARAD_PER_METRE = prefixed_unit(
     PERMITTIVITY,
     base_words=FARAD_PER_METRE_WORDS,
 )
+MILLIFARAD_PER_METER = MILLIFARAD_PER_METRE
 FARAD_PER_METRE = prefixed_unit(
     prefixes.UNIT,
     FARAD_PER_METRE_NAME,
@@ -129,6 +133,7 @@ FARAD_PER_METRE = prefixed_unit(
     PERMITTIVITY,
     base_words=FARAD_PER_METRE_WORDS,
 )
+FARAD_PER_METER = FARAD_PER_METRE
 
 Permittivity.canonical_unit = FARAD_PER_METRE
 
@@ -171,6 +176,9 @@ def PicofaradPerMetre(value: Numeric) -> Permittivity:
 
     """
     return Permittivity.of(value, PICOFARAD_PER_METRE)
+
+
+PicofaradPerMeter = PicofaradPerMetre
 
 
 def NanofaradPerMetre(value: Numeric) -> Permittivity:
@@ -222,6 +230,9 @@ def NanofaradPerMetre(value: Numeric) -> Permittivity:
     return Permittivity.of(value, NANOFARAD_PER_METRE)
 
 
+NanofaradPerMeter = NanofaradPerMetre
+
+
 def MicrofaradPerMetre(value: Numeric) -> Permittivity:
     """Construct permittivity from microfarads per metre.
 
@@ -269,6 +280,9 @@ def MicrofaradPerMetre(value: Numeric) -> Permittivity:
     return Permittivity.of(value, MICROFARAD_PER_METRE)
 
 
+MicrofaradPerMeter = MicrofaradPerMetre
+
+
 def MillifaradPerMetre(value: Numeric) -> Permittivity:
     """Construct permittivity from millifarads per metre.
 
@@ -309,6 +323,9 @@ def MillifaradPerMetre(value: Numeric) -> Permittivity:
 
     """
     return Permittivity.of(value, MILLIFARAD_PER_METRE)
+
+
+MillifaradPerMeter = MillifaradPerMetre
 
 
 def FaradPerMetre(value: Numeric) -> Permittivity:
@@ -356,6 +373,9 @@ def FaradPerMetre(value: Numeric) -> Permittivity:
     return Permittivity.of(value, FARAD_PER_METRE)
 
 
+FaradPerMeter = FaradPerMetre
+
+
 PERMITTIVITY_UNITS: Mapping[str, Callable[[Numeric], Permittivity]] = unit_table(
     "PERMITTIVITY_UNITS",
     {
@@ -379,16 +399,26 @@ PERMITTIVITY_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a permittivity along, smallest first."""
 
 __all__ = [
+    "FARAD_PER_METER",
     "FARAD_PER_METRE",
+    "MICROFARAD_PER_METER",
     "MICROFARAD_PER_METRE",
+    "MILLIFARAD_PER_METER",
     "MILLIFARAD_PER_METRE",
+    "NANOFARAD_PER_METER",
     "NANOFARAD_PER_METRE",
     "PERMITTIVITY_LADDERS",
     "PERMITTIVITY_UNITS",
+    "PICOFARAD_PER_METER",
     "PICOFARAD_PER_METRE",
+    "FaradPerMeter",
     "FaradPerMetre",
+    "MicrofaradPerMeter",
     "MicrofaradPerMetre",
+    "MillifaradPerMeter",
     "MillifaradPerMetre",
+    "NanofaradPerMeter",
     "NanofaradPerMetre",
+    "PicofaradPerMeter",
     "PicofaradPerMetre",
 ]

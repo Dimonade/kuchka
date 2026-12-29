@@ -153,23 +153,21 @@ NEWTON_PER_METRE = UnitDef(
     "N/m",
     1,
     SURFACE_TENSION,
-    words=("newtons per metre", "newtons per meter"),
 )
+NEWTON_PER_METER = NEWTON_PER_METRE
 MILLINEWTON_PER_METRE = with_prefix(prefixes.MILLI, NEWTON_PER_METRE)
+MILLINEWTON_PER_METER = MILLINEWTON_PER_METRE
 KILONEWTON_PER_METRE = with_prefix(prefixes.KILO, NEWTON_PER_METRE)
+KILONEWTON_PER_METER = KILONEWTON_PER_METRE
 DYNE_PER_CENTIMETRE = UnitDef(
     "dyne_per_centimetre",
     "dyn/cm",
     DYNE.scale / CENTIMETRE.scale,
     SURFACE_TENSION,
     aliases=("erg/cm2", *powered("erg/cm", 2)),
-    words=(
-        "dynes per centimetre",
-        "dynes per centimeter",
-        "ergs per square centimetre",
-        "ergs per square centimeter",
-    ),
+    words=("ergs per square centimetre",),
 )
+DYNE_PER_CENTIMETER = DYNE_PER_CENTIMETRE
 """The CGS unit of surface tension, exactly one millinewton per metre."""
 
 SurfaceTension.canonical_unit = NEWTON_PER_METRE
@@ -218,6 +216,9 @@ def NewtonPerMetre(value: Numeric) -> SurfaceTension:
     return SurfaceTension.of(value, NEWTON_PER_METRE)
 
 
+NewtonPerMeter = NewtonPerMetre
+
+
 def MillinewtonPerMetre(value: Numeric) -> SurfaceTension:
     """Construct a SurfaceTension from millinewtons per metre.
 
@@ -250,6 +251,9 @@ def MillinewtonPerMetre(value: Numeric) -> SurfaceTension:
     return SurfaceTension.of(value, MILLINEWTON_PER_METRE)
 
 
+MillinewtonPerMeter = MillinewtonPerMetre
+
+
 def KilonewtonPerMetre(value: Numeric) -> SurfaceTension:
     """Construct a SurfaceTension from kilonewtons per metre.
 
@@ -280,6 +284,9 @@ def KilonewtonPerMetre(value: Numeric) -> SurfaceTension:
 
     """
     return SurfaceTension.of(value, KILONEWTON_PER_METRE)
+
+
+KilonewtonPerMeter = KilonewtonPerMetre
 
 
 def DynePerCentimetre(value: Numeric) -> SurfaceTension:
@@ -325,6 +332,9 @@ def DynePerCentimetre(value: Numeric) -> SurfaceTension:
     return SurfaceTension.of(value, DYNE_PER_CENTIMETRE)
 
 
+DynePerCentimeter = DynePerCentimetre
+
+
 SURFACE_TENSION_UNITS: Mapping[str, Callable[[Numeric], SurfaceTension]] = unit_table(
     "SURFACE_TENSION_UNITS",
     {
@@ -345,14 +355,22 @@ SURFACE_TENSION_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a surface tension along, smallest first."""
 
 __all__ = [
+    "DYNE_PER_CENTIMETER",
     "DYNE_PER_CENTIMETRE",
+    "KILONEWTON_PER_METER",
     "KILONEWTON_PER_METRE",
+    "MILLINEWTON_PER_METER",
     "MILLINEWTON_PER_METRE",
+    "NEWTON_PER_METER",
     "NEWTON_PER_METRE",
     "SURFACE_TENSION_LADDERS",
     "SURFACE_TENSION_UNITS",
+    "DynePerCentimeter",
     "DynePerCentimetre",
+    "KilonewtonPerMeter",
     "KilonewtonPerMetre",
+    "MillinewtonPerMeter",
     "MillinewtonPerMetre",
+    "NewtonPerMeter",
     "NewtonPerMetre",
 ]

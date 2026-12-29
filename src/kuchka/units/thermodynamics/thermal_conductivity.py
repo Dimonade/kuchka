@@ -63,10 +63,12 @@ WATT_PER_METRE_KELVIN = UnitDef(
         "W/(m*°C)",
         "W/m/°C",
     ),
-    words=("watts per metre kelvin", "watts per meter kelvin"),
 )
+WATT_PER_METER_KELVIN = WATT_PER_METRE_KELVIN
 MILLIWATT_PER_METRE_KELVIN = with_prefix(prefixes.MILLI, WATT_PER_METRE_KELVIN)
+MILLIWATT_PER_METER_KELVIN = MILLIWATT_PER_METRE_KELVIN
 KILOWATT_PER_METRE_KELVIN = with_prefix(prefixes.KILO, WATT_PER_METRE_KELVIN)
+KILOWATT_PER_METER_KELVIN = KILOWATT_PER_METRE_KELVIN
 WATT_PER_CENTIMETRE_KELVIN = UnitDef(
     "watt_per_centimetre_kelvin",
     "W/(cm·K)",
@@ -82,8 +84,8 @@ WATT_PER_CENTIMETRE_KELVIN = UnitDef(
         "W/(cm*°C)",
         "W/cm/°C",
     ),
-    words=("watts per centimetre kelvin", "watts per centimeter kelvin"),
 )
+WATT_PER_CENTIMETER_KELVIN = WATT_PER_CENTIMETRE_KELVIN
 
 ThermalConductivity.canonical_unit = WATT_PER_METRE_KELVIN
 
@@ -105,6 +107,9 @@ def WattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
     return ThermalConductivity.of(value, WATT_PER_METRE_KELVIN)
 
 
+WattPerMeterKelvin = WattPerMetreKelvin
+
+
 def MilliwattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
     """Construct a ThermalConductivity from milliwatts per metre kelvin.
 
@@ -120,6 +125,9 @@ def MilliwattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
 
     """
     return ThermalConductivity.of(value, MILLIWATT_PER_METRE_KELVIN)
+
+
+MilliwattPerMeterKelvin = MilliwattPerMetreKelvin
 
 
 def KilowattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
@@ -139,6 +147,9 @@ def KilowattPerMetreKelvin(value: Numeric) -> ThermalConductivity:
     return ThermalConductivity.of(value, KILOWATT_PER_METRE_KELVIN)
 
 
+KilowattPerMeterKelvin = KilowattPerMetreKelvin
+
+
 def WattPerCentimetreKelvin(value: Numeric) -> ThermalConductivity:
     """Construct a ThermalConductivity from watts per centimetre kelvin.
 
@@ -154,6 +165,9 @@ def WattPerCentimetreKelvin(value: Numeric) -> ThermalConductivity:
 
     """
     return ThermalConductivity.of(value, WATT_PER_CENTIMETRE_KELVIN)
+
+
+WattPerCentimeterKelvin = WattPerCentimetreKelvin
 
 
 THERMAL_CONDUCTIVITY_UNITS: Mapping[str, Callable[[Numeric], ThermalConductivity]] = (
@@ -178,14 +192,22 @@ THERMAL_CONDUCTIVITY_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a thermal conductivity along, smallest first."""
 
 __all__ = [
+    "KILOWATT_PER_METER_KELVIN",
     "KILOWATT_PER_METRE_KELVIN",
+    "MILLIWATT_PER_METER_KELVIN",
     "MILLIWATT_PER_METRE_KELVIN",
     "THERMAL_CONDUCTIVITY_LADDERS",
     "THERMAL_CONDUCTIVITY_UNITS",
+    "WATT_PER_CENTIMETER_KELVIN",
     "WATT_PER_CENTIMETRE_KELVIN",
+    "WATT_PER_METER_KELVIN",
     "WATT_PER_METRE_KELVIN",
+    "KilowattPerMeterKelvin",
     "KilowattPerMetreKelvin",
+    "MilliwattPerMeterKelvin",
     "MilliwattPerMetreKelvin",
+    "WattPerCentimeterKelvin",
     "WattPerCentimetreKelvin",
+    "WattPerMeterKelvin",
     "WattPerMetreKelvin",
 ]

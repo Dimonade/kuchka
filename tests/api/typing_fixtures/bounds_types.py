@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of `kuchka.bounds.Bounds`: the bounds are of one ordered quantity
 type, and `check` takes and returns that type.

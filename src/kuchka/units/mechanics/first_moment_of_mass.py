@@ -50,7 +50,6 @@ KILOGRAM_METRE = UnitDef(
     1,
     FIRST_MOMENT_OF_MASS,
     aliases=("kg*m", "kg m"),
-    words=("kilogram metre", "kilogram meter"),
 )
 GRAM_CENTIMETRE = UnitDef(
     "gram_centimetre",
@@ -58,7 +57,6 @@ GRAM_CENTIMETRE = UnitDef(
     Fraction(1, 100_000),
     FIRST_MOMENT_OF_MASS,
     aliases=("g*cm", "g cm"),
-    words=("gram centimetre", "gram centimeter"),
 )
 GRAM_MILLIMETRE = UnitDef(
     "gram_millimetre",
@@ -66,7 +64,6 @@ GRAM_MILLIMETRE = UnitDef(
     Fraction(1, 1_000_000),
     FIRST_MOMENT_OF_MASS,
     aliases=("g*mm", "g mm", "gmm"),
-    words=("gram millimetre", "gram millimeter"),
 )
 OUNCE_INCH = UnitDef(
     "ounce_inch",
@@ -74,7 +71,6 @@ OUNCE_INCH = UnitDef(
     OUNCE.scale * INCH.scale,
     FIRST_MOMENT_OF_MASS,
     aliases=("oz*in", "oz in", "oz-in"),
-    words=("ounce inch",),
 )
 
 KILOGRAM_METER = KILOGRAM_METRE

@@ -58,35 +58,30 @@ BECQUEREL_PER_KILOGRAM = UnitDef(
     "Bq/kg",
     1,
     SPECIFIC_ACTIVITY,
-    words=("becquerels per kilogram",),
 )
 KILOBECQUEREL_PER_KILOGRAM = UnitDef(
     "kilobecquerel_per_kilogram",
     "kBq/kg",
     1000,
     SPECIFIC_ACTIVITY,
-    words=("kilobecquerels per kilogram",),
 )
 BECQUEREL_PER_GRAM = UnitDef(
     "becquerel_per_gram",
     "Bq/g",
     BECQUEREL.scale / GRAM.scale,
     SPECIFIC_ACTIVITY,
-    words=("becquerels per gram",),
 )
 PICOCURIE_PER_GRAM = UnitDef(
     "picocurie_per_gram",
     "pCi/g",
     PICOCURIE.scale / GRAM.scale,
     SPECIFIC_ACTIVITY,
-    words=("picocuries per gram",),
 )
 CURIE_PER_GRAM = UnitDef(
     "curie_per_gram",
     "Ci/g",
     CURIE.scale / GRAM.scale,
     SPECIFIC_ACTIVITY,
-    words=("curies per gram",),
 )
 MILLICURIE_PER_GRAM = with_prefix(prefixes.MILLI, CURIE_PER_GRAM)
 MICROCURIE_PER_GRAM = with_prefix(prefixes.MICRO, CURIE_PER_GRAM)

@@ -128,7 +128,6 @@ NEWTON_METRE = UnitDef(
     _PER_RADIAN,
     TORQUE,
     aliases=("Nm", "N m", "N*m"),
-    words=("newton metre", "newton meter"),
 )
 MILLINEWTON_METRE = UnitDef(
     "millinewton_metre",

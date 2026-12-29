@@ -150,16 +150,16 @@ OHM_METRE = UnitDef(
     1,
     ELECTRICAL_RESISTIVITY,
     aliases=("Ω m", "Ω*m", "Ω-m", "Ωm", "ohm m", "ohm-m", "ohm·m", "ohm*m"),
-    words=("ohm metre", "ohm meter"),
 )
+OHM_METER = OHM_METRE
 OHM_CENTIMETRE = UnitDef(
     "ohm_centimetre",
     "Ω·cm",
     OHM.scale * CENTIMETRE.scale,
     ELECTRICAL_RESISTIVITY,
     aliases=("Ω cm", "Ω*cm", "Ω-cm", "Ωcm", "ohm cm", "ohm-cm", "ohm·cm", "ohm*cm"),
-    words=("ohm centimetre", "ohm centimeter"),
 )
+OHM_CENTIMETER = OHM_CENTIMETRE
 OHM_SQUARE_MILLIMETRE_PER_METRE = UnitDef(
     "ohm_square_millimetre_per_metre",
     f"Ω·mm{symbols.SUPERSCRIPT_TWO}/m",
@@ -176,16 +176,20 @@ OHM_SQUARE_MILLIMETRE_PER_METRE = UnitDef(
         "ohm*mm2/m",
         "ohm mm^2/m",
     ),
-    words=("ohm square millimetre per metre", "ohm square millimeter per meter"),
 )
+OHM_SQUARE_MILLIMETER_PER_METER = OHM_SQUARE_MILLIMETRE_PER_METRE
 MICROOHM_CENTIMETRE = with_prefix(prefixes.MICRO, OHM_CENTIMETRE)
+MICROOHM_CENTIMETER = MICROOHM_CENTIMETRE
 MILLIOHM_CENTIMETRE = with_prefix(prefixes.MILLI, OHM_CENTIMETRE)
+MILLIOHM_CENTIMETER = MILLIOHM_CENTIMETRE
 KILOOHM_CENTIMETRE = with_prefix(prefixes.KILO, OHM_CENTIMETRE)
+KILOOHM_CENTIMETER = KILOOHM_CENTIMETRE
 MEGAOHM_CENTIMETRE = with_prefix(
     prefixes.MEGA,
     OHM_CENTIMETRE,
     words=("megohm centimetre", "megohm centimeter", "megohm-cm", "megohm cm"),
 )
+MEGAOHM_CENTIMETER = MEGAOHM_CENTIMETRE
 
 ElectricalResistivity.canonical_unit = OHM_METRE
 
@@ -228,6 +232,9 @@ def OhmMetre(value: Numeric) -> ElectricalResistivity:
     return ElectricalResistivity.of(value, OHM_METRE)
 
 
+OhmMeter = OhmMetre
+
+
 def OhmCentimetre(value: Numeric) -> ElectricalResistivity:
     """Construct an ElectricalResistivity from a magnitude in ohm centimetres.
 
@@ -266,6 +273,9 @@ def OhmCentimetre(value: Numeric) -> ElectricalResistivity:
 
     """
     return ElectricalResistivity.of(value, OHM_CENTIMETRE)
+
+
+OhmCentimeter = OhmCentimetre
 
 
 def OhmSquareMillimetrePerMetre(value: Numeric) -> ElectricalResistivity:
@@ -309,6 +319,12 @@ def OhmSquareMillimetrePerMetre(value: Numeric) -> ElectricalResistivity:
     return ElectricalResistivity.of(value, OHM_SQUARE_MILLIMETRE_PER_METRE)
 
 
+OhmSquareMillimeterPerMeter = OhmSquareMillimetrePerMetre
+
+
+OhmSquareMillimetrePerMeter = OhmSquareMillimetrePerMetre
+
+
 def MicroohmCentimetre(value: Numeric) -> ElectricalResistivity:
     """Construct an ElectricalResistivity from a magnitude in microohm centimetres.
 
@@ -348,6 +364,9 @@ def MicroohmCentimetre(value: Numeric) -> ElectricalResistivity:
     return ElectricalResistivity.of(value, MICROOHM_CENTIMETRE)
 
 
+MicroohmCentimeter = MicroohmCentimetre
+
+
 def MilliohmCentimetre(value: Numeric) -> ElectricalResistivity:
     """Construct an ElectricalResistivity from a magnitude in milliohm centimetres.
 
@@ -382,6 +401,9 @@ def MilliohmCentimetre(value: Numeric) -> ElectricalResistivity:
     return ElectricalResistivity.of(value, MILLIOHM_CENTIMETRE)
 
 
+MilliohmCentimeter = MilliohmCentimetre
+
+
 def KiloohmCentimetre(value: Numeric) -> ElectricalResistivity:
     """Construct an ElectricalResistivity from a magnitude in kiloohm centimetres.
 
@@ -412,6 +434,9 @@ def KiloohmCentimetre(value: Numeric) -> ElectricalResistivity:
 
     """
     return ElectricalResistivity.of(value, KILOOHM_CENTIMETRE)
+
+
+KiloohmCentimeter = KiloohmCentimetre
 
 
 def MegaohmCentimetre(value: Numeric) -> ElectricalResistivity:
@@ -448,6 +473,9 @@ def MegaohmCentimetre(value: Numeric) -> ElectricalResistivity:
     return ElectricalResistivity.of(value, MEGAOHM_CENTIMETRE)
 
 
+MegaohmCentimeter = MegaohmCentimetre
+
+
 ELECTRICAL_RESISTIVITY_UNITS: Mapping[
     str, Callable[[Numeric], ElectricalResistivity]
 ] = unit_table(
@@ -480,18 +508,33 @@ The run is the ohm centimetre and its prefixed forms, smallest first.
 __all__ = [
     "ELECTRICAL_RESISTIVITY_LADDERS",
     "ELECTRICAL_RESISTIVITY_UNITS",
+    "KILOOHM_CENTIMETER",
     "KILOOHM_CENTIMETRE",
+    "MEGAOHM_CENTIMETER",
     "MEGAOHM_CENTIMETRE",
+    "MICROOHM_CENTIMETER",
     "MICROOHM_CENTIMETRE",
+    "MILLIOHM_CENTIMETER",
     "MILLIOHM_CENTIMETRE",
+    "OHM_CENTIMETER",
     "OHM_CENTIMETRE",
+    "OHM_METER",
     "OHM_METRE",
+    "OHM_SQUARE_MILLIMETER_PER_METER",
     "OHM_SQUARE_MILLIMETRE_PER_METRE",
+    "KiloohmCentimeter",
     "KiloohmCentimetre",
+    "MegaohmCentimeter",
     "MegaohmCentimetre",
+    "MicroohmCentimeter",
     "MicroohmCentimetre",
+    "MilliohmCentimeter",
     "MilliohmCentimetre",
+    "OhmCentimeter",
     "OhmCentimetre",
+    "OhmMeter",
     "OhmMetre",
+    "OhmSquareMillimeterPerMeter",
+    "OhmSquareMillimetrePerMeter",
     "OhmSquareMillimetrePerMetre",
 ]

@@ -51,11 +51,11 @@ def test_sampling_period_is_incompatible_with_time():
 def test_sampling_period_reciprocal_is_sample_rate():
     rate = 1 / time.Millisecond(2).to_sampling_period()
     assert isinstance(rate, SampleRate)
-    assert rate == sample_rate.SamplesPerSecond(500)
+    assert rate == sample_rate.SamplePerSecond(500)
 
 
 def test_sample_rate_reciprocal_is_sampling_period():
-    period = 1 / sample_rate.KilosamplesPerSecond(2)
+    period = 1 / sample_rate.KilosamplePerSecond(2)
     assert isinstance(period, SamplingPeriod)
     assert period == time.Millisecond(Decimal("0.5")).to_sampling_period()
 

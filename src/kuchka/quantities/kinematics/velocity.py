@@ -83,7 +83,19 @@ if TYPE_CHECKING:
 
 
 class Velocity(LinearQuantity):
-    """A rate of change of position: distance covered per unit time."""
+    """A rate of change of position: distance covered per unit time.
+
+    A `Velocity` is a signed value along one axis, such as `v_x`, and a negative one
+    moves against that axis.
+    A velocity with a direction in the plane or in space is a `Vector2[Velocity]` or a
+    `Vector3[Velocity]`, and its `norm()` is the speed, returned as a `Velocity`.
+
+    >>> from kuchka import MetrePerSecond
+    >>> from kuchka.vectors import Vector2
+    >>> Vector2(MetrePerSecond(-3), MetrePerSecond(4)).norm()
+    5 m/s
+
+    """
 
     dimension: ClassVar[Dimension] = VELOCITY
     __slots__ = ()

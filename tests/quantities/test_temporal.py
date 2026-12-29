@@ -74,12 +74,12 @@ def test_sampling_period_and_sample_rate_reciprocal_round_trips(value):
 def test_frequency_and_sample_rate_are_not_interchangeable():
     """Frequency and SampleRate share a dimension but are different concepts."""
     with pytest.raises(IncompatibleDimensionError):
-        frequency_units.Hertz(50) + sample_rate.SamplesPerSecond(50)  # type: ignore[operator]  # not (yet) flagged by ty across sibling quantity types
+        frequency_units.Hertz(50) + sample_rate.SamplePerSecond(50)  # type: ignore[operator]  # not (yet) flagged by ty across sibling quantity types
 
     with pytest.raises(IncompatibleDimensionError):
-        frequency_units.Hertz(50) - sample_rate.SamplesPerSecond(50)  # type: ignore[operator]  # not (yet) flagged by ty across sibling quantity types
+        frequency_units.Hertz(50) - sample_rate.SamplePerSecond(50)  # type: ignore[operator]  # not (yet) flagged by ty across sibling quantity types
 
-    assert (frequency_units.Hertz(50) == sample_rate.SamplesPerSecond(50)) is False
+    assert (frequency_units.Hertz(50) == sample_rate.SamplePerSecond(50)) is False
 
 
 def test_frequency_and_baud_rate_are_not_interchangeable():
@@ -91,16 +91,15 @@ def test_frequency_and_baud_rate_are_not_interchangeable():
 
 def test_sample_rate_and_baud_rate_are_not_interchangeable():
     with pytest.raises(IncompatibleDimensionError):
-        sample_rate.SamplesPerSecond(9600) + baud_rate.Baud(9600)  # type: ignore[operator]  # not (yet) flagged by ty across sibling quantity types
+        sample_rate.SamplePerSecond(9600) + baud_rate.Baud(9600)  # type: ignore[operator]  # not (yet) flagged by ty across sibling quantity types
 
 
 def test_sampling_period_and_sample_rate_are_reciprocals_of_each_other():
-    assert 1 / time.Second(2).to_sampling_period() == sample_rate.SamplesPerSecond(
+    assert 1 / time.Second(2).to_sampling_period() == sample_rate.SamplePerSecond(
         Decimal("0.5")
     )
     assert (
-        1 / sample_rate.SamplesPerSecond(500)
-        == time.Millisecond(2).to_sampling_period()
+        1 / sample_rate.SamplePerSecond(500) == time.Millisecond(2).to_sampling_period()
     )
 
 
@@ -112,7 +111,7 @@ def test_sampling_period_reciprocal_does_not_produce_frequency():
 
 
 def test_sample_rate_as_frequency():
-    rate = sample_rate.SamplesPerSecond(500)
+    rate = sample_rate.SamplePerSecond(500)
     frequency = rate.to_frequency()
     assert isinstance(frequency, Frequency)
     assert frequency == frequency_units.Hertz(500)
@@ -136,7 +135,7 @@ def test_baud_rate_has_no_as_frequency():
 
 def test_baud_rate_does_not_satisfy_convertible_to_frequency():
     assert isinstance(frequency_units.Hertz(50), ConvertibleToFrequency)
-    assert isinstance(sample_rate.SamplesPerSecond(500), ConvertibleToFrequency)
+    assert isinstance(sample_rate.SamplePerSecond(500), ConvertibleToFrequency)
     assert not isinstance(baud_rate.Baud(9600), ConvertibleToFrequency)
 
 
@@ -163,7 +162,7 @@ def test_naked_number_addition_is_rejected_for_temporal_types_too():
             6,
             id="Time.to_sampling_period",
         ),
-        pytest.param(sample_rate.SamplesPerSecond, 2, 3, 6, id="SamplesPerSecond"),
+        pytest.param(sample_rate.SamplePerSecond, 2, 3, 6, id="SamplePerSecond"),
         pytest.param(baud_rate.Baud, 2, 3, 6, id="Baud"),
     ],
 )
@@ -181,7 +180,7 @@ def test_sampling_period_and_sample_rate_reject_unsupported_reflected_operands()
         object() / time.Second(2).to_sampling_period()
 
     with pytest.raises(TypeError):
-        object() / sample_rate.SamplesPerSecond(500)
+        object() / sample_rate.SamplePerSecond(500)
 
 
 def test_subsecond_si_prefixes_are_exact():

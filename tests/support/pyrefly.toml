@@ -1,0 +1,9 @@
+# The strict preset, as a user who opts into it has it. A file of a test is asked about
+# nothing else, so the project's configuration does not apply.
+preset = "strict"
+
+[errors]
+# A file of `reveal_type` lines is only read by checkers, and need not import it.
+unimported-directive = false
+# A rule of style, not a claim about types: mypy and pyright are not asked for it either.
+missing-override-decorator = false

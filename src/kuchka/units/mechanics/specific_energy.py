@@ -39,28 +39,24 @@ JOULE_PER_KILOGRAM = UnitDef(
     "J/kg",
     Decimal(1),
     SPECIFIC_ENERGY,
-    words=("joules per kilogram",),
 )
 KILOJOULE_PER_KILOGRAM = UnitDef(
     "kilojoule_per_kilogram",
     "kJ/kg",
     Decimal(1000),
     SPECIFIC_ENERGY,
-    words=("kilojoules per kilogram",),
 )
 MEGAJOULE_PER_KILOGRAM = UnitDef(
     "megajoule_per_kilogram",
     "MJ/kg",
     Decimal(1_000_000),
     SPECIFIC_ENERGY,
-    words=("megajoules per kilogram",),
 )
 JOULE_PER_GRAM = UnitDef(
     "joule_per_gram",
     "J/g",
     Decimal(1000),
     SPECIFIC_ENERGY,
-    words=("joules per gram",),
 )
 WATT_HOUR_PER_KILOGRAM = UnitDef(
     "watt_hour_per_kilogram",
@@ -84,7 +80,6 @@ KILOCALORIE_PER_KILOGRAM = UnitDef(
     KILOCALORIE.scale,
     SPECIFIC_ENERGY,
     aliases=("Cal/kg",),
-    words=("kilocalories per kilogram",),
 )
 
 SpecificEnergy.canonical_unit = JOULE_PER_KILOGRAM

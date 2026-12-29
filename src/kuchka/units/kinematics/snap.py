@@ -66,12 +66,7 @@ METRE_PER_SECOND_FOURTH_POWER = UnitDef(
     Decimal(1),
     SNAP,
     aliases=powered("m/s", 4),
-    words=(
-        "meter per second to the fourth power",
-        "meters per second to the fourth power",
-        "metre per second to the fourth power",
-        "metres per second to the fourth power",
-    ),
+    words=("metre per second to the fourth power",),
 )
 MILLIMETRE_PER_SECOND_FOURTH_POWER = UnitDef(
     "millimetre_per_second_fourth_power",
@@ -79,12 +74,7 @@ MILLIMETRE_PER_SECOND_FOURTH_POWER = UnitDef(
     Decimal("0.001"),
     SNAP,
     aliases=powered("mm/s", 4),
-    words=(
-        "millimeter per second to the fourth power",
-        "millimeters per second to the fourth power",
-        "millimetre per second to the fourth power",
-        "millimetres per second to the fourth power",
-    ),
+    words=("millimetre per second to the fourth power",),
 )
 
 METER_PER_SECOND_FOURTH_POWER = METRE_PER_SECOND_FOURTH_POWER

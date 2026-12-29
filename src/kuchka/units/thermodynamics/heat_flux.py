@@ -61,25 +61,30 @@ WATT_PER_SQUARE_METRE = UnitDef(
     1,
     HEAT_FLUX,
     aliases=powered("W/m", 2),
-    words=("watts per square metre", "watts per square meter"),
 )
+WATT_PER_SQUARE_METER = WATT_PER_SQUARE_METRE
 MILLIWATT_PER_SQUARE_METRE = with_prefix(prefixes.MILLI, WATT_PER_SQUARE_METRE)
+MILLIWATT_PER_SQUARE_METER = MILLIWATT_PER_SQUARE_METRE
 KILOWATT_PER_SQUARE_METRE = with_prefix(prefixes.KILO, WATT_PER_SQUARE_METRE)
+KILOWATT_PER_SQUARE_METER = KILOWATT_PER_SQUARE_METRE
 MEGAWATT_PER_SQUARE_METRE = with_prefix(prefixes.MEGA, WATT_PER_SQUARE_METRE)
+MEGAWATT_PER_SQUARE_METER = MEGAWATT_PER_SQUARE_METRE
 WATT_PER_SQUARE_CENTIMETRE = UnitDef(
     "watt_per_square_centimetre",
     "W/cm²",
     WATT.scale / SQUARE_CENTIMETRE.scale,
     HEAT_FLUX,
     aliases=powered("W/cm", 2),
-    words=("watts per square centimetre", "watts per square centimeter"),
 )
+WATT_PER_SQUARE_CENTIMETER = WATT_PER_SQUARE_CENTIMETRE
 MILLIWATT_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MILLI, WATT_PER_SQUARE_CENTIMETRE
 )
+MILLIWATT_PER_SQUARE_CENTIMETER = MILLIWATT_PER_SQUARE_CENTIMETRE
 MICROWATT_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MICRO, WATT_PER_SQUARE_CENTIMETRE
 )
+MICROWATT_PER_SQUARE_CENTIMETER = MICROWATT_PER_SQUARE_CENTIMETRE
 
 HeatFlux.canonical_unit = WATT_PER_SQUARE_METRE
 
@@ -101,6 +106,9 @@ def WattPerSquareMetre(value: Numeric) -> HeatFlux:
     return HeatFlux.of(value, WATT_PER_SQUARE_METRE)
 
 
+WattPerSquareMeter = WattPerSquareMetre
+
+
 def MilliwattPerSquareMetre(value: Numeric) -> HeatFlux:
     """Construct a HeatFlux from milliwatts per square metre.
 
@@ -116,6 +124,9 @@ def MilliwattPerSquareMetre(value: Numeric) -> HeatFlux:
 
     """
     return HeatFlux.of(value, MILLIWATT_PER_SQUARE_METRE)
+
+
+MilliwattPerSquareMeter = MilliwattPerSquareMetre
 
 
 def KilowattPerSquareMetre(value: Numeric) -> HeatFlux:
@@ -135,6 +146,9 @@ def KilowattPerSquareMetre(value: Numeric) -> HeatFlux:
     return HeatFlux.of(value, KILOWATT_PER_SQUARE_METRE)
 
 
+KilowattPerSquareMeter = KilowattPerSquareMetre
+
+
 def MegawattPerSquareMetre(value: Numeric) -> HeatFlux:
     """Construct a HeatFlux from megawatts per square metre.
 
@@ -150,6 +164,9 @@ def MegawattPerSquareMetre(value: Numeric) -> HeatFlux:
 
     """
     return HeatFlux.of(value, MEGAWATT_PER_SQUARE_METRE)
+
+
+MegawattPerSquareMeter = MegawattPerSquareMetre
 
 
 def WattPerSquareCentimetre(value: Numeric) -> HeatFlux:
@@ -169,6 +186,9 @@ def WattPerSquareCentimetre(value: Numeric) -> HeatFlux:
     return HeatFlux.of(value, WATT_PER_SQUARE_CENTIMETRE)
 
 
+WattPerSquareCentimeter = WattPerSquareCentimetre
+
+
 def MilliwattPerSquareCentimetre(value: Numeric) -> HeatFlux:
     """Construct a HeatFlux from milliwatts per square centimetre.
 
@@ -186,6 +206,9 @@ def MilliwattPerSquareCentimetre(value: Numeric) -> HeatFlux:
     return HeatFlux.of(value, MILLIWATT_PER_SQUARE_CENTIMETRE)
 
 
+MilliwattPerSquareCentimeter = MilliwattPerSquareCentimetre
+
+
 def MicrowattPerSquareCentimetre(value: Numeric) -> HeatFlux:
     """Construct a HeatFlux from microwatts per square centimetre.
 
@@ -201,6 +224,9 @@ def MicrowattPerSquareCentimetre(value: Numeric) -> HeatFlux:
 
     """
     return HeatFlux.of(value, MICROWATT_PER_SQUARE_CENTIMETRE)
+
+
+MicrowattPerSquareCentimeter = MicrowattPerSquareCentimetre
 
 
 HEAT_FLUX_UNITS: Mapping[str, Callable[[Numeric], HeatFlux]] = unit_table(
@@ -237,18 +263,32 @@ There is one run for each family of prefixed units, smallest first.
 __all__ = [
     "HEAT_FLUX_LADDERS",
     "HEAT_FLUX_UNITS",
+    "KILOWATT_PER_SQUARE_METER",
     "KILOWATT_PER_SQUARE_METRE",
+    "MEGAWATT_PER_SQUARE_METER",
     "MEGAWATT_PER_SQUARE_METRE",
+    "MICROWATT_PER_SQUARE_CENTIMETER",
     "MICROWATT_PER_SQUARE_CENTIMETRE",
+    "MILLIWATT_PER_SQUARE_CENTIMETER",
     "MILLIWATT_PER_SQUARE_CENTIMETRE",
+    "MILLIWATT_PER_SQUARE_METER",
     "MILLIWATT_PER_SQUARE_METRE",
+    "WATT_PER_SQUARE_CENTIMETER",
     "WATT_PER_SQUARE_CENTIMETRE",
+    "WATT_PER_SQUARE_METER",
     "WATT_PER_SQUARE_METRE",
+    "KilowattPerSquareMeter",
     "KilowattPerSquareMetre",
+    "MegawattPerSquareMeter",
     "MegawattPerSquareMetre",
+    "MicrowattPerSquareCentimeter",
     "MicrowattPerSquareCentimetre",
+    "MilliwattPerSquareCentimeter",
     "MilliwattPerSquareCentimetre",
+    "MilliwattPerSquareMeter",
     "MilliwattPerSquareMetre",
+    "WattPerSquareCentimeter",
     "WattPerSquareCentimetre",
+    "WattPerSquareMeter",
     "WattPerSquareMetre",
 ]

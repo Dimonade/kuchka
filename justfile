@@ -14,6 +14,7 @@ alias bn := bench
 # Print the benchmark tables, to paste into benchmarks/README.md, against the release before this one.
 bench previous:
     uv run python benchmarks/construction.py
+    uv run python benchmarks/arrays.py --write
     uv run python benchmarks/matrix.py 3.11 3.12 3.13 3.14 3.15
     uv run python benchmarks/matrix.py 3.11 --against {{previous}}
     uv run python benchmarks/matrix.py 3.15 --against {{previous}}
@@ -28,6 +29,7 @@ check:
     uv run ruff format --check
     uv run mypy --strict --python-version 3.11 src/kuchka
     uv run ty check src/kuchka
+    uv run pyrefly check
 
 alias ts := test
 # Run the doctests and the test suite.
@@ -44,7 +46,7 @@ alias wt := watch-tools
 # Run the checks on the newest tool versions the dependency floors allow, as a scheduled job would.
 # `uv run` uses `uv.lock` while tox resolves fresh, so a failure here with `just check` green means a tool moved.
 watch-tools:
-    uv run tox -e lint,ty,pyright,3.15
+    uv run tox -e lint,ty,pyright,pyrefly,3.15
 
 alias pf := preflight
 # Run the machine part of the release checklist (tox covers `watch-tools`), then check the version, the lock and the changelog.

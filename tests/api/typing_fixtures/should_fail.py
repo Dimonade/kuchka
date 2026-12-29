@@ -55,8 +55,8 @@ from kuchka import RadianDisplacement
 from kuchka import RadianPerSecond
 from kuchka import Ratio
 from kuchka import Resistance
+from kuchka import SamplePerSecond
 from kuchka import SampleRate
-from kuchka import SamplesPerSecond
 from kuchka import SamplingPeriod
 from kuchka import Second
 from kuchka import Siemens
@@ -75,7 +75,7 @@ from kuchka import wire
 from kuchka.quantities import LinearQuantity
 from kuchka.units import BAUD
 from kuchka.units import MILLIVOLT
-from kuchka.units import SAMPLES_PER_SECOND
+from kuchka.units import SAMPLE_PER_SECOND
 
 
 def analyse_voltage(_voltage: Voltage) -> None: ...
@@ -113,7 +113,7 @@ wrong_power: Volume = Meter(2) ** 2  # type: ignore[assignment]  # ty: ignore[in
 
 # Frequency and SampleRate share a dimension but must be rejected as statically
 # incompatible, the same way Voltage and Current are.
-_bad_temporal_add = Hertz(50) + SamplesPerSecond(50)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_bad_temporal_add = Hertz(50) + SamplePerSecond(50)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 
 # Reciprocals of the registered pair fall out of the general `1 / x` mechanism and are
 # statically precise about which type they produce.
@@ -124,7 +124,7 @@ wrong_temporal_reciprocal: SampleRate = 1 / Second(2)  # type: ignore[assignment
 # SamplingPeriod and SampleRate are reciprocals of each other specifically, not of
 # Time/Frequency, even though they share the same dimensions.
 reciprocal_of_sampling_period: SampleRate = 1 / Second(2).to_sampling_period()  # OK
-reciprocal_of_sample_rate: SamplingPeriod = 1 / SamplesPerSecond(500)  # OK
+reciprocal_of_sample_rate: SamplingPeriod = 1 / SamplePerSecond(500)  # OK
 wrong_sampling_reciprocal: SamplingPeriod = 1 / Second(2).to_sampling_period()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 
 # BaudRate has no reciprocal and no to_frequency(): both are deliberately unmodelled,
@@ -141,7 +141,7 @@ take_frequency_like(Baud(9600))  # type: ignore[arg-type]  # ty: ignore[invalid-
 
 # Frequency and SampleRate do satisfy it.
 take_frequency_like(Hertz(50))
-take_frequency_like(SamplesPerSecond(500))
+take_frequency_like(SamplePerSecond(500))
 
 # BaudRate still type-checks against its own type, same as any other quantity.
 baud_rate: BaudRate = Baud(9600)
@@ -265,9 +265,9 @@ wrong_headroom: Power = KilovoltAmpere(5) - VoltAmpere(3200)  # type: ignore[ass
 # `parse` builds the quantity type it is given from text.
 parsed: Voltage = parse("5 mV", Voltage)  # OK
 wrong_quantity: Current = parse("5 mV", Voltage)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-_parse_a_number = parse(5, Voltage)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-_parse_a_constructor = parse("5 mV", Volt)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-_parse_with_a_word = parse("5 mV", Voltage, allow_archaic="yes")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+_parse_a_number = parse(5, Voltage)  # type: ignore[call-overload]  # ty: ignore[invalid-argument-type]
+_parse_a_constructor = parse("5 mV", Volt)  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
+_parse_with_a_word = parse("5 mV", Voltage, allow_archaic="yes")  # type: ignore[call-overload]  # ty: ignore[invalid-argument-type]
 
 # `format_parts` returns the magnitude and the symbol as two strings.
 parts: tuple[str, str] = Volt(1234.5).format_parts(".2f")  # OK
@@ -276,7 +276,7 @@ _bad_spec = Volt(1).format_parts(2)  # type: ignore[arg-type]  # ty: ignore[inva
 # `wire.load` builds the quantity type it is given from what a boundary delivers.
 loaded: Voltage = wire.load("5 mV", Voltage)  # OK
 wrong_loaded: Current = wire.load("5 mV", Voltage)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-_load_a_constructor = wire.load("5 mV", Volt)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+_load_a_constructor = wire.load("5 mV", Volt)  # type: ignore[type-var]  # ty: ignore[invalid-argument-type]
 dumped: str = wire.dump(Volt(5))  # OK
 _dump_a_string = wire.dump("5 V")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
@@ -315,7 +315,7 @@ _steps_of_a_number = Second(1.6) // 2  # type: ignore[operator]  # ty: ignore[un
 # A rate times a duration is how many fit in it, a plain number.
 symbols_in_a_window: Fraction = BaudRate.of(115200, BAUD) * Millisecond(10)  # OK
 samples_in_a_window: Fraction = Millisecond(250) * SampleRate.of(
-    48, SAMPLES_PER_SECOND
+    48, SAMPLE_PER_SECOND
 )  # OK
 wrong_count: Frequency = BaudRate.of(115200, BAUD) * Millisecond(10)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 

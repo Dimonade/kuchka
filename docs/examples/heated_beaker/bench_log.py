@@ -135,7 +135,7 @@ def read_log(path: Path) -> list[Sample]:
     """Read the samples of a run from a CSV file."""
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    samples = []
+    samples: list[Sample] = []
     for line, row in enumerate(rows, start=2):
         where = f"{path.name}, line {line}"
         samples.append(

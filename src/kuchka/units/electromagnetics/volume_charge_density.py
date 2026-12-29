@@ -58,27 +58,31 @@ COULOMB_PER_CUBIC_METRE = UnitDef(
     1,
     VOLUME_CHARGE_DENSITY,
     aliases=powered("C/m", 3),
-    words=("coulombs per cubic metre", "coulombs per cubic meter"),
 )
+COULOMB_PER_CUBIC_METER = COULOMB_PER_CUBIC_METRE
 MILLICOULOMB_PER_CUBIC_METRE = with_prefix(prefixes.MILLI, COULOMB_PER_CUBIC_METRE)
+MILLICOULOMB_PER_CUBIC_METER = MILLICOULOMB_PER_CUBIC_METRE
 MICROCOULOMB_PER_CUBIC_METRE = with_prefix(prefixes.MICRO, COULOMB_PER_CUBIC_METRE)
+MICROCOULOMB_PER_CUBIC_METER = MICROCOULOMB_PER_CUBIC_METRE
 NANOCOULOMB_PER_CUBIC_METRE = with_prefix(prefixes.NANO, COULOMB_PER_CUBIC_METRE)
+NANOCOULOMB_PER_CUBIC_METER = NANOCOULOMB_PER_CUBIC_METRE
 COULOMB_PER_CUBIC_CENTIMETRE = UnitDef(
     "coulomb_per_cubic_centimetre",
     "C/cm³",
     COULOMB.scale / CUBIC_CENTIMETRE.scale,
     VOLUME_CHARGE_DENSITY,
     aliases=powered("C/cm", 3),
-    words=("coulombs per cubic centimetre", "coulombs per cubic centimeter"),
 )
+COULOMB_PER_CUBIC_CENTIMETER = COULOMB_PER_CUBIC_CENTIMETRE
 AMPERE_HOUR_PER_LITRE = UnitDef(
     "ampere_hour_per_litre",
     "Ah/L",
     AMPERE_HOUR.scale / LITRE.scale,
     VOLUME_CHARGE_DENSITY,
     aliases=("Ah/l",),
-    words=("ampere-hours per litre", "ampere-hours per liter"),
+    words=("ampere-hours per litre",),
 )
+AMPERE_HOUR_PER_LITER = AMPERE_HOUR_PER_LITRE
 
 VolumeChargeDensity.canonical_unit = COULOMB_PER_CUBIC_METRE
 
@@ -100,6 +104,9 @@ def CoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
     return VolumeChargeDensity.of(value, COULOMB_PER_CUBIC_METRE)
 
 
+CoulombPerCubicMeter = CoulombPerCubicMetre
+
+
 def MillicoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
     """Construct a VolumeChargeDensity from millicoulombs per cubic metre.
 
@@ -115,6 +122,9 @@ def MillicoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
 
     """
     return VolumeChargeDensity.of(value, MILLICOULOMB_PER_CUBIC_METRE)
+
+
+MillicoulombPerCubicMeter = MillicoulombPerCubicMetre
 
 
 def MicrocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
@@ -134,6 +144,9 @@ def MicrocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
     return VolumeChargeDensity.of(value, MICROCOULOMB_PER_CUBIC_METRE)
 
 
+MicrocoulombPerCubicMeter = MicrocoulombPerCubicMetre
+
+
 def NanocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
     """Construct a VolumeChargeDensity from nanocoulombs per cubic metre.
 
@@ -149,6 +162,9 @@ def NanocoulombPerCubicMetre(value: Numeric) -> VolumeChargeDensity:
 
     """
     return VolumeChargeDensity.of(value, NANOCOULOMB_PER_CUBIC_METRE)
+
+
+NanocoulombPerCubicMeter = NanocoulombPerCubicMetre
 
 
 def CoulombPerCubicCentimetre(value: Numeric) -> VolumeChargeDensity:
@@ -168,6 +184,9 @@ def CoulombPerCubicCentimetre(value: Numeric) -> VolumeChargeDensity:
     return VolumeChargeDensity.of(value, COULOMB_PER_CUBIC_CENTIMETRE)
 
 
+CoulombPerCubicCentimeter = CoulombPerCubicCentimetre
+
+
 def AmpereHourPerLitre(value: Numeric) -> VolumeChargeDensity:
     """Construct a VolumeChargeDensity from ampere-hours per litre.
 
@@ -183,6 +202,9 @@ def AmpereHourPerLitre(value: Numeric) -> VolumeChargeDensity:
 
     """
     return VolumeChargeDensity.of(value, AMPERE_HOUR_PER_LITRE)
+
+
+AmpereHourPerLiter = AmpereHourPerLitre
 
 
 VOLUME_CHARGE_DENSITY_UNITS: Mapping[str, Callable[[Numeric], VolumeChargeDensity]] = (
@@ -210,18 +232,30 @@ VOLUME_CHARGE_DENSITY_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a volume charge density along, smallest first."""
 
 __all__ = [
+    "AMPERE_HOUR_PER_LITER",
     "AMPERE_HOUR_PER_LITRE",
+    "COULOMB_PER_CUBIC_CENTIMETER",
     "COULOMB_PER_CUBIC_CENTIMETRE",
+    "COULOMB_PER_CUBIC_METER",
     "COULOMB_PER_CUBIC_METRE",
+    "MICROCOULOMB_PER_CUBIC_METER",
     "MICROCOULOMB_PER_CUBIC_METRE",
+    "MILLICOULOMB_PER_CUBIC_METER",
     "MILLICOULOMB_PER_CUBIC_METRE",
+    "NANOCOULOMB_PER_CUBIC_METER",
     "NANOCOULOMB_PER_CUBIC_METRE",
     "VOLUME_CHARGE_DENSITY_LADDERS",
     "VOLUME_CHARGE_DENSITY_UNITS",
+    "AmpereHourPerLiter",
     "AmpereHourPerLitre",
+    "CoulombPerCubicCentimeter",
     "CoulombPerCubicCentimetre",
+    "CoulombPerCubicMeter",
     "CoulombPerCubicMetre",
+    "MicrocoulombPerCubicMeter",
     "MicrocoulombPerCubicMetre",
+    "MillicoulombPerCubicMeter",
     "MillicoulombPerCubicMetre",
+    "NanocoulombPerCubicMeter",
     "NanocoulombPerCubicMetre",
 ]

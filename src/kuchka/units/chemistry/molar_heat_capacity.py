@@ -70,7 +70,6 @@ JOULE_PER_MOLE_KELVIN = UnitDef(
         "J/(mol degC)",
         "J/(mol·degC)",
     ),
-    words=("joules per mole kelvin", "joule per mole kelvin"),
 )
 KILOJOULE_PER_MOLE_KELVIN = UnitDef(
     "kilojoule_per_mole_kelvin",
@@ -88,7 +87,6 @@ KILOJOULE_PER_MOLE_KELVIN = UnitDef(
         "kJ/(mol degC)",
         "kJ/(mol·degC)",
     ),
-    words=("kilojoules per mole kelvin", "kilojoule per mole kelvin"),
 )
 THERMOCHEMICAL_CALORIE_PER_MOLE_KELVIN = UnitDef(
     "thermochemical_calorie_per_mole_kelvin",
@@ -106,7 +104,7 @@ THERMOCHEMICAL_CALORIE_PER_MOLE_KELVIN = UnitDef(
         "cal/(mol degC)",
         "cal/(mol·degC)",
     ),
-    words=("calories per mole kelvin", "calorie per mole kelvin"),
+    words=("calorie per mole kelvin",),
 )
 
 MolarHeatCapacity.canonical_unit = JOULE_PER_MOLE_KELVIN

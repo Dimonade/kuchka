@@ -42,14 +42,12 @@ AMPERE_PER_KILOGRAM = UnitDef(
     "A/kg",
     1,
     SPECIFIC_CURRENT,
-    words=("amperes per kilogram",),
 )
 MILLIAMPERE_PER_KILOGRAM = UnitDef(
     "milliampere_per_kilogram",
     "mA/kg",
     Fraction(1, 1000),
     SPECIFIC_CURRENT,
-    words=("milliamperes per kilogram",),
 )
 MICROAMPERE_PER_KILOGRAM = UnitDef(
     "microampere_per_kilogram",
@@ -57,7 +55,6 @@ MICROAMPERE_PER_KILOGRAM = UnitDef(
     Fraction(1, 1_000_000),
     SPECIFIC_CURRENT,
     aliases=("uA/kg",),
-    words=("microamperes per kilogram",),
 )
 
 SpecificCurrent.canonical_unit = AMPERE_PER_KILOGRAM

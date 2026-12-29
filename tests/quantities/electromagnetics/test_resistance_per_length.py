@@ -12,6 +12,7 @@ from kuchka import ElectricFieldStrength
 from kuchka import Resistance
 from kuchka import ResistancePerLength
 from kuchka import UnrepresentableDimensionError
+from kuchka import Watt
 from kuchka.internal import symbols
 from kuchka.units import current
 from kuchka.units import length
@@ -19,6 +20,7 @@ from kuchka.units.electromagnetics import electric_field_strength as efs
 from kuchka.units.electromagnetics import electrical_resistivity as er
 from kuchka.units.electromagnetics import resistance
 from kuchka.units.electromagnetics import resistance_per_length as rpl
+from kuchka.units.electromagnetics import voltage
 from kuchka.units.geometry import area
 
 
@@ -88,11 +90,12 @@ def test_a_resistivity_times_a_length_has_no_type() -> None:
     ("unit", "ohms_per_metre"),
     [
         (rpl.OhmPerKilometre, Fraction(1, 1000)),
+        (rpl.OhmPerKft, Fraction(5, 1524)),
         (rpl.MilliohmPerMetre, Fraction(1, 1000)),
         (rpl.MicroohmPerMetre, Fraction(1, 10**6)),
         (rpl.KiloohmPerMetre, 1000),
     ],
-    ids=["ohm/km", "mohm/m", "uohm/m", "kohm/m"],
+    ids=["ohm/km", "ohm/kft", "mohm/m", "uohm/m", "kohm/m"],
 )
 def test_the_resistance_per_length_units_have_exact_scales(
     unit, ohms_per_metre
@@ -105,7 +108,32 @@ def test_the_table_lists_the_units_by_symbol() -> None:
     assert set(rpl.RESISTANCE_PER_LENGTH_UNITS) == {
         f"{omega}/m",
         f"{omega}/km",
+        f"{omega}/kft",
         f"{micro}{omega}/m",
         f"m{omega}/m",
         f"k{omega}/m",
     }
+
+
+def test_an_awg_wire_table_value_calculates_a_circuit_drop_and_loss() -> None:
+    wire = rpl.OhmPerKft(Decimal("1.59"))
+    circuit_resistance = wire * length.Foot(100)
+    assert circuit_resistance == resistance.Ohm(Decimal("0.159"))
+
+    voltage_drop = circuit_resistance * current.Ampere(10)
+    assert voltage_drop == voltage.Volt(Decimal("1.59"))
+    assert voltage_drop * current.Ampere(10) == Watt(Decimal("15.9"))
+
+
+def test_the_kft_names_are_aliases_of_the_thousand_feet_unit() -> None:
+    assert rpl.OHM_PER_KFT is rpl.OHM_PER_THOUSAND_FEET
+    assert rpl.OhmPerKft is rpl.OhmPerThousandFeet
+
+
+def test_the_awg_unit_accepts_wire_table_spellings() -> None:
+    table = rpl.RESISTANCE_PER_LENGTH_UNITS
+    assert table["Ω/kft"] is rpl.OhmPerKft
+    assert table["Ω/1000ft"] is rpl.OhmPerKft
+    assert table["ohm/1000 ft"] is rpl.OhmPerKft
+    assert table["ohm/kft"] is rpl.OhmPerKft
+    assert table["ohm per thousand feet"] is rpl.OhmPerKft

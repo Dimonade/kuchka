@@ -43,17 +43,20 @@ CANDELA_PER_SQUARE_METRE = UnitDef(
     1,
     LUMINANCE,
     aliases=powered("cd/m", 2),
-    words=("candela per square meter", "nit"),
+    words=("nit",),
 )
+CANDELA_PER_SQUARE_METER = CANDELA_PER_SQUARE_METRE
 MILLICANDELA_PER_SQUARE_METRE = with_prefix(prefixes.MILLI, CANDELA_PER_SQUARE_METRE)
+MILLICANDELA_PER_SQUARE_METER = MILLICANDELA_PER_SQUARE_METRE
 KILOCANDELA_PER_SQUARE_METRE = with_prefix(prefixes.KILO, CANDELA_PER_SQUARE_METRE)
+KILOCANDELA_PER_SQUARE_METER = KILOCANDELA_PER_SQUARE_METRE
 STILB = UnitDef(
     "stilb",
     "sb",
     10_000,
     LUMINANCE,
     aliases=(f"cd/cm{symbols.SUPERSCRIPT_TWO}", *powered("cd/cm", 2)),
-    words=("candela per square centimetre", "candela per square centimeter"),
+    words=("candela per square centimetre",),
 )
 FOOT_LAMBERT = UnitDef(
     "foot_lambert",
@@ -97,6 +100,9 @@ def CandelaPerSquareMetre(value: Numeric) -> Luminance:
     return Luminance.of(value, CANDELA_PER_SQUARE_METRE)
 
 
+CandelaPerSquareMeter = CandelaPerSquareMetre
+
+
 def MillicandelaPerSquareMetre(value: Numeric) -> Luminance:
     """Construct a luminance from a magnitude expressed in millicandelas per m².
 
@@ -117,6 +123,9 @@ def MillicandelaPerSquareMetre(value: Numeric) -> Luminance:
 
     """
     return Luminance.of(value, MILLICANDELA_PER_SQUARE_METRE)
+
+
+MillicandelaPerSquareMeter = MillicandelaPerSquareMetre
 
 
 def KilocandelaPerSquareMetre(value: Numeric) -> Luminance:
@@ -141,6 +150,9 @@ def KilocandelaPerSquareMetre(value: Numeric) -> Luminance:
 
     """
     return Luminance.of(value, KILOCANDELA_PER_SQUARE_METRE)
+
+
+KilocandelaPerSquareMeter = KilocandelaPerSquareMetre
 
 
 def Stilb(value: Numeric) -> Luminance:
@@ -211,16 +223,22 @@ LUMINANCE_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 """The units `auto_scale` moves a luminance along, smallest first."""
 
 __all__ = [
+    "CANDELA_PER_SQUARE_METER",
     "CANDELA_PER_SQUARE_METRE",
     "FOOT_LAMBERT",
+    "KILOCANDELA_PER_SQUARE_METER",
     "KILOCANDELA_PER_SQUARE_METRE",
     "LUMINANCE_LADDERS",
     "LUMINANCE_UNITS",
+    "MILLICANDELA_PER_SQUARE_METER",
     "MILLICANDELA_PER_SQUARE_METRE",
     "STILB",
+    "CandelaPerSquareMeter",
     "CandelaPerSquareMetre",
     "FootLambert",
+    "KilocandelaPerSquareMeter",
     "KilocandelaPerSquareMetre",
+    "MillicandelaPerSquareMeter",
     "MillicandelaPerSquareMetre",
     "Stilb",
 ]

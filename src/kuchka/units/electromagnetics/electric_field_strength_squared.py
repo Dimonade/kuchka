@@ -129,117 +129,72 @@ SQUARE_MICROVOLT_PER_SQUARE_METRE = UnitDef(
         *_powered_ratio("uV", "m"),
         *_powered_ratio(f"{symbols.SMALL_MICRO}V", "m"),
     ),
-    words=(
-        "square microvolt per square metre",
-        "square microvolts per square metre",
-        "square microvolt per square meter",
-        "square microvolts per square meter",
-    ),
 )
+SQUARE_MICROVOLT_PER_SQUARE_METER = SQUARE_MICROVOLT_PER_SQUARE_METRE
 SQUARE_MILLIVOLT_PER_SQUARE_METRE = UnitDef(
     "square_millivolt_per_square_metre",
     f"mV{_TWO}/m{_TWO}",
     MILLIVOLT_PER_METRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("mV", "m"),),
-    words=(
-        "square millivolt per square metre",
-        "square millivolts per square metre",
-        "square millivolt per square meter",
-        "square millivolts per square meter",
-    ),
 )
+SQUARE_MILLIVOLT_PER_SQUARE_METER = SQUARE_MILLIVOLT_PER_SQUARE_METRE
 SQUARE_VOLT_PER_SQUARE_METRE = UnitDef(
     "square_volt_per_square_metre",
     f"V{_TWO}/m{_TWO}",
     VOLT_PER_METRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("V", "m"),),
-    words=(
-        "square volt per square metre",
-        "square volts per square metre",
-        "square volt per square meter",
-        "square volts per square meter",
-    ),
 )
+SQUARE_VOLT_PER_SQUARE_METER = SQUARE_VOLT_PER_SQUARE_METRE
 SQUARE_VOLT_PER_SQUARE_CENTIMETRE = UnitDef(
     "square_volt_per_square_centimetre",
     f"V{_TWO}/cm{_TWO}",
     VOLT_PER_CENTIMETRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("V", "cm"),),
-    words=(
-        "square volt per square centimetre",
-        "square volts per square centimetre",
-        "square volt per square centimeter",
-        "square volts per square centimeter",
-    ),
 )
+SQUARE_VOLT_PER_SQUARE_CENTIMETER = SQUARE_VOLT_PER_SQUARE_CENTIMETRE
 SQUARE_VOLT_PER_SQUARE_MILLIMETRE = UnitDef(
     "square_volt_per_square_millimetre",
     f"V{_TWO}/mm{_TWO}",
     VOLT_PER_MILLIMETRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("V", "mm"),),
-    words=(
-        "square volt per square millimetre",
-        "square volts per square millimetre",
-        "square volt per square millimeter",
-        "square volts per square millimeter",
-    ),
 )
+SQUARE_VOLT_PER_SQUARE_MILLIMETER = SQUARE_VOLT_PER_SQUARE_MILLIMETRE
 SQUARE_KILOVOLT_PER_SQUARE_METRE = UnitDef(
     "square_kilovolt_per_square_metre",
     f"kV{_TWO}/m{_TWO}",
     KILOVOLT_PER_METRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("kV", "m"),),
-    words=(
-        "square kilovolt per square metre",
-        "square kilovolts per square metre",
-        "square kilovolt per square meter",
-        "square kilovolts per square meter",
-    ),
 )
+SQUARE_KILOVOLT_PER_SQUARE_METER = SQUARE_KILOVOLT_PER_SQUARE_METRE
 SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE = UnitDef(
     "square_kilovolt_per_square_centimetre",
     f"kV{_TWO}/cm{_TWO}",
     KILOVOLT_PER_CENTIMETRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("kV", "cm"),),
-    words=(
-        "square kilovolt per square centimetre",
-        "square kilovolts per square centimetre",
-        "square kilovolt per square centimeter",
-        "square kilovolts per square centimeter",
-    ),
 )
+SQUARE_KILOVOLT_PER_SQUARE_CENTIMETER = SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE
 SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE = UnitDef(
     "square_kilovolt_per_square_millimetre",
     f"kV{_TWO}/mm{_TWO}",
     KILOVOLT_PER_MILLIMETRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("kV", "mm"),),
-    words=(
-        "square kilovolt per square millimetre",
-        "square kilovolts per square millimetre",
-        "square kilovolt per square millimeter",
-        "square kilovolts per square millimeter",
-    ),
 )
+SQUARE_KILOVOLT_PER_SQUARE_MILLIMETER = SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE
 SQUARE_MEGAVOLT_PER_SQUARE_METRE = UnitDef(
     "square_megavolt_per_square_metre",
     f"MV{_TWO}/m{_TWO}",
     MEGAVOLT_PER_METRE.scale**2,
     ELECTRIC_FIELD_STRENGTH_SQUARED,
     aliases=(*_powered_ratio("MV", "m"),),
-    words=(
-        "square megavolt per square metre",
-        "square megavolts per square metre",
-        "square megavolt per square meter",
-        "square megavolts per square meter",
-    ),
 )
+SQUARE_MEGAVOLT_PER_SQUARE_METER = SQUARE_MEGAVOLT_PER_SQUARE_METRE
 
 ElectricFieldStrengthSquared.canonical_unit = SQUARE_VOLT_PER_SQUARE_METRE
 
@@ -276,6 +231,9 @@ def SquareMicrovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquare
     return ElectricFieldStrengthSquared.of(value, SQUARE_MICROVOLT_PER_SQUARE_METRE)
 
 
+SquareMicrovoltPerSquareMeter = SquareMicrovoltPerSquareMetre
+
+
 def SquareMillivoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
     """Construct an ElectricFieldStrengthSquared from a magnitude in mV²/m².
 
@@ -306,6 +264,9 @@ def SquareMillivoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquare
 
     """
     return ElectricFieldStrengthSquared.of(value, SQUARE_MILLIVOLT_PER_SQUARE_METRE)
+
+
+SquareMillivoltPerSquareMeter = SquareMillivoltPerSquareMetre
 
 
 def SquareVoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -354,6 +315,9 @@ def SquareVoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
     return ElectricFieldStrengthSquared.of(value, SQUARE_VOLT_PER_SQUARE_METRE)
 
 
+SquareVoltPerSquareMeter = SquareVoltPerSquareMetre
+
+
 def SquareVoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSquared:
     """Construct an ElectricFieldStrengthSquared from a magnitude in V²/cm².
 
@@ -384,6 +348,9 @@ def SquareVoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSquare
 
     """
     return ElectricFieldStrengthSquared.of(value, SQUARE_VOLT_PER_SQUARE_CENTIMETRE)
+
+
+SquareVoltPerSquareCentimeter = SquareVoltPerSquareCentimetre
 
 
 def SquareVoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -420,6 +387,9 @@ def SquareVoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSquare
     return ElectricFieldStrengthSquared.of(value, SQUARE_VOLT_PER_SQUARE_MILLIMETRE)
 
 
+SquareVoltPerSquareMillimeter = SquareVoltPerSquareMillimetre
+
+
 def SquareKilovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
     """Construct an ElectricFieldStrengthSquared from a magnitude in kV²/m².
 
@@ -453,6 +423,9 @@ def SquareKilovoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared
     return ElectricFieldStrengthSquared.of(value, SQUARE_KILOVOLT_PER_SQUARE_METRE)
 
 
+SquareKilovoltPerSquareMeter = SquareKilovoltPerSquareMetre
+
+
 def SquareKilovoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSquared:
     """Construct an ElectricFieldStrengthSquared from a magnitude in kV²/cm².
 
@@ -483,6 +456,9 @@ def SquareKilovoltPerSquareCentimetre(value: Numeric) -> ElectricFieldStrengthSq
 
     """
     return ElectricFieldStrengthSquared.of(value, SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE)
+
+
+SquareKilovoltPerSquareCentimeter = SquareKilovoltPerSquareCentimetre
 
 
 def SquareKilovoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSquared:
@@ -521,6 +497,9 @@ def SquareKilovoltPerSquareMillimetre(value: Numeric) -> ElectricFieldStrengthSq
     return ElectricFieldStrengthSquared.of(value, SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE)
 
 
+SquareKilovoltPerSquareMillimeter = SquareKilovoltPerSquareMillimetre
+
+
 def SquareMegavoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared:
     """Construct an ElectricFieldStrengthSquared from a magnitude in MV²/m².
 
@@ -554,6 +533,9 @@ def SquareMegavoltPerSquareMetre(value: Numeric) -> ElectricFieldStrengthSquared
     return ElectricFieldStrengthSquared.of(value, SQUARE_MEGAVOLT_PER_SQUARE_METRE)
 
 
+SquareMegavoltPerSquareMeter = SquareMegavoltPerSquareMetre
+
+
 ELECTRIC_FIELD_STRENGTH_SQUARED_UNITS: Mapping[
     str, Callable[[Numeric], ElectricFieldStrengthSquared]
 ] = unit_table(
@@ -573,22 +555,40 @@ ELECTRIC_FIELD_STRENGTH_SQUARED_UNITS: Mapping[
 
 __all__ = [
     "ELECTRIC_FIELD_STRENGTH_SQUARED_UNITS",
+    "SQUARE_KILOVOLT_PER_SQUARE_CENTIMETER",
     "SQUARE_KILOVOLT_PER_SQUARE_CENTIMETRE",
+    "SQUARE_KILOVOLT_PER_SQUARE_METER",
     "SQUARE_KILOVOLT_PER_SQUARE_METRE",
+    "SQUARE_KILOVOLT_PER_SQUARE_MILLIMETER",
     "SQUARE_KILOVOLT_PER_SQUARE_MILLIMETRE",
+    "SQUARE_MEGAVOLT_PER_SQUARE_METER",
     "SQUARE_MEGAVOLT_PER_SQUARE_METRE",
+    "SQUARE_MICROVOLT_PER_SQUARE_METER",
     "SQUARE_MICROVOLT_PER_SQUARE_METRE",
+    "SQUARE_MILLIVOLT_PER_SQUARE_METER",
     "SQUARE_MILLIVOLT_PER_SQUARE_METRE",
+    "SQUARE_VOLT_PER_SQUARE_CENTIMETER",
     "SQUARE_VOLT_PER_SQUARE_CENTIMETRE",
+    "SQUARE_VOLT_PER_SQUARE_METER",
     "SQUARE_VOLT_PER_SQUARE_METRE",
+    "SQUARE_VOLT_PER_SQUARE_MILLIMETER",
     "SQUARE_VOLT_PER_SQUARE_MILLIMETRE",
+    "SquareKilovoltPerSquareCentimeter",
     "SquareKilovoltPerSquareCentimetre",
+    "SquareKilovoltPerSquareMeter",
     "SquareKilovoltPerSquareMetre",
+    "SquareKilovoltPerSquareMillimeter",
     "SquareKilovoltPerSquareMillimetre",
+    "SquareMegavoltPerSquareMeter",
     "SquareMegavoltPerSquareMetre",
+    "SquareMicrovoltPerSquareMeter",
     "SquareMicrovoltPerSquareMetre",
+    "SquareMillivoltPerSquareMeter",
     "SquareMillivoltPerSquareMetre",
+    "SquareVoltPerSquareCentimeter",
     "SquareVoltPerSquareCentimetre",
+    "SquareVoltPerSquareMeter",
     "SquareVoltPerSquareMetre",
+    "SquareVoltPerSquareMillimeter",
     "SquareVoltPerSquareMillimetre",
 ]

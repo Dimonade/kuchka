@@ -200,6 +200,32 @@ An acquisition path in the MSa/s range keeps raw floats inside it and builds qua
 Against 0.2.0 on the same machine this release is no slower beyond the noise, and 12 to 19 % faster at an addition, a conversion, and writing a value as text, on the newest interpreter.
 The interpreters 3.12, 3.13, and 3.15 take 30 to 37 % off a construction, and 3.14 is an outlier of its own build.
 
+## Arrays
+
+A `QuantityArray` adds a fixed cost to each NumPy operation: the checks, and the wrapper around the result.
+The table is written by `uv run python benchmarks/arrays.py --write`, on one million samples, best of seven.
+Ingestion with the default scan reads every sample once more, so borrowing with `allow_nonfinite=True` is the fast path.
+Comparisons and reductions first look for samples that are not finite, which is why a mask and a mean take about twice the raw operation: a limit check must not pass over a dropout.
+
+<!-- arrays:begin -->
+
+Python 3.11.15, NumPy 2.4.6, x86_64.
+
+| Case                             | `kuchka`, ms | NumPy, ms | Ratio | Spread |
+| -------------------------------- | -----------: | --------: | ----: | -----: |
+| ingestion, copy and scan         |        0.946 |     0.557 |   1.7 |   25 % |
+| ingestion, borrowed with scan    |        0.369 |     0.346 |   1.1 |   16 % |
+| ingestion, borrowed without scan |        0.005 |     0.000 |   n/a |  148 % |
+| conversion, V to mV              |        0.598 |     0.560 |   1.1 |   14 % |
+| product, V times A               |        0.911 |     0.840 |   1.1 |    5 % |
+| sum of two arrays                |        0.605 |     0.556 |   1.1 |    5 % |
+| read-out, same unit              |        0.006 |     0.000 |   n/a |  196 % |
+| mask against a limit             |        0.700 |     0.315 |   2.2 |   10 % |
+| mean                             |        0.683 |     0.297 |   2.3 |   12 % |
+| rms                              |        1.229 |     0.870 |   1.4 |   16 % |
+
+<!-- arrays:end -->
+
 ## Refreshing the results
 
 The results of this file are what these commands print, in the order of the sections.

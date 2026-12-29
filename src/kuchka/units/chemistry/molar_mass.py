@@ -31,21 +31,18 @@ KILOGRAM_PER_MOLE = UnitDef(
     "kg/mol",
     1,
     MOLAR_MASS,
-    words=("kilogram per mole", "kilograms per mole"),
 )
 GRAM_PER_MOLE = UnitDef(
     "gram_per_mole",
     "g/mol",
     Fraction(1, 1000),
     MOLAR_MASS,
-    words=("gram per mole", "grams per mole"),
 )
 KILOGRAM_PER_KILOMOLE = UnitDef(
     "kilogram_per_kilomole",
     "kg/kmol",
     Fraction(1, 1000),
     MOLAR_MASS,
-    words=("kilogram per kilomole", "kilograms per kilomole"),
 )
 
 MolarMass.canonical_unit = KILOGRAM_PER_MOLE

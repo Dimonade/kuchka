@@ -26,7 +26,7 @@ from kuchka.units.temporal import frequency
 from kuchka.units.temporal import sample_rate
 from kuchka.units.temporal import sampling_period
 
-RATE = sample_rate.KilosamplesPerSecond(48)
+RATE = sample_rate.KilosamplePerSecond(48)
 
 
 def test_a_rate_and_its_period_are_reciprocal_roles() -> None:

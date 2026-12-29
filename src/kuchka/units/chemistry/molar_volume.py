@@ -33,24 +33,24 @@ CUBIC_METRE_PER_MOLE = UnitDef(
     1,
     MOLAR_VOLUME,
     aliases=("m^3/mol", "m**3/mol"),
-    words=("cubic metre per mole", "cubic meter per mole"),
 )
+CUBIC_METER_PER_MOLE = CUBIC_METRE_PER_MOLE
 LITRE_PER_MOLE = UnitDef(
     "litre_per_mole",
     "L/mol",
     LITRE.scale,
     MOLAR_VOLUME,
     aliases=("l/mol", "dm3/mol", "dm^3/mol", "dm**3/mol"),
-    words=("liter per mole", "litre per mole", "liters per mole", "litres per mole"),
 )
+LITER_PER_MOLE = LITRE_PER_MOLE
 CUBIC_CENTIMETRE_PER_MOLE = UnitDef(
     "cubic_centimetre_per_mole",
     "cm\u00b3/mol",
     Fraction(1, 1_000_000),
     MOLAR_VOLUME,
     aliases=("cm^3/mol", "cm**3/mol", "cc/mol"),
-    words=("cubic centimetre per mole", "cubic centimeter per mole"),
 )
+CUBIC_CENTIMETER_PER_MOLE = CUBIC_CENTIMETRE_PER_MOLE
 
 MolarVolume.canonical_unit = CUBIC_METRE_PER_MOLE
 
@@ -136,8 +136,11 @@ MOLAR_VOLUME_UNITS: Mapping[str, Callable[[Numeric], MolarVolume]] = unit_table(
 )
 
 __all__ = [
+    "CUBIC_CENTIMETER_PER_MOLE",
     "CUBIC_CENTIMETRE_PER_MOLE",
+    "CUBIC_METER_PER_MOLE",
     "CUBIC_METRE_PER_MOLE",
+    "LITER_PER_MOLE",
     "LITRE_PER_MOLE",
     "MOLAR_VOLUME_UNITS",
     "CubicCentimeterPerMole",

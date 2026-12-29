@@ -30,9 +30,9 @@ def test_a_frequency_is_not_displayed_in_baud() -> None:
         frequency.Hertz(1).to(baud_rate.BAUD)
 
 
-def test_a_frequency_is_not_displayed_in_samples_per_second() -> None:
+def test_a_frequency_is_not_displayed_in_sample_per_second() -> None:
     with pytest.raises(InvalidConversionError):
-        frequency.Hertz(1).to(sample_rate.SAMPLES_PER_SECOND)
+        frequency.Hertz(1).to(sample_rate.SAMPLE_PER_SECOND)
 
 
 def test_a_baud_rate_is_not_displayed_in_hertz() -> None:

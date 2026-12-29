@@ -66,58 +66,37 @@ SQUARE_METRE_PER_SECOND = UnitDef(
     1,
     KINEMATIC_VISCOSITY,
     aliases=("m2/s", "m^2/s", "m**2/s"),
-    words=(
-        "square metre per second",
-        "square meter per second",
-        "square metres per second",
-        "square meters per second",
-    ),
 )
+SQUARE_METER_PER_SECOND = SQUARE_METRE_PER_SECOND
 SQUARE_CENTIMETRE_PER_SECOND = UnitDef(
     "square_centimetre_per_second",
     "cm²/s",
     SQUARE_CENTIMETRE.scale,
     KINEMATIC_VISCOSITY,
     aliases=("cm2/s", "cm^2/s", "cm**2/s"),
-    words=(
-        "square centimetre per second",
-        "square centimeter per second",
-        "square centimetres per second",
-        "square centimeters per second",
-    ),
 )
+SQUARE_CENTIMETER_PER_SECOND = SQUARE_CENTIMETRE_PER_SECOND
 SQUARE_MILLIMETRE_PER_SECOND = UnitDef(
     "square_millimetre_per_second",
     "mm²/s",
     SQUARE_MILLIMETRE.scale,
     KINEMATIC_VISCOSITY,
     aliases=("mm2/s", "mm^2/s", "mm**2/s"),
-    words=(
-        "square millimetre per second",
-        "square millimeter per second",
-        "square millimetres per second",
-        "square millimeters per second",
-    ),
 )
+SQUARE_MILLIMETER_PER_SECOND = SQUARE_MILLIMETRE_PER_SECOND
 SQUARE_MICROMETRE_PER_SECOND = UnitDef(
     "square_micrometre_per_second",
     f"{symbols.MICRO}m²/s",
     Decimal("0.000000000001"),
     KINEMATIC_VISCOSITY,
     aliases=("um2/s", "um^2/s", "um**2/s", f"{symbols.MICRO}m2/s"),
-    words=(
-        "square micrometre per second",
-        "square micrometer per second",
-        "square micrometres per second",
-        "square micrometers per second",
-    ),
 )
+SQUARE_MICROMETER_PER_SECOND = SQUARE_MICROMETRE_PER_SECOND
 STOKES = UnitDef(
     "stokes",
     "St",
     SQUARE_CENTIMETRE.scale,
     KINEMATIC_VISCOSITY,
-    words=("stokes",),
 )
 CENTISTOKES = with_prefix(prefixes.CENTI, STOKES)
 
@@ -141,6 +120,9 @@ def SquareMetrePerSecond(value: Numeric) -> KinematicViscosity:
     return KinematicViscosity.of(value, SQUARE_METRE_PER_SECOND)
 
 
+SquareMeterPerSecond = SquareMetrePerSecond
+
+
 def SquareCentimetrePerSecond(value: Numeric) -> KinematicViscosity:
     """Construct a KinematicViscosity from square centimetres per second.
 
@@ -156,6 +138,9 @@ def SquareCentimetrePerSecond(value: Numeric) -> KinematicViscosity:
 
     """
     return KinematicViscosity.of(value, SQUARE_CENTIMETRE_PER_SECOND)
+
+
+SquareCentimeterPerSecond = SquareCentimetrePerSecond
 
 
 def SquareMillimetrePerSecond(value: Numeric) -> KinematicViscosity:
@@ -175,6 +160,9 @@ def SquareMillimetrePerSecond(value: Numeric) -> KinematicViscosity:
     return KinematicViscosity.of(value, SQUARE_MILLIMETRE_PER_SECOND)
 
 
+SquareMillimeterPerSecond = SquareMillimetrePerSecond
+
+
 def SquareMicrometrePerSecond(value: Numeric) -> KinematicViscosity:
     """Construct a KinematicViscosity from square micrometres per second.
 
@@ -190,6 +178,9 @@ def SquareMicrometrePerSecond(value: Numeric) -> KinematicViscosity:
 
     """
     return KinematicViscosity.of(value, SQUARE_MICROMETRE_PER_SECOND)
+
+
+SquareMicrometerPerSecond = SquareMicrometrePerSecond
 
 
 def Stokes(value: Numeric) -> KinematicViscosity:
@@ -243,15 +234,23 @@ KINEMATIC_VISCOSITY_UNITS: Mapping[str, Callable[[Numeric], KinematicViscosity]]
 __all__ = [
     "CENTISTOKES",
     "KINEMATIC_VISCOSITY_UNITS",
+    "SQUARE_CENTIMETER_PER_SECOND",
     "SQUARE_CENTIMETRE_PER_SECOND",
+    "SQUARE_METER_PER_SECOND",
     "SQUARE_METRE_PER_SECOND",
+    "SQUARE_MICROMETER_PER_SECOND",
     "SQUARE_MICROMETRE_PER_SECOND",
+    "SQUARE_MILLIMETER_PER_SECOND",
     "SQUARE_MILLIMETRE_PER_SECOND",
     "STOKES",
     "Centistokes",
+    "SquareCentimeterPerSecond",
     "SquareCentimetrePerSecond",
+    "SquareMeterPerSecond",
     "SquareMetrePerSecond",
+    "SquareMicrometerPerSecond",
     "SquareMicrometrePerSecond",
+    "SquareMillimeterPerSecond",
     "SquareMillimetrePerSecond",
     "Stokes",
 ]

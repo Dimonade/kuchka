@@ -127,7 +127,6 @@ CUBIC_MILLIMETRE = UnitDef(
     prefixes.MILLI.factor * prefixes.MILLI.factor * prefixes.MILLI.factor,
     VOLUME,
     aliases=powered("mm", 3),
-    words=("cubic millimeter",),
 )
 CUBIC_CENTIMETRE = UnitDef(
     "cubic_centimetre",
@@ -135,7 +134,6 @@ CUBIC_CENTIMETRE = UnitDef(
     Decimal("0.000001"),
     VOLUME,
     aliases=(*powered("cm", 3), "cc"),
-    words=("cubic centimeter",),
 )
 CUBIC_METRE = prefixed_unit(
     prefixes.UNIT,
@@ -283,6 +281,7 @@ MICROLITRE = prefixed_unit(
     base_aliases=LITRE_ALIASES,
     base_words=LITRE_WORDS,
 )
+MICROLITER = MICROLITRE
 MILLILITRE = prefixed_unit(
     prefixes.MILLI,
     LITRE_NAME,
@@ -292,6 +291,7 @@ MILLILITRE = prefixed_unit(
     base_aliases=LITRE_ALIASES,
     base_words=LITRE_WORDS,
 )
+MILLILITER = MILLILITRE
 LITRE = prefixed_unit(
     prefixes.UNIT,
     LITRE_NAME,
@@ -301,6 +301,7 @@ LITRE = prefixed_unit(
     base_aliases=LITRE_ALIASES,
     base_words=LITRE_WORDS,
 )
+LITER = LITRE
 KILOLITRE = prefixed_unit(
     prefixes.KILO,
     LITRE_NAME,
@@ -310,6 +311,7 @@ KILOLITRE = prefixed_unit(
     base_aliases=LITRE_ALIASES,
     base_words=LITRE_WORDS,
 )
+KILOLITER = KILOLITRE
 
 
 # Customary volumes, exact from the foot and the cubic inch.
@@ -320,7 +322,7 @@ CUBIC_FOOT = UnitDef(
     FOOT.scale * FOOT.scale * FOOT.scale,
     VOLUME,
     aliases=powered("ft", 3),
-    words=("cubic foot", "cubic feet"),
+    words=("cubic feet",),
 )
 US_GALLON = UnitDef(
     "us_gallon",
@@ -328,7 +330,7 @@ US_GALLON = UnitDef(
     Fraction(231) * Fraction(254, 10_000) ** 3,
     VOLUME,
     aliases=("gal(US)", "gal (US)", "USgal"),
-    words=("us gallon", "us liquid gallon"),
+    words=("us liquid gallon",),
 )
 """The US liquid gallon: 231 cubic inches, exactly 3.785411784 litres.
 
@@ -591,9 +593,13 @@ __all__ = [
     "CUBIC_METRE",
     "CUBIC_MILLIMETER",
     "CUBIC_MILLIMETRE",
+    "KILOLITER",
     "KILOLITRE",
+    "LITER",
     "LITRE",
+    "MICROLITER",
     "MICROLITRE",
+    "MILLILITER",
     "MILLILITRE",
     "US_GALLON",
     "VOLUME_LADDERS",

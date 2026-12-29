@@ -37,6 +37,10 @@ Leading and trailing whitespace is ignored.
 
 A trailing plural `s` is accepted on a name or a word, so `volts`, `Degrees C`, and `inches` resolve.
 It is never accepted on a symbol: `Vs` is not volts.
+In a unit with a denominator the plural may also stand before `per`, as it is spoken: `metres per second`.
+
+A unit's name follows the SI: singular, and spelled `metre` and `litre`.
+The American `meter` and `liter` read the same in text, and every constructor and constant has the American alias (`VoltPerMeter`).
 
 An SI prefix is known by its symbol and its keyboard alias, so micro is `µ`, `μ`, and `u`, and a prefixed unit accepts every pairing: `uV`, `µV`, `μV`.
 A base unit's other symbols pair the same way, so `kohm`, `kOhm`, and `kΩ` are all kilohms.
@@ -82,23 +86,24 @@ Anything that is not claimed by a unit in that table raises `KeyError`:
 
 Some spellings are common and still refused, because accepting them would mean choosing between two real meanings:
 
-| Spelling         | Table                                        | Why                                                                                               |
-| ---------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `year`, `years`  | `TIME_UNITS`                                 | A civil, tropical, and Julian year differ; `yr` and `julian year` are exact.                      |
-| `mwh`            | `ENERGY_UNITS`                               | Milliwatt-hour or megawatt-hour; `mWh` is the former.                                             |
-| `calorie`        | `ENERGY_UNITS`                               | A small or a large calorie; `cal` and `Cal` are exact.                                            |
-| `kt`, `Mt`, `t`  | `ENERGY_UNITS`                               | Kilotonnes of what: the TNT equivalent has to be named, `kt TNT`.                                 |
-| `deg`, `degrees` | `TEMPERATURE_UNITS`                          | Celsius, Fahrenheit, or Kelvin.                                                                   |
-| `mC`, `uC`       | `TEMPERATURE_UNITS`                          | A millicoulomb or microcoulomb; the millidegree Celsius is `m°C`.                                 |
-| `bhp`            | `POWER_UNITS`                                | Brake horsepower is not the mechanical horsepower `hp`.                                           |
-| `gal`, `gpm`     | `VOLUME_UNITS`, `VOLUMETRIC_FLOW_RATE_UNITS` | The US and the imperial gallon differ; `US gal` and `US gal/min` are exact.                       |
-| `IU`             | `CATALYTIC_ACTIVITY_UNITS`                   | The international unit also measures vitamins and hormones; `U` is the enzyme unit.               |
-| `m` (molal)      | `MOLALITY_UNITS`                             | A bare `m` reads as a metre; `mol/kg` and `molal` are spellings.                                  |
-| `Da`, `u`        | `MOLAR_MASS_UNITS`                           | A dalton is a mass, not a molar mass, even though `g/mol` has its number.                         |
-| `ppm`, `ppb`     | `DENSITY_UNITS`                              | A part per million is a ratio, and `mg/L` is its value only in dilute water.                      |
-| `scfm`, `Nm3/h`  | `VOLUMETRIC_FLOW_RATE_UNITS`                 | A flow at standard or normal conditions is another measurement and not a unit of volume per time. |
-| `KB`, `Kb`       | `DATA_UNITS`                                 | The SI prefix is a lower-case k and the IEC one is `Ki`: `kB` is 1000 bytes, `KiB` is 1024.       |
-| `dBv`            | `VOLTAGE_LEVEL_UNITS`                        | An older spelling of both the decibel-volt and the decibel-unloaded; `dBV` and `dBu` are exact.   |
+| Spelling                      | Table                                        | Why                                                                                                                                                   |
+| ----------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `year`, `years`               | `TIME_UNITS`                                 | A civil, tropical, and Julian year differ; `yr` and `julian year` are exact.                                                                          |
+| `mwh`                         | `ENERGY_UNITS`                               | Milliwatt-hour or megawatt-hour; `mWh` is the former.                                                                                                 |
+| `calorie`                     | `ENERGY_UNITS`                               | A small or a large calorie; `cal` and `Cal` are exact.                                                                                                |
+| `Btu`, `British thermal unit` | `ENERGY_UNITS`                               | No generic or mixed-case spelling is assigned: use lower-case `btu` for the default and `btu th` or `btu thermochemical` for the thermochemical unit. |
+| `kt`, `Mt`, `t`               | `ENERGY_UNITS`                               | Kilotonnes of what: the TNT equivalent has to be named, `kt TNT`.                                                                                     |
+| `deg`, `degrees`              | `TEMPERATURE_UNITS`                          | Celsius, Fahrenheit, or Kelvin.                                                                                                                       |
+| `mC`, `uC`                    | `TEMPERATURE_UNITS`                          | A millicoulomb or microcoulomb; the millidegree Celsius is `m°C`.                                                                                     |
+| `bhp`                         | `POWER_UNITS`                                | Brake horsepower is not the mechanical horsepower `hp`.                                                                                               |
+| `gal`, `gpm`                  | `VOLUME_UNITS`, `VOLUMETRIC_FLOW_RATE_UNITS` | The US and the imperial gallon differ; `US gal` and `US gal/min` are exact.                                                                           |
+| `IU`                          | `CATALYTIC_ACTIVITY_UNITS`                   | The international unit also measures vitamins and hormones; `U` is the enzyme unit.                                                                   |
+| `m` (molal)                   | `MOLALITY_UNITS`                             | A bare `m` reads as a metre; `mol/kg` and `molal` are spellings.                                                                                      |
+| `Da`, `u`                     | `MOLAR_MASS_UNITS`                           | A dalton is a mass, not a molar mass, even though `g/mol` has its number.                                                                             |
+| `ppm`, `ppb`                  | `DENSITY_UNITS`                              | A part per million is a ratio, and `mg/L` is its value only in dilute water.                                                                          |
+| `scfm`, `Nm3/h`               | `VOLUMETRIC_FLOW_RATE_UNITS`                 | A flow at standard or normal conditions is another measurement and not a unit of volume per time.                                                     |
+| `KB`, `Kb`                    | `DATA_UNITS`                                 | The SI prefix is a lower-case k and the IEC one is `Ki`: `kB` is 1000 bytes, `KiB` is 1024.                                                           |
+| `dBv`                         | `VOLTAGE_LEVEL_UNITS`                        | An older spelling of both the decibel-volt and the decibel-unloaded; `dBV` and `dBu` are exact.                                                       |
 
 The tables of levels against a reference read `dBW`, `dBm`, `dBV`, `dBmV`, `dBµV`, and `dBu`, and nothing else that ends in `dB`.
 `dBc`, `dBi`, and `dBd` state a ratio to a carrier or to an antenna that the unit does not model, `dBA` carries a weighting, and `dBFS` depends on the full scale of a converter, so none of them is a unit of any table, and the ratio `dB` is `LOGARITHMIC_RATIO_UNITS`.

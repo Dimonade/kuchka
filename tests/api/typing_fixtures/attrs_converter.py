@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 The static contract of the converter `kuchka.attrs.parse_field` returns, as both
 checkers read it: it takes what `kuchka.wire.load` reads for the quantity, and returns
@@ -30,4 +30,4 @@ percent: Proportion = convert_proportion("25 %")  # OK
 ratio: Proportion = convert_lenient(0.25)  # OK
 
 # Only a quantity type with units has a converter.
-_not_a_quantity_type = parse_field(Volt)  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
+_not_a_quantity_type = parse_field(Volt)  # type: ignore[type-var]  # ty: ignore[no-matching-overload]

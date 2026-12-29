@@ -57,40 +57,40 @@ BECQUEREL_PER_CUBIC_METRE = UnitDef(
     1,
     ACTIVITY_CONCENTRATION,
     aliases=("Bq/m3", "Bq/m^3"),
-    words=("becquerels per cubic metre", "becquerels per cubic meter"),
 )
+BECQUEREL_PER_CUBIC_METER = BECQUEREL_PER_CUBIC_METRE
 KILOBECQUEREL_PER_CUBIC_METRE = UnitDef(
     "kilobecquerel_per_cubic_metre",
     "kBq/m³",
     1000,
     ACTIVITY_CONCENTRATION,
     aliases=("kBq/m3", "kBq/m^3"),
-    words=("kilobecquerels per cubic metre", "kilobecquerels per cubic meter"),
 )
+KILOBECQUEREL_PER_CUBIC_METER = KILOBECQUEREL_PER_CUBIC_METRE
 MILLIBECQUEREL_PER_CUBIC_METRE = UnitDef(
     "millibecquerel_per_cubic_metre",
     "mBq/m³",
     Fraction(1, 1000),
     ACTIVITY_CONCENTRATION,
     aliases=("mBq/m3", "mBq/m^3"),
-    words=("millibecquerels per cubic metre", "millibecquerels per cubic meter"),
 )
+MILLIBECQUEREL_PER_CUBIC_METER = MILLIBECQUEREL_PER_CUBIC_METRE
 BECQUEREL_PER_LITRE = UnitDef(
     "becquerel_per_litre",
     "Bq/L",
     BECQUEREL.scale / LITRE.scale,
     ACTIVITY_CONCENTRATION,
     aliases=("Bq/l",),
-    words=("becquerels per litre", "becquerels per liter"),
 )
+BECQUEREL_PER_LITER = BECQUEREL_PER_LITRE
 PICOCURIE_PER_LITRE = UnitDef(
     "picocurie_per_litre",
     "pCi/L",
     PICOCURIE.scale / LITRE.scale,
     ACTIVITY_CONCENTRATION,
     aliases=("pCi/l",),
-    words=("picocuries per litre", "picocuries per liter"),
 )
+PICOCURIE_PER_LITER = PICOCURIE_PER_LITRE
 
 ActivityConcentration.canonical_unit = BECQUEREL_PER_CUBIC_METRE
 
@@ -112,6 +112,9 @@ def BecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
     return ActivityConcentration.of(value, BECQUEREL_PER_CUBIC_METRE)
 
 
+BecquerelPerCubicMeter = BecquerelPerCubicMetre
+
+
 def KilobecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
     """Construct an ActivityConcentration in kilobecquerels per cubic metre.
 
@@ -127,6 +130,9 @@ def KilobecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
 
     """
     return ActivityConcentration.of(value, KILOBECQUEREL_PER_CUBIC_METRE)
+
+
+KilobecquerelPerCubicMeter = KilobecquerelPerCubicMetre
 
 
 def MillibecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
@@ -146,6 +152,9 @@ def MillibecquerelPerCubicMetre(value: Numeric) -> ActivityConcentration:
     return ActivityConcentration.of(value, MILLIBECQUEREL_PER_CUBIC_METRE)
 
 
+MillibecquerelPerCubicMeter = MillibecquerelPerCubicMetre
+
+
 def BecquerelPerLitre(value: Numeric) -> ActivityConcentration:
     """Construct an ActivityConcentration from a magnitude in becquerels per litre.
 
@@ -163,6 +172,9 @@ def BecquerelPerLitre(value: Numeric) -> ActivityConcentration:
     return ActivityConcentration.of(value, BECQUEREL_PER_LITRE)
 
 
+BecquerelPerLiter = BecquerelPerLitre
+
+
 def PicocuriePerLitre(value: Numeric) -> ActivityConcentration:
     """Construct an ActivityConcentration from a magnitude in picocuries per litre.
 
@@ -178,6 +190,9 @@ def PicocuriePerLitre(value: Numeric) -> ActivityConcentration:
 
     """
     return ActivityConcentration.of(value, PICOCURIE_PER_LITRE)
+
+
+PicocuriePerLiter = PicocuriePerLitre
 
 
 ACTIVITY_CONCENTRATION_UNITS: Mapping[
@@ -205,14 +220,24 @@ ACTIVITY_CONCENTRATION_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 __all__ = [
     "ACTIVITY_CONCENTRATION_LADDERS",
     "ACTIVITY_CONCENTRATION_UNITS",
+    "BECQUEREL_PER_CUBIC_METER",
     "BECQUEREL_PER_CUBIC_METRE",
+    "BECQUEREL_PER_LITER",
     "BECQUEREL_PER_LITRE",
+    "KILOBECQUEREL_PER_CUBIC_METER",
     "KILOBECQUEREL_PER_CUBIC_METRE",
+    "MILLIBECQUEREL_PER_CUBIC_METER",
     "MILLIBECQUEREL_PER_CUBIC_METRE",
+    "PICOCURIE_PER_LITER",
     "PICOCURIE_PER_LITRE",
+    "BecquerelPerCubicMeter",
     "BecquerelPerCubicMetre",
+    "BecquerelPerLiter",
     "BecquerelPerLitre",
+    "KilobecquerelPerCubicMeter",
     "KilobecquerelPerCubicMetre",
+    "MillibecquerelPerCubicMeter",
     "MillibecquerelPerCubicMetre",
+    "PicocuriePerLiter",
     "PicocuriePerLitre",
 ]

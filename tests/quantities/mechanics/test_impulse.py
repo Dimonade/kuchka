@@ -66,7 +66,7 @@ def test_the_roles_of_frequency_do_not_take_part_in_that_quotient() -> None:
     with pytest.raises(IncompatibleDimensionError):
         force.Newton(1) / activity.Becquerel(1)
     with pytest.raises(IncompatibleDimensionError):
-        force.Newton(1) / temporal.sample_rate.SamplesPerSecond(1)
+        force.Newton(1) / temporal.sample_rate.SamplePerSecond(1)
 
 
 def test_the_quotients_of_an_impulse() -> None:

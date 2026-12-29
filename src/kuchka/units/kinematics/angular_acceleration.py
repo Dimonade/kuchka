@@ -62,7 +62,7 @@ TURN_PER_SECOND_SQUARED = UnitDef(
     TURN.scale,
     ANGULAR_ACCELERATION,
     aliases=(*powered("tr/s", 2), *powered("rev/s", 2)),
-    words=("turn per second squared", "revolution per second squared"),
+    words=("revolution per second squared",),
 )
 RADIAN_PER_SECOND_SQUARED = UnitDef(
     "radian_per_second_squared",
@@ -70,7 +70,6 @@ RADIAN_PER_SECOND_SQUARED = UnitDef(
     RADIAN.scale,
     ANGULAR_ACCELERATION,
     aliases=powered("rad/s", 2),
-    words=("radian per second squared",),
 )
 DEGREE_PER_SECOND_SQUARED = UnitDef(
     "degree_per_second_squared",
@@ -78,7 +77,6 @@ DEGREE_PER_SECOND_SQUARED = UnitDef(
     DEGREE.scale,
     ANGULAR_ACCELERATION,
     aliases=(*powered("deg/s", 2), *powered(f"{symbols.DEGREE}/s", 2)),
-    words=("degree per second squared",),
 )
 REVOLUTION_PER_MINUTE_PER_SECOND = UnitDef(
     "revolution_per_minute_per_second",
@@ -86,7 +84,6 @@ REVOLUTION_PER_MINUTE_PER_SECOND = UnitDef(
     TURN.scale / MINUTE.scale,
     ANGULAR_ACCELERATION,
     aliases=("rev/min/s", "RPM/s"),
-    words=("revolution per minute per second",),
 )
 
 AngularAcceleration.canonical_unit = TURN_PER_SECOND_SQUARED

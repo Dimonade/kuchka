@@ -784,7 +784,11 @@ def _combine(
         ratio_kind = _RATIO_KIND.get(DIMENSIONLESS)
         if ratio_kind is None or not _is_ratio(operation, left, right):
             return magnitude
-        return _ratio(magnitude)
+        ratio = _ratio(magnitude)
+        # A share of a share stays in the unit of the first, as a sum of two does.
+        if operation == "*" and type(left) is type(ratio):
+            ratio = type(ratio)._make(magnitude, left._display_unit)  # noqa: SLF001
+        return ratio
     bridged = _BRIDGES.get((type(left), operation, type(right)))
     if bridged is not None:
         bridge_kind, factor = bridged
@@ -794,7 +798,31 @@ def _combine(
     if kind is None:
         return _promote(dimension, magnitude)
     result_kind = cast("type[LinearQuantity]", kind)
-    return result_kind._make(magnitude, _result_unit(result_kind))
+    unit = _scaled_unit(operation, left, right, result_kind)
+    return result_kind._make(magnitude, unit)
+
+
+def _scaled_unit(
+    operation: Literal["*", "/"],
+    left: LinearQuantity,
+    right: LinearQuantity,
+    result_kind: type[LinearQuantity],
+) -> UnitDef:
+    """Return the unit a result is shown in.
+
+    A quantity that a `Proportion`, or another dimensionless quantity, scales stays in
+    its own unit, as it does when a number scales it: half of 500 mV is 250 mV.
+    A ratio of two dimensionless values is shown as a plain ratio.
+    """
+    if right.dimension == DIMENSIONLESS and type(left) is result_kind:
+        return left._display_unit  # noqa: SLF001
+    if (
+        operation == "*"
+        and left.dimension == DIMENSIONLESS
+        and type(right) is result_kind
+    ):
+        return right._display_unit  # noqa: SLF001
+    return _result_unit(result_kind)
 
 
 def _concrete_kinds() -> list[_Kind]:

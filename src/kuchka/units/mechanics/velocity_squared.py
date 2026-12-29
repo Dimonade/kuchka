@@ -39,8 +39,8 @@ SQUARE_METRE_PER_SECOND_SQUARED = UnitDef(
         "m^2/s^2",
         "m**2/s**2",
     ),
-    words=("square metres per second squared", "square meters per second squared"),
 )
+SQUARE_METER_PER_SECOND_SQUARED = SQUARE_METRE_PER_SECOND_SQUARED
 SQUARE_KILOMETRE_PER_SECOND_SQUARED = UnitDef(
     "square_kilometre_per_second_squared",
     f"km{symbols.SUPERSCRIPT_TWO}/s{symbols.SUPERSCRIPT_TWO}",
@@ -50,11 +50,8 @@ SQUARE_KILOMETRE_PER_SECOND_SQUARED = UnitDef(
         "km^2/s^2",
         "km**2/s**2",
     ),
-    words=(
-        "square kilometres per second squared",
-        "square kilometers per second squared",
-    ),
 )
+SQUARE_KILOMETER_PER_SECOND_SQUARED = SQUARE_KILOMETRE_PER_SECOND_SQUARED
 
 VelocitySquared.canonical_unit = SQUARE_METRE_PER_SECOND_SQUARED
 
@@ -64,9 +61,15 @@ def SquareMetrePerSecondSquared(value: Numeric) -> VelocitySquared:
     return VelocitySquared.of(value, SQUARE_METRE_PER_SECOND_SQUARED)
 
 
+SquareMeterPerSecondSquared = SquareMetrePerSecondSquared
+
+
 def SquareKilometrePerSecondSquared(value: Numeric) -> VelocitySquared:
     """Construct a VelocitySquared from square kilometres per second squared."""
     return VelocitySquared.of(value, SQUARE_KILOMETRE_PER_SECOND_SQUARED)
+
+
+SquareKilometerPerSecondSquared = SquareKilometrePerSecondSquared
 
 
 VELOCITY_SQUARED_UNITS: Mapping[str, Callable[[Numeric], VelocitySquared]] = unit_table(
@@ -78,9 +81,13 @@ VELOCITY_SQUARED_UNITS: Mapping[str, Callable[[Numeric], VelocitySquared]] = uni
 )
 
 __all__ = [
+    "SQUARE_KILOMETER_PER_SECOND_SQUARED",
     "SQUARE_KILOMETRE_PER_SECOND_SQUARED",
+    "SQUARE_METER_PER_SECOND_SQUARED",
     "SQUARE_METRE_PER_SECOND_SQUARED",
     "VELOCITY_SQUARED_UNITS",
+    "SquareKilometerPerSecondSquared",
     "SquareKilometrePerSecondSquared",
+    "SquareMeterPerSecondSquared",
     "SquareMetrePerSecondSquared",
 ]

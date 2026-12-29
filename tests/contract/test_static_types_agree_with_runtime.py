@@ -3,7 +3,7 @@
 A parameter typed `object` lets mypy accept `Degree(30) * Volt(1)`, which the runtime
 refuses, and types it as an `Angle`.
 Every pair of a representative operand set and every operator is revealed by each
-checker (mypy and pyright) and evaluated at runtime, and they must agree:
+checker (mypy, pyright, and pyrefly) and evaluated at runtime, and they must agree:
 
 - when the runtime refuses, the checker refuses too, or falls back to the weak
   `LinearQuantity | Fraction` that a linear operand and a linear operand or a plain

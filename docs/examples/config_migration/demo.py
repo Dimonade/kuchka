@@ -29,6 +29,9 @@ from mistakes import set_value
 from pydantic import ValidationError
 
 from kuchka import BoundsError
+from kuchka import Current
+from kuchka import Temperature
+from kuchka import Voltage
 from kuchka import parse
 from kuchka import wire
 from kuchka.bounds import Bounds
@@ -48,7 +51,7 @@ def limits(config: Any) -> dict[str, str]:  # noqa: ANN401 -- any rung's configu
 
     The three rungs share the names of the fields, so one function reads them all.
     """
-    written = {}
+    written: dict[str, str] = {}
     for led in ("red_led", "blue_led"):
         for field in ("accepted_voltage", "accepted_current", "accepted_temperature"):
             window = getattr(getattr(config, led), field)
@@ -155,10 +158,11 @@ def on_the_line() -> None:
     ]
     for led, field, text in measured:
         window = getattr(getattr(config, led), field)
-        accepted = Bounds(ge=window.minimum, le=window.maximum)
+        accepted: Bounds[Any] = Bounds(ge=window.minimum, le=window.maximum)
         name = f"{led}.{field.removeprefix('accepted_')}"
         try:
-            accepted.check(parse(text, type(window.minimum)))
+            minimum: Voltage | Current | Temperature = window.minimum
+            accepted.check(parse(text, type(minimum)))
         except BoundsError as error:
             print(f"  {name:<24}FAIL  {error}")
         else:

@@ -24,9 +24,9 @@ from kuchka import SamplingPeriod
 from kuchka import Second
 from kuchka.units import BAUD
 from kuchka.units import KILOHERTZ
-from kuchka.units import KILOSAMPLES_PER_SECOND
+from kuchka.units import KILOSAMPLE_PER_SECOND
 from kuchka.units import MILLISECOND
-from kuchka.units import SAMPLES_PER_SECOND
+from kuchka.units import SAMPLE_PER_SECOND
 
 SAMPLES_IN_A_WINDOW = 12_000
 SYMBOLS_IN_A_WINDOW = 1_152
@@ -37,9 +37,9 @@ BITS_PER_BYTE = 10  # a start bit, eight data bits, and a stop bit
 def test_the_samples_in_a_window_are_the_rate_times_the_window() -> None:
     window = Millisecond(250)
     for rate in (
-        SampleRate.of(48, KILOSAMPLES_PER_SECOND),
+        SampleRate.of(48, KILOSAMPLE_PER_SECOND),
         SampleRate.of(48, KILOHERTZ),
-        SampleRate.of(48_000, SAMPLES_PER_SECOND),
+        SampleRate.of(48_000, SAMPLE_PER_SECOND),
     ):
         assert rate * window == SAMPLES_IN_A_WINDOW
         assert window * rate == SAMPLES_IN_A_WINDOW
@@ -61,11 +61,11 @@ def test_a_count_is_an_exact_plain_number() -> None:
     for count in (
         SampleRate.of(48, KILOHERTZ) * Millisecond(250),
         Millisecond(10) * BaudRate.of(115_200, BAUD),
-        SampleRate.of(3, SAMPLES_PER_SECOND) * Millisecond(100),
+        SampleRate.of(3, SAMPLE_PER_SECOND) * Millisecond(100),
     ):
         assert type(count) is Fraction
-    assert SampleRate.of(3, SAMPLES_PER_SECOND) * Millisecond(100) == Fraction(3, 10)
-    assert SampleRate.of(0, SAMPLES_PER_SECOND) * Second(5) == 0
+    assert SampleRate.of(3, SAMPLE_PER_SECOND) * Millisecond(100) == Fraction(3, 10)
+    assert SampleRate.of(0, SAMPLE_PER_SECOND) * Second(5) == 0
 
 
 def test_the_count_is_what_the_explicit_door_gives() -> None:
@@ -75,11 +75,11 @@ def test_the_count_is_what_the_explicit_door_gives() -> None:
 
 
 def test_a_count_follows_the_sign_of_the_duration() -> None:
-    assert SampleRate.of(10, SAMPLES_PER_SECOND) * Second(-2) == -20  # noqa: PLR2004
+    assert SampleRate.of(10, SAMPLE_PER_SECOND) * Second(-2) == -20  # noqa: PLR2004
 
 
 def test_a_period_and_a_rate_still_count_one() -> None:
-    rate = SampleRate.of(500, SAMPLES_PER_SECOND)
+    rate = SampleRate.of(500, SAMPLE_PER_SECOND)
     period = SamplingPeriod.of(2, MILLISECOND)
     assert rate * period == 1
     assert 1 / rate == period
@@ -89,15 +89,15 @@ def test_a_period_and_a_rate_still_count_one() -> None:
 @pytest.mark.parametrize(
     "refused",
     [
-        lambda: SampleRate.of(500, SAMPLES_PER_SECOND) / Second(1),
-        lambda: Second(1) / SampleRate.of(500, SAMPLES_PER_SECOND),
+        lambda: SampleRate.of(500, SAMPLE_PER_SECOND) / Second(1),
+        lambda: Second(1) / SampleRate.of(500, SAMPLE_PER_SECOND),
         lambda: BaudRate.of(9600, BAUD) / Second(1),
         lambda: Second(1) / BaudRate.of(9600, BAUD),
         lambda: BaudRate.of(9600, BAUD) * SamplingPeriod.of(2, MILLISECOND),
         lambda: BaudRate.of(9600, BAUD) * Hertz(2),
-        lambda: SampleRate.of(500, SAMPLES_PER_SECOND) * Hertz(2),
+        lambda: SampleRate.of(500, SAMPLE_PER_SECOND) * Hertz(2),
         lambda: Hertz(5) * SamplingPeriod.of(1, MILLISECOND),
-        lambda: SampleRate.of(500, SAMPLES_PER_SECOND) * Metre(1),
+        lambda: SampleRate.of(500, SAMPLE_PER_SECOND) * Metre(1),
         lambda: BaudRate.of(9600, BAUD) * Metre(1),
     ],
 )

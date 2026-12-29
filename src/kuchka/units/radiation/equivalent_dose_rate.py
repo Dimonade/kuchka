@@ -54,7 +54,6 @@ SIEVERT_PER_SECOND = UnitDef(
     "Sv/s",
     Fraction(1, 1),
     SPECIFIC_POWER,
-    words=("sieverts per second",),
 )
 SIEVERT_PER_HOUR = UnitDef(
     "sievert_per_hour",
@@ -62,7 +61,6 @@ SIEVERT_PER_HOUR = UnitDef(
     Fraction(1, 3600),
     SPECIFIC_POWER,
     aliases=("Sv/hr",),
-    words=("sieverts per hour",),
 )
 MILLISIEVERT_PER_HOUR = UnitDef(
     "millisievert_per_hour",
@@ -70,7 +68,6 @@ MILLISIEVERT_PER_HOUR = UnitDef(
     Fraction(1, 3600000),
     SPECIFIC_POWER,
     aliases=("mSv/hr",),
-    words=("millisieverts per hour",),
 )
 MICROSIEVERT_PER_HOUR = UnitDef(
     "microsievert_per_hour",
@@ -78,7 +75,6 @@ MICROSIEVERT_PER_HOUR = UnitDef(
     Fraction(1, 3600000000),
     SPECIFIC_POWER,
     aliases=("µSv/hr", "uSv/h", "uSv/hr"),
-    words=("microsieverts per hour",),
 )
 NANOSIEVERT_PER_HOUR = UnitDef(
     "nanosievert_per_hour",
@@ -86,7 +82,6 @@ NANOSIEVERT_PER_HOUR = UnitDef(
     Fraction(1, 3600000000000),
     SPECIFIC_POWER,
     aliases=("nSv/hr",),
-    words=("nanosieverts per hour",),
 )
 REM_PER_HOUR = UnitDef(
     "rem_per_hour",
@@ -94,7 +89,6 @@ REM_PER_HOUR = UnitDef(
     Fraction(1, 360000),
     SPECIFIC_POWER,
     aliases=("rem/hr",),
-    words=("rems per hour",),
 )
 MILLIREM_PER_HOUR = UnitDef(
     "millirem_per_hour",
@@ -102,7 +96,6 @@ MILLIREM_PER_HOUR = UnitDef(
     Fraction(1, 360000000),
     SPECIFIC_POWER,
     aliases=("mrem/hr",),
-    words=("millirems per hour",),
 )
 
 EquivalentDoseRate.canonical_unit = SIEVERT_PER_SECOND

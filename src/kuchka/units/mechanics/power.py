@@ -717,7 +717,6 @@ JOULE_PER_MINUTE = UnitDef(
     "J/min",
     JOULE.scale / MINUTE.scale,
     POWER,
-    words=("joule per minute", "joules per minute"),
 )
 JOULE_PER_HOUR = UnitDef(
     "joule_per_hour",
@@ -725,14 +724,12 @@ JOULE_PER_HOUR = UnitDef(
     JOULE.scale / HOUR.scale,
     POWER,
     aliases=("J/hr",),
-    words=("joule per hour", "joules per hour"),
 )
 KILOJOULE_PER_MINUTE = UnitDef(
     "kilojoule_per_minute",
     "kJ/min",
     KILOJOULE.scale / MINUTE.scale,
     POWER,
-    words=("kilojoule per minute", "kilojoules per minute"),
 )
 KILOJOULE_PER_HOUR = UnitDef(
     "kilojoule_per_hour",
@@ -740,7 +737,6 @@ KILOJOULE_PER_HOUR = UnitDef(
     KILOJOULE.scale / HOUR.scale,
     POWER,
     aliases=("kJ/hr",),
-    words=("kilojoule per hour", "kilojoules per hour"),
 )
 MEGAJOULE_PER_HOUR = UnitDef(
     "megajoule_per_hour",
@@ -748,7 +744,6 @@ MEGAJOULE_PER_HOUR = UnitDef(
     MEGAJOULE.scale / HOUR.scale,
     POWER,
     aliases=("MJ/hr",),
-    words=("megajoule per hour", "megajoules per hour"),
 )
 GIGAJOULE_PER_HOUR = UnitDef(
     "gigajoule_per_hour",
@@ -756,7 +751,6 @@ GIGAJOULE_PER_HOUR = UnitDef(
     GIGAJOULE.scale / HOUR.scale,
     POWER,
     aliases=("GJ/hr",),
-    words=("gigajoule per hour", "gigajoules per hour"),
 )
 
 

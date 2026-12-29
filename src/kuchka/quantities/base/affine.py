@@ -10,14 +10,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from typing import ClassVar
 from typing import Generic
+from typing import NoReturn
 from typing import Self
 from typing import TypeVar
 from typing import overload
 
 from kuchka.errors import IncompatibleDimensionError
 from kuchka.errors import InvalidConversionError
+from kuchka.errors import InvalidMeasurementError
 from kuchka.errors import MeasurementError
 from kuchka.internal.typing import override
+from kuchka.numeric import Numeric
 from kuchka.quantities.base.linear import LinearQuantity
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.storage import ScalarQuantity
@@ -167,7 +170,19 @@ class AffineQuantity(
             return type(self)._make(
                 self._magnitude + other._magnitude, self._display_unit
             )
+        if isinstance(other, Numeric):
+            self._reject_offset("add", other)
         return NotImplemented
+
+    def _reject_offset(self, operation: str, other: object) -> NoReturn:
+        """Raise `InvalidMeasurementError` for a plain number as an offset."""
+        msg = (
+            f"cannot {operation} a plain number ({other!r}) "
+            f"{'from' if operation == 'subtract' else 'to'} a "
+            f"{type(self).__name__}: give the offset as a "
+            f"{self._delta_type.__name__}."
+        )
+        raise InvalidMeasurementError(msg)
 
     def __radd__(self, other: _DeltaT) -> Self:
         return self.__add__(other)
@@ -190,6 +205,8 @@ class AffineQuantity(
             return type(self)._make(
                 self._magnitude - other._magnitude, self._display_unit
             )
+        if isinstance(other, Numeric):
+            self._reject_offset("subtract", other)
         return NotImplemented
 
     def is_close(self, other: Self, *, tolerance: _DeltaT) -> bool:

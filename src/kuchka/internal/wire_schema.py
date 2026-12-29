@@ -13,6 +13,9 @@ from typing import Any
 from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import example_unit
 from kuchka.internal.reading import unit_table_of
+from kuchka.internal.vector_wire import example_of
+from kuchka.internal.vector_wire import name_of
+from kuchka.internal.vector_wire import vector_parts
 from kuchka.quantities import Proportion
 
 
@@ -20,7 +23,22 @@ def json_schema(
     quantity: type[Any],
     presence: UnitPresencePolicy = UnitPresencePolicy.Mandatory,
 ) -> dict[str, Any]:
-    """Return the JSON Schema of a field of the quantity type `quantity`."""
+    """Return the JSON Schema of a field of the quantity type `quantity`.
+
+    A vector with its quantity type given, such as `Vector3[Length]`, is written as
+    numbers in brackets and one unit.
+    """
+    parts = vector_parts(quantity)
+    if parts is not None:
+        example = example_of(*parts)
+        return {
+            "type": "string",
+            "description": (
+                f"A {name_of(*parts)}, written as numbers in brackets and a unit, "
+                f'such as "{example}".'
+            ),
+            "examples": [example],
+        }
     name = quantity.__name__
     if issubclass(quantity, Proportion) and presence is UnitPresencePolicy.Optional:
         return {

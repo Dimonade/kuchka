@@ -128,7 +128,7 @@ def test_a_role_divided_by_itself_is_a_proportion() -> None:
 
 
 def test_a_rate_and_its_period_multiply_to_a_count() -> None:
-    rate = sample_rate.SamplesPerSecond(500)
+    rate = sample_rate.SamplePerSecond(500)
     period = time.Millisecond(2).to_sampling_period()
     assert rate * period == Fraction(1)
     assert type(period * rate) is Fraction
@@ -144,7 +144,7 @@ def test_a_sampling_period_returns_to_a_time_with_its_unit() -> None:
 
 def test_a_proportion_over_a_role_is_its_reciprocal_role() -> None:
     ratio = proportion.Ratio(2)
-    assert type(ratio / sample_rate.SamplesPerSecond(4)) is SamplingPeriod
+    assert type(ratio / sample_rate.SamplePerSecond(4)) is SamplingPeriod
     assert type(ratio / time.Second(4).to_sampling_period()) is SampleRate
 
 

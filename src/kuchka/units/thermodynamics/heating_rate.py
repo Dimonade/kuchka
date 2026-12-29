@@ -106,14 +106,12 @@ KELVIN_PER_SECOND = UnitDef(
     Decimal(1),
     HEATING_RATE,
     aliases=("K/sec",),
-    words=("kelvins per second",),
 )
 KELVIN_PER_MINUTE = UnitDef(
     "kelvin_per_minute",
     "K/min",
     Fraction(1, 60),
     HEATING_RATE,
-    words=("kelvins per minute",),
 )
 KELVIN_PER_HOUR = UnitDef(
     "kelvin_per_hour",
@@ -121,7 +119,6 @@ KELVIN_PER_HOUR = UnitDef(
     Fraction(1, 3600),
     HEATING_RATE,
     aliases=("K/hr",),
-    words=("kelvins per hour",),
 )
 CELSIUS_PER_SECOND = UnitDef(
     "celsius_per_second",

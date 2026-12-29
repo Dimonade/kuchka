@@ -34,28 +34,24 @@ MOLE_PER_SECOND = UnitDef(
     "mol/s",
     1,
     MOLAR_FLOW_RATE,
-    words=("mole per second", "moles per second"),
 )
 KILOMOLE_PER_SECOND = UnitDef(
     "kilomole_per_second",
     "kmol/s",
     1000,
     MOLAR_FLOW_RATE,
-    words=("kilomole per second", "kilomoles per second"),
 )
 MILLIMOLE_PER_MINUTE = UnitDef(
     "millimole_per_minute",
     "mmol/min",
     1 / (1000 * MINUTE.scale),
     MOLAR_FLOW_RATE,
-    words=("millimole per minute", "millimoles per minute"),
 )
 MOLE_PER_MINUTE = UnitDef(
     "mole_per_minute",
     "mol/min",
     1 / MINUTE.scale,
     MOLAR_FLOW_RATE,
-    words=("mole per minute", "moles per minute"),
 )
 MOLE_PER_HOUR = UnitDef(
     "mole_per_hour",
@@ -63,7 +59,6 @@ MOLE_PER_HOUR = UnitDef(
     1 / HOUR.scale,
     MOLAR_FLOW_RATE,
     aliases=("mol/hr",),
-    words=("mole per hour", "moles per hour"),
 )
 KILOMOLE_PER_HOUR = UnitDef(
     "kilomole_per_hour",
@@ -71,7 +66,6 @@ KILOMOLE_PER_HOUR = UnitDef(
     1000 / HOUR.scale,
     MOLAR_FLOW_RATE,
     aliases=("kmol/hr",),
-    words=("kilomole per hour", "kilomoles per hour"),
 )
 
 MolarFlowRate.canonical_unit = MOLE_PER_SECOND

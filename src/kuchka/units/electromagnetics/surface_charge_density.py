@@ -59,36 +59,39 @@ COULOMB_PER_SQUARE_METRE = UnitDef(
     1,
     SURFACE_CHARGE_DENSITY,
     aliases=powered("C/m", 2),
-    words=("coulombs per square metre", "coulombs per square meter"),
 )
+COULOMB_PER_SQUARE_METER = COULOMB_PER_SQUARE_METRE
 MILLICOULOMB_PER_SQUARE_METRE = with_prefix(prefixes.MILLI, COULOMB_PER_SQUARE_METRE)
+MILLICOULOMB_PER_SQUARE_METER = MILLICOULOMB_PER_SQUARE_METRE
 MICROCOULOMB_PER_SQUARE_METRE = with_prefix(prefixes.MICRO, COULOMB_PER_SQUARE_METRE)
+MICROCOULOMB_PER_SQUARE_METER = MICROCOULOMB_PER_SQUARE_METRE
 NANOCOULOMB_PER_SQUARE_METRE = with_prefix(prefixes.NANO, COULOMB_PER_SQUARE_METRE)
+NANOCOULOMB_PER_SQUARE_METER = NANOCOULOMB_PER_SQUARE_METRE
 COULOMB_PER_SQUARE_CENTIMETRE = UnitDef(
     "coulomb_per_square_centimetre",
     "C/cm²",
     COULOMB.scale / SQUARE_CENTIMETRE.scale,
     SURFACE_CHARGE_DENSITY,
     aliases=powered("C/cm", 2),
-    words=("coulombs per square centimetre", "coulombs per square centimeter"),
 )
+COULOMB_PER_SQUARE_CENTIMETER = COULOMB_PER_SQUARE_CENTIMETRE
 MILLICOULOMB_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MILLI, COULOMB_PER_SQUARE_CENTIMETRE
 )
+MILLICOULOMB_PER_SQUARE_CENTIMETER = MILLICOULOMB_PER_SQUARE_CENTIMETRE
 MICROCOULOMB_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MICRO, COULOMB_PER_SQUARE_CENTIMETRE
 )
+MICROCOULOMB_PER_SQUARE_CENTIMETER = MICROCOULOMB_PER_SQUARE_CENTIMETRE
 MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE = UnitDef(
     "milliampere_hour_per_square_centimetre",
     "mAh/cm²",
     MILLIAMPERE_HOUR.scale / SQUARE_CENTIMETRE.scale,
     SURFACE_CHARGE_DENSITY,
     aliases=powered("mAh/cm", 2),
-    words=(
-        "milliampere-hours per square centimetre",
-        "milliampere-hours per square centimeter",
-    ),
+    words=("milliampere-hours per square centimetre",),
 )
+MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETER = MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE
 
 SurfaceChargeDensity.canonical_unit = COULOMB_PER_SQUARE_METRE
 
@@ -110,6 +113,9 @@ def CoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
     return SurfaceChargeDensity.of(value, COULOMB_PER_SQUARE_METRE)
 
 
+CoulombPerSquareMeter = CoulombPerSquareMetre
+
+
 def MillicoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
     """Construct a SurfaceChargeDensity from millicoulombs per square metre.
 
@@ -125,6 +131,9 @@ def MillicoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
 
     """
     return SurfaceChargeDensity.of(value, MILLICOULOMB_PER_SQUARE_METRE)
+
+
+MillicoulombPerSquareMeter = MillicoulombPerSquareMetre
 
 
 def MicrocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
@@ -144,6 +153,9 @@ def MicrocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
     return SurfaceChargeDensity.of(value, MICROCOULOMB_PER_SQUARE_METRE)
 
 
+MicrocoulombPerSquareMeter = MicrocoulombPerSquareMetre
+
+
 def NanocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
     """Construct a SurfaceChargeDensity from nanocoulombs per square metre.
 
@@ -161,6 +173,9 @@ def NanocoulombPerSquareMetre(value: Numeric) -> SurfaceChargeDensity:
     return SurfaceChargeDensity.of(value, NANOCOULOMB_PER_SQUARE_METRE)
 
 
+NanocoulombPerSquareMeter = NanocoulombPerSquareMetre
+
+
 def CoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
     """Construct a SurfaceChargeDensity from coulombs per square centimetre.
 
@@ -176,6 +191,9 @@ def CoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
 
     """
     return SurfaceChargeDensity.of(value, COULOMB_PER_SQUARE_CENTIMETRE)
+
+
+CoulombPerSquareCentimeter = CoulombPerSquareCentimetre
 
 
 def MillicoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
@@ -217,6 +235,9 @@ def MillicoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
     return SurfaceChargeDensity.of(value, MILLICOULOMB_PER_SQUARE_CENTIMETRE)
 
 
+MillicoulombPerSquareCentimeter = MillicoulombPerSquareCentimetre
+
+
 def MicrocoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
     """Construct a SurfaceChargeDensity from microcoulombs per square centimetre.
 
@@ -234,6 +255,9 @@ def MicrocoulombPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
     return SurfaceChargeDensity.of(value, MICROCOULOMB_PER_SQUARE_CENTIMETRE)
 
 
+MicrocoulombPerSquareCentimeter = MicrocoulombPerSquareCentimetre
+
+
 def MilliampereHourPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
     """Construct a SurfaceChargeDensity from milliampere-hours per square centimetre.
 
@@ -249,6 +273,9 @@ def MilliampereHourPerSquareCentimetre(value: Numeric) -> SurfaceChargeDensity:
 
     """
     return SurfaceChargeDensity.of(value, MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE)
+
+
+MilliampereHourPerSquareCentimeter = MilliampereHourPerSquareCentimetre
 
 
 SURFACE_CHARGE_DENSITY_UNITS: Mapping[
@@ -286,22 +313,38 @@ There is one run for each family of prefixed units, smallest first.
 """
 
 __all__ = [
+    "COULOMB_PER_SQUARE_CENTIMETER",
     "COULOMB_PER_SQUARE_CENTIMETRE",
+    "COULOMB_PER_SQUARE_METER",
     "COULOMB_PER_SQUARE_METRE",
+    "MICROCOULOMB_PER_SQUARE_CENTIMETER",
     "MICROCOULOMB_PER_SQUARE_CENTIMETRE",
+    "MICROCOULOMB_PER_SQUARE_METER",
     "MICROCOULOMB_PER_SQUARE_METRE",
+    "MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETER",
     "MILLIAMPERE_HOUR_PER_SQUARE_CENTIMETRE",
+    "MILLICOULOMB_PER_SQUARE_CENTIMETER",
     "MILLICOULOMB_PER_SQUARE_CENTIMETRE",
+    "MILLICOULOMB_PER_SQUARE_METER",
     "MILLICOULOMB_PER_SQUARE_METRE",
+    "NANOCOULOMB_PER_SQUARE_METER",
     "NANOCOULOMB_PER_SQUARE_METRE",
     "SURFACE_CHARGE_DENSITY_LADDERS",
     "SURFACE_CHARGE_DENSITY_UNITS",
+    "CoulombPerSquareCentimeter",
     "CoulombPerSquareCentimetre",
+    "CoulombPerSquareMeter",
     "CoulombPerSquareMetre",
+    "MicrocoulombPerSquareCentimeter",
     "MicrocoulombPerSquareCentimetre",
+    "MicrocoulombPerSquareMeter",
     "MicrocoulombPerSquareMetre",
+    "MilliampereHourPerSquareCentimeter",
     "MilliampereHourPerSquareCentimetre",
+    "MillicoulombPerSquareCentimeter",
     "MillicoulombPerSquareCentimetre",
+    "MillicoulombPerSquareMeter",
     "MillicoulombPerSquareMetre",
+    "NanocoulombPerSquareMeter",
     "NanocoulombPerSquareMetre",
 ]

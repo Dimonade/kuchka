@@ -58,8 +58,17 @@ def test_a_product_of_two_proportions_is_a_proportion() -> None:
     assert product == proportion.Ratio(Fraction(1, 4))
 
 
-def test_a_derived_proportion_displays_as_the_coherent_ratio() -> None:
-    assert repr(proportion.Percent(50) * proportion.Percent(50)) == "0.25 1"
+def test_a_product_of_proportions_is_shown_in_the_unit_of_the_first() -> None:
+    half = proportion.Percent(50)
+    assert repr(half * half) == "25 %"
+    assert repr(half * proportion.Ratio(Fraction(1, 2))) == "25 %"
+    assert repr(proportion.Ratio(Fraction(1, 2)) * half) == "0.25 1"
+    assert repr(half**2) == "25 %"
+    assert repr(half**3) == "12.5 %"
+
+
+def test_a_derived_ratio_displays_as_the_coherent_ratio() -> None:
+    assert repr(proportion.Percent(50) / proportion.Percent(50)) == "1 1"
     assert repr(voltage.Volt(5) / voltage.Volt(2)) == "2.5 1"
 
 

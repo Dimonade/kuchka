@@ -52,7 +52,7 @@ PHOT = UnitDef(
     10_000,
     ILLUMINANCE,
     aliases=(f"lm/cm{symbols.SUPERSCRIPT_TWO}", *powered("lm/cm", 2)),
-    words=("lumen per square centimetre", "lumen per square centimeter"),
+    words=("lumen per square centimetre",),
 )
 FOOT_CANDLE = UnitDef(
     "foot_candle",
@@ -60,7 +60,11 @@ FOOT_CANDLE = UnitDef(
     1 / (FOOT.scale * FOOT.scale),
     ILLUMINANCE,
     aliases=("fc", f"lm/ft{symbols.SUPERSCRIPT_TWO}", *powered("lm/ft", 2)),
-    words=("foot-candle", "footcandle", "foot candle", "lumen per square foot"),
+    words=(
+        "foot-candle",
+        "footcandle",
+        "lumen per square foot",
+    ),
 )
 
 Illuminance.canonical_unit = LUX

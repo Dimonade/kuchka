@@ -67,6 +67,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
 
 
 class Energy(LinearQuantity):
@@ -84,6 +87,8 @@ class Energy(LinearQuantity):
     def __mul__(self, other: LuminousEfficacy) -> LuminousEnergy: ...
     @overload
     def __mul__(self, other: Proportion) -> Energy: ...
+    @overload
+    def __mul__(self, other: ReciprocalTemperature) -> HeatCapacity: ...
     @overload
     def __mul__(self, other: SpecificActivity) -> SpecificPower: ...
     @overload

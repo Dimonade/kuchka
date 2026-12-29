@@ -44,74 +44,55 @@ CUBIC_METRE_PER_SECOND = UnitDef(
     1,
     VOLUMETRIC_FLOW_RATE,
     aliases=("m^3/s", "m**3/s"),
-    words=("cubic meter per second", "cubic metre per second"),
 )
+CUBIC_METER_PER_SECOND = CUBIC_METRE_PER_SECOND
 CUBIC_METRE_PER_MINUTE = UnitDef(
     "cubic_metre_per_minute",
     f"m{_CUBED}/min",
     1 / MINUTE.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("m^3/min", "m**3/min"),
-    words=("cubic meter per minute", "cubic metre per minute"),
 )
+CUBIC_METER_PER_MINUTE = CUBIC_METRE_PER_MINUTE
 CUBIC_METRE_PER_HOUR = UnitDef(
     "cubic_metre_per_hour",
     f"m{_CUBED}/h",
     1 / HOUR.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("m^3/h", "m**3/h", "m^3/hr", "m**3/hr"),
-    words=("cubic meter per hour", "cubic metre per hour"),
 )
+CUBIC_METER_PER_HOUR = CUBIC_METRE_PER_HOUR
 LITRE_PER_SECOND = UnitDef(
     "litre_per_second",
     "L/s",
     LITRE.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("l/s",),
-    words=(
-        "liter per second",
-        "litre per second",
-        "liters per second",
-        "litres per second",
-    ),
 )
+LITER_PER_SECOND = LITRE_PER_SECOND
 LITRE_PER_MINUTE = UnitDef(
     "litre_per_minute",
     "L/min",
     LITRE.scale / MINUTE.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("l/min", "lpm", "LPM"),
-    words=(
-        "liter per minute",
-        "litre per minute",
-        "liters per minute",
-        "litres per minute",
-    ),
 )
+LITER_PER_MINUTE = LITRE_PER_MINUTE
 MILLILITRE_PER_MINUTE = UnitDef(
     "millilitre_per_minute",
     "mL/min",
     MILLILITRE.scale / MINUTE.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("ml/min",),
-    words=(
-        "milliliter per minute",
-        "millilitre per minute",
-        "milliliters per minute",
-        "millilitres per minute",
-    ),
 )
+MILLILITER_PER_MINUTE = MILLILITRE_PER_MINUTE
 US_GALLON_PER_MINUTE = UnitDef(
     "us_gallon_per_minute",
     "US gal/min",
     US_GALLON.scale / MINUTE.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("gal(US)/min", "gal (US)/min", "USgal/min"),
-    words=(
-        "us gallon per minute",
-        "us liquid gallon per minute",
-        "us gallons per minute",
-    ),
+    words=("us liquid gallon per minute",),
 )
 CUBIC_FOOT_PER_MINUTE = UnitDef(
     "cubic_foot_per_minute",
@@ -119,7 +100,7 @@ CUBIC_FOOT_PER_MINUTE = UnitDef(
     CUBIC_FOOT.scale / MINUTE.scale,
     VOLUMETRIC_FLOW_RATE,
     aliases=("ft^3/min", "ft**3/min", "cfm", "CFM"),
-    words=("cubic foot per minute", "cubic feet per minute"),
+    words=("cubic feet per minute",),
 )
 
 VolumetricFlowRate.canonical_unit = CUBIC_METRE_PER_SECOND
@@ -332,11 +313,17 @@ VOLUMETRIC_FLOW_RATE_LADDERS: tuple[tuple[UnitDef, ...], ...] = (
 
 __all__ = [
     "CUBIC_FOOT_PER_MINUTE",
+    "CUBIC_METER_PER_HOUR",
+    "CUBIC_METER_PER_MINUTE",
+    "CUBIC_METER_PER_SECOND",
     "CUBIC_METRE_PER_HOUR",
     "CUBIC_METRE_PER_MINUTE",
     "CUBIC_METRE_PER_SECOND",
+    "LITER_PER_MINUTE",
+    "LITER_PER_SECOND",
     "LITRE_PER_MINUTE",
     "LITRE_PER_SECOND",
+    "MILLILITER_PER_MINUTE",
     "MILLILITRE_PER_MINUTE",
     "US_GALLON_PER_MINUTE",
     "VOLUMETRIC_FLOW_RATE_LADDERS",

@@ -69,7 +69,7 @@ TURN_PER_SECOND_CUBED = UnitDef(
     TURN.scale,
     ANGULAR_JERK,
     aliases=(*powered("tr/s", 3), *powered("rev/s", 3)),
-    words=("turn per second cubed", "revolution per second cubed"),
+    words=("revolution per second cubed",),
 )
 RADIAN_PER_SECOND_CUBED = UnitDef(
     "radian_per_second_cubed",
@@ -77,7 +77,6 @@ RADIAN_PER_SECOND_CUBED = UnitDef(
     RADIAN.scale,
     ANGULAR_JERK,
     aliases=powered("rad/s", 3),
-    words=("radian per second cubed",),
 )
 DEGREE_PER_SECOND_CUBED = UnitDef(
     "degree_per_second_cubed",
@@ -85,7 +84,6 @@ DEGREE_PER_SECOND_CUBED = UnitDef(
     DEGREE.scale,
     ANGULAR_JERK,
     aliases=(*powered("deg/s", 3), *powered(f"{symbols.DEGREE}/s", 3)),
-    words=("degree per second cubed",),
 )
 
 AngularJerk.canonical_unit = TURN_PER_SECOND_CUBED

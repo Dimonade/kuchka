@@ -26,10 +26,14 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
     from kuchka.quantities.mechanics.specific_energy import SpecificEnergy
     from kuchka.quantities.mechanics.specific_power import SpecificPower
+    from kuchka.quantities.mechanics.velocity_squared import VelocitySquared
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
@@ -92,7 +96,11 @@ class SpecificHeatCapacity(LinearQuantity):
     @overload
     def __truediv__(self, other: Proportion) -> SpecificHeatCapacity: ...
     @overload
+    def __truediv__(self, other: SpecificEnergy) -> ReciprocalTemperature: ...
+    @overload
     def __truediv__(self, other: SpecificHeatCapacity) -> Proportion: ...
+    @overload
+    def __truediv__(self, other: VelocitySquared) -> ReciprocalTemperature: ...
     @overload
     def __truediv__(self, other: Numeric) -> SpecificHeatCapacity: ...
     @overload

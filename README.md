@@ -11,11 +11,11 @@
 
 `kuchka` is a library of strongly-typed engineering quantities and units for Python.
 `Volt(5)` is a `Voltage`, `Kilogram(1000)` is a `Mass`, and the physics between them is built in: `Voltage / Resistance` is a `Current`, and `Mass * Acceleration` is a `Force`.
-A `Current` passed where a `Voltage` is expected is an error that `ty`, `mypy`, and `pyright` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
+A `Current` passed where a `Voltage` is expected is an error that `ty`, `mypy`, `pyright`, and `pyrefly` report before the program runs, and the boundaries a type checker cannot see (configuration, hardware readings, text) are guarded at runtime.
 It can be adopted one function signature at a time.
 Key features are:
 
-- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, and `pyright`, on ordinary Python types (see [Compatibility](#compatibility) for the tools).
+- **Checked before it runs**: a wrong dimension is a static type error in `ty`, `mypy`, `pyright`, and `pyrefly`, on ordinary Python types (see [Compatibility](#compatibility) for the tools).
 - **Physics in the arithmetic**: over 120 quantities in 5 quantity families and more than 770 units, where a product, a quotient, or a power has the type the physics says: `Voltage * Current` is a `Power`, and `Length ** 2` is an `Area`.
 - **Exact**: magnitudes are rational numbers, so `Volt(0.1) + Volt(0.2) == Volt(0.3)`, and a conversion never rounds.
 - **Strict at the boundary**: `parse("2800 mV", Voltage)` reads text, a bare number is refused, no unit spelling can mean two units, and `Bounds` limits a range in any unit.
@@ -47,6 +47,8 @@ To learn more, take the [Quick start](#quick-start), read how `kuchka` compares 
   - [Affine quantities](#affine-quantities)
   - [Modular quantities](#modular-quantities)
   - [Logarithmic quantities](#logarithmic-quantities)
+- [Vectors](#vectors)
+- [Arrays](#arrays)
 - [What's included](#whats-included)
   - [Core](#core)
   - [Chemistry](#chemistry)
@@ -193,7 +195,8 @@ If the program needs one quantity and no arithmetic, a `NewType` is the right to
 `kuchka` is aimed at engineering application code where the physical vocabulary is known ahead of time and correctness matters more than arbitrary unit flexibility.
 Typical examples include device configuration, hardware interfaces, control logic, protocol handling, test infrastructure, and reports.
 
-Currently, it is less suited to scientific workloads where quantities are primarily NumPy arrays, units are user-defined or discovered at runtime, or arbitrary compound units need to be parsed.
+Arrays of one quantity are covered by the `numpy` extra, for captures and records; it is not an array framework.
+It is less suited to scientific workloads built on multidimensional arrays, to units that are user-defined or discovered at runtime, and to parsing arbitrary compound units.
 In those cases, an established general-purpose library may fit the problem better.
 See [Comparison with existing tools][docs/comparison.md] for the trade-offs.
 
@@ -212,6 +215,8 @@ pip install kuchka
 `kuchka` is pure Python and imports only the standard library at runtime.
 On Python 3.11 it also installs `typing_extensions`, the backport that provides `override`; from Python 3.12 it has no dependencies at all.
 The development toolchain described later is separate from the package's runtime dependencies.
+
+Array quantities are an extra, which brings NumPy 2.0 or later: `uv add "kuchka[numpy]"`, or `pip install "kuchka[numpy]"`.
 
 Application code should normally import from the top-level `kuchka` package.
 
@@ -784,6 +789,51 @@ DecibelMillivolt(0).to_power_level(into=Ohm(75))  # -48.75 dBm in 75 ohms.
 
 See [Quantity shapes and semantics][docs/concepts/quantity_shapes.md] for the full semantics, and [Angles and phase][docs/concepts/angles.md] for which of the two angle kinds a value is.
 
+## Vectors
+
+A force on a body, a position of a stage, and a field at a point have a direction, and a `Vector2` or `Vector3` keeps its axes together as quantities of one type:
+
+```python
+from kuchka import Metre
+from kuchka import Newton
+from kuchka import Vector3
+
+lever = Vector3(Metre(0.25), Metre(0), Metre(0))
+push = Vector3(Newton(0), Newton(40), Newton(0))
+
+lever.cross(push)  # Vector3(0 N·m, 0 N·m, 10 N·m): a torque, not an energy
+push.dot(Vector3(Metre(0), Metre(0.5), Metre(0)))  # 20 J: an energy
+Vector3(Metre(3), Metre(4), Metre(0)).norm()  # 5 m
+```
+
+The components are exact, a vector over a time is a vector of velocities, and a cross product is declared for the pairs that have one and refused for the others.
+The norm of a vector is the one approximation, the root of a sum of exact squares, and `norm_squared()` is exact.
+Vectors read and write as `[1, 2, 0] m`, in `parse`, `wire`, Pydantic, `msgspec`, and `attrs`.
+[Vectors][docs/concepts/vectors.md] says what a vector holds and why the cross product has its own rule, and [a stage move][docs/examples/stage_move/README.md] plans the move of a three-axis stage with them.
+
+## Arrays
+
+With the `numpy` extra, a capture of many readings stays one NumPy buffer and keeps its quantity type:
+
+```python
+from kuchka import Current
+from kuchka import Millivolt
+from kuchka import Voltage
+from kuchka.numpy import QuantityArray
+from kuchka.units import AMPERE
+from kuchka.units import MILLIVOLT
+
+rail = QuantityArray.of(Voltage, [3297, 3310, 3293], MILLIVOLT)
+load = QuantityArray.of(Current, [2, 2, 2], AMPERE)
+power = rail * load  # a QuantityArray[Power]
+over = rail > Millivolt(3300)  # a mask, one answer for each sample
+rail.max()  # 3310 mV
+```
+
+An array is floating point where a scalar is exact: samples keep the unit they were given in, a comparison with a quantity agrees with the scalars, and arithmetic rounds as floats do.
+[Array quantities][docs/concepts/arrays.md] says where precision changes, and covers `Trace`, a capture on an exact time grid.
+[Operations by shape][docs/concepts/operations.md] sets the scalar, vector, array, and trace side by side.
+
 ## What's included
 
 `kuchka` currently covers a growing vocabulary of engineering and scientific quantities.
@@ -847,7 +897,7 @@ The units of `kuchka.units.electromagnetics`.
 | Current density                 | `AmperePerSquareMetre`, `AmperePerSquareMillimetre`, `MilliamperePerSquareCentimetre`                                              |
 | Electrical conductivity         | `SiemensPerMetre`, `SiemensPerCentimetre`, `MillisiemensPerCentimetre`, `MicrosiemensPerCentimetre`, `MetrePerOhmSquareMillimetre` |
 | Electrical resistivity          | `OhmMetre`, `OhmCentimetre`, `MicroohmCentimetre` through `MegaohmCentimetre`, `OhmSquareMillimetrePerMetre`                       |
-| Resistance per length           | `OhmPerMetre`, `OhmPerKilometre`, `MicroohmPerMetre`, `MilliohmPerMetre`, `KiloohmPerMetre`                                        |
+| Resistance per length           | `OhmPerMetre`, `OhmPerKilometre`, `MicroohmPerMetre`, `MilliohmPerMetre`, `KiloohmPerMetre`, `OhmPerKft` (`OhmPerThousandFeet`)    |
 | Linear charge density           | `CoulombPerMetre`, `NanocoulombPerMetre`, `PicocoulombPerMetre`                                                                    |
 | Surface charge density          | `CoulombPerSquareMetre`, `MicrocoulombPerSquareCentimetre`, `MilliampereHourPerSquareCentimetre`                                   |
 | Volume charge density           | `CoulombPerCubicMetre`, `CoulombPerCubicCentimetre`, `AmpereHourPerLitre`                                                          |
@@ -912,7 +962,7 @@ The units of `kuchka.units.mechanics`.
 | Pressure             | `Pascal`, `Hectopascal`, `Kilopascal`, `Megapascal`, `Gigapascal`, `Bar`, `Millibar`, `Atmosphere`, `PoundPerSquareInch`, `KilopoundPerSquareInch`            |
 | Stress               | the units of Pressure, reached with `Pressure.to_stress()`                                                                                                    |
 | Energy               | `Picojoule` through `Petajoule`, `Electronvolt` through `Teraelectronvolt`, `MilliwattHour` through `KilowattHour`                                            |
-| _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `TonneOfTNT` through `MegatonneOfTNT`                                                                                        |
+| _energy, continued_  | `Erg`, `Calorie`, `Kilocalorie`, `BritishThermalUnit`, `TonneOfTNT` through `MegatonneOfTNT`                                                                  |
 | Power                | `Picowatt` through `Petawatt`, `Horsepower`, `MetricHorsepower`, `JoulePerMinute`, `JoulePerHour`, `KilojoulePerHour`, `MegajoulePerHour`, `GigajoulePerHour` |
 | Power level          | `DecibelWatt`, `DecibelMilliwatt`                                                                                                                             |
 | Torque               | `NewtonMetre`, `MillinewtonMetre`, `KilonewtonMetre`, `PoundForceFoot`, `PoundForceInch`, `JoulePerTurn`                                                      |
@@ -971,23 +1021,23 @@ The units of `kuchka.units.temporal`.
 | Instant         | reached via `Time.to_instant()`                                            |
 | Frequency       | `Nanohertz` through `Petahertz`                                            |
 | Sampling Period | reached via `Time.to_sampling_period()`                                    |
-| Sample Rate     | `SamplesPerSecond`, `KilosamplesPerSecond`, `MegasamplesPerSecond`         |
+| Sample Rate     | `SamplePerSecond`, `KilosamplePerSecond`, `MegasamplePerSecond`            |
 | Baud Rate       | `Baud` through `Gigabaud`                                                  |
 
 ### Thermodynamics
 
 The units of `kuchka.units.thermodynamics`.
 
-| Quantity             | Representative units                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Heating Rate         | `KelvinPerSecond`, `CelsiusPerMinute`, `FahrenheitPerMinute`, and the per-second, per-minute, and per-hour units |
-| Heat capacity        | `JoulePerKelvin`, `KilojoulePerKelvin`, `ThermochemicalCaloriePerKelvin`, `KilocaloriePerKelvin`                 |
-| Specific heat        | `JoulePerKilogramKelvin`, `KilojoulePerKilogramKelvin`, `ThermochemicalCaloriePerGramKelvin`                     |
-| Heat flux            | `WattPerSquareMetre`, `KilowattPerSquareMetre`, `MilliwattPerSquareCentimetre`                                   |
-| Thermal conductivity | `WattPerMetreKelvin`, `MilliwattPerMetreKelvin`, `WattPerCentimetreKelvin`                                       |
-| Temperature gradient | `KelvinPerMetre`, `KelvinPerKilometre`, `CelsiusPerKilometre`, `FahrenheitPerFoot`, and the per-length family    |
-| Entropy              | `HeatCapacity.to_entropy()`, and `ENTROPY_UNITS` for the same units as text                                      |
-| Specific entropy     | `SpecificHeatCapacity.to_specific_entropy()`, and `SPECIFIC_ENTROPY_UNITS`                                       |
+| Quantity             | Representative units                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Heating Rate         | `KelvinPerSecond`, `CelsiusPerMinute`, `FahrenheitPerMinute`, and the per-second, per-minute, and per-hour units                     |
+| Heat capacity        | `JoulePerKelvin`, `KilojoulePerKelvin`, `ThermochemicalCaloriePerKelvin`, `KilocaloriePerKelvin`, `BritishThermalUnitPerFahrenheit`  |
+| Specific heat        | `JoulePerKilogramKelvin`, `KilojoulePerKilogramKelvin`, `ThermochemicalCaloriePerGramKelvin`, `BritishThermalUnitPerPoundFahrenheit` |
+| Heat flux            | `WattPerSquareMetre`, `KilowattPerSquareMetre`, `MilliwattPerSquareCentimetre`                                                       |
+| Thermal conductivity | `WattPerMetreKelvin`, `MilliwattPerMetreKelvin`, `WattPerCentimetreKelvin`                                                           |
+| Temperature gradient | `KelvinPerMetre`, `KelvinPerKilometre`, `CelsiusPerKilometre`, `FahrenheitPerFoot`, and the per-length family                        |
+| Entropy              | `HeatCapacity.to_entropy()`, and `ENTROPY_UNITS` for the same units as text                                                          |
+| Specific entropy     | `SpecificHeatCapacity.to_specific_entropy()`, and `SPECIFIC_ENTROPY_UNITS`                                                           |
 
 Most SI-derived families expose a selected set of SI prefixes appropriate to their engineering use.
 The README does not list every prefix individually; the API reference contains the complete constructor and unit vocabulary.
@@ -1033,9 +1083,9 @@ See the [archaic units README][src/kuchka/units/archaic/README.md] for what each
 
 ```python
 from kuchka import Hertz
-from kuchka import SamplesPerSecond
+from kuchka import SamplePerSecond
 
-Hertz(50) + SamplesPerSecond(50)  # rejected: `IncompatibleDimensionError`.
+Hertz(50) + SamplePerSecond(50)  # rejected: `IncompatibleDimensionError`.
 ```
 
 Genuine reciprocal pairs remain reciprocal:
@@ -1242,6 +1292,7 @@ Application-level measurement errors derive from `MeasurementError`:
 | `AmbiguousKindError`            | arithmetic produces a dimension shared by several kinds, none of them principal                                 |
 | `BoundsError`                   | `Bounds` receives a measurement outside its range; also a `ValueError`                                          |
 | `ParseError`                    | `parse` receives text that is no measurement of the type, or a unit that two tables claim; also a `ValueError`  |
+| `GridMismatchError`             | two trace records of samples are not on the same time grid, happens when adding or substracting traces          |
 | `UnknownUnitError`              | `parse` receives a unit that the quantity type does not have                                                    |
 
 Catching `MeasurementError` handles the whole family at once.
@@ -1295,11 +1346,14 @@ See [Readable units][docs/concepts/auto_scaling.md] for the ladders, the rule th
 
 The repository contains longer, task-oriented examples:
 
+- **[A supply rail through a load step][docs/examples/supply_rail/README.md]** - an oscilloscope capture as a `Trace[Voltage]`: ripple, RMS, the time of the deepest droop, and the checks against typed limits (needs the `numpy` extra).
 - **[A heated beaker on a stepper-driven lever][docs/examples/heated_beaker/README.md]** - reads a TOML spec and a CSV run log whose cells mix `V`, `mV`, `°C`, and `°F`, then measures the run with angles that wrap, temperature differences, tolerances, and power into energy.
 - **[A limits file, read four ways][docs/examples/config_migration/README.md]** - one realistic configuration for an LED test fixture, read with Pydantic, with `attrs`, with `parse`, and through the `*_UNITS` tables that migrate the legacy file it came from; every rung refuses the same mistakes, and the limits are checked against what the hardware can do.
 - **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
 - **[The phase of a filter, from an FFT][docs/examples/filter_phase_sweep/README.md]** - records a multisine through four RC sections, reads the wrapped phase of each FFT bin as an `Angle`, carries the readings into the accumulated phase with `Angle.unwrapped`, and takes the group delay as a `Time` and the frequency where the lag passes a limit.
 - **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
+- **[A stage move][docs/examples/stage_move/README.md]** - plans a straight move of a three-axis stage from a spec whose positions, speed limits, and drag are vectors: the path as a norm, the time as a length over a speed, the speed of each axis as a displacement over a time, and the work as a dot product, with the limits checked axis by axis and the spec refused where a unit or an axis is wrong.
+- **[Two Maya inscriptions][docs/examples/maya_long_count/README.md]** - takes the span between two Long Count inscriptions as a difference of `Time` values and writes it back in five places.
 - **[A function generator's amplitude][docs/examples/function_generator/README.md]** - one setting followed through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset: a signal kept as its exact mean square, power levels, a load as a voltage divider, and a limit that holds for every notation.
 
 These examples show `kuchka` in application code, with arithmetic serving the larger engineering task.
@@ -1318,28 +1372,29 @@ Measured on CPython 3.11, on one machine:
 
 That is far above the rate at which measurements enter and leave an application: an instrument polled at kilohertz rates, a PLC scan, a control loop, a configuration file, a test report, a REST or gRPC service.
 The price of exactness is real next to a bare `float` multiplication, which takes 0.015 µs and carries no unit, and it buys results that are correct to the last digit.
-A stream of millions of samples per second belongs in an array, not in one Python object per sample.
+A stream of millions of samples per second belongs in an array, not in one Python object per sample: `QuantityArray` and `Trace`, from the `numpy` extra, keep the quantity type on a NumPy buffer.
 
 See [`benchmarks`][benchmarks/README.md] for the method and every case.
 
 ## What this is not yet
 
-The vocabulary is intentionally curated and will remain finite, and `kuchka` is a library of scalar quantities.
+The vocabulary is intentionally curated and will remain finite.
 Current gaps include:
 
-- There is no NumPy or Pandas integration, and no array of quantities.
-- There are no complex or phasor quantities, no spatial vectors, and no measurement uncertainty.
+- Arrays are one-dimensional captures of one linear quantity, in floating point: no multidimensional arrays, FFT or complex samples, resampling, or arrays of vectors.
+- There is no Pandas or SciPy integration.
+- There are no complex or phasor quantities and no measurement uncertainty.
 - Of the levels against a reference, the power levels dBW and dBm and the voltage levels dBV, dBmV, dBµV, and dBu are provided, beside the pure decibel; dBFS and the sound pressure level are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
-Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]`, `Vector2[Q]` and `Vector3[Q]`, `QuantityArray[Q]` and `Trace[Q]`, and `Uncertain[Q]`.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]` and `Uncertain[Q]`.
 
 ## Stability
 
 `kuchka` follows [semantic versioning][semver].
 Before `1.0.0`, a breaking change comes with a minor version bump and is listed under `Changed` or `Removed` in the changelog.
 A patch release keeps existing code working.
-`1.0.0` follows `0.2.0` after a stability period of about a month, in which the API is expected to hold.
+Currently, a number of additive features are being developed, which will be `0.x.0` until ready to be bumped to 1.0.0.
 
 ### Compatibility
 
@@ -1352,6 +1407,7 @@ The types are written for code that other type checkers read, and what is promis
 | ty      | the newest release                                 |
 | mypy    | the oldest supported release, 1.11, and the newest |
 | pyright | the newest release                                 |
+| pyrefly | the newest release, on its `strict` preset         |
 
 On every change, each checker is asked about a representative set of operand pairs and every operator, and must infer the type the runtime returns and refuse what the runtime refuses, such as a quantity of another dimension, a plain number, or a comparison across types.
 An older checker may be weaker than the newest ones and is never wrong, and [Tooling guarantees][docs/concepts/tooling_guarantees.md] says what each tier is promised and where a checker is weaker today.
@@ -1380,7 +1436,7 @@ uv run coverage run -m pytest && uv run coverage report
 `just watch-tools` runs the `lint`, `ty`, `pyright`, and newest-Python environments that way, as an early warning for a new `ruff`, `mypy`, `ty`, or `pyright`: when it fails and `just check` passes, a tool moved, and the fix is a small change followed by `uv lock --upgrade-package <tool>`.
 Run it on a schedule, for example weekly.
 
-`tests/api/test_typing.py` exercises negative typing fixtures under `--strict` on mypy and on pyright, and `tests/contract/test_static_types_agree_with_runtime.py` compares what each checker infers with what the runtime returns.
+`tests/api/test_typing.py` exercises negative typing fixtures under `--strict` on mypy, pyright, and pyrefly, and `tests/contract/test_static_types_agree_with_runtime.py` compares what each checker infers with what the runtime returns.
 Ruff is configured with `select = ["ALL"]`; disabled rules in `pyproject.toml` carry inline explanations for why they do not fit the codebase.
 
 ## Further reading
@@ -1393,6 +1449,9 @@ Deeper design material is kept separately:
 - **[Angles and phase: which kind do I want][docs/concepts/angles.md]** - `Angle` as a position on a circle and `AngularDisplacement` as the angle swept, where phase fits, and `Angle.unwrapped` for carrying wrapped readings into an accumulated phase.
 - **[Where the radian meets a length][docs/concepts/angle_bridges.md]** - how rotational quantities meet lengths: bridges, the moment of inertia, and the relations that stay named constructors.
 - **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
+- **[Vectors][docs/concepts/vectors.md]** - `Vector2` and `Vector3`: the components as exact quantities of one type, the one approximation in the norm, the dot product, and the cross products that are declared and why they are not the products of the quantities.
+- **[Array quantities][docs/concepts/arrays.md]** - `QuantityArray`: captures as one NumPy buffer that keeps its quantity type, where precision changes, and how numbers get in and out.
+- **[Operations by shape][docs/concepts/operations.md]** - what each operator, comparison, method, and NumPy function gives for a quantity, a vector, and an array.
 - **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
 - **[The wire form][docs/concepts/wire_form.md]** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
 - **[Unit spellings][docs/concepts/unit_spellings.md]** - what the `*_UNITS` tables accept, how case and plurals are treated, and why no spelling can mean two units.
@@ -1408,7 +1467,9 @@ Deeper design material is kept separately:
 [docs/comparison.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/comparison.md
 [docs/concepts/angle_bridges.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md
 [docs/concepts/angles.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angles.md
+[docs/concepts/arrays.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/arrays.md
 [docs/concepts/auto_scaling.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md
+[docs/concepts/operations.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/operations.md
 [docs/concepts/bounds.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md
 [docs/concepts/dimensional_algebra.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/dimensional_algebra.md
 [docs/concepts/exactness.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/exactness.md
@@ -1416,12 +1477,16 @@ Deeper design material is kept separately:
 [docs/concepts/quantity_shapes.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/quantity_shapes.md
 [docs/concepts/tooling_guarantees.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/tooling_guarantees.md
 [docs/concepts/unit_spellings.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/unit_spellings.md
+[docs/concepts/vectors.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/vectors.md
 [docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
 [docs/examples/filter_phase_sweep/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/filter_phase_sweep/README.md
 [docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
+[docs/examples/supply_rail/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/supply_rail/README.md
 [docs/examples/heated_beaker/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/heated_beaker/README.md
 [docs/examples/hiroshimas_per_datacenter/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/hiroshimas_per_datacenter/README.md
+[docs/examples/maya_long_count/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/maya_long_count/README.md
+[docs/examples/stage_move/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/stage_move/README.md
 [docs/examples/unrepresentable_dimensions/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/unrepresentable_dimensions/README.md
 [docs/how-to/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/how-to/README.md
 [docs/introduction/design_proposal.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/introduction/design_proposal.md

@@ -173,40 +173,44 @@ JOULE_PER_SQUARE_METRE = UnitDef(
     1,
     SURFACE_TENSION,
     aliases=powered("J/m", 2),
-    words=("joules per square metre", "joules per square meter"),
 )
+JOULE_PER_SQUARE_METER = JOULE_PER_SQUARE_METRE
 KILOJOULE_PER_SQUARE_METRE = with_prefix(prefixes.KILO, JOULE_PER_SQUARE_METRE)
+KILOJOULE_PER_SQUARE_METER = KILOJOULE_PER_SQUARE_METRE
 MEGAJOULE_PER_SQUARE_METRE = with_prefix(prefixes.MEGA, JOULE_PER_SQUARE_METRE)
+MEGAJOULE_PER_SQUARE_METER = MEGAJOULE_PER_SQUARE_METRE
 JOULE_PER_SQUARE_CENTIMETRE = UnitDef(
     "joule_per_square_centimetre",
     "J/cm²",
     JOULE.scale / SQUARE_CENTIMETRE.scale,
     SURFACE_TENSION,
     aliases=powered("J/cm", 2),
-    words=("joules per square centimetre", "joules per square centimeter"),
 )
+JOULE_PER_SQUARE_CENTIMETER = JOULE_PER_SQUARE_CENTIMETRE
 MILLIJOULE_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MILLI, JOULE_PER_SQUARE_CENTIMETRE
 )
+MILLIJOULE_PER_SQUARE_CENTIMETER = MILLIJOULE_PER_SQUARE_CENTIMETRE
 MICROJOULE_PER_SQUARE_CENTIMETRE = with_prefix(
     prefixes.MICRO, JOULE_PER_SQUARE_CENTIMETRE
 )
+MICROJOULE_PER_SQUARE_CENTIMETER = MICROJOULE_PER_SQUARE_CENTIMETRE
 WATT_HOUR_PER_SQUARE_METRE = UnitDef(
     "watt_hour_per_square_metre",
     "Wh/m²",
     WATT_HOUR.scale,
     SURFACE_TENSION,
     aliases=powered("Wh/m", 2),
-    words=("watt hours per square metre", "watt hours per square meter"),
 )
+WATT_HOUR_PER_SQUARE_METER = WATT_HOUR_PER_SQUARE_METRE
 KILOWATT_HOUR_PER_SQUARE_METRE = UnitDef(
     "kilowatt_hour_per_square_metre",
     "kWh/m²",
     KILOWATT_HOUR.scale,
     SURFACE_TENSION,
     aliases=powered("kWh/m", 2),
-    words=("kilowatt hours per square metre", "kilowatt hours per square meter"),
 )
+KILOWATT_HOUR_PER_SQUARE_METER = KILOWATT_HOUR_PER_SQUARE_METRE
 
 Fluence.canonical_unit = JOULE_PER_SQUARE_METRE
 
@@ -252,6 +256,9 @@ def JoulePerSquareMetre(value: Numeric) -> Fluence:
     return Fluence.of(value, JOULE_PER_SQUARE_METRE)
 
 
+JoulePerSquareMeter = JoulePerSquareMetre
+
+
 def KilojoulePerSquareMetre(value: Numeric) -> Fluence:
     """Construct a Fluence from kilojoules per square metre.
 
@@ -284,6 +291,9 @@ def KilojoulePerSquareMetre(value: Numeric) -> Fluence:
     return Fluence.of(value, KILOJOULE_PER_SQUARE_METRE)
 
 
+KilojoulePerSquareMeter = KilojoulePerSquareMetre
+
+
 def MegajoulePerSquareMetre(value: Numeric) -> Fluence:
     """Construct a Fluence from megajoules per square metre.
 
@@ -314,6 +324,9 @@ def MegajoulePerSquareMetre(value: Numeric) -> Fluence:
 
     """
     return Fluence.of(value, MEGAJOULE_PER_SQUARE_METRE)
+
+
+MegajoulePerSquareMeter = MegajoulePerSquareMetre
 
 
 def JoulePerSquareCentimetre(value: Numeric) -> Fluence:
@@ -352,6 +365,9 @@ def JoulePerSquareCentimetre(value: Numeric) -> Fluence:
     return Fluence.of(value, JOULE_PER_SQUARE_CENTIMETRE)
 
 
+JoulePerSquareCentimeter = JoulePerSquareCentimetre
+
+
 def MillijoulePerSquareCentimetre(value: Numeric) -> Fluence:
     """Construct a Fluence from millijoules per square centimetre.
 
@@ -386,6 +402,9 @@ def MillijoulePerSquareCentimetre(value: Numeric) -> Fluence:
     return Fluence.of(value, MILLIJOULE_PER_SQUARE_CENTIMETRE)
 
 
+MillijoulePerSquareCentimeter = MillijoulePerSquareCentimetre
+
+
 def MicrojoulePerSquareCentimetre(value: Numeric) -> Fluence:
     """Construct a Fluence from microjoules per square centimetre.
 
@@ -417,6 +436,9 @@ def MicrojoulePerSquareCentimetre(value: Numeric) -> Fluence:
 
     """
     return Fluence.of(value, MICROJOULE_PER_SQUARE_CENTIMETRE)
+
+
+MicrojoulePerSquareCentimeter = MicrojoulePerSquareCentimetre
 
 
 def WattHourPerSquareMetre(value: Numeric) -> Fluence:
@@ -453,6 +475,9 @@ def WattHourPerSquareMetre(value: Numeric) -> Fluence:
 
     """
     return Fluence.of(value, WATT_HOUR_PER_SQUARE_METRE)
+
+
+WattHourPerSquareMeter = WattHourPerSquareMetre
 
 
 def KilowattHourPerSquareMetre(value: Numeric) -> Fluence:
@@ -494,6 +519,9 @@ def KilowattHourPerSquareMetre(value: Numeric) -> Fluence:
     return Fluence.of(value, KILOWATT_HOUR_PER_SQUARE_METRE)
 
 
+KilowattHourPerSquareMeter = KilowattHourPerSquareMetre
+
+
 FLUENCE_UNITS: Mapping[str, Callable[[Numeric], Fluence]] = unit_table(
     "FLUENCE_UNITS",
     {
@@ -532,20 +560,36 @@ There is one run for each family of prefixed units, smallest first.
 __all__ = [
     "FLUENCE_LADDERS",
     "FLUENCE_UNITS",
+    "JOULE_PER_SQUARE_CENTIMETER",
     "JOULE_PER_SQUARE_CENTIMETRE",
+    "JOULE_PER_SQUARE_METER",
     "JOULE_PER_SQUARE_METRE",
+    "KILOJOULE_PER_SQUARE_METER",
     "KILOJOULE_PER_SQUARE_METRE",
+    "KILOWATT_HOUR_PER_SQUARE_METER",
     "KILOWATT_HOUR_PER_SQUARE_METRE",
+    "MEGAJOULE_PER_SQUARE_METER",
     "MEGAJOULE_PER_SQUARE_METRE",
+    "MICROJOULE_PER_SQUARE_CENTIMETER",
     "MICROJOULE_PER_SQUARE_CENTIMETRE",
+    "MILLIJOULE_PER_SQUARE_CENTIMETER",
     "MILLIJOULE_PER_SQUARE_CENTIMETRE",
+    "WATT_HOUR_PER_SQUARE_METER",
     "WATT_HOUR_PER_SQUARE_METRE",
+    "JoulePerSquareCentimeter",
     "JoulePerSquareCentimetre",
+    "JoulePerSquareMeter",
     "JoulePerSquareMetre",
+    "KilojoulePerSquareMeter",
     "KilojoulePerSquareMetre",
+    "KilowattHourPerSquareMeter",
     "KilowattHourPerSquareMetre",
+    "MegajoulePerSquareMeter",
     "MegajoulePerSquareMetre",
+    "MicrojoulePerSquareCentimeter",
     "MicrojoulePerSquareCentimetre",
+    "MillijoulePerSquareCentimeter",
     "MillijoulePerSquareCentimetre",
+    "WattHourPerSquareMeter",
     "WattHourPerSquareMetre",
 ]

@@ -1,4 +1,4 @@
-"""Not a pytest file directly-- run through mypy and pyright, like `should_fail.py`.
+"""Not a pytest file directly-- run through the checkers, like `should_fail.py`.
 
 A converter written as a named function, the form `mypy` reads: the attribute is the
 exact quantity type, the `__init__` takes what the converter takes, and a bare number
