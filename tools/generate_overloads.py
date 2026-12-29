@@ -27,6 +27,7 @@ operator calls, so the hand-written code stays small and under `mypy --strict`.
 mypy compares the overloads of a method pairwise and the time grows with their
 square, so the project's own mypy run leaves the generated module out and ty and
 pyright, which are fast on it, check it (see `docs/concepts/tooling_guarantees.md`).
+`Uncertain` takes its operators from such a module too, `kuchka._uncertain_operators`.
 
     uv run python tools/generate_overloads.py          # rewrite the modules
     uv run python tools/generate_overloads.py --check  # exit 1 if one is out of date
@@ -833,6 +834,56 @@ def tidy(text: str, path: Path) -> str:
 
 UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty.py"
 UNCERTAINTY_REGION = f"{BEGIN} uncertainty types"
+UNCERTAINTY_OPERATORS = "kuchka._uncertain_operators"
+"""The generated module that holds the operators of `Uncertain`."""
+
+UNCERTAINTY_MODULE = '''\
+"""The operators of `Uncertain`, with the type of what each returns.
+
+Written by `tools/generate_overloads.py` from the registry: edit the generator, not
+this module.
+`Uncertain` derives from `_UncertainOperators` and implements `_operate`, which each
+operator calls.
+"""
+# ruff: noqa: ANN401
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from typing import Any
+from typing import Generic
+from typing import Literal
+from typing import Protocol
+from typing import TypeVar
+from typing import overload
+
+if TYPE_CHECKING:
+    from kuchka.numeric import Numeric
+    from kuchka.quantities.base import LinearQuantity
+    from kuchka.quantities.base import ScalarQuantity
+    from kuchka.uncertainty import Uncertain
+
+    class _UncertainLinear(Protocol):
+        """Covariant view of an `Uncertain` holding a `LinearQuantity`."""
+
+        @property
+        def nominal(self) -> LinearQuantity: ...
+
+
+_Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
+
+
+class _UncertainOperators(Generic[_Q]):
+    """The operators of `Uncertain`, implemented by its `_operate`."""
+
+    __slots__ = ()
+
+    def _operate(self, method: str, other: object) -> Any:
+        """Return what the operator `method` gives with `other`."""
+        raise NotImplementedError
+
+{body}
+'''
 UNCERTAINTY_METHODS: dict[str, Callable[[object], object]] = {
     "__neg__": operator.neg,
     "__mul__": lambda value: operator.mul(value, 2),
@@ -884,7 +935,8 @@ def _raw_overload_line(
 def _overload_line(
     method: str, receiver: str, parameter: str, result: str
 ) -> list[str]:
-    return _raw_overload_line(method, f"Uncertain[{receiver}]", parameter, result)
+    receiver_type = f"_UncertainOperators[{receiver}]"
+    return _raw_overload_line(method, receiver_type, parameter, result)
 
 
 def uncertainty_operation_types(
@@ -922,29 +974,55 @@ def non_linear_self_quotients(
     return pairs
 
 
+def _uncertainty_point_overloads(method: str) -> list[str]:
+    """Return the overloads of `+` and `-` that involve a point on a scale."""
+    points = [
+        (cls.__name__, cls._uncertainty_type().__name__)
+        for cls in quantity_types()
+        if cls._uncertainty_type() is not cls
+    ]
+    reflected = method.startswith("__r")
+    subtracting = method.endswith("sub__")
+    triples: list[tuple[str, str, str]] = []
+    for point, delta in points:
+        if not subtracting:
+            triples.append((point, delta, point))
+        elif not reflected:
+            triples += [(point, delta, point), (point, point, delta)]
+        else:
+            triples += [(delta, point, point), (point, point, delta)]
+    if not subtracting:
+        triples += [(delta, point, point) for point, delta in points]
+    lines: list[str] = []
+    for receiver, operand, result in triples:
+        parameter = f"other: {operand}"
+        if not reflected:
+            parameter = f"other: Uncertain[{operand}] | {operand}"
+        lines += _overload_line(method, receiver, parameter, result)
+    return lines
+
+
 def _uncertainty_additive_region(
     method: str,
     types: list[type[ScalarQuantity[Any]]],
     *,
     reflected: bool,
 ) -> list[str]:
-    lines = [f"{INDENT}{BEGIN} uncertainty {method}"]
+    lines: list[str] = []
     for cls in (*types, LinearQuantity):
         name = cls.__name__
         operand = (
             f"other: {name}" if reflected else f"other: Uncertain[{name}] | {name}"
         )
         lines += _overload_line(method, name, operand, name)
-    lines.append(f"{INDENT}{END}")
-    return lines
+    return lines + _uncertainty_point_overloads(method)
 
 
 def _uncertainty_neg_region(types: list[type[ScalarQuantity[Any]]]) -> list[str]:
-    lines = [f"{INDENT}{BEGIN} uncertainty __neg__"]
+    lines: list[str] = []
     for cls in types:
         lines += _overload_line("__neg__", cls.__name__, "", cls.__name__)
     lines += _overload_line("__neg__", "LinearQuantity", "", "LinearQuantity")
-    lines.append(f"{INDENT}{END}")
     return lines
 
 
@@ -952,7 +1030,7 @@ def _uncertainty_mul_region(
     scalable: list[type[ScalarQuantity[Any]]],
 ) -> list[str]:
     operand = "other: _UncertainLinear | LinearQuantity"
-    lines = [f"{INDENT}{BEGIN} uncertainty __mul__"]
+    lines: list[str] = []
     for cls in scalable:
         lines += _overload_line("__mul__", cls.__name__, "other: Numeric", cls.__name__)
     lines += _overload_line(
@@ -961,14 +1039,13 @@ def _uncertainty_mul_region(
     lines += _raw_overload_line(
         "__mul__", "_UncertainLinear", operand, "LinearQuantity"
     )
-    lines.append(f"{INDENT}{END}")
     return lines
 
 
 def _uncertainty_rmul_region(
     scalable: list[type[ScalarQuantity[Any]]],
 ) -> list[str]:
-    lines = [f"{INDENT}{BEGIN} uncertainty __rmul__"]
+    lines: list[str] = []
     for cls in scalable:
         lines += _overload_line(
             "__rmul__", cls.__name__, "other: Numeric", cls.__name__
@@ -979,7 +1056,6 @@ def _uncertainty_rmul_region(
     lines += _raw_overload_line(
         "__rmul__", "_UncertainLinear", "other: LinearQuantity", "LinearQuantity"
     )
-    lines.append(f"{INDENT}{END}")
     return lines
 
 
@@ -988,7 +1064,7 @@ def _uncertainty_truediv_region(
     self_quotients: list[tuple[str, str]],
 ) -> list[str]:
     operand = "other: _UncertainLinear | LinearQuantity"
-    lines = [f"{INDENT}{BEGIN} uncertainty __truediv__"]
+    lines: list[str] = []
     for cls in divisible:
         lines += _overload_line(
             "__truediv__", cls.__name__, "other: Numeric", cls.__name__
@@ -1003,7 +1079,6 @@ def _uncertainty_truediv_region(
     lines += _raw_overload_line(
         "__truediv__", "_UncertainLinear", operand, "LinearQuantity"
     )
-    lines.append(f"{INDENT}{END}")
     return lines
 
 
@@ -1011,7 +1086,7 @@ def _uncertainty_rtruediv_region(
     linear: list[type[LinearQuantity]],
     self_quotients: list[tuple[str, str]],
 ) -> list[str]:
-    lines = [f"{INDENT}{BEGIN} uncertainty __rtruediv__"]
+    lines: list[str] = []
     for cls in linear:
         reciprocal = reciprocal_of(cls)
         if reciprocal is not None:
@@ -1023,12 +1098,11 @@ def _uncertainty_rtruediv_region(
     lines += _raw_overload_line(
         "__rtruediv__", "_UncertainLinear", "other: LinearQuantity", "LinearQuantity"
     )
-    lines.append(f"{INDENT}{END}")
     return lines
 
 
 def _uncertainty_pow_region(linear: list[type[LinearQuantity]]) -> list[str]:
-    lines = [f"{INDENT}{BEGIN} uncertainty __pow__"]
+    lines: list[str] = []
     for cls in linear:
         name = cls.__name__
         if power_of(cls, 5) == name:
@@ -1054,7 +1128,6 @@ def _uncertainty_pow_region(linear: list[type[LinearQuantity]]) -> list[str]:
     lines += _overload_line(
         "__pow__", "LinearQuantity", "exponent: Literal[1]", "LinearQuantity"
     )
-    lines.append(f"{INDENT}{END}")
     return lines
 
 
@@ -1062,7 +1135,7 @@ def uncertainty_regions(
     types: list[type[ScalarQuantity[Any]]],
     linear: list[type[LinearQuantity]],
 ) -> dict[str, list[str]]:
-    """Return every generated method region of `kuchka.uncertainty`."""
+    """Return the overloads of every operator of `Uncertain`."""
     negated = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__neg__"])
     multiplied = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__mul__"])
     rmultiplied = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__rmul__"])
@@ -1080,6 +1153,25 @@ def uncertainty_regions(
         "__rtruediv__": _uncertainty_rtruediv_region(linear, self_quotients),
         "__pow__": _uncertainty_pow_region(linear),
     }
+
+
+def render_uncertainty_operators(
+    types: list[type[ScalarQuantity[Any]]], linear: list[type[LinearQuantity]]
+) -> str:
+    """Return the text of the module that holds the operators of `Uncertain`."""
+    body: list[str] = []
+    for method, overloads in uncertainty_regions(types, linear).items():
+        parameter = PARAMETERS.get(method, "other")
+        unary = method == "__neg__"
+        taking = "" if unary else f", {parameter}: Any"
+        passed = "None" if unary else parameter
+        body += overloads
+        body += [
+            f"{INDENT}def {method}(self{taking}) -> Any:",
+            f'{INDENT}{INDENT}return self._operate("{method}", {passed})',
+            "",
+        ]
+    return UNCERTAINTY_MODULE.format(body="\n".join(body))
 
 
 def place_region(text: str, header: str, region: list[str]) -> str:
@@ -1119,15 +1211,17 @@ def generate(
     text = changed.get(UNCERTAINTY, UNCERTAINTY.read_text(encoding="utf-8"))
     uncertainty_kinds = uncertainty_types()
     text = place_region(text, UNCERTAINTY_REGION, uncertainty_region(uncertainty_kinds))
-    for method, region in uncertainty_regions(uncertainty_kinds, types).items():
-        header = f"{INDENT}{BEGIN} uncertainty {method}"
-        text = place_region(text, header, region)
     changed[UNCERTAINTY] = text
     result = {}
     for path, text in changed.items():
         tidied = tidy(fix_imports(text, homes), path)
         if tidied != path.read_text(encoding="utf-8"):
             result[path] = tidied
+    path = SRC / f"{UNCERTAINTY_OPERATORS.replace('.', '/')}.py"
+    rendered = render_uncertainty_operators(uncertainty_kinds, types)
+    tidied = tidy(fix_imports(rendered, homes), path)
+    if not path.exists() or tidied != path.read_text(encoding="utf-8"):
+        result[path] = tidied
     every = quantity_types()
     for container in containers:
         path = root / f"{container.operators.replace('.', '/')}.py"

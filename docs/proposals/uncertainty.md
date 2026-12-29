@@ -111,14 +111,14 @@ Under [Tooling guarantees](../concepts/tooling_guarantees.md), `ty` and `pyright
 ### How
 
 A checker cannot infer that a voltage times a current is a power from the dimensions, so each product is declared as an overload.
-`tools/generate_overloads.py` writes container operator tables from the registry into a mixin module of their own (`kuchka._uncertain_operators`), and `Uncertain` derives from `_UncertainOperators[_Q]` and implements `_operate(method, other)`, keeping the hand-written `src/kuchka/uncertainty.py` small and under `mypy --strict`.
+`tools/generate_overloads.py` writes the operator overloads from the registry into a mixin module of their own (`kuchka._uncertain_operators`), and `Uncertain` derives from `_UncertainOperators[_Q]` and implements `_operate(method, other)`, keeping the hand-written `src/kuchka/uncertainty.py` small and under `mypy --strict`.
 
 - `Uncertain` is invariant in `Q`. On `mypy` and `pyright`, `Uncertain[Voltage] + Uncertain[Current]` is an error and not a join to `LinearQuantity`. Note the `ty` 1.x gap in [Tooling guarantees](../concepts/tooling_guarantees.md): anywhere an operator types its operand as `Self`, `ty` reads `Self` from the argument and accepts mixed kinds, so contract tests hold `ty` with a strict `xfail` rather than claiming every checker refuses a `Self`-typed mixed pair.
 - `.uncertainty` is typed by a descriptor with overloaded `__get__`: the delta type for a point `Q`, and `Q` for the rest.
 - The constructor and `plus_minus` take a type variable constrained to every quantity type that is its own uncertainty type, which the generator writes out, so `plus_minus(Volt(5), Ampere(1))` is an error.
   A bound would not do: a checker joins a voltage and a current to `LinearQuantity`, and a constraint is never joined.
   The constructor is `__new__`, because `ty` reads the class again from the arguments of an `__init__`.
-- `+`, `-`, negation, and `abs` stay on `Uncertain` outside `_UncertainOperators` (so point-and-difference overloads such as `Temperature - Temperature -> TemperatureDelta` live on `__add__` and `__sub__` without clashing with mixin methods).
+- `+`, `-`, and negation are generated into the mixin with the other operators, including the point-and-difference overloads such as `Temperature - Temperature -> TemperatureDelta`. `abs` is written by hand on `Uncertain`.
 - Before U-5 adds `Uncertain` to `CONTAINERS`, a small preparatory patch to `tools/generate_overloads.py` extends `Container` for the non-linear shapes `Uncertain` holds (which `Vector` and `QuantityArray` do not): per-kind `Numeric` scaling instead of blanket `-> Self` (which would falsely accept `Uncertain[Temperature] * 2`), non-linear types in `kinds`/`operands` and `Table` entries (such as `LogarithmicRatio / LogarithmicRatio -> Proportion`) with a `ScalarQuantity` mixin `TypeVar`, `Uncertain`'s `0`/`1`/`-1`/`Proportion ** int` power forms, and separate toggling of `Uncertain <op> Q` vs reflected `Q <op> Uncertain`.
 
 ### What a spike measured

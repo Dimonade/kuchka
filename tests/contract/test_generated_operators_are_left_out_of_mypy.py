@@ -32,4 +32,5 @@ def _left_out() -> set[str]:
 
 def test_the_generated_modules_are_the_ones_mypy_leaves_out() -> None:
     generated = {container.operators for container in GENERATOR.CONTAINERS}
+    generated.add(GENERATOR.UNCERTAINTY_OPERATORS)
     assert _left_out() == generated

@@ -289,7 +289,7 @@ def test_every_point_shifts_by_its_uncertain_difference(cls: type) -> None:
 def test_every_point_type_is_written_in_every_additive_overload_set(
     method: object,
 ) -> None:
-    expected = {f"Uncertain[{cls.__name__}]" for cls in POINT_TYPES}
+    expected = {f"_UncertainOperators[{cls.__name__}]" for cls in POINT_TYPES}
     declared = {
         str(overload.__annotations__["self"])
         for overload in get_overloads(method)  # type: ignore[arg-type]
