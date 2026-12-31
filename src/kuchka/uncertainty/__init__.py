@@ -53,6 +53,15 @@ holds a quantity.
 Equality (`==`) and hashing are exact on the canonical `(nominal, uncertainty)`
 `Fraction`s, while irrational square roots round at the active `Decimal` precision.
 
+Comparing and reading
+---------------------
+An `Uncertain` has no order: a check states which bound it compares, as in
+`reading.upper_bound(k=2) < limit`.
+`value_in(unit)` and `float_in(unit)` return the value and the uncertainty together, and
+`is_close` compares two records within one absolute tolerance.
+Arithmetic with a NumPy array of plain numbers raises, since it would give an array of
+objects with no type.
+
 Display and unit conversion
 ---------------------------
 Formatting follows the GUM: by default (`repr`, `str`, `""`, `"g"`), the uncertainty is

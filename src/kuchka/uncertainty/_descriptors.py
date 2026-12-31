@@ -4,10 +4,17 @@ from __future__ import annotations
 
 from types import MethodType
 from typing import TYPE_CHECKING
+from typing import Generic
+from typing import Protocol
+from typing import TypeVar
+from typing import cast
 from typing import overload
+
+from kuchka.numeric import to_float
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from fractions import Fraction
     from typing import Any
     from typing import Never
     from typing import NoReturn
@@ -202,4 +209,129 @@ class _ConvertTo:
 
     def __set__(self, obj: object, value: Never) -> NoReturn:
         """Refuse an assignment, which a checker then reports on the line it is on."""
+        raise AttributeError(f"{type(obj).__name__} is immutable")
+
+
+_R = TypeVar("_R")
+_NominalT_contra = TypeVar("_NominalT_contra", contravariant=True)
+_ToleranceT_contra = TypeVar("_ToleranceT_contra", contravariant=True)
+
+
+def _value_in(self: Uncertain[Any], unit: Any) -> tuple[Fraction, Fraction]:  # noqa: ANN401 -- a unit of any shape
+    """Return both parts in `unit`, refusing a unit of another type."""
+    nominal: Any = self.nominal
+    uncertainty: Any = self.uncertainty
+    value = cast("Fraction", nominal.value_in(unit))
+    # the step of the unit, without its offset: the uncertainty is a difference
+    spread = cast("Fraction", uncertainty._canonical_magnitude() / unit.scale)  # noqa: SLF001
+    return value, spread
+
+
+def _float_in(self: Uncertain[Any], unit: Any) -> tuple[float, float]:  # noqa: ANN401 -- a unit of any shape
+    """Return `value_in` rounded to the nearest `float`, each part once."""
+    value, uncertainty = _value_in(self, unit)
+    return to_float(value), to_float(uncertainty)
+
+
+class _InUnit(Generic[_R]):
+    """Types a method that reads an `Uncertain` in a unit of its own shape."""
+
+    def __init__(self, function: Callable[[Any, Any], _R]) -> None:
+        self._function = function
+
+    @overload
+    def __get__(
+        self, obj: None, owner: type[Any] | None = None
+    ) -> Callable[[Uncertain[Any], Any], _R]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_U], owner: type[Any] | None = None
+    ) -> Callable[[UnitDef], _R]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Af], owner: type[Any] | None = None
+    ) -> Callable[[AffineUnitDef], _R]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Pl], owner: type[Any] | None = None
+    ) -> Callable[[LogarithmicUnitDef], _R]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Rl], owner: type[Any] | None = None
+    ) -> Callable[[ReferencedLogarithmicUnitDef], _R]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_Q], owner: type[Any] | None = None
+    ) -> Callable[[_DisplayUnit], _R]: ...
+
+    def __get__(
+        self, obj: Uncertain[Any] | None, owner: type[Any] | None = None
+    ) -> Any:
+        """Return the method bound to `obj`, or the function on the class."""
+        return self._function if obj is None else MethodType(self._function, obj)
+
+    def __set__(self, obj: object, value: Never) -> NoReturn:
+        """Refuse an assignment."""
+        raise AttributeError(f"{type(obj).__name__} is immutable")
+
+
+class _Close(Protocol[_NominalT_contra, _ToleranceT_contra]):
+    def __call__(
+        self, other: _NominalT_contra, *, tolerance: _ToleranceT_contra
+    ) -> bool: ...
+
+
+def _is_close(self: Uncertain[Any], other: object, *, tolerance: object) -> bool:
+    """Compare the two parts of two records within one absolute `tolerance`."""
+    if not isinstance(other, type(self)):
+        msg = (
+            f"is_close compares two Uncertain, got {type(other).__name__}: compare "
+            ".nominal to leave the uncertainty out."
+        )
+        raise TypeError(msg)
+    nominal: Any = self.nominal
+    uncertainty: Any = self.uncertainty
+    record: Any = other
+    # both are asked, so that a wrong tolerance is an error whatever the values are
+    values = nominal.is_close(record.nominal, tolerance=tolerance)
+    spreads = uncertainty.is_close(record.uncertainty, tolerance=tolerance)
+    return bool(values and spreads)
+
+
+class _IsClose:
+    """Types `is_close`: a point on a scale takes a difference as its tolerance."""
+
+    @overload
+    def __get__(
+        self, obj: None, owner: type[Any] | None = None
+    ) -> Callable[..., bool]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[Temperature], owner: type[Any] | None = None
+    ) -> _Close[Uncertain[Temperature], TemperatureDelta]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[Instant], owner: type[Any] | None = None
+    ) -> _Close[Uncertain[Instant], Time]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[PowerLevel], owner: type[Any] | None = None
+    ) -> _Close[Uncertain[PowerLevel], LogarithmicRatio]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[VoltageLevel], owner: type[Any] | None = None
+    ) -> _Close[Uncertain[VoltageLevel], LogarithmicRatio]: ...
+    @overload
+    def __get__(
+        self, obj: Uncertain[_S], owner: type[Any] | None = None
+    ) -> _Close[Uncertain[_S], _S]: ...
+
+    def __get__(
+        self, obj: Uncertain[Any] | None, owner: type[Any] | None = None
+    ) -> Any:
+        """Return `is_close` bound to `obj`, or the function on the class."""
+        return _is_close if obj is None else MethodType(_is_close, obj)
+
+    def __set__(self, obj: object, value: Never) -> NoReturn:
+        """Refuse an assignment."""
         raise AttributeError(f"{type(obj).__name__} is immutable")

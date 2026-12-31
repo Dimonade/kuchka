@@ -14,14 +14,20 @@ from typing import overload
 from kuchka._uncertain_operators import _UncertainOperators
 from kuchka.errors import InvalidMeasurementError
 from kuchka.internal.display import render_uncertain
+from kuchka.internal.numpy_boundary import ElementwiseContainer
+from kuchka.internal.numpy_boundary import array_ufunc
 from kuchka.internal.typing import override
 from kuchka.numeric import Numeric
 from kuchka.numeric import to_exact
 from kuchka.quantities.base import ScalarQuantity
 from kuchka.uncertainty._descriptors import _convert_to
 from kuchka.uncertainty._descriptors import _ConvertTo
+from kuchka.uncertainty._descriptors import _float_in
+from kuchka.uncertainty._descriptors import _InUnit
+from kuchka.uncertainty._descriptors import _IsClose
 from kuchka.uncertainty._descriptors import _UncertaintyOf
 from kuchka.uncertainty._descriptors import _UnitOf
+from kuchka.uncertainty._descriptors import _value_in
 from kuchka.uncertainty._propagation import _as_propagation_quantity
 from kuchka.uncertainty._propagation import _product
 from kuchka.uncertainty._propagation import _quadrature
@@ -119,7 +125,7 @@ def _binary(operation: Any, left: object, right: object) -> Uncertain[Any]:  # n
 
 
 @final
-class Uncertain(_UncertainOperators[_Q], Generic[_Q]):
+class Uncertain(ElementwiseContainer, _UncertainOperators[_Q], Generic[_Q]):
     """A quantity and its standard uncertainty.
 
     Both are quantities, kept as they were given, so a value of 5 V with an
@@ -168,6 +174,36 @@ class Uncertain(_UncertainOperators[_Q], Generic[_Q]):
 
     to = _ConvertTo()
     """Return an equal `Uncertain` that displays in a given unit."""
+
+    value_in = _InUnit[tuple[Fraction, Fraction]](_value_in)
+    """Return `(value, uncertainty)` in a unit, exact.
+
+    The uncertainty is a difference, so it is scaled to the unit and never offset:
+    1 degree Celsius of uncertainty is 1.8 in degrees Fahrenheit.
+    """
+
+    float_in = _InUnit[tuple[float, float]](_float_in)
+    """Return `(value, uncertainty)` in a unit as `float`, for a plot or an SDK.
+
+    `plt.errorbar(x, *reading.float_in(MILLIVOLT))` takes the pair as it is.
+    """
+
+    is_close = _IsClose()
+    """Return whether the value and the uncertainty are both within `tolerance`.
+
+    This compares two records, such as a result and the one a test expects. Whether two
+    measurements agree with each other is a question about their bounds.
+    """
+
+    if not TYPE_CHECKING:
+        # Declared at run time only, so that a type checker refuses an ordering.
+        __array_ufunc__ = array_ufunc
+
+        def __lt__(self, _other: object) -> NoReturn:
+            """Raise: a value with an uncertainty has no order."""
+            _refuse_ordering()
+
+        __le__ = __gt__ = __ge__ = __lt__
 
     # NOTE: see `_UncertaintyOf` for why the point types are written out, and why the
     # constructor is `__new__`: a checker solves `_S` from the arguments of a `__new__`
@@ -517,6 +553,15 @@ class Uncertain(_UncertainOperators[_Q], Generic[_Q]):
         `f"{reading:.Nf}"` chooses `N` decimal places for both.
         """
         return " ".join(self.format_parts(format_spec))
+
+
+def _refuse_ordering() -> NoReturn:
+    msg = (
+        "an Uncertain has no order: compare a bound, such as "
+        "`reading.upper_bound(k=2) < limit`, or `.nominal` to leave the "
+        "uncertainty out."
+    )
+    raise TypeError(msg)
 
 
 def _coverage(k: object) -> Any:  # noqa: ANN401 -- a Fraction, which the caller scales by
