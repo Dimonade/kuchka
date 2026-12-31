@@ -17,6 +17,7 @@ from hypothesis import strategies as st
 from kuchka import Celsius
 from kuchka import Current
 from kuchka import Decibel
+from kuchka import DecibelMilliwatt
 from kuchka import Degree
 from kuchka import InvalidConversionError
 from kuchka import InvalidMeasurementError
@@ -24,6 +25,7 @@ from kuchka import Length
 from kuchka import Millivolt
 from kuchka import ParseError
 from kuchka import Percent
+from kuchka import PowerLevel
 from kuchka import Proportion
 from kuchka import Ratio
 from kuchka import Temperature
@@ -33,6 +35,7 @@ from kuchka import Volt
 from kuchka import Voltage
 from kuchka import wire
 from kuchka.units import AMPERE
+from kuchka.units import DECIBEL_WATT
 from kuchka.units import KELVIN
 from kuchka.units.archaic.russian import length as russian_length
 from kuchka.units.electromagnetics.voltage import VOLT
@@ -88,6 +91,13 @@ def test_the_conversion_is_exact_and_covers_every_shape() -> None:
     }
     assert wire.to_dict(Volt(1) / 3, unit="mV") == {"value": "1000/3", "unit": "mV"}
     assert wire.to_dict(Percent(25), unit="1") == {"value": "0.25", "unit": "1"}
+
+
+def test_a_referenced_logarithmic_unit_constant_converts_exactly() -> None:
+    level = DecibelMilliwatt(5)
+    data = wire.to_dict(level, unit=DECIBEL_WATT)
+    assert data == {"value": "-25", "unit": "dBW"}
+    assert wire.from_dict(data, PowerLevel) == level
 
 
 def test_a_unit_of_another_quantity_is_refused() -> None:

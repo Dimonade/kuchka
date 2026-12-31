@@ -8,10 +8,14 @@ from typing import Any
 import pytest
 
 from kuchka import Celsius
+from kuchka import Decibel
+from kuchka import DecibelMilliwatt
 from kuchka import DeltaCelsius
+from kuchka import InvalidConversionError
 from kuchka import MeasurementError
 from kuchka import Millivolt
 from kuchka import ParseError
+from kuchka import PowerLevel
 from kuchka import Proportion
 from kuchka import Ratio
 from kuchka import Temperature
@@ -22,6 +26,8 @@ from kuchka import wire
 from kuchka.uncertainty import Uncertain
 from kuchka.uncertainty import plus_minus
 from kuchka.uncertainty import wire as uncertain_wire
+from kuchka.units import DECIBEL_VOLT
+from kuchka.units import DECIBEL_WATT
 
 READING = plus_minus(Volt(5), Millivolt(10))
 
@@ -138,3 +144,17 @@ def test_another_unit_converts_as_to_does() -> None:
     }
     with pytest.raises(UnknownUnitError):
         wire.to_dict(READING, unit="A")
+
+
+@pytest.mark.parametrize("unit", [DECIBEL_WATT, "dBW"])
+def test_referenced_level_conversion_keeps_the_spread_in_decibels(unit) -> None:
+    level = plus_minus(DecibelMilliwatt(5), Decibel(1))
+    data = wire.to_dict(level, unit=unit)
+    assert data == {
+        "value": "-25",
+        "unit": "dBW",
+        "uncertainty": {"value": "1", "unit": "dB"},
+    }
+    assert uncertain_wire.from_dict(data, PowerLevel) == level
+    with pytest.raises(InvalidConversionError):
+        wire.to_dict(level, unit=DECIBEL_VOLT)

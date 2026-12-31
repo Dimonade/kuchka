@@ -201,7 +201,16 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities.base.units import AffineUnitDef
     from kuchka.quantities.base.units import LogarithmicUnitDef
+    from kuchka.quantities.base.units import ReferencedLogarithmicUnitDef
     from kuchka.quantities.base.units import UnitDef
+
+    _WireUnit = (
+        UnitDef
+        | AffineUnitDef
+        | LogarithmicUnitDef
+        | ReferencedLogarithmicUnitDef
+        | str
+    )
 
 _ScalarT = TypeVar("_ScalarT", bound="ScalarQuantity[Any]")
 _VectorT = TypeVar("_VectorT", bound="Vector2[Any] | Vector3[Any]")
@@ -399,7 +408,7 @@ def load(
 def to_dict(
     quantity: _Reading,
     *,
-    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
+    unit: _WireUnit | None = ...,
     form: ValueForm = ...,
 ) -> dict[str, str | int | float | dict[str, str | int | float]]: ...
 
@@ -408,7 +417,7 @@ def to_dict(
 def to_dict(
     quantity: Vector2[Any] | Vector3[Any],
     *,
-    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
+    unit: _WireUnit | None = ...,
     form: ValueForm = ...,
 ) -> dict[str, str | list[str | int | float]]: ...
 
@@ -417,7 +426,7 @@ def to_dict(
 def to_dict(
     quantity: ScalarQuantity[Any],
     *,
-    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
+    unit: _WireUnit | None = ...,
     form: ValueForm = ...,
 ) -> dict[str, str | int | float]: ...
 
@@ -425,7 +434,7 @@ def to_dict(
 def to_dict(
     quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any] | _Reading,
     *,
-    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = None,
+    unit: _WireUnit | None = None,
     form: ValueForm = ValueForm.Exact,
 ) -> dict[str, Any]:
     """Write `quantity` as a mapping of its exact `value` and its `unit` symbol.
@@ -605,7 +614,7 @@ def _uncertain_to_dict(
     nominal: ScalarQuantity[Any],
     spread: ScalarQuantity[Any],
     *,
-    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None,
+    unit: _WireUnit | None,
     form: ValueForm,
 ) -> dict[str, Any]:
     """Convert both parts if they share a kind, or just the nominal for a point."""
@@ -697,7 +706,7 @@ def _vector_from_mapping(
 
 def _in_unit(
     quantity: ScalarQuantity[Any],
-    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str,
+    unit: _WireUnit,
 ) -> Any:  # noqa: ANN401 -- same type
     """Return `quantity` displayed in `unit`, which has to be a unit of its type."""
     target: Any = unit
