@@ -321,6 +321,13 @@ class Container:
     dimensionless: str | None = None
     """What a container of a dimensionless result is written as, or `None` if the pair
     is not declared (and a type checker refuses it)."""
+    operand_form: str = "{0}"
+    """How a quantity operand named `{0}` is written, such as `Uncertain[{0}] | {0}`."""
+    scalar_form: str = "{0}"
+    """How a result that is one value of type `{0}` is written."""
+    peer: str | None = None
+    """A second container that `dot` and the listed methods take, such as the exact
+    vector beside the vector with an uncertainty."""
     imports: tuple[str, ...] = ()
     """The import lines that the forms above need, such as one for `dimensionless`,
     written under `TYPE_CHECKING` in the module of the mixin."""
@@ -340,6 +347,29 @@ def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
         dot=True,
         tables=(Table(cross, _vector_kinds.CROSS_RULES, wrapped=wrapped),),
         constructor="_ComponentT",
+    )
+
+
+def _uncertain_vector(name: str, cross: str, *, wrapped: bool) -> Container:
+    """Return the specification of `name` with an uncertainty on each component."""
+    return Container(
+        module="kuchka.uncertainty",
+        name=f"Uncertain{name}",
+        operators=f"kuchka.uncertainty._{name.lower()}_operators",
+        kinds=_vector_kinds.KINDS,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        reciprocals=False,
+        squares=True,
+        dot=True,
+        tables=(Table(cross, _vector_kinds.CROSS_RULES, wrapped=wrapped),),
+        operand_form="Uncertain[{0}] | {0}",
+        scalar_form="Uncertain[{0}]",
+        peer=name,
+        imports=(
+            "from kuchka.uncertainty._scalar import Uncertain",
+            f"from kuchka.vectors import {name}",
+        ),
     )
 
 
@@ -368,6 +398,8 @@ CONTAINERS: tuple[Container, ...] = (
     ),
     _vector("Vector2", "cross_z", wrapped=False),
     _vector("Vector3", "cross", wrapped=True),
+    _uncertain_vector("Vector2", "cross_z", wrapped=False),
+    _uncertain_vector("Vector3", "cross", wrapped=True),
 )
 """The containers this tool writes operators for, each added with the container."""
 
@@ -448,6 +480,17 @@ class _Declarer:
             raise SystemExit(msg)
         return f"{self.spec.name}[{result}]"
 
+    def scalar_of(self, result: str | None) -> str | None:
+        """Return how one value of the type `result` is written."""
+        if result is None:
+            return None
+        return self.spec.scalar_form.format(result)
+
+    def peer_of(self, kind: str) -> str:
+        """Return the operand of a method that takes a container of `kind`."""
+        own = f"{self.spec.name}[{kind}]"
+        return own if self.spec.peer is None else f"{own} | {self.spec.peer}[{kind}]"
+
     def operators(self) -> None:
         """Declare `*` and `/` between containers and with quantities, both ways."""
         name = self.spec.name
@@ -467,7 +510,7 @@ class _Declarer:
                     self.add(
                         method,
                         (1, left.__name__, other.__name__),
-                        (left.__name__, other.__name__),
+                        (left.__name__, self.spec.operand_form.format(other.__name__)),
                         self.container_of(combined(operation, left, other)),
                     )
                     # `other <operation> container`: the quantity is the left operand.
@@ -476,7 +519,7 @@ class _Declarer:
                     self.add(
                         REFLECTED[method],
                         (1, left.__name__, other.__name__),
-                        (left.__name__, other.__name__),
+                        (left.__name__, self.spec.operand_form.format(other.__name__)),
                         self.container_of(combined(operation, other, left)),
                     )
 
@@ -511,7 +554,7 @@ class _Declarer:
                 "norm_squared",
                 (0, kind.__name__, ""),
                 (kind.__name__, None),
-                power_of(kind, 2),
+                self.scalar_of(power_of(kind, 2)),
             )
 
     def powers(self) -> None:
@@ -532,8 +575,8 @@ class _Declarer:
                 self.add(
                     "dot",
                     (0, left.__name__, right.__name__),
-                    (left.__name__, f"{self.spec.name}[{right.__name__}]"),
-                    combined(operator.mul, left, right),
+                    (left.__name__, self.peer_of(right.__name__)),
+                    self.scalar_of(combined(operator.mul, left, right)),
                 )
 
     def table(self, table: Table) -> None:
@@ -543,8 +586,10 @@ class _Declarer:
             self.add(
                 table.method,
                 (0, left, right),
-                (left, f"{self.spec.name}[{right}]"),
-                f"{self.spec.name}[{result}]" if table.wrapped else result,
+                (left, self.peer_of(right)),
+                f"{self.spec.name}[{result}]"
+                if table.wrapped
+                else self.scalar_of(result),
             )
 
     def lines(self) -> dict[str, list[str]]:

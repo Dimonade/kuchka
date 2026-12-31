@@ -136,6 +136,8 @@ disallow_untyped_defs = false
 [[tool.mypy.overrides]]
 module = [
   "kuchka._uncertain_operators",
+  "kuchka.uncertainty._vector2_operators",
+  "kuchka.uncertainty._vector3_operators",
   "kuchka.numpy._array_operators",
   "kuchka.numpy._trace_operators",
   "kuchka.vectors._vector2_operators",
