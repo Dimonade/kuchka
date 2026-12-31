@@ -147,5 +147,8 @@ edge[::2].sample_rate  # 500000 Sa/s
 
 ## What an array does not do
 
-Complex samples and FFTs, uncertainty, filtering, resampling, interpolation, irregular sampling, more than one dimension, arrays of vectors, a wire form, and pandas or SciPy wrappers are not part of it.
+`QuantityArray` and `Trace` do not carry uncertainty.
+For samples with a standard uncertainty, import `UncertainArray` from `kuchka.numpy.uncertain_array`.
+
+Complex samples and FFTs, filtering, resampling, interpolation, irregular sampling, more than one dimension, arrays of vectors, a wire form, and pandas or SciPy wrappers are not part of it.
 For signal processing, take `float_in(unit)`, work on the numbers, and give the result its unit again with `QuantityArray.of` and `with_samples`.

@@ -9,7 +9,7 @@ from kuchka import Millivolt
 from kuchka import Ohm
 from kuchka import Volt
 from kuchka.numpy import QuantityArray
-from kuchka.numpy import UncertainArray
+from kuchka.numpy.uncertain_array import UncertainArray
 from kuchka.quantities import Current
 from kuchka.quantities import Power
 from kuchka.quantities import Proportion

@@ -71,8 +71,8 @@ The uncertainty is one vector, or one quantity for every component.
 
 Arrays
 ------
-`kuchka.numpy.UncertainArray(samples, uncertainty)` holds a `QuantityArray` with one
-uncertainty for every sample or one for all of them.
+`UncertainArray(samples, uncertainty)`, imported from `kuchka.numpy.uncertain_array`,
+holds a `QuantityArray` with one uncertainty for every sample or one for all of them.
 Its `sum` and `mean` take `correlated`, since an error the samples share, such as one
 calibration, does not average out.
 

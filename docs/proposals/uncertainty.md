@@ -234,7 +234,9 @@ Each container has its own class, so that `Uncertain` stays a wrapper of one qua
 The rules of propagation and the types of results are shared.
 
 - `UncertainVector2` and `UncertainVector3` come from `plus_minus`, and combine their components by the arithmetic of `Uncertain`.
-- `kuchka.numpy.UncertainArray` holds two `QuantityArray`, so units and result types are theirs, and its numbers are `float64`. It is built by its own constructor: an array overload on `plus_minus` costs every user of a scalar about 2 s of `pyright`.
+- `UncertainArray` is imported from `kuchka.numpy.uncertain_array`, so exact array users do not load its overloads.
+  It holds two `QuantityArray`, so units and result types are theirs, and its numbers are `float64`.
+  It is built by its own constructor: an array overload on `plus_minus` costs every user of a scalar about 2 s of `pyright`.
 - `UncertainArray.sum` and `.mean` require `correlated`. Errors the samples share add up, and independent ones add in quadrature. There is no default, since the wrong one understates an uncertainty by up to the square root of the number of samples.
 - Correlation is not tracked. After a vector or an array is scaled by one uncertain factor, a later `norm` or `mean(correlated=False)` reads that factor's error as independent between the parts.
 - A `Trace` takes no uncertainty, and `QuantityArray * Uncertain` is refused: start from `UncertainArray`.

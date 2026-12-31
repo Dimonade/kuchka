@@ -24,7 +24,7 @@ from kuchka.units import VOLT
 np = pytest.importorskip("numpy")
 
 from kuchka.numpy import QuantityArray
-from kuchka.numpy import UncertainArray
+from kuchka.numpy.uncertain_array import UncertainArray
 
 SAMPLES = QuantityArray.of(Voltage, [1000, -2000], MILLIVOLT)
 CURRENTS = QuantityArray.of(Current, [1.5, 4], AMPERE)

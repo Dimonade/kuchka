@@ -21,7 +21,7 @@ from kuchka.quantities.base.linear import _LinearT
 if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.numpy import QuantityArray
-    from kuchka.numpy import UncertainArray
+    from kuchka.numpy.uncertain_array import UncertainArray
     from kuchka.quantities.amount import AmountOfSubstance
     from kuchka.quantities.angular import AngularDisplacement
     from kuchka.quantities.chemistry.catalytic_activity import CatalyticActivity

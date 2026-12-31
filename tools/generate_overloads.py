@@ -397,7 +397,7 @@ CONTAINERS: tuple[Container, ...] = (
         dimensionless=None,
     ),
     Container(
-        module="kuchka.numpy",
+        module="kuchka.numpy.uncertain_array",
         name="UncertainArray",
         operators="kuchka.numpy._uncertain_array_operators",
         with_containers=True,

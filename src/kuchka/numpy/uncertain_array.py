@@ -49,7 +49,7 @@ class UncertainArray(
     >>> from kuchka import Millivolt
     >>> from kuchka import Voltage
     >>> from kuchka.numpy import QuantityArray
-    >>> from kuchka.numpy import UncertainArray
+    >>> from kuchka.numpy.uncertain_array import UncertainArray
     >>> from kuchka.units import MILLIVOLT
     >>> samples = QuantityArray.of(Voltage, [1252, 1248, 1261], MILLIVOLT)
     >>> reading = UncertainArray(samples, Millivolt(3))

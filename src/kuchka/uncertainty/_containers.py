@@ -19,8 +19,9 @@ def with_uncertainty(nominal: object, uncertainty: Any) -> Any:  # noqa: ANN401
         return UncertainVector3(nominal, uncertainty)
     if type(nominal).__name__ == "QuantityArray":
         msg = (
-            "samples take their uncertainty as an array: "
-            "`kuchka.numpy.UncertainArray(samples, uncertainty)`."
+            "samples take their uncertainty as an array: import UncertainArray "
+            "from kuchka.numpy.uncertain_array and call "
+            "`UncertainArray(samples, uncertainty)`."
         )
         raise InvalidMeasurementError(msg)
     msg = (
