@@ -256,13 +256,22 @@ uv run python benchmarks/construction.py --profile
 
 ```sh
 uv run python benchmarks/typecheck.py --user-file
-uv run python benchmarks/typecheck.py --user-file --checkers mypy pyright
+uv run python benchmarks/typecheck.py --user-file --checkers mypy pyright --baseline-wheel PATH
 ```
 
 The script builds the checkout's wheel, installs it with the `numpy` extra into a temporary environment outside the checkout, and runs the available checkers against that environment.
-It measures separate import-only and checked multiplication/division files for core quantities, exact arrays, scalar uncertainty, and uncertain arrays.
+It measures separate import-only and checked arithmetic files for core quantities, exact arrays, traces, scalar uncertainty, and uncertain arrays. The arithmetic includes mixed exact/uncertain and reflected operands.
 Every check must pass, including the arithmetic files' exact `assert_type` checks, for the script to report a time for that row.
 
-Use `--wheel PATH` to compare with a previously built wheel that supports the same imports, and `--repeats N` to control how many successful timings go into each best-of result.
+For a before/after comparison, build the baseline wheel before making the change and pass it with `--baseline-wheel PATH`. Both wheels must support the same imports. The candidate comes from the current checkout unless you pass `--wheel PATH`. The script isolates the two installations, reports their NumPy and checker versions, alternates their run order per workload, and shows the candidate's percentage change. Negative is faster.
+Use `--repeats N` to choose the sample count for each median and observed range. Compare the ranges as well as the medians; a small difference inside the run-to-run spread is not conclusive.
 Cold times start a fresh checker process; warm mypy times use a cache primed separately for each file.
 These are CLI timings, not editor-session timings.
+
+The benchmark is not a CI timing gate. The installed-wheel CI checks correctness separately:
+
+```sh
+uv run --no-project python .ci/run_consumer_tests.py wheel --typing
+```
+
+That runs the core tests before installing the NumPy extra, then tests import isolation, runtime propagation, exact inference, and intentional refusals with the four supported checkers.
