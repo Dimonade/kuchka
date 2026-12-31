@@ -136,7 +136,8 @@ For the same container, a small file that imports it, on the same machine, again
 | `pyright` | +2.2 s    | -      |
 | `ty`      | about 0 s | -      |
 
-The budget of a feature is one second over the baseline of a file on any checker, and `benchmarks/typecheck.py` measures it for a container.
+The budget of a feature is one second over the baseline of a file on any checker.
+`benchmarks/typecheck.py --user-file` checks import-only and arithmetic files against an installed wheel, with separate results for core quantities, exact arrays, scalar uncertainty, and uncertain arrays.
 The tool refuses a container of more than 8,000 overloads, and a container that is over its budget declares fewer quantity types or drops the forms with a quantity on the left, which are the largest part of the table.
 
 ## Adding a feature that is generic over quantities

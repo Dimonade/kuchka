@@ -251,3 +251,18 @@ For where the time of one construction goes, per function:
 ```sh
 uv run python benchmarks/construction.py --profile
 ```
+
+## Installed-wheel type checking
+
+```sh
+uv run python benchmarks/typecheck.py --user-file
+uv run python benchmarks/typecheck.py --user-file --checkers mypy pyright
+```
+
+The script builds the checkout's wheel, installs it with the `numpy` extra into a temporary environment outside the checkout, and runs the available checkers against that environment.
+It measures separate import-only and checked multiplication/division files for core quantities, exact arrays, scalar uncertainty, and uncertain arrays.
+Every check must pass, including the arithmetic files' exact `assert_type` checks, for the script to report a time for that row.
+
+Use `--wheel PATH` to compare with a previously built wheel that supports the same imports, and `--repeats N` to control how many successful timings go into each best-of result.
+Cold times start a fresh checker process; warm mypy times use a cache primed separately for each file.
+These are CLI timings, not editor-session timings.
