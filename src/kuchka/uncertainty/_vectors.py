@@ -236,6 +236,22 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT, _VectorT]):
     def norm(self) -> Uncertain[_LinearT]:
         """Return the length, with the uncertainty of the components along it.
 
+        This treats the component errors as independent. If one uncertain gain is
+        their only source, take the exact norm first and apply the gain once.
+        Applying it to the vector first gives the right marginal per component
+        but loses their shared error in the norm:
+
+        >>> from kuchka import Metre
+        >>> from kuchka import Ratio
+        >>> from kuchka import Vector2
+        >>> from kuchka.uncertainty import plus_minus
+        >>> arm = Vector2(Metre(3), Metre(4))
+        >>> gain = plus_minus(Ratio(1), Ratio(0.1))
+        >>> (plus_minus(arm, Metre(0)) * gain).norm()
+        5.00 ± 0.37 m
+        >>> arm.norm() * gain
+        5.00 ± 0.50 m
+
         Raises
         ------
         InvalidMeasurementError

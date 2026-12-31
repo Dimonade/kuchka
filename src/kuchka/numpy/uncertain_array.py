@@ -67,6 +67,20 @@ class UncertainArray(
     >>> noisy.mean(correlated=True)
     1000.0 ± 2.0 mV
 
+    Four exact 1 V samples multiplied by the same 10% gain share one error.
+    Treating it as independent would halve the uncertainty of the mean.
+
+    >>> from kuchka.uncertainty import plus_minus
+    >>> gain = plus_minus(Percent(100), Percent(10))
+    >>> flat = QuantityArray.of(Voltage, [1000] * 4, MILLIVOLT)
+    >>> calibrated = UncertainArray.from_exact(flat) * gain
+    >>> calibrated.mean(correlated=False).uncertainty
+    50 mV
+    >>> calibrated.mean(correlated=True).uncertainty
+    100 mV
+    >>> (flat.mean() * gain).uncertainty
+    100 mV
+
     """
 
     __slots__ = ("_nominal", "_uncertainty")
@@ -188,8 +202,12 @@ class UncertainArray(
         correlated : bool
             `False` where each sample has its own error, such as noise: the
             uncertainties add in quadrature.
-            `True` where the samples share their error, such as one gain or one
-            calibration, taken as fully correlated: the uncertainties add.
+            `True` for perfectly positively correlated errors: the uncertainties
+            add. For example, one gain has this effect on same-sign samples.
+
+        Correlation is not stored. Neither choice accounts for a mixture of shared
+        calibration and independent sample noise, or for shared errors that move
+        different samples in opposite directions.
 
         """
         build: Any = Uncertain
@@ -199,7 +217,10 @@ class UncertainArray(
     def mean(self, *, correlated: bool) -> Uncertain[_LinearT]:
         """Return the mean of the samples: `correlated` as for `sum`.
 
-        A shared error does not shrink however many samples are averaged.
+        Identical shared errors do not shrink however many samples are averaged.
+        Use `correlated=True` only for fully positive correlation. With one
+        uncertain gain and otherwise exact samples, average the nominal array
+        first and apply the gain once to avoid losing the shared error.
         """
         build: Any = Uncertain
         mean: Any = self._nominal.mean()
