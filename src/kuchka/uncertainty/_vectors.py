@@ -176,7 +176,9 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
         """Add component by component."""
         return self._zip(operator.add, other)
 
-    __radd__ = __add__
+    def __radd__(self, other: Any) -> Any:  # noqa: ANN401
+        """Add this vector to an exact one."""
+        return self._zip(operator.add, other)
 
     def __sub__(self, other: Any) -> Any:  # noqa: ANN401
         """Subtract component by component."""
@@ -249,7 +251,7 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
             part.uncertainty._canonical_magnitude()  # noqa: SLF001
             for part in self._components
         ]
-        total = sum(value**2 for value in values)
+        total = sum((value * value for value in values), Fraction(0))
         if total == 0:
             msg = (
                 "the norm of a zero vector has no first-order uncertainty: read the "
@@ -257,7 +259,8 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
             )
             raise InvalidMeasurementError(msg)
         pairs = zip(values, spreads, strict=True)
-        squared = sum((value * spread) ** 2 for value, spread in pairs) / total
+        products = (value * spread for value, spread in pairs)
+        squared = sum((term * term for term in products), Fraction(0)) / total
         spread = square_root(squared, what=f"the norm of {self!r}")
         build: Any = Uncertain
         uncertainty = nominal._uncertainty_with_magnitude(spread)  # noqa: SLF001
@@ -422,8 +425,7 @@ class UncertainVector3(
             return NotImplemented
         result, parts = crossed
         mine = self._components
-        return UncertainVector3._from(
-            self,
+        return self._from(
             [
                 _component(value, [(mine[i], parts[j]), (mine[j], parts[i])])
                 for value, i, j in zip(
