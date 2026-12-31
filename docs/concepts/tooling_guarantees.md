@@ -88,6 +88,7 @@ A container that is generic over quantities (a vector, an array, a value with an
 - The tool writes the operators into a module of their own, as a mixin with one overload list per operator and a delegation to `_operate(method, other)`.
 - The container is written by hand. It derives from the mixin and implements `_operate`, so the behaviour is hand-written, small, and checked by `mypy --strict`.
 - The `self` of each overload names the quantity type, and the result names the container: `def __mul__(self: _ArrayOperators[Voltage], other: Array[Current]) -> Array[Power]`.
+- For exact and uncertain arrays, binary overloads with the same receiver and result combine their exact operand types in a union. The generator does not widen a quantity to a base class or combine different results, and numeric scaling, reciprocals of numbers, and powers keep their original signatures.
 - A container declares the forms it has: container with container, container with a quantity in either order, container with a number, powers, `dot`, and listed tables such as a cross product.
   A pair the registry has no result for is not declared, so a checker refuses it.
 - A container with its own type variable, because it holds more than linear quantities, names it in the specification, and it names any quantity type as a kind, whatever its shape.

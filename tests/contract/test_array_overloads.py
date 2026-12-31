@@ -88,8 +88,11 @@ def _declared() -> list[Declared]:
                     v for k, v in notes.items() if k not in {"self", "return"}
                 )
                 kind = of_self[1] if of_self else None
-                found.append(
-                    Declared(container, method, kind, operand, notes["return"])
+                # Check every concrete member of a grouped signature independently.
+                operands = [operand] if operand == NUMBER else operand.split(" | ")
+                found.extend(
+                    Declared(container, method, kind, member, notes["return"])
+                    for member in operands
                 )
     return found
 

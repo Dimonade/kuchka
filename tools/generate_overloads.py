@@ -243,6 +243,9 @@ a container that declares all three forms of them.
 REFLECTED = {"__mul__": "__rmul__", "__truediv__": "__rtruediv__"}
 """The method Python calls on the right operand for each operator."""
 
+NUMBER_PRIORITY = 2
+"""Number scaling and reciprocals come after the exact operand shapes."""
+
 
 @dataclass(frozen=True)
 class Table:
@@ -290,6 +293,8 @@ class Container:
     """`container * container` and `container / container`, element by element."""
     with_quantities: bool = False
     """A container and a quantity, in either order, with `*` and `/`."""
+    group_operands: bool = False
+    """Combine exact operands with the same receiver and result in binary operators."""
     with_numbers: bool = True
     """A container and a plain number: `*` and `/`, and with `reciprocals` the
     `number / container` of a type that has a reciprocal."""
@@ -383,6 +388,7 @@ CONTAINERS: tuple[Container, ...] = (
         scale_operand="Numeric | Proportion",
         powers=True,
         dimensionless="NDArray[np.float64]",
+        group_operands=True,
         imports=("import numpy as np", "from numpy.typing import NDArray"),
     ),
     Container(
@@ -405,6 +411,7 @@ CONTAINERS: tuple[Container, ...] = (
         scale_operand="Numeric | Proportion",
         powers=True,
         operand_form="Uncertain[{0}] | {0}",
+        group_operands=True,
         peer="QuantityArray",
         imports=(
             "from kuchka.numpy import QuantityArray",
@@ -450,7 +457,9 @@ class _Declarer:
         self.kinds = _named(spec, "kinds", spec.kinds, types)
         self.operands = _named(spec, "operands", spec.operands, types)
         self.types = types
-        self.entries: dict[str, list[tuple[tuple[int, str, str], list[str]]]] = {}
+        self.entries: dict[
+            str, list[tuple[tuple[int, str, str], str | None, str | None, str]]
+        ] = {}
 
     def add(
         self,
@@ -470,19 +479,20 @@ class _Declarer:
         if result is None:
             return
         kind, operand = signature
+        self.entries.setdefault(method, []).append((key, kind, operand, result))
+
+    def signature(
+        self, method: str, kind: str | None, operand: str | None, result: str
+    ) -> list[str]:
+        """Render a single overload."""
         mixin = mixin_name(self.spec)
         first = "self" if kind is None else f"self: {mixin}[{kind}]"
         parameter = PARAMETERS.get(method, "other")
         taking = "" if operand is None else f", {parameter}: {operand}"
-        self.entries.setdefault(method, []).append(
-            (
-                key,
-                [
-                    f"{INDENT}@overload",
-                    (f"{INDENT}def {method}({first}{taking}) -> {result}: ..."),
-                ],
-            )
-        )
+        return [
+            f"{INDENT}@overload",
+            f"{INDENT}def {method}({first}{taking}) -> {result}: ...",
+        ]
 
     def container_of(self, result: str | None) -> str | None:
         """Return the container of the type `result`, or what a dimensionless one is."""
@@ -550,13 +560,18 @@ class _Declarer:
         """Declare a container with a plain number: scaling and the reciprocal."""
         if self.spec.scaled is None:
             for method in (*OPERATIONS, "__rmul__"):
-                self.add(method, (2, "", ""), (None, self.spec.scale_operand), "Self")
+                self.add(
+                    method,
+                    (NUMBER_PRIORITY, "", ""),
+                    (None, self.spec.scale_operand),
+                    "Self",
+                )
         else:
             for kind in _named(self.spec, "scaled", self.spec.scaled, self.types):
                 for method in (*OPERATIONS, "__rmul__"):
                     self.add(
                         method,
-                        (2, kind.__name__, ""),
+                        (NUMBER_PRIORITY, kind.__name__, ""),
                         (kind.__name__, self.spec.scale_operand),
                         self.container_of(kind.__name__),
                     )
@@ -565,7 +580,7 @@ class _Declarer:
         for kind in self.kinds:
             self.add(
                 RECIPROCAL,
-                (2, kind.__name__, ""),
+                (NUMBER_PRIORITY, kind.__name__, ""),
                 (kind.__name__, "Numeric"),
                 self.container_of(reciprocal_of(kind)),
             )
@@ -615,6 +630,29 @@ class _Declarer:
                 else self.scalar_of(result),
             )
 
+    def signatures(self, method: str) -> list[tuple[str | None, str | None, str]]:
+        """Keep first occurrence order, merging only exact binary operand shapes."""
+        groups: dict[tuple[str | None, str], int] = {}
+        ordered: list[tuple[str | None, str | None, str]] = []
+        is_binary = method in OPERATIONS or method in REFLECTED.values()
+        for key, kind, operand, result in sorted(
+            self.entries[method], key=lambda entry: entry[0]
+        ):
+            if (
+                self.spec.group_operands
+                and is_binary
+                and key[0] < NUMBER_PRIORITY
+                and operand is not None
+            ):
+                group = (kind, result)
+                if (index := groups.get(group)) is not None:
+                    prior = ordered[index][1]
+                    ordered[index] = (kind, f"{prior} | {operand}", result)
+                    continue
+                groups[group] = len(ordered)
+            ordered.append((kind, operand, result))
+        return ordered
+
     def lines(self) -> dict[str, list[str]]:
         """Return the lines of every method, refusing a container over the ceiling."""
         total = sum(len(entries) for entries in self.entries.values())
@@ -628,11 +666,11 @@ class _Declarer:
             method: mark_limit(
                 [
                     line
-                    for _, lines in sorted(entries, key=lambda e: e[0])
-                    for line in lines
+                    for kind, operand, result in self.signatures(method)
+                    for line in self.signature(method, kind, operand, result)
                 ]
             )
-            for method, entries in self.entries.items()
+            for method in self.entries
         }
 
 
