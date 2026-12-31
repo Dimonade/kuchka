@@ -230,14 +230,14 @@ def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
     return mark_limit(lines)
 
 
-MAX_OVERLOADS = 8000
+MAX_OVERLOADS = 16000
 """The most overloads the mixin of one container may declare.
 
 The cost to a user is about a millisecond per overload on pyright and less on ty and
 mypy, so this is a ceiling on what one feature adds to a type-checker run of code that
 imports it, and the budget of the feature is what holds it lower.
-The registry has about 1900 products and quotients, which is about 5700 overloads for
-a container that declares all three forms of them.
+The count grows with the registry, which is still growing, so the ceiling is a guard
+against a container that multiplies its forms, set well above what any declares.
 """
 
 REFLECTED = {"__mul__": "__rmul__", "__truediv__": "__rtruediv__"}
