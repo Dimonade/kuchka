@@ -73,6 +73,8 @@ Arrays
 ------
 `UncertainArray(samples, uncertainty)`, imported from `kuchka.numpy.uncertain_array`,
 holds a `QuantityArray` with one uncertainty for every sample or one for all of them.
+To combine exact samples with an uncertain gain or offset, start with
+`UncertainArray.from_exact(samples)`, which adds zero uncertainty before the operation.
 Its `sum` and `mean` take `correlated`, since an error the samples share, such as one
 calibration, does not average out.
 

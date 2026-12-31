@@ -26,7 +26,11 @@ currents = QuantityArray.of(Current, [1.0], AMPERE)
 voltage = UncertainArray(samples, Millivolt(10))
 current = UncertainArray(currents, Ampere(1))
 gain = plus_minus(Ampere(1), Ampere(1))
+lifted = UncertainArray.from_exact(samples)
 
+assert_type(lifted, UncertainArray[Voltage])
+assert_type(lifted * gain, UncertainArray[Power])
+assert_type(gain * lifted, UncertainArray[Power])
 assert_type(voltage, UncertainArray[Voltage])
 assert_type(voltage * current, UncertainArray[Power])
 assert_type(current * voltage, UncertainArray[Power])
@@ -51,3 +55,6 @@ _add_current = voltage + current  # type: ignore[operator]  # ty: ignore[unsuppo
 _add_number = voltage + 1  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _order = voltage < Volt(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _mean = voltage.mean()  # type: ignore[call-arg]  # ty: ignore[missing-argument]
+_raw_times_gain = samples * gain  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_gain_times_raw = gain * samples  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+UncertainArray.from_exact(Volt(1))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

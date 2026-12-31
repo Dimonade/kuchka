@@ -240,5 +240,6 @@ The rules of propagation and the types of results are shared.
   It is built by its own constructor: an array overload on `plus_minus` costs every user of a scalar about 2 s of `pyright`.
 - `UncertainArray.sum` and `.mean` require `correlated`. Errors the samples share add up, and independent ones add in quadrature. There is no default, since the wrong one understates an uncertainty by up to the square root of the number of samples.
 - Correlation is not tracked. After a vector or an array is scaled by one uncertain factor, a later `norm` or `mean(correlated=False)` reads that factor's error as independent between the parts.
-- A `Trace` takes no uncertainty, and `QuantityArray * Uncertain` is refused: start from `UncertainArray`.
+- A `Trace` takes no uncertainty. Exact arrays do not promote implicitly: use
+  `UncertainArray.from_exact(samples) * gain` for an uncertain calibration gain.
 

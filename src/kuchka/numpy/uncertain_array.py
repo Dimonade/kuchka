@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.base import UnitDef
 
 _LinearT = TypeVar("_LinearT", bound=LinearQuantity)
+_SampleT = TypeVar("_SampleT", bound=LinearQuantity)
 
 
 @final
@@ -118,6 +119,18 @@ class UncertainArray(
             raise InvalidMeasurementError(msg)
         object.__setattr__(self, "_nominal", nominal)
         object.__setattr__(self, "_uncertainty", stored)
+
+    @staticmethod
+    def from_exact(samples: QuantityArray[_SampleT]) -> UncertainArray[_SampleT]:
+        """Use `samples` unchanged as the nominal, with zero standard uncertainty.
+
+        This makes promotion explicit before combining exact samples with an
+        uncertain gain or offset. The nominal array is reused without copying.
+        """
+        if not isinstance(samples, QuantityArray):
+            msg = f"the values are a QuantityArray, got {type(samples).__name__}."
+            raise TypeError(msg)
+        return UncertainArray(samples, samples.kind.of(0, samples.unit))
 
     @property
     def nominal(self) -> QuantityArray[_LinearT]:

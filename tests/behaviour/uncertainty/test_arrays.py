@@ -85,6 +85,37 @@ def test_a_power_is_the_scalar_power() -> None:
     _agrees(READING**2, [READING[i] ** 2 for i in range(2)])
 
 
+@pytest.mark.parametrize("samples", [SAMPLES, SAMPLES[:0]])
+def test_from_exact_reuses_samples_and_adds_zero_uncertainty(samples) -> None:
+    lifted = UncertainArray.from_exact(samples)
+    assert lifted.nominal is samples
+    assert lifted.uncertainty.kind is samples.kind
+    assert lifted.unit == lifted.uncertainty.unit == samples.unit
+    assert lifted.uncertainty.float_in(samples.unit).tolist() == [0] * len(samples)
+
+
+@pytest.mark.parametrize("operation", BINARY)
+def test_lifted_samples_match_uncertain_scalar_arithmetic_in_both_orders(
+    operation,
+) -> None:
+    lifted = UncertainArray.from_exact(SAMPLES)
+    calibration = plus_minus(Volt(3), Millivolt(50))
+    for left, right in ((lifted, calibration), (calibration, lifted)):
+        with pytest.raises(TypeError):
+            operation(
+                SAMPLES if left is lifted else left,
+                SAMPLES if right is lifted else right,
+            )
+        expected = [
+            operation(
+                lifted[i] if left is lifted else left,
+                lifted[i] if right is lifted else right,
+            )
+            for i in range(len(lifted))
+        ]
+        _agrees(operation(left, right), expected)
+
+
 def test_a_shared_error_does_not_average_out() -> None:
     samples = QuantityArray.of(Voltage, [1000] * 4, MILLIVOLT)
     reading = UncertainArray(samples, Millivolt(8))
