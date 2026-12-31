@@ -49,6 +49,7 @@ To learn more, take the [Quick start](#quick-start), read how `kuchka` compares 
   - [Logarithmic quantities](#logarithmic-quantities)
 - [Vectors](#vectors)
 - [Arrays](#arrays)
+- [Traces](#traces)
 - [What's included](#whats-included)
   - [Core](#core)
   - [Chemistry](#chemistry)
@@ -831,8 +832,42 @@ rail.max()  # 3310 mV
 ```
 
 An array is floating point where a scalar is exact: samples keep the unit they were given in, a comparison with a quantity agrees with the scalars, and arithmetic rounds as floats do.
-[Array quantities][docs/concepts/arrays.md] says where precision changes, and covers `Trace`, a capture on an exact time grid.
+[Array quantities][docs/concepts/arrays.md] says where precision changes.
 [Operations by shape][docs/concepts/operations.md] sets the scalar, vector, array, and trace side by side.
+
+## Traces
+
+A `Trace` is a `QuantityArray` that knows when each sample was taken, so a capture answers in volts and in seconds:
+
+```python
+from kuchka import MegasamplePerSecond
+from kuchka import Microsecond
+from kuchka import Millivolt
+from kuchka import Voltage
+from kuchka.numpy import QuantityArray
+from kuchka.numpy import Trace
+from kuchka.units import MILLIVOLT
+
+# A 3.3 V rail as the load switches on, recorded from 2 µs before the trigger.
+samples = QuantityArray.of(
+    Voltage, [3301, 3299, 3300, 3012, 3140, 3262, 3296], MILLIVOLT
+)
+rail = Trace.at_rate(samples, MegasamplePerSecond(1), start=Microsecond(-2))
+
+deepest = int(rail.samples.argmin())
+print(rail.samples.min(), "at", rail.time_at(deepest))
+# 3012 mV at 1 µs
+after = rail.between(Microsecond(0), Microsecond(4))
+print(len(after), after.samples.mean())
+# 4 3178.5 mV
+low = rail.samples < Millivolt(3135)  # 5 % under nominal
+print(rail.times()[low])
+# QuantityArray(Time, [1] µs)
+```
+
+The time grid is three exact values, the start, the sampling period, and the number of samples, so the time of the millionth sample is as exact as that of the first.
+Traces on one grid add and subtract, and traces on different grids are refused.
+[A supply rail through a load step](docs/examples/supply_rail/README.md) takes a capture through to a pass or fail.
 
 ## What's included
 
