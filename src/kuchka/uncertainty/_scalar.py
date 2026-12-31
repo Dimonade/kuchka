@@ -43,6 +43,7 @@ if TYPE_CHECKING:
     from typing import ClassVar
     from typing import NoReturn
 
+    from kuchka.quantities.base.linear import _LinearT
     from kuchka.quantities.electromagnetics.voltage_level import VoltageLevel
     from kuchka.quantities.logarithmic import LogarithmicRatio
     from kuchka.quantities.mechanics.power_level import PowerLevel
@@ -52,6 +53,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.uncertainty._types import _A
     from kuchka.uncertainty._types import _S
+    from kuchka.uncertainty._vectors import UncertainVector2
+    from kuchka.uncertainty._vectors import UncertainVector3
+    from kuchka.vectors import Vector2
+    from kuchka.vectors import Vector3
 
 
 class _ScaledDisplayUnit(Protocol):
@@ -575,6 +580,14 @@ def _coverage(k: object) -> Any:  # noqa: ANN401 -- a Fraction, which the caller
 
 @overload
 def plus_minus(
+    nominal: Vector2[_LinearT], uncertainty: Vector2[_LinearT] | _LinearT
+) -> UncertainVector2[_LinearT]: ...
+@overload
+def plus_minus(
+    nominal: Vector3[_LinearT], uncertainty: Vector3[_LinearT] | _LinearT
+) -> UncertainVector3[_LinearT]: ...
+@overload
+def plus_minus(
     nominal: Temperature, uncertainty: TemperatureDelta
 ) -> Uncertain[Temperature]: ...
 @overload
@@ -621,4 +634,10 @@ def plus_minus(nominal: Any, uncertainty: Any) -> Any:
     0.5000 ± 0.0020 A
 
     """
+    value: object = nominal
+    if isinstance(value, ElementwiseContainer) and not isinstance(value, Uncertain):
+        # imported here, since a vector is built from `Uncertain`
+        from kuchka.uncertainty._containers import with_uncertainty  # noqa: PLC0415
+
+        return with_uncertainty(nominal, uncertainty)
     return Uncertain(nominal, uncertainty)

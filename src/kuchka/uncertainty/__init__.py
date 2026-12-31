@@ -62,6 +62,13 @@ An `Uncertain` has no order: a check states which bound it compares, as in
 Arithmetic with a NumPy array of plain numbers raises, since it would give an array of
 objects with no type.
 
+Vectors
+-------
+`plus_minus` of a `Vector2` or a `Vector3` gives an `UncertainVector2` or an
+`UncertainVector3`, with `dot`, `norm`, `norm_squared` and the cross product, each with
+its uncertainty.
+The uncertainty is one vector, or one quantity for every component.
+
 Display and unit conversion
 ---------------------------
 Formatting follows the GUM: by default (`repr`, `str`, `""`, `"g"`), the uncertainty is
@@ -114,5 +121,7 @@ kuchka.errors.InvalidMeasurementError: the uncertainty must not be negative, ...
 
 from kuchka.uncertainty._scalar import Uncertain
 from kuchka.uncertainty._scalar import plus_minus
+from kuchka.uncertainty._vectors import UncertainVector2
+from kuchka.uncertainty._vectors import UncertainVector3
 
-__all__ = ["Uncertain", "plus_minus"]
+__all__ = ["Uncertain", "UncertainVector2", "UncertainVector3", "plus_minus"]
