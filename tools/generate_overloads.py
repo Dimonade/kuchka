@@ -846,6 +846,8 @@ this module.
 operator calls.
 """
 # ruff: noqa: ANN401
+# A literal exponent has its own result beside the fallback for any `int`.
+# pyright: reportOverlappingOverload=false
 
 from __future__ import annotations
 
@@ -853,7 +855,6 @@ from typing import TYPE_CHECKING
 from typing import Any
 from typing import Generic
 from typing import Literal
-from typing import Protocol
 from typing import TypeVar
 from typing import overload
 
@@ -862,13 +863,6 @@ if TYPE_CHECKING:
     from kuchka.quantities.base import LinearQuantity
     from kuchka.quantities.base import ScalarQuantity
     from kuchka.uncertainty import Uncertain
-
-    class _UncertainLinear(Protocol):
-        """Covariant view of an `Uncertain` holding a `LinearQuantity`."""
-
-        @property
-        def nominal(self) -> LinearQuantity: ...
-
 
 _Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
 
@@ -886,9 +880,6 @@ class _UncertainOperators(Generic[_Q]):
 '''
 UNCERTAINTY_METHODS: dict[str, Callable[[object], object]] = {
     "__neg__": operator.neg,
-    "__mul__": lambda value: operator.mul(value, 2),
-    "__rmul__": lambda value: operator.mul(2, value),
-    "__truediv__": lambda value: operator.truediv(value, 2),
 }
 
 
@@ -1026,109 +1017,93 @@ def _uncertainty_neg_region(types: list[type[ScalarQuantity[Any]]]) -> list[str]
     return lines
 
 
-def _uncertainty_mul_region(
+def uncertainty_pairs(
+    types: list[type[ScalarQuantity[Any]]], operation: Callable[[Any, Any], object]
+) -> dict[tuple[str, str], str]:
+    """Return the result of `left <operation> right` for each pair that has one.
+
+    A pair whose result is a plain number has none: there is no `Uncertain` of it.
+    """
+    found = {}
+    for left in types:
+        for right in types:
+            x: Any = left._make(Fraction(12), left.canonical_unit)
+            y: Any = right._make(Fraction(3), right.canonical_unit)
+            try:
+                result = operation(x, y)
+            except (MeasurementError, TypeError):
+                continue
+            if isinstance(result, ScalarQuantity):
+                found[left.__name__, right.__name__] = type(result).__name__
+    return found
+
+
+def _either(name: str) -> str:
+    return f"other: Uncertain[{name}] | {name}"
+
+
+def _uncertainty_products(
+    method: str,
+    pairs: dict[tuple[str, str], str],
     scalable: list[type[ScalarQuantity[Any]]],
 ) -> list[str]:
-    operand = "other: _UncertainLinear | LinearQuantity"
+    """Return the overloads of `*` or `/` with the `Uncertain` on the left."""
     lines: list[str] = []
+    for (left, right), result in pairs.items():
+        lines += _overload_line(method, left, _either(right), result)
     for cls in scalable:
-        lines += _overload_line("__mul__", cls.__name__, "other: Numeric", cls.__name__)
-    lines += _overload_line(
-        "__mul__", "LinearQuantity", "other: Numeric", "LinearQuantity"
+        name = cls.__name__
+        lines += _overload_line(method, name, "other: Numeric", name)
+    # code that is generic over the quantity type knows only that it is linear
+    return lines + _overload_line(
+        method,
+        "LinearQuantity",
+        "other: Uncertain[Any] | LinearQuantity | Numeric",
+        "LinearQuantity",
     )
-    lines += _raw_overload_line(
-        "__mul__", "_UncertainLinear", operand, "LinearQuantity"
-    )
-    return lines
 
 
-def _uncertainty_rmul_region(
-    scalable: list[type[ScalarQuantity[Any]]],
+def _uncertainty_reflected_quotients(
+    quotients: dict[tuple[str, str], str], linear: list[type[LinearQuantity]]
 ) -> list[str]:
+    """Return the overloads of `left / Uncertain`, with `left` exact or a number."""
     lines: list[str] = []
-    for cls in scalable:
-        lines += _overload_line(
-            "__rmul__", cls.__name__, "other: Numeric", cls.__name__
-        )
-    lines += _overload_line(
-        "__rmul__", "LinearQuantity", "other: Numeric", "LinearQuantity"
-    )
-    lines += _raw_overload_line(
-        "__rmul__", "_UncertainLinear", "other: LinearQuantity", "LinearQuantity"
-    )
-    return lines
-
-
-def _uncertainty_truediv_region(
-    divisible: list[type[ScalarQuantity[Any]]],
-    self_quotients: list[tuple[str, str]],
-) -> list[str]:
-    operand = "other: _UncertainLinear | LinearQuantity"
-    lines: list[str] = []
-    for cls in divisible:
-        lines += _overload_line(
-            "__truediv__", cls.__name__, "other: Numeric", cls.__name__
-        )
-    for name, result in self_quotients:
-        lines += _overload_line(
-            "__truediv__", name, f"other: Uncertain[{name}] | {name}", result
-        )
-    lines += _overload_line(
-        "__truediv__", "LinearQuantity", "other: Numeric", "LinearQuantity"
-    )
-    lines += _raw_overload_line(
-        "__truediv__", "_UncertainLinear", operand, "LinearQuantity"
-    )
-    return lines
-
-
-def _uncertainty_rtruediv_region(
-    linear: list[type[LinearQuantity]],
-    self_quotients: list[tuple[str, str]],
-) -> list[str]:
-    lines: list[str] = []
+    for (left, right), result in quotients.items():
+        lines += _overload_line("__rtruediv__", right, f"other: {left}", result)
     for cls in linear:
-        reciprocal = reciprocal_of(cls)
-        if reciprocal is not None:
+        if (reciprocal := reciprocal_of(cls)) is not None:
             lines += _overload_line(
                 "__rtruediv__", cls.__name__, "other: Numeric", reciprocal
             )
-    for name, result in self_quotients:
-        lines += _overload_line("__rtruediv__", name, f"other: {name}", result)
-    lines += _raw_overload_line(
-        "__rtruediv__", "_UncertainLinear", "other: LinearQuantity", "LinearQuantity"
+    return lines + _overload_line(
+        "__rtruediv__",
+        "LinearQuantity",
+        "other: LinearQuantity | Numeric",
+        "LinearQuantity",
     )
-    return lines
 
 
-def _uncertainty_pow_region(linear: list[type[LinearQuantity]]) -> list[str]:
+def _uncertainty_powers(linear: list[type[LinearQuantity]]) -> list[str]:
+    """Return the overloads of `**`: the exact literals, then any `int`."""
     lines: list[str] = []
     for cls in linear:
         name = cls.__name__
+        literals = {0: "Proportion", 1: name}
+        if (reciprocal := reciprocal_of(cls)) is not None:
+            literals[-1] = reciprocal
+        for exponent in POWERS:
+            if (powered := power_of(cls, exponent)) is not None:
+                literals[exponent] = powered
         if power_of(cls, 5) == name:
             lines += _overload_line("__pow__", name, "exponent: int", name)
             continue
-        lines += _overload_line("__pow__", name, "exponent: Literal[1]", name)
-        reciprocal = reciprocal_of(cls)
-        if reciprocal is not None:
-            lines += _overload_line(
-                "__pow__", name, "exponent: Literal[-1]", reciprocal
-            )
-        for exponent in POWERS:
-            powered = power_of(cls, exponent)
-            if powered is not None:
-                lines += _overload_line(
-                    "__pow__", name, f"exponent: Literal[{exponent}]", powered
-                )
-    zero_fallback = power_of(linear[0], 0)
-    if zero_fallback is not None:
-        lines += _raw_overload_line(
-            "__pow__", "_UncertainLinear", "exponent: Literal[0]", zero_fallback
-        )
-    lines += _overload_line(
-        "__pow__", "LinearQuantity", "exponent: Literal[1]", "LinearQuantity"
+        for exponent, result in sorted(literals.items()):
+            literal = f"exponent: Literal[{exponent}]"
+            lines += _overload_line("__pow__", name, literal, result)
+        lines += _overload_line("__pow__", name, "exponent: int", "LinearQuantity")
+    return lines + _overload_line(
+        "__pow__", "LinearQuantity", "exponent: int", "LinearQuantity"
     )
-    return lines
 
 
 def uncertainty_regions(
@@ -1137,21 +1112,19 @@ def uncertainty_regions(
 ) -> dict[str, list[str]]:
     """Return the overloads of every operator of `Uncertain`."""
     negated = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__neg__"])
-    multiplied = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__mul__"])
-    rmultiplied = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__rmul__"])
-    divided = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__truediv__"])
-    self_quotients = non_linear_self_quotients(types)
+    products = uncertainty_pairs(types, operator.mul)
+    quotients = uncertainty_pairs(types, operator.truediv)
+    scalable = uncertainty_operation_types(types, lambda value: operator.mul(value, 2))
     return {
         "__add__": _uncertainty_additive_region("__add__", types, reflected=False),
         "__radd__": _uncertainty_additive_region("__radd__", types, reflected=True),
         "__sub__": _uncertainty_additive_region("__sub__", types, reflected=False),
         "__rsub__": _uncertainty_additive_region("__rsub__", types, reflected=True),
         "__neg__": _uncertainty_neg_region(negated),
-        "__mul__": _uncertainty_mul_region(multiplied),
-        "__rmul__": _uncertainty_rmul_region(rmultiplied),
-        "__truediv__": _uncertainty_truediv_region(divided, self_quotients),
-        "__rtruediv__": _uncertainty_rtruediv_region(linear, self_quotients),
-        "__pow__": _uncertainty_pow_region(linear),
+        "__mul__": _uncertainty_products("__mul__", products, scalable),
+        "__truediv__": _uncertainty_products("__truediv__", quotients, scalable),
+        "__rtruediv__": _uncertainty_reflected_quotients(quotients, linear),
+        "__pow__": _uncertainty_powers(linear),
     }
 
 
@@ -1171,6 +1144,8 @@ def render_uncertainty_operators(
             f'{INDENT}{INDENT}return self._operate("{method}", {passed})',
             "",
         ]
+        if method == "__mul__":
+            body += [f"{INDENT}__rmul__ = __mul__", ""]
     return UNCERTAINTY_MODULE.format(body="\n".join(body))
 
 

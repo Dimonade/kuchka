@@ -107,12 +107,73 @@ def release(package: str) -> str:
         return "none"
 
 
+USER_FILES = {
+    "quantities": """\
+from kuchka import Ampere, Ohm, Volt
+
+v, i, r = Volt(5), Ampere(1), Ohm(5)
+a, b, c, d, e = v * i, v / r, v / i, Volt(1) / i, v + v
+""",
+    "uncertain": """\
+from kuchka import Ampere, Ohm, Volt
+from kuchka.uncertainty import plus_minus
+
+v = plus_minus(Volt(5), Volt(1))
+i = plus_minus(Ampere(1), Ampere(1))
+r = plus_minus(Ohm(5), Ohm(1))
+a, b, c, d, e = v * i, v / r, v / i, Volt(1) / i, v + v
+""",
+}
+"""The same program on quantities and on `Uncertain`: the difference is the module."""
+
+
+def measure_user_files(repeats: int) -> None:
+    """Print the cold and warm time of each checker on the two user files."""
+    commands = {
+        "ty": ["ty", "check"],
+        "mypy": [sys.executable, "-m", "mypy", "--strict"],
+        "pyright": ["pyright", "--pythonpath", sys.executable],
+        "pyrefly": ["pyrefly", "check"],
+    }
+    print("| Checker | Run | quantities (s) | uncertain (s) |")
+    print("| --- | --- | ---: | ---: |")
+    with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        directory = Path(temporary)
+        for name, text in USER_FILES.items():
+            (directory / f"{name}.py").write_text(text, encoding="utf-8")
+        for checker, command in commands.items():
+            if checker != "mypy" and shutil.which(checker) is None:
+                continue
+            cold = ["--no-incremental"] if checker == "mypy" else []
+            warm = [("warm", [])] if checker == "mypy" else []
+            for label, flags in [("cold", cold), *warm]:
+                times = []
+                for name in USER_FILES:
+                    call = [*command, *flags, str(directory / f"{name}.py")]
+                    best = float("inf")
+                    # the first warm run fills the cache, and best-of drops it
+                    for _ in range(repeats + (label == "warm")):
+                        start = time.perf_counter()
+                        subprocess.run(call, capture_output=True, check=False)  # noqa: S603
+                        best = min(best, time.perf_counter() - start)
+                    times.append(best)
+                print(f"| {checker} | {label} | {times[0]:.2f} | {times[1]:.2f} |")
+
+
 def main() -> None:
     """Print the environment and the table."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--kinds", type=int, nargs="+", default=list(DEFAULT_KINDS))
     parser.add_argument("--repeats", type=int, default=DEFAULT_REPEATS)
+    parser.add_argument(
+        "--user-file",
+        action="store_true",
+        help="time a user file on quantities and on `Uncertain` instead",
+    )
     arguments = parser.parse_args()
+    if arguments.user_file:
+        measure_user_files(arguments.repeats)
+        return
     checkers = [
         checker
         for checker in CHECKERS

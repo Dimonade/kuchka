@@ -13,12 +13,18 @@ from kuchka import Current
 from kuchka import Decibel
 from kuchka import DecibelWatt
 from kuchka import DeltaCelsius
+from kuchka import Energy
 from kuchka import Frequency
+from kuchka import Hertz
 from kuchka import LogarithmicRatio
 from kuchka import Metre
+from kuchka import Ohm
+from kuchka import Percent
+from kuchka import Power
 from kuchka import PowerLevel
 from kuchka import Proportion
 from kuchka import Ratio
+from kuchka import Resistance
 from kuchka import Second
 from kuchka import Temperature
 from kuchka import TemperatureDelta
@@ -50,16 +56,31 @@ length = plus_minus(Metre(3), Metre(1))
 period = plus_minus(Second(2), Second(1))
 proportion = plus_minus(Ratio(2), Ratio(1))
 product = voltage * current
-assert_type(product, Uncertain[LinearQuantity])
-assert_type(voltage * Ampere(2), Uncertain[LinearQuantity])
-assert_type(Volt(2) * current, Uncertain[LinearQuantity])
-assert_type(voltage / current, Uncertain[LinearQuantity])
-assert_type(voltage / Ampere(2), Uncertain[LinearQuantity])
-assert_type(Volt(2) / current, Uncertain[LinearQuantity])
-assert_type(product * period, Uncertain[LinearQuantity])
-assert_type(abs(product), Uncertain[LinearQuantity])
-assert_type(product.nominal, LinearQuantity)
-assert_type(product.uncertainty, LinearQuantity)
+assert_type(product, Uncertain[Power])
+assert_type(current * voltage, Uncertain[Power])
+assert_type(voltage * Ampere(2), Uncertain[Power])
+assert_type(Volt(2) * current, Uncertain[Power])
+assert_type(Ampere(2) * voltage, Uncertain[Power])
+assert_type(voltage / current, Uncertain[Resistance])
+assert_type(voltage / Ohm(10), Uncertain[Current])
+assert_type(Volt(2) / current, Uncertain[Resistance])
+assert_type(product * period, Uncertain[Energy])
+assert_type(voltage / voltage, Uncertain[Proportion])
+assert_type(voltage / Volt(2), Uncertain[Proportion])
+assert_type(Volt(2) / voltage, Uncertain[Proportion])
+assert_type(voltage * Percent(50), Uncertain[Voltage])
+assert_type(Percent(50) * voltage, Uncertain[Voltage])
+assert_type(voltage / Percent(50), Uncertain[Voltage])
+assert_type(abs(product), Uncertain[Power])
+assert_type(product.nominal, Power)
+assert_type(product.uncertainty, Power)
+
+exponent = len("abc")
+assert_type(voltage**exponent, Uncertain[LinearQuantity])
+linear = voltage**exponent
+assert_type(linear * current, Uncertain[LinearQuantity])
+assert_type(linear / period, Uncertain[LinearQuantity])
+assert_type(linear + linear, Uncertain[LinearQuantity])
 assert_type(1 / period, Uncertain[Frequency])
 assert_type(voltage**0, Uncertain[Proportion])
 assert_type(voltage**1, Uncertain[Voltage])
@@ -107,7 +128,7 @@ _multiply_angle_linear = angle * voltage  # type: ignore[operator]  # ty: ignore
 _multiply_linear_angle = voltage * angle  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _multiply_ratios = ratio * ratio  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _divide_angles = angle / angle  # type: ignore[operator]  # ty: ignore[unsupported-operator]
-_divide_points = temperature / temperature  # type: ignore[operator, misc]  # ty: ignore[unsupported-operator]
+_divide_points = temperature / temperature  # type: ignore[misc]  # ty: ignore[unsupported-operator]
 _divide_ratio_linear = ratio / voltage  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _reciprocal_voltage = 1 / voltage  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _reciprocal_angle = 1 / angle  # type: ignore[operator]  # ty: ignore[unsupported-operator]
@@ -115,7 +136,8 @@ _power_angle = angle**2  # type: ignore[operator]  # ty: ignore[unsupported-oper
 _power_point = temperature**2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _power_ratio = ratio**2  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _power_float = voltage**1.5  # type: ignore[operator]  # ty: ignore[unsupported-operator]
-_power_unrepresentable = voltage**3  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_unrelated_product = plus_minus(Hertz(1), Hertz(1)) * period  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+_add_exact_other = voltage + Ampere(1)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 
 # The imported type is used to ensure no checker widens the mismatched addition.
 wrong: Uncertain[Current] = voltage  # type: ignore[assignment]  # ty: ignore[invalid-assignment]

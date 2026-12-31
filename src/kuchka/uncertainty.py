@@ -1011,19 +1011,6 @@ class Uncertain(_UncertainOperators[_Q], Generic[_Q]):
             return _product(self._nominal, self._uncertainty, other, None)
         return NotImplemented
 
-    def _rmul(self, other: object) -> Any:  # noqa: ANN401 -- may be NotImplemented
-        """Multiply an exact number or quantity on the left by this `Uncertain`."""
-        if isinstance(other, Numeric):
-            nominal_any: Any = self._nominal
-            nominal = _require_quantity(
-                other * nominal_any, "multiply", other, self._nominal
-            )
-            factor = to_exact(other)
-            return _construct(nominal, _scaled_uncertainty(self._uncertainty, factor))
-        if isinstance(other, ScalarQuantity):
-            return _product(other, None, self._nominal, self._uncertainty)
-        return NotImplemented
-
     def _truediv(self, other: object) -> Any:  # noqa: ANN401 -- may be NotImplemented
         """Divide by a plain number, an exact quantity, or another `Uncertain`."""
         if isinstance(other, Numeric):
@@ -1091,7 +1078,6 @@ class Uncertain(_UncertainOperators[_Q], Generic[_Q]):
         "__rsub__": _rsub,
         "__neg__": _neg,
         "__mul__": _mul,
-        "__rmul__": _rmul,
         "__truediv__": _truediv,
         "__rtruediv__": _rtruediv,
         "__pow__": _pow,

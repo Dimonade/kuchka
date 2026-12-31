@@ -118,7 +118,8 @@ A checker cannot infer that a voltage times a current is a power from the dimens
 - The constructor and `plus_minus` take a type variable constrained to every quantity type that is its own uncertainty type, which the generator writes out, so `plus_minus(Volt(5), Ampere(1))` is an error.
   A bound would not do: a checker joins a voltage and a current to `LinearQuantity`, and a constraint is never joined.
   The constructor is `__new__`, because `ty` reads the class again from the arguments of an `__init__`.
-- `+`, `-`, and negation are generated into the mixin with the other operators, including the point-and-difference overloads such as `Temperature - Temperature -> TemperatureDelta`. `abs` is written by hand on `Uncertain`.
+- `+`, `-`, and negation are generated into the mixin with the other operators, including the point-and-difference overloads such as `Temperature - Temperature -> TemperatureDelta`, since written by hand their overload sets are past the limit at which `mypy` reports `performance-limit`. `abs` is written by hand on `Uncertain`.
+- A product or quotient with no registered type is an error to every checker. `v ** n` with an `int` that is no literal is an `Uncertain[LinearQuantity]`, as it is for a quantity, so an unregistered literal power such as `Volt ** 3` is refused at run time only.
 - Before U-5 adds `Uncertain` to `CONTAINERS`, a small preparatory patch to `tools/generate_overloads.py` extends `Container` for the non-linear shapes `Uncertain` holds (which `Vector` and `QuantityArray` do not): per-kind `Numeric` scaling instead of blanket `-> Self` (which would falsely accept `Uncertain[Temperature] * 2`), non-linear types in `kinds`/`operands` and `Table` entries (such as `LogarithmicRatio / LogarithmicRatio -> Proportion`) with a `ScalarQuantity` mixin `TypeVar`, `Uncertain`'s `0`/`1`/`-1`/`Proportion ** int` power forms, and separate toggling of `Uncertain <op> Q` vs reflected `Q <op> Uncertain`.
 
 ### What a spike measured
@@ -149,8 +150,10 @@ The cost on `kuchka` itself comes from `mypy` comparing overloads of one method 
 ### Policy
 
 - The policy follows [Tooling guarantees](../concepts/tooling_guarantees.md): held checkers (newest `ty`, `mypy`, and `pyright`) enforce every claim except the documented checker gaps; older kept releases down to the `typing-min` floor (`mypy` 1.11) may be weaker (missing a refusal where the runtime still raises) and never wrong (never refusing valid code or crashing), and must accept all valid `Uncertain` code. A floor never removes a feature.
-- The generated mixin lives in `kuchka._uncertain_operators` and is listed in `[[tool.mypy.overrides]]` with `ignore_errors = true` in `pyproject.toml` (held to `CONTAINERS` by `tests/contract/test_generated_operators_are_left_out_of_mypy.py`). `ty` and `pyright` check the generated module in full, and `mypy --strict` checks `src/kuchka/uncertainty.py` against its types. The parallel Vectors and Arrays epics also add entries to `CONTAINERS` and `[[tool.mypy.overrides]]`, so U-5 coordinates merges there.
-- The budget in `benchmarks/typecheck.py` is hard: **at most 1 s over a user file's baseline on any checker** (and `mypy --strict src/kuchka` stays fast with the generated module left out). Because `pyright` took `+1.2 s` at 5,500 overloads above and `+2.2 s` at 6,600 overloads, U-5 will likely need to drop the reflected `Q <op> Uncertain` forms first (and `Uncertain <op> Q` too if still over 1 s), keeping `Uncertain <op> Uncertain`.
+- The generated mixin lives in `kuchka._uncertain_operators` and is listed in `[[tool.mypy.overrides]]` with `ignore_errors = true` in `pyproject.toml`. `ty`, `pyright`, and `pyrefly` check the generated module in full, and `mypy --strict` checks `src/kuchka/uncertainty.py` against its types.
+- Every operator is declared per type. A generic overload with a constrained type variable on `self` is not used, because `mypy` does not enforce the constraint there and accepts invalid code.
+- `*` is the same in either order, so `__rmul__` is `__mul__` and costs no overloads.
+- **Open: the time budget.** The target was at most 1 s over a user file's baseline on every checker. `ty`, `mypy`, and `pyrefly` are within it. `pyright` is not: it pays for every overload of each operator a file uses. Dropping the forms with an exact operand recovers well under half of the excess and loses `v / Ohm(10)`, so every form is kept. `uv run python benchmarks/typecheck.py --user-file` measures it.
 
 ## Display
 
@@ -220,7 +223,7 @@ The module is not exported from `kuchka` until the last ticket.
 - The wrapper is outside `Q`, with no implicit conversion in either direction, and an exact operand counts as having no uncertainty.
 - Every shape is covered, `abs` ships for linear and pure logarithmic quantities with a constrained `self`, and every operation refused by `Q` (including arithmetic on `Angle` and points) is refused on `Uncertain[Q]`.
 - The propagation is exact where it can be, uses the active `Decimal` context for an irrational root, and compares `(nominal, uncertainty)` `Fraction`s exactly under `==` and `hash`.
-- The product, quotient, and power overloads live in generated `kuchka._uncertain_operators` (`ignore_errors = true` in `mypy`, checked in full by `ty` and `pyright`, within +1 s user-file budget), under the _weaker, never wrong_ policy in `docs/concepts/tooling_guarantees.md`.
+- The operator overloads live in generated `kuchka._uncertain_operators` (`ignore_errors = true` in `mypy`, checked in full by `ty`, `pyright`, and `pyrefly`), under the _weaker, never wrong_ policy in `docs/concepts/tooling_guarantees.md`.
 - The display follows the GUM (positional `g` showing 2 significant digits of the uncertainty by default, `.Ng` for `N` significant digits, `.Nf` for `N` decimal places, carry read from the rounded uncertainty, full-precision nominal alongside `0` when uncertainty is zero, and point uncertainties scaled into steps of the nominal's unit), paired with `format_parts`, `unit`, `to`, and `auto_scale`.
 - The integrations ship together, behind one text form.
 - The module is not exported from `kuchka` before the last ticket.
