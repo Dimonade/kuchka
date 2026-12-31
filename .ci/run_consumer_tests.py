@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -18,11 +20,30 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 CONSUMER_ROOT = REPOSITORY_ROOT / ".ci" / "consumer"
 CONSUMER_PROJECT = CONSUMER_ROOT / "pyproject.toml"
 TYPING_CHECKS = CONSUMER_ROOT / "typing_checks"
+UNCERTAINTY_CHECKS = CONSUMER_ROOT / "uncertainty_checks"
 
 # The checkers the consumer code is checked with, at the versions `uv.lock` holds.
-MYPY = "mypy==2.4.0"
+MYPY = "mypy==2.5.0"
 PYRIGHT = "pyright==1.1.414"
 PYREFLY = "pyrefly==1.5.3"
+TY = "ty==1.4.0"
+
+
+def consumer_env() -> dict[str, str]:
+    """Prevent developer import and environment overrides from shadowing the wheel."""
+    excluded = {
+        "MYPYPATH",
+        "PYTHONHOME",
+        "PYTHONPATH",
+        "UV_PROJECT",
+        "UV_PROJECT_ENVIRONMENT",
+        "VIRTUAL_ENV",
+    }
+    return {
+        name: value
+        for name, value in os.environ.items()
+        if name.upper() not in excluded
+    }
 
 
 def run_step(
@@ -37,12 +58,13 @@ def run_step(
 
     # Commands are constructed internally from trusted executables and arguments.
     # Dynamic arguments are generated filesystem paths.
-    subprocess.run(  # noqa: S603
-        command,
-        cwd=working_directory,
-        check=True,
-        shell=False,
+    start = time.perf_counter()
+    result = subprocess.run(  # noqa: S603
+        command, cwd=working_directory, env=consumer_env(), check=False
     )
+    outcome = "passed" if result.returncode == 0 else f"failed ({result.returncode})"
+    print(f"{description}: {outcome} in {time.perf_counter() - start:.2f}s", flush=True)
+    result.check_returncode()
 
 
 def consumer_python(consumer_directory: Path) -> str:
@@ -58,6 +80,7 @@ def consumer_python(consumer_directory: Path) -> str:
             "import sys; print(sys.executable)",
         ],
         cwd=consumer_directory,
+        env=consumer_env(),
         check=True,
         capture_output=True,
         text=True,
@@ -65,49 +88,32 @@ def consumer_python(consumer_directory: Path) -> str:
     return result.stdout.strip()
 
 
-def run_typing_checks(consumer_directory: Path) -> None:
+def run_typing_checks(consumer_directory: Path, *, uncertainty: bool) -> None:
     """Type-check consumer code against the installed distribution.
 
     `good.py` must pass as written, and every line of `bad.py` carries a
     `# type: ignore` that the checkers report when the line stops being an error.
     """
     python = consumer_python(consumer_directory)
-
-    run_step(
-        "Type-check the consumer code with mypy",
-        [
-            "uvx",
-            "--from",
-            MYPY,
-            "mypy",
-            "--strict",
-            "--python-executable",
-            python,
-            str(TYPING_CHECKS / "good.py"),
-            str(TYPING_CHECKS / "bad.py"),
-        ],
-        working_directory=consumer_directory,
+    directory = consumer_directory / "typing_checks"
+    shutil.copytree(TYPING_CHECKS, directory)
+    optional = (
+        ["uncertainty_good.py", "uncertainty_bad.py", "uncertainty_isolation_bad.py"]
+        if uncertainty
+        else []
     )
-    run_step(
-        "Type-check the consumer code with pyright",
-        [
-            "uvx",
-            "--from",
-            PYRIGHT,
+    files = ["good.py", "bad.py", *optional]
+    commands = {
+        MYPY: ["mypy", "--strict", "--python-executable", python, *files],
+        PYRIGHT: [
             "pyright",
             "--pythonpath",
             python,
             "--project",
-            str(TYPING_CHECKS / "pyrightconfig.json"),
+            "pyrightconfig.json",
+            *files,
         ],
-        working_directory=consumer_directory,
-    )
-    run_step(
-        "Type-check the consumer code with pyrefly",
-        [
-            "uvx",
-            "--from",
-            PYREFLY,
+        PYREFLY: [
             "pyrefly",
             "check",
             "--preset",
@@ -116,8 +122,52 @@ def run_typing_checks(consumer_directory: Path) -> None:
             "unused-type-ignore",
             "--python-interpreter-path",
             python,
-            str(TYPING_CHECKS / "good.py"),
-            str(TYPING_CHECKS / "bad.py"),
+            *files,
+        ],
+        # Core bad.py exercises the documented mixed-kind Self gap in ty.
+        TY: [
+            "ty",
+            "check",
+            "--python",
+            python,
+            "--error",
+            "unused-ignore-comment",
+            "good.py",
+            *optional,
+        ],
+    }
+    failed = []
+    for requirement, command in commands.items():
+        try:
+            run_step(
+                f"Check consumer typing with {requirement}",
+                ["uvx", "--from", requirement, *command],
+                working_directory=directory,
+            )
+        except subprocess.CalledProcessError:
+            failed.append(requirement)
+    if failed:
+        msg = f"Consumer typing failed: {', '.join(failed)}"
+        raise RuntimeError(msg)
+
+
+def run_runtime_checks(consumer_directory: Path, tests: Path, description: str) -> None:
+    """Run a group of isolated standard-library runtime tests."""
+    run_step(
+        description,
+        [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "-m",
+            "unittest",
+            "discover",
+            "--start-directory",
+            str(tests),
+            "--pattern",
+            "test_*.py",
+            "--verbose",
         ],
         working_directory=consumer_directory,
     )
@@ -167,6 +217,7 @@ def run_consumer_tests(
             CONSUMER_PROJECT,
             consumer_directory / "pyproject.toml",
         )
+        wheel = None
 
         if source == "pypi":
             requirement = f"kuchka=={version}" if version else "kuchka"
@@ -217,27 +268,25 @@ def run_consumer_tests(
         )
 
         # Execute the consumer contract tests.
-        run_step(
-            "Run consumer contract tests",
-            [
-                "uv",
-                "run",
-                "python",
-                "-I",
-                "-m",
-                "unittest",
-                "discover",
-                "--start-directory",
-                str(CONSUMER_ROOT),
-                "--pattern",
-                "test_*.py",
-                "--verbose",
-            ],
-            working_directory=consumer_directory,
+        run_runtime_checks(
+            consumer_directory,
+            CONSUMER_ROOT,
+            "Run core consumer runtime contracts",
         )
 
         if typing:
-            run_typing_checks(consumer_directory)
+            if wheel is not None:
+                run_step(
+                    "Install the NumPy extra from the same wheel",
+                    ["uv", "add", f"kuchka[numpy] @ {wheel.as_uri()}"],
+                    working_directory=consumer_directory,
+                )
+                run_runtime_checks(
+                    consumer_directory,
+                    UNCERTAINTY_CHECKS,
+                    "Run NumPy and uncertainty consumer runtime contracts",
+                )
+            run_typing_checks(consumer_directory, uncertainty=wheel is not None)
 
 
 def main() -> int:
@@ -259,7 +308,7 @@ def main() -> int:
     parser.add_argument(
         "--typing",
         action="store_true",
-        help="Also type-check consumer code against the installed distribution.",
+        help="Also check consumer typing; wheel mode also exercises the NumPy extra.",
     )
 
     arguments = parser.parse_args()

@@ -77,9 +77,13 @@ jobs:
         run: uv run tox -e "$TOX_ENV"
 
   consumer-wheel:
-    name: Consumer of the built wheel
-    runs-on: ubuntu-latest
+    name: Built-wheel runtime and typing on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     env:
       UV_PYTHON: "3.11"
     steps:
@@ -89,8 +93,8 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.7"
-      - name: Install the wheel into an independent project, test it, and type-check against it
-        run: python3 .ci/run_consumer_tests.py wheel --typing
+      - name: Check core, NumPy, and uncertainty from an installed wheel
+        run: uv run --no-project python .ci/run_consumer_tests.py wheel --typing
 
   consumer-matrix:
     name: Consumer on ${{ matrix.os }} with Python ${{ matrix.python }}
