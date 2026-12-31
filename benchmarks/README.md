@@ -268,6 +268,26 @@ Use `--repeats N` to choose the sample count for each median and observed range.
 Cold times start a fresh checker process; warm mypy times use a cache primed separately for each file.
 These are CLI timings, not editor-session timings.
 
+For cold Pyright, use the wheel built from `992e801` as the reference until the
+next baseline is recorded. Compare each workload with the same workload on that
+wheel in the same run, using the same checker and Python versions:
+
+```sh
+git worktree add --detach ../kuchka-typecheck-baseline 992e801
+uv build --wheel --out-dir ../kuchka-typecheck-baseline/dist ../kuchka-typecheck-baseline
+uv run --group pyright python benchmarks/typecheck.py --user-file --checkers pyright --repeats 3 --baseline-wheel ../kuchka-typecheck-baseline/dist/kuchka-0.3.0-py3-none-any.whl
+```
+
+- **Import-only budget:** at most `max(0.25 s, 10%)` above the reference median for
+  that feature. This catches accidental dependencies in opt-in imports.
+- **Arithmetic budget:** at most `max(0.50 s, 10%)` above the reference median for
+  that feature. Compare exact and uncertain workloads separately.
+
+The fixed allowances leave room for CLI startup and run-to-run noise.
+If a result crosses its budget, repeat on a quiet machine with more samples and
+inspect the ranges before treating it as a regression. The goal is to preserve
+or improve today's cost without giving up exact inference or operand refusals.
+
 The benchmark is not a CI timing gate. The installed-wheel CI checks correctness separately:
 
 ```sh

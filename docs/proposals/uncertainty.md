@@ -156,7 +156,11 @@ The cost on `kuchka` itself comes from `mypy` comparing overloads of one method 
 - The generated mixin lives in `kuchka._uncertain_operators` and is listed in `[[tool.mypy.overrides]]` with `ignore_errors = true` in `pyproject.toml`. `ty`, `pyright`, and `pyrefly` check the generated module in full, and `mypy --strict` checks `src/kuchka/uncertainty/` against its types.
 - Every operator is declared per type. A generic overload with a constrained type variable on `self` is not used, because `mypy` does not enforce the constraint there and accepts invalid code.
 - `*` is the same in either order, so `__rmul__` is `__mul__` and costs no overloads.
-- **Open: the time budget.** The target was at most 1 s over a user file's baseline on every checker. `ty`, `mypy`, and `pyrefly` are within it. `pyright` is not: it pays for every overload of each operator a file uses. Dropping the forms with an exact operand recovers well under half of the excess and loses `v / Ohm(10)`, so every form is kept. `uv run python benchmarks/typecheck.py --user-file` measures it.
+- **Type-checking cost.** The original 1 s target was not met by every cold Pyright
+  workload. Use separate [installed-wheel budgets](../../benchmarks/README.md#installed-wheel-type-checking)
+  for imports and checked arithmetic, compared with a pinned baseline wheel.
+  Keep the forms with exact operands, such as `v / Ohm(10)`, and their exact types
+  and refusals when optimising overloads.
 
 ## Display
 

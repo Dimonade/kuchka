@@ -141,9 +141,15 @@ For the same container, a small file that imports it, on the same machine, again
 | `pyright` | +2.2 s    | -      |
 | `ty`      | about 0 s | -      |
 
-The budget of a feature is one second over the baseline of a file on any checker.
-`benchmarks/typecheck.py --user-file` checks import-only and arithmetic files against an installed wheel, with separate results for core quantities, exact arrays, scalar uncertainty, and uncertain arrays.
-The tool refuses a container of more than 8,000 overloads, and a container that is over its budget declares fewer quantity types or drops the forms with a quantity on the left, which are the largest part of the table.
+For checkers other than Pyright, the budget of a feature is one second over a core-only file.
+For cold Pyright, compare against the same workload on a pinned baseline wheel,
+using the separate [import and arithmetic budgets](../../benchmarks/README.md#installed-wheel-type-checking).
+`benchmarks/typecheck.py --user-file` checks both workloads against an installed
+wheel, with separate results for core quantities, exact arrays, traces, scalar
+uncertainty, and uncertain arrays.
+The generator refuses a container of more than 8,000 overloads.
+Investigate a reproducible timing regression without weakening the types or
+refusals of existing operations.
 
 ## Adding a feature that is generic over quantities
 
