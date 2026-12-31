@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import operator
 import pickle
 from fractions import Fraction
 from typing import Any
@@ -13,6 +14,7 @@ from kuchka import MeasurementError
 from kuchka import Metre
 from kuchka import Millimetre
 from kuchka import Newton
+from kuchka import Ratio
 from kuchka import Second
 from kuchka import Vector2
 from kuchka import Vector3
@@ -100,6 +102,25 @@ def test_arity_and_kind_are_kept() -> None:
     assert isinstance(reading, UncertainVector3)
     with pytest.raises(TypeError, match="axes"):
         reading + plus_minus(Vector2(Metre(1), Metre(1)), Metre(1))  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+
+
+@pytest.mark.parametrize(
+    ("exact", "spread"),
+    [
+        (Vector2(Metre(3), Metre(4)), Vector2(Metre(1), Metre(1))),
+        (ARM, Vector3(Metre(1), Metre(1), Metre(1))),
+    ],
+)
+def test_projected_vectors_keep_their_arity_and_do_not_mix_with_uncertain_scalars(
+    exact, spread
+) -> None:
+    reading = plus_minus(exact, Metre(1))
+    assert reading.nominal == exact
+    assert reading.uncertainty == spread
+    gain = plus_minus(Ratio(1), Ratio(0.1))
+    for left, right in ((gain, reading.nominal), (reading.nominal, gain)):
+        with pytest.raises(TypeError, match="unsupported operand"):
+            operator.mul(left, right)
 
 
 def test_an_ordering_is_refused() -> None:

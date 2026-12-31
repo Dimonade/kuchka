@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.base import UnitDef
 
 _LinearT = TypeVar("_LinearT", bound=LinearQuantity)
+_VectorT = TypeVar("_VectorT", bound="Vector2[Any] | Vector3[Any]")
 
 _OPERATORS: dict[str, Callable[[Any, Any], Any]] = {
     "__mul__": operator.mul,
@@ -74,7 +75,7 @@ def _size(left: Any, right: Any, value: Any) -> Fraction:  # noqa: ANN401
     return abs(cast("Fraction", term._canonical_magnitude()))  # noqa: SLF001
 
 
-class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
+class _UncertainVector(ElementwiseContainer, Generic[_LinearT, _VectorT]):
     """What `UncertainVector2` and `UncertainVector3` share."""
 
     __slots__ = ("_components",)
@@ -267,14 +268,18 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
         return cast("Uncertain[_LinearT]", build(nominal, uncertainty))
 
     @property
-    def nominal(self) -> Any:  # noqa: ANN401
+    def nominal(self) -> _VectorT:
         """The measured vector."""
-        return self._vector([part.nominal for part in self._components])
+        return cast(
+            "_VectorT", self._vector([part.nominal for part in self._components])
+        )
 
     @property
-    def uncertainty(self) -> Any:  # noqa: ANN401
+    def uncertainty(self) -> _VectorT:
         """The standard uncertainty of each component, as a vector."""
-        return self._vector([part.uncertainty for part in self._components])
+        return cast(
+            "_VectorT", self._vector([part.uncertainty for part in self._components])
+        )
 
     def to(self, unit: UnitDef) -> Self:
         """Return an equal vector that displays in `unit`."""
@@ -301,7 +306,7 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
     def __eq__(self, other: object) -> bool:
         if type(other) is not type(self):
             return NotImplemented
-        return self._components == cast("_UncertainVector[Any]", other)._components
+        return self._components == cast("_UncertainVector[Any, Any]", other)._components
 
     @override
     def __hash__(self) -> int:
@@ -332,7 +337,7 @@ class _UncertainVector(ElementwiseContainer, Generic[_LinearT]):
 
 @final
 class UncertainVector2(
-    _UncertainVector[_LinearT], _UncertainVector2Operators[_LinearT]
+    _UncertainVector[_LinearT, Vector2[_LinearT]], _UncertainVector2Operators[_LinearT]
 ):
     """A `Vector2` with a standard uncertainty on each component.
 
@@ -378,7 +383,7 @@ class UncertainVector2(
 
 @final
 class UncertainVector3(
-    _UncertainVector[_LinearT], _UncertainVector3Operators[_LinearT]
+    _UncertainVector[_LinearT, Vector3[_LinearT]], _UncertainVector3Operators[_LinearT]
 ):
     """A `Vector3` with a standard uncertainty on each component.
 
