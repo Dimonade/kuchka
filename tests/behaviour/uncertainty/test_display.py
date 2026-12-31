@@ -33,8 +33,8 @@ from kuchka import Minute
 from kuchka import Second
 from kuchka import Volt
 from kuchka.uncertainty import Uncertain
-from kuchka.uncertainty import _UnitOf
 from kuchka.uncertainty import plus_minus
+from kuchka.uncertainty._descriptors import _UnitOf
 from kuchka.units import AMPERE
 from kuchka.units import ARCMINUTE
 from kuchka.units import BEL

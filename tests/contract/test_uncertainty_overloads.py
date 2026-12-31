@@ -18,7 +18,7 @@ from kuchka.uncertainty import Uncertain
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-MODULE = Path(uncertainty.__file__).with_name("_uncertain_operators.py")
+MODULE = Path(uncertainty.__file__).parents[1] / "_uncertain_operators.py"
 OPERATORS = {"__mul__": operator.mul, "__truediv__": operator.truediv}
 
 

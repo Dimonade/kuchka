@@ -111,7 +111,7 @@ Under [Tooling guarantees](../concepts/tooling_guarantees.md), `ty` and `pyright
 ### How
 
 A checker cannot infer that a voltage times a current is a power from the dimensions, so each product is declared as an overload.
-`tools/generate_overloads.py` writes the operator overloads from the registry into a mixin module of their own (`kuchka._uncertain_operators`), and `Uncertain` derives from `_UncertainOperators[_Q]` and implements `_operate(method, other)`, keeping the hand-written `src/kuchka/uncertainty.py` small and under `mypy --strict`.
+`tools/generate_overloads.py` writes the operator overloads from the registry into a mixin module of their own (`kuchka._uncertain_operators`), and `Uncertain` derives from `_UncertainOperators[_Q]` and implements `_operate(method, other)`, keeping the hand-written `src/kuchka/uncertainty/` small and under `mypy --strict`.
 
 - `Uncertain` is invariant in `Q`. On `mypy` and `pyright`, `Uncertain[Voltage] + Uncertain[Current]` is an error and not a join to `LinearQuantity`. Note the `ty` 1.x gap in [Tooling guarantees](../concepts/tooling_guarantees.md): anywhere an operator types its operand as `Self`, `ty` reads `Self` from the argument and accepts mixed kinds, so contract tests hold `ty` with a strict `xfail` rather than claiming every checker refuses a `Self`-typed mixed pair.
 - `.uncertainty` is typed by a descriptor with overloaded `__get__`: the delta type for a point `Q`, and `Q` for the rest.
@@ -150,7 +150,7 @@ The cost on `kuchka` itself comes from `mypy` comparing overloads of one method 
 ### Policy
 
 - The policy follows [Tooling guarantees](../concepts/tooling_guarantees.md): held checkers (newest `ty`, `mypy`, and `pyright`) enforce every claim except the documented checker gaps; older kept releases down to the `typing-min` floor (`mypy` 1.11) may be weaker (missing a refusal where the runtime still raises) and never wrong (never refusing valid code or crashing), and must accept all valid `Uncertain` code. A floor never removes a feature.
-- The generated mixin lives in `kuchka._uncertain_operators` and is listed in `[[tool.mypy.overrides]]` with `ignore_errors = true` in `pyproject.toml`. `ty`, `pyright`, and `pyrefly` check the generated module in full, and `mypy --strict` checks `src/kuchka/uncertainty.py` against its types.
+- The generated mixin lives in `kuchka._uncertain_operators` and is listed in `[[tool.mypy.overrides]]` with `ignore_errors = true` in `pyproject.toml`. `ty`, `pyright`, and `pyrefly` check the generated module in full, and `mypy --strict` checks `src/kuchka/uncertainty/` against its types.
 - Every operator is declared per type. A generic overload with a constrained type variable on `self` is not used, because `mypy` does not enforce the constraint there and accepts invalid code.
 - `*` is the same in either order, so `__rmul__` is `__mul__` and costs no overloads.
 - **Open: the time budget.** The target was at most 1 s over a user file's baseline on every checker. `ty`, `mypy`, and `pyrefly` are within it. `pyright` is not: it pays for every overload of each operator a file uses. Dropping the forms with an exact operand recovers well under half of the excess and loses `v / Ohm(10)`, so every form is kept. `uv run python benchmarks/typecheck.py --user-file` measures it.

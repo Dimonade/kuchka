@@ -832,7 +832,7 @@ def tidy(text: str, path: Path) -> str:
     return text
 
 
-UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty.py"
+UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty" / "_types.py"
 UNCERTAINTY_REGION = f"{BEGIN} uncertainty types"
 UNCERTAINTY_OPERATORS = "kuchka._uncertain_operators"
 """The generated module that holds the operators of `Uncertain`."""

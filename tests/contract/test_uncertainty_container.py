@@ -13,10 +13,10 @@ from typing import get_overloads
 import pytest
 
 from kuchka import InvalidMeasurementError
-from kuchka.uncertainty import _S
 from kuchka.uncertainty import Uncertain
-from kuchka.uncertainty import _UncertaintyOf
 from kuchka.uncertainty import plus_minus
+from kuchka.uncertainty._descriptors import _UncertaintyOf
+from kuchka.uncertainty._types import _S
 from tests.support.kinds import QUANTITY_TYPES
 from tests.support.kinds import TYPE_IDS
 from tests.support.kinds import sample_of
