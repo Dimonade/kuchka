@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 from typing import Any
@@ -22,7 +23,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.base import ScalarQuantity
     from kuchka.uncertainty._types import _Q
 
-_SEPARATORS = ("±", "+/-")
+_SEPARATOR = re.compile(r"±|\+/-")
 _KEYS = ("value", "unit", "uncertainty")
 
 
@@ -71,19 +72,22 @@ def _expectation(kind: type[ScalarQuantity[Any]]) -> str:
 
 def _split(text: str, kind: type[ScalarQuantity[Any]], name: str) -> tuple[str, str]:
     """Split `text` at its one `±` or `+/-`."""
-    for separator in _SEPARATORS:
-        text = text.replace(separator, "\0")
-    parts = [part.strip() for part in text.split("\0")]
-    if len(parts) != 2 or not all(parts):  # noqa: PLR2004 -- a value and its spread
-        msg = (
-            f"an {name} is a value and an uncertainty, each with its unit, as "
-            f"{_expectation(kind)}."
-        )
-        raise ParseError(msg)
-    return parts[0], parts[1]
+    separator = _SEPARATOR.search(text)
+    if separator is not None:
+        first = text[: separator.start()].strip()
+        second = text[separator.end() :].strip()
+        if first and second and _SEPARATOR.search(second) is None:
+            return first, second
+    msg = (
+        f"an {name} is a value and an uncertainty, each with its unit, as "
+        f"{_expectation(kind)}."
+    )
+    raise ParseError(msg)
 
 
-def _fields(data: Mapping[Any, Any], name: str) -> tuple[object, object]:
+def _fields(
+    data: Mapping[object, object], name: str
+) -> tuple[dict[str, object], object]:
     """Return the value, as a mapping of its own, and the uncertainty of `data`."""
     extra = [key for key in data if key not in _KEYS]
     absent = [key for key in ("value", "uncertainty") if data.get(key) is None]
@@ -95,9 +99,11 @@ def _fields(data: Mapping[Any, Any], name: str) -> tuple[object, object]:
             f"{', '.join(wrong)} in {data!r}."
         )
         raise ParseError(msg)
-    return {key: data[key] for key in ("value", "unit") if key in data}, data[
-        "uncertainty"
-    ]
+    spread = data["uncertainty"]
+    if not isinstance(spread, Mapping):
+        msg = f"the uncertainty of {data!r} must be a mapping of 'value' and 'unit'."
+        raise ParseError(msg)
+    return {key: data[key] for key in ("value", "unit") if key in data}, spread
 
 
 def _part(

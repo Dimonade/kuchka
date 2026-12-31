@@ -116,8 +116,8 @@ A magnitude beyond the range of a `float`, or so small that a `float` would writ
 
 ## With a standard uncertainty
 
-`wire.dump` writes the nominal value and its uncertainty with their own units, separated by `±`.
-`wire.to_dict` writes the nominal `value` and `unit` and adds an `uncertainty` mapping with its own `value` and `unit`.
+`wire.dump` writes the nominal value and its uncertainty with their own units, separated by `±`. The reader also accepts `+/-`.
+`wire.to_dict` writes the nominal `value` and `unit` and adds an `uncertainty` mapping with its own `value` and `unit`. When reading a mapping, `uncertainty` must be a mapping too.
 To read either form, use the opt-in `kuchka.uncertainty.wire` readers and pass the nominal quantity type:
 
 ```python

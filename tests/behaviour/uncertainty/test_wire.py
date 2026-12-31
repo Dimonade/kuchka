@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import MappingProxyType
 from typing import Any
 
 import pytest
@@ -11,6 +12,8 @@ from kuchka import DeltaCelsius
 from kuchka import MeasurementError
 from kuchka import Millivolt
 from kuchka import ParseError
+from kuchka import Proportion
+from kuchka import Ratio
 from kuchka import Temperature
 from kuchka import UnknownUnitError
 from kuchka import Volt
@@ -43,6 +46,8 @@ def test_each_part_is_written_in_its_own_unit() -> None:
         "5 V ± ",
         "± 1 V",
         "5 V ± 1 V ± 1 V",
+        "5 V +/- 1 V ± 1 V",
+        "5 V\0 1 V",
         "5 V ± -1 V",
         "5 V +- 1 V",
         "5 V ± 1 A",
@@ -56,6 +61,36 @@ def test_each_part_is_written_in_its_own_unit() -> None:
 def test_what_is_no_reading_is_refused(bad: object) -> None:
     with pytest.raises(MeasurementError):
         uncertain_wire.load(bad, Voltage)
+
+
+@pytest.mark.parametrize("spread", ["1 V", Volt(1), 1, ["1", "V"]])
+def test_mapping_requires_the_uncertainty_to_be_a_mapping(spread: object) -> None:
+    data = {"value": "5", "unit": "V", "uncertainty": spread}
+    for read in (uncertain_wire.load, uncertain_wire.from_dict):
+        with pytest.raises(ParseError, match="must be a mapping"):
+            read(data, Voltage)
+
+
+def test_mapping_accepts_read_only_mappings() -> None:
+    data = MappingProxyType(
+        {
+            "value": "5",
+            "unit": "V",
+            "uncertainty": MappingProxyType({"value": "10", "unit": "mV"}),
+        }
+    )
+    assert uncertain_wire.from_dict(data, Voltage) == READING
+
+
+def test_unit_presence_policy_applies_to_both_parts() -> None:
+    data = {"value": "0.5", "uncertainty": {"value": "0.1"}}
+    with pytest.raises(ParseError, match="the value of"):
+        uncertain_wire.load(data, Proportion)
+    with pytest.raises(ParseError, match="the uncertainty of"):
+        uncertain_wire.load({**data, "unit": "1"}, Proportion)
+    assert uncertain_wire.load(data, Proportion, require_unit=False) == plus_minus(
+        Ratio(0.5), Ratio(0.1)
+    )
 
 
 def test_the_refusal_names_the_part() -> None:
