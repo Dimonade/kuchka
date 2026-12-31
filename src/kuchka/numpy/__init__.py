@@ -35,8 +35,24 @@ except ImportError as exc:  # pragma: no cover -- the package is for installs wi
     msg = "Install kuchka[numpy] to use array quantities"
     raise ImportError(msg) from exc
 
+from typing import TYPE_CHECKING
+
 from kuchka.numpy.quantity_array import QuantityArray
 from kuchka.numpy.trace import Rounding
 from kuchka.numpy.trace import Trace
 
-__all__ = ["QuantityArray", "Rounding", "Trace"]
+if TYPE_CHECKING:
+    from kuchka.numpy.uncertain_array import UncertainArray
+else:
+
+    def __getattr__(name: str) -> object:
+        """Load `UncertainArray` on first use, so arrays alone load no uncertainty."""
+        if name != "UncertainArray":
+            msg = f"module {__name__!r} has no attribute {name!r}"
+            raise AttributeError(msg)
+        from kuchka.numpy.uncertain_array import UncertainArray  # noqa: PLC0415
+
+        return UncertainArray
+
+
+__all__ = ["QuantityArray", "Rounding", "Trace", "UncertainArray"]

@@ -17,8 +17,14 @@ def with_uncertainty(nominal: object, uncertainty: Any) -> Any:  # noqa: ANN401
         return UncertainVector2(nominal, uncertainty)
     if isinstance(nominal, Vector3):
         return UncertainVector3(nominal, uncertainty)
+    if type(nominal).__name__ == "QuantityArray":
+        msg = (
+            "samples take their uncertainty as an array: "
+            "`kuchka.numpy.UncertainArray(samples, uncertainty)`."
+        )
+        raise InvalidMeasurementError(msg)
     msg = (
         f"a {type(nominal).__name__} takes no uncertainty: give one reading at a time, "
-        "such as a sample of a trace."
+        "such as a sample, or the values of a trace as an array."
     )
     raise InvalidMeasurementError(msg)

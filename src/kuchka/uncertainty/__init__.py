@@ -69,6 +69,13 @@ Vectors
 its uncertainty.
 The uncertainty is one vector, or one quantity for every component.
 
+Arrays
+------
+`kuchka.numpy.UncertainArray(samples, uncertainty)` holds a `QuantityArray` with one
+uncertainty for every sample or one for all of them.
+Its `sum` and `mean` take `correlated`, since an error the samples share, such as one
+calibration, does not average out.
+
 Display and unit conversion
 ---------------------------
 Formatting follows the GUM: by default (`repr`, `str`, `""`, `"g"`), the uncertainty is
