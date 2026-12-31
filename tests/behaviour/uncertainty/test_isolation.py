@@ -54,6 +54,7 @@ from kuchka import Voltage, Volt, wire
 wire.load("5 V", Voltage)
 wire.to_dict(Volt(5))
 assert "kuchka.uncertainty" not in sys.modules, "uncertainty imported by wire"
+assert "kuchka.internal.uncertain_wire" not in sys.modules
 """
 
 

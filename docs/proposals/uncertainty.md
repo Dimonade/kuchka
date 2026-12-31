@@ -212,7 +212,7 @@ The module is not exported from `kuchka` until the last ticket.
 | U-3    | Propagation of `*`, `/`, and integer powers, with exact operands                            | medium | U-2        |
 | U-4    | The display, rounding to the GUM, and unit conversion                                       | medium | U-1        |
 | U-5    | Static typing: `_uncertain_operators` mixin, pre-U-5 generator hooks, fixtures, 1 s budgets | large  | U-3        |
-| U-6    | `kuchka.wire`: text, mapping, and parsing                                                   | medium | U-4, U-5   |
+| U-6    | `kuchka.wire` writes text and mappings; `kuchka.uncertainty.wire` reads them                  | medium | U-4, U-5   |
 | U-7    | `kuchka.pydantic`                                                                           | medium | U-6        |
 | U-8    | `kuchka.msgspec`                                                                            | medium | U-6        |
 | U-9    | `kuchka.attrs`                                                                              | small  | U-6        |

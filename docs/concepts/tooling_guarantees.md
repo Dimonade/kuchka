@@ -75,6 +75,10 @@ A vector is not affected, because its class is generic and `ty` refuses `Vector3
 Before 2.2, `mypy` types `Vector3[Length]` as a call of the constructor, which refuses a valid annotation on `x: Vector3[Length] = wire.load(text, Vector3[Length])`.
 `parse`, `load`, and `from_dict` therefore also take any callable that returns a vector, and `mypy` then accepts a vector of another type read into the annotation.
 
+The uncertainty readers take the nominal quantity class (`Voltage`) instead of an
+overloaded generic constructor (`Uncertain[Voltage]`). This lets old mypy infer
+`Uncertain[Voltage]` from the target without relying on constructor overload order.
+
 A method that exists only for some quantity types, such as `abs` on a wrapper of a quantity, is declared with a `self` bound to what supports it: `def __abs__(self: Wrapper[_A]) -> Wrapper[_A]` with `_A` bound to `SupportsAbs[Any]`.
 `ty` and `pyright` refuse the wrapper of an `Angle` or a `Temperature`, and accept the wrapper of a `Voltage`.
 `mypy` accepts all of them on every release from 1.11 to 2.4.1, and the runtime raises for the two.

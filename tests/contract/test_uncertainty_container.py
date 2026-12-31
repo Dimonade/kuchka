@@ -115,8 +115,7 @@ def test_every_point_type_has_its_own_overload_on_the_constructor_and_plus_minus
 ):
     expected = {cls.__name__ for cls in POINT_TYPES}
 
-    # `_NoValue` is the overload that no call matches
-    assert _point_overloads_of(Uncertain.__new__, "nominal") - {"_NoValue"} == expected
+    assert _point_overloads_of(Uncertain.__new__, "nominal") == expected
     # the overloads for a vector are of containers, not of points
     containers = {
         "Vector2[_LinearT]",

@@ -18,6 +18,7 @@ from kuchka import Voltage
 from kuchka import wire
 from kuchka.uncertainty import Uncertain
 from kuchka.uncertainty import plus_minus
+from kuchka.uncertainty import wire as uncertain_wire
 
 READING = plus_minus(Volt(5), Millivolt(10))
 
@@ -54,34 +55,45 @@ def test_each_part_is_written_in_its_own_unit() -> None:
 )
 def test_what_is_no_reading_is_refused(bad: object) -> None:
     with pytest.raises(MeasurementError):
-        wire.load(bad, Uncertain[Voltage])
+        uncertain_wire.load(bad, Voltage)
 
 
 def test_the_refusal_names_the_part() -> None:
     with pytest.raises(UnknownUnitError, match="the uncertainty of"):
-        wire.load("20 °C ± 1 °C", Uncertain[Temperature])
+        uncertain_wire.load("20 °C ± 1 °C", Temperature)
     with pytest.raises(ParseError, match="the value of"):
-        wire.load("5 ± 1 V", Uncertain[Voltage])
+        uncertain_wire.load("5 ± 1 V", Voltage)
 
 
 def test_a_reading_of_another_type_is_refused() -> None:
     with pytest.raises(ParseError):
-        wire.load(READING, Uncertain[Temperature])
+        uncertain_wire.load(READING, Temperature)
     with pytest.raises(ParseError):
         wire.load(READING, Voltage)
-    assert wire.load(READING, Uncertain[Voltage]) is READING
+    assert uncertain_wire.load(READING, Voltage) is READING
 
 
-def test_the_quantity_type_has_to_be_named() -> None:
-    target: Any = Uncertain
-    with pytest.raises(TypeError, match=r"Uncertain\[Voltage\]"):
+@pytest.mark.parametrize("target", [Uncertain, Uncertain[Voltage], Volt])
+def test_the_nominal_quantity_type_has_to_be_named(target) -> None:
+    with pytest.raises(TypeError, match="not a quantity type"):
+        uncertain_wire.load("5 V ± 1 V", target)
+
+
+def test_exact_wire_does_not_read_an_uncertain_target() -> None:
+    target: Any = Uncertain[Voltage]
+    with pytest.raises(TypeError, match="not a quantity type"):
         wire.load("5 V ± 1 V", target)
 
 
 def test_another_unit_converts_as_to_does() -> None:
-    assert wire.to_dict(READING, unit="mV")["uncertainty"] == {
-        "value": "10",
+    assert wire.to_dict(READING, unit="V")["uncertainty"] == {
+        "value": "0.01",
+        "unit": "V",
+    }
+    assert wire.to_dict(READING, unit="mV") == {
+        "value": "5000",
         "unit": "mV",
+        "uncertainty": {"value": "10", "unit": "mV"},
     }
     point = plus_minus(Celsius(20), DeltaCelsius(1))
     assert wire.to_dict(point, unit="K") == {

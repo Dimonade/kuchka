@@ -130,11 +130,6 @@ def _binary(operation: Any, left: object, right: object) -> Uncertain[Any]:  # n
 
 
 @final
-class _NoValue:
-    """A type with no instances in use, for an overload that no call matches."""
-
-
-@final
 class Uncertain(ElementwiseContainer, _UncertainOperators[_Q], Generic[_Q]):
     """A quantity and its standard uncertainty.
 
@@ -218,10 +213,6 @@ class Uncertain(ElementwiseContainer, _UncertainOperators[_Q], Generic[_Q]):
     # NOTE: see `_UncertaintyOf` for why the point types are written out, and why the
     # constructor is `__new__`: a checker solves `_S` from the arguments of a `__new__`
     # and keeps it a constraint, where for an `__init__` it can read the class again.
-    # First on purpose, and matched by no call: an older mypy reads `Uncertain[Q]` as a
-    # value, as `wire.load` is given it, by what the first overload returns.
-    @overload
-    def __new__(cls, nominal: _NoValue, uncertainty: _NoValue) -> Uncertain[_Q]: ...
     @overload
     def __new__(
         cls, nominal: Temperature, uncertainty: TemperatureDelta

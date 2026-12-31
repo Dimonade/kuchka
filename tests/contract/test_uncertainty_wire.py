@@ -11,6 +11,7 @@ from hypothesis import strategies as st
 
 from kuchka import wire
 from kuchka.uncertainty import Uncertain
+from kuchka.uncertainty import wire as uncertain_wire
 from tests.support.kinds import QUANTITY_TYPES
 
 _EXACT = st.fractions(min_value=0, max_value=1000, max_denominator=1000)
@@ -30,17 +31,16 @@ def _assert_same(read: Any, written: Uncertain[Any]) -> None:  # noqa: ANN401
 
 
 def _round_trips(reading: Uncertain[Any]) -> None:
-    target: Any = Uncertain
-    target = target[type(reading.nominal)]
+    kind = type(reading.nominal)
     text = wire.dump(reading)
-    _assert_same(wire.load(text, target), reading)
-    _assert_same(wire.load(text.replace("±", "+/-"), target), reading)
+    _assert_same(uncertain_wire.load(text, kind), reading)
+    _assert_same(uncertain_wire.load(text.replace("±", "+/-"), kind), reading)
     for form in wire.ValueForm:
         try:
             data = wire.to_dict(reading, form=form)
         except ValueError:
             continue
-        read: Any = wire.from_dict(data, target)
+        read = uncertain_wire.from_dict(data, kind)
         if form is wire.ValueForm.Exact:
             _assert_same(read, reading)
         else:
