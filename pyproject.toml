@@ -140,6 +140,7 @@ module = [
   "kuchka.uncertainty._vector3_operators",
   "kuchka.numpy._array_operators",
   "kuchka.numpy._trace_operators",
+  "kuchka.numpy._uncertain_array_operators",
   "kuchka.vectors._vector2_operators",
   "kuchka.vectors._vector3_operators",
 ]

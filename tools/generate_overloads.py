@@ -396,6 +396,21 @@ CONTAINERS: tuple[Container, ...] = (
         # No `Trace` of plain numbers: a pair with such a result is not declared.
         dimensionless=None,
     ),
+    Container(
+        module="kuchka.numpy",
+        name="UncertainArray",
+        operators="kuchka.numpy._uncertain_array_operators",
+        with_containers=True,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        powers=True,
+        operand_form="Uncertain[{0}] | {0}",
+        peer="QuantityArray",
+        imports=(
+            "from kuchka.numpy import QuantityArray",
+            "from kuchka.uncertainty import Uncertain",
+        ),
+    ),
     _vector("Vector2", "cross_z", wrapped=False),
     _vector("Vector3", "cross", wrapped=True),
     _uncertain_vector("Vector2", "cross_z", wrapped=False),
@@ -493,7 +508,6 @@ class _Declarer:
 
     def operators(self) -> None:
         """Declare `*` and `/` between containers and with quantities, both ways."""
-        name = self.spec.name
         for method, operation in OPERATIONS.items():
             for left in self.kinds:
                 if self.spec.with_containers:
@@ -501,8 +515,17 @@ class _Declarer:
                         self.add(
                             method,
                             (0, left.__name__, right.__name__),
-                            (left.__name__, f"{name}[{right.__name__}]"),
+                            (left.__name__, self.peer_of(right.__name__)),
                             self.container_of(combined(operation, left, right)),
+                        )
+                        if self.spec.peer is None:
+                            continue
+                        # `peer <operation> container`: the exact one on the left.
+                        self.add(
+                            REFLECTED[method],
+                            (0, left.__name__, right.__name__),
+                            (left.__name__, f"{self.spec.peer}[{right.__name__}]"),
+                            self.container_of(combined(operation, right, left)),
                         )
                 if not self.spec.with_quantities:
                     continue

@@ -227,3 +227,15 @@ The module is not exported from `kuchka` until the last ticket.
 - The display follows the GUM (positional `g` showing 2 significant digits of the uncertainty by default, `.Ng` for `N` significant digits, `.Nf` for `N` decimal places, carry read from the rounded uncertainty, full-precision nominal alongside `0` when uncertainty is zero, and point uncertainties scaled into steps of the nominal's unit), paired with `format_parts`, `unit`, `to`, and `auto_scale`.
 - The integrations ship together, behind one text form.
 - The module is not exported from `kuchka` before the last ticket.
+
+## Vectors and arrays
+
+Each container has its own class, so that `Uncertain` stays a wrapper of one quantity.
+The rules of propagation and the types of results are shared.
+
+- `UncertainVector2` and `UncertainVector3` come from `plus_minus`, and combine their components by the arithmetic of `Uncertain`.
+- `kuchka.numpy.UncertainArray` holds two `QuantityArray`, so units and result types are theirs, and its numbers are `float64`. It is built by its own constructor: an array overload on `plus_minus` costs every user of a scalar about 2 s of `pyright`.
+- `UncertainArray.sum` and `.mean` require `correlated`. Errors the samples share add up, and independent ones add in quadrature. There is no default, since the wrong one understates an uncertainty by up to the square root of the number of samples.
+- Correlation is not tracked. After a vector or an array is scaled by one uncertain factor, a later `norm` or `mean(correlated=False)` reads that factor's error as independent between the parts.
+- A `Trace` takes no uncertainty, and `QuantityArray * Uncertain` is refused: start from `UncertainArray`.
+
