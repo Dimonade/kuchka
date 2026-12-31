@@ -13,6 +13,7 @@ from kuchka import Ampere
 from kuchka import InvalidMeasurementError
 from kuchka import Millivolt
 from kuchka import Percent
+from kuchka import UnrepresentableDimensionError
 from kuchka import Volt
 from kuchka.quantities import Current
 from kuchka.quantities import Voltage
@@ -83,6 +84,19 @@ def test_each_sample_is_the_scalar_operation(
 
 def test_a_power_is_the_scalar_power() -> None:
     _agrees(READING**2, [READING[i] ** 2 for i in range(2)])
+
+
+@pytest.mark.parametrize("array", [SAMPLES, READING])
+def test_array_powers_need_a_registered_dimension(array) -> None:
+    with pytest.raises(UnrepresentableDimensionError):
+        operator.pow(array, 3)
+
+
+@pytest.mark.parametrize("exponent", [0, 1, 5, True])
+@pytest.mark.parametrize("array", [SAMPLES, READING])
+def test_array_powers_refuse_exponents_outside_two_to_four(array, exponent) -> None:
+    with pytest.raises(TypeError):
+        operator.pow(array, exponent)
 
 
 @pytest.mark.parametrize("samples", [SAMPLES, SAMPLES[:0]])

@@ -71,6 +71,10 @@ sag = rail - rail.max()  # QuantityArray(Voltage, [-13, 0, -17, -10] mV)
 
 A result that leaves the floats raises `InvalidMeasurementError`, and a zero among divisors raises `DivisionByZeroError`.
 
+`QuantityArray` and `UncertainArray` both require a literal `2`, `3`, or `4` in checked code, and only when that power has a registered result type.
+For example, `rail ** 2` gives an array of `VoltageSquared`, but `rail ** 3` and `rail ** exponent` with an arbitrary `int` are refused by the checker.
+At runtime an `int` whose value is a supported exponent works; the typing rule keeps an unknown exponent from hiding an unsupported one.
+
 ## Masks
 
 A comparison with a quantity of the same type gives a boolean mask, which indexes the array:

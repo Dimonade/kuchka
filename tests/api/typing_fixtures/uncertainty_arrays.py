@@ -58,3 +58,15 @@ _mean = voltage.mean()  # type: ignore[call-arg]  # ty: ignore[missing-argument]
 _raw_times_gain = samples * gain  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 _gain_times_raw = gain * samples  # type: ignore[operator]  # ty: ignore[unsupported-operator]
 UncertainArray.from_exact(Volt(1))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+def array_power_contract(
+    exact: QuantityArray[Voltage], reading: UncertainArray[Voltage], exponent: int
+) -> None:
+    """Both arrays need a supported literal, with no arbitrary-int fallback."""
+    assert_type(exact**2, QuantityArray[VoltageSquared])
+    assert_type(reading**2, UncertainArray[VoltageSquared])
+    exact**3  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+    reading**3  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+    exact**exponent  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+    reading**exponent  # type: ignore[operator]  # ty: ignore[unsupported-operator]
