@@ -315,6 +315,15 @@ def test_division_and_negative_power_at_zero_raise_division_by_zero() -> None:
             call()
 
 
+def test_an_unregistered_literal_power_is_refused_at_runtime() -> None:
+    voltage = Volt(2)
+    reading = plus_minus(voltage, Millivolt(1))
+    with pytest.raises(UnrepresentableDimensionError):
+        voltage**3
+    with pytest.raises(UnrepresentableDimensionError):
+        reading**3
+
+
 def test_non_integer_and_boolean_powers_are_refused() -> None:
     voltage = plus_minus(Volt(5), Volt(1))
 

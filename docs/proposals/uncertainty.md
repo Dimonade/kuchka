@@ -119,7 +119,10 @@ A checker cannot infer that a voltage times a current is a power from the dimens
   A bound would not do: a checker joins a voltage and a current to `LinearQuantity`, and a constraint is never joined.
   The constructor is `__new__`, because `ty` reads the class again from the arguments of an `__init__`.
 - `+`, `-`, and negation are generated into the mixin with the other operators, including the point-and-difference overloads such as `Temperature - Temperature -> TemperatureDelta`, since written by hand their overload sets are past the limit at which `mypy` reports `performance-limit`. `abs` is written by hand on `Uncertain`.
-- A product or quotient with no registered type is an error to every checker. `v ** n` with an `int` that is no literal is an `Uncertain[LinearQuantity]`, as it is for a quantity, so an unregistered literal power such as `Volt ** 3` is refused at run time only.
+- A product or quotient with no registered type is an error to every checker. For a
+  voltage reading, the general `int` overload for `v ** n` returns
+  `Uncertain[LinearQuantity]` and also matches the unregistered literal `v ** 3`.
+  The cube is refused at runtime; see [Powers](../concepts/dimensional_algebra.md#powers).
 - Before U-5 adds `Uncertain` to `CONTAINERS`, a small preparatory patch to `tools/generate_overloads.py` extends `Container` for the non-linear shapes `Uncertain` holds (which `Vector` and `QuantityArray` do not): per-kind `Numeric` scaling instead of blanket `-> Self` (which would falsely accept `Uncertain[Temperature] * 2`), non-linear types in `kinds`/`operands` and `Table` entries (such as `LogarithmicRatio / LogarithmicRatio -> Proportion`) with a `ScalarQuantity` mixin `TypeVar`, `Uncertain`'s `0`/`1`/`-1`/`Proportion ** int` power forms, and separate toggling of `Uncertain <op> Q` vs reflected `Q <op> Uncertain`.
 
 ### What a spike measured

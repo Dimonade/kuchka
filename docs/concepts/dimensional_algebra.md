@@ -162,6 +162,10 @@ Metre(3) ** 0 == Ratio(1)
 A negative exponent gives the reciprocal of the positive power, and an exponent is an `int`.
 Type checkers see the square, the cube, and the fourth power of a type whose power has a type of its own.
 
+For scalar quantities and `Uncertain`, a registered literal power gets its exact result type; a general `int` gets a broader return type and is validated at runtime.
+Python typing cannot exclude unsupported literals from that `int` overload. For example, `Volt(2) ** 3` passes a checker but raises `UnrepresentableDimensionError` at runtime because no kind represents that cube.
+This differs from [array powers](arrays.md#arithmetic), which have no general `int` overload.
+
 ## Products of three factors
 
 Python evaluates `a * b * c` as `(a * b) * c`, and each step is a product the registry gives a type.
