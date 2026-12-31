@@ -116,6 +116,29 @@ Traceback (most recent call last):
 ...
 kuchka.errors.ParseError: 3.3 has no unit, ...
 
+With an uncertainty
+-------------------
+An `Uncertain` is written as its value and its uncertainty, each as a quantity, so that
+both display units read back: `"5 V ± 10 mV"`, and `"20 °C ± 0.5 ΔC"` for a point on a
+scale.
+`load(text, Uncertain[Voltage])` reads `±` or `+/-`.
+A unit written once for both, as in `"5 ± 0.01 V"`, is refused.
+The mapping adds the key `uncertainty`, a mapping of its own `value` and `unit`.
+A value that is read back is an independent measurement, since a correlation does not
+cross a boundary.
+
+>>> from kuchka import Millivolt
+>>> from kuchka import Volt
+>>> from kuchka import Voltage
+>>> from kuchka.uncertainty import Uncertain
+>>> from kuchka.uncertainty import plus_minus
+>>> dump(plus_minus(Volt(5), Millivolt(10)))
+'5 V ± 10 mV'
+>>> load("5 V +/- 10 mV", Uncertain[Voltage])
+5.000 ± 0.010 V
+>>> to_dict(plus_minus(Volt(5), Millivolt(10)))
+{'value': '5', 'unit': 'V', 'uncertainty': {'value': '10', 'unit': 'mV'}}
+
 Archaic units
 -------------
 An archaic unit is written like any other, and read back only where the caller allows
@@ -137,10 +160,13 @@ from collections.abc import Sequence
 from decimal import Decimal
 from enum import Enum
 from fractions import Fraction
+from sys import modules
 from typing import TYPE_CHECKING
 from typing import Any
+from typing import Protocol
 from typing import TypeVar
 from typing import cast
+from typing import get_origin
 from typing import overload
 
 from kuchka.errors import InvalidConversionError
@@ -172,12 +198,25 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from kuchka.internal.unit_table import UnitTable
+    from kuchka.numeric import Numeric
     from kuchka.quantities.base.units import AffineUnitDef
     from kuchka.quantities.base.units import LogarithmicUnitDef
     from kuchka.quantities.base.units import UnitDef
 
 _ScalarT = TypeVar("_ScalarT", bound="ScalarQuantity[Any]")
 _VectorT = TypeVar("_VectorT", bound="Vector2[Any] | Vector3[Any]")
+
+
+class _Reading(Protocol):
+    """What an `Uncertain` offers, so that typing this module imports no uncertainty."""
+
+    @property
+    def nominal(self) -> ScalarQuantity[Any]: ...
+
+    def upper_bound(self, k: Numeric = ...) -> object: ...
+
+
+_UncertainT = TypeVar("_UncertainT", bound=_Reading)
 
 _KEYS = ("value", "unit")
 _NUMBER_TYPES = (int, float, Decimal, Fraction)
@@ -196,13 +235,16 @@ class ValueForm(Enum):
     Float = "float"
 
 
-def dump(quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any]) -> str:
+def dump(
+    quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any] | _Reading,
+) -> str:
     """Write `quantity` as text: its exact magnitude and its unit's symbol.
 
     Parameters
     ----------
-    quantity : ScalarQuantity or Vector2 or Vector3
-        A measurement of any quantity type and shape, or a vector of one.
+    quantity : ScalarQuantity or Vector2 or Vector3 or Uncertain
+        A measurement of any quantity type and shape, a vector of one, or one with
+        its uncertainty.
 
     Returns
     -------
@@ -237,12 +279,26 @@ def dump(quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any]) -> str:
     """
     if isinstance(quantity, (Vector2, Vector3)):
         return _dump_vector(quantity)
+    if _is_uncertain(quantity):
+        from kuchka.internal import uncertain_wire  # noqa: PLC0415 -- opt-in
+
+        return uncertain_wire.dump(cast("Any", quantity))
     if not isinstance(quantity, ScalarQuantity):
         msg = f"dump writes a measurement, not {type(quantity).__name__}."
         raise TypeError(msg)
     unit = quantity.unit
     text = _magnitude_text(quantity._magnitude_in(unit))  # noqa: SLF001 -- its own unit
     return f"{text} {unit.symbol}"
+
+
+@overload
+def load(
+    value: object,
+    quantity: type[_UncertainT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+    require_unit: UnitPresencePolicy | bool = ...,
+) -> _UncertainT: ...
 
 
 @overload
@@ -329,6 +385,10 @@ def load(
     """
     policy = archaic_policy_of(allow_archaic)
     presence = unit_presence_policy_of(require_unit)
+    if _is_uncertain(quantity):
+        from kuchka.internal import uncertain_wire  # noqa: PLC0415 -- opt-in
+
+        return uncertain_wire.load(value, quantity, policy, presence)
     parts = vector_parts(quantity)
     try:
         result: Any
@@ -352,6 +412,15 @@ def load(
 
 @overload
 def to_dict(
+    quantity: _Reading,
+    *,
+    unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
+    form: ValueForm = ...,
+) -> dict[str, str | int | float | dict[str, str | int | float]]: ...
+
+
+@overload
+def to_dict(
     quantity: Vector2[Any] | Vector3[Any],
     *,
     unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = ...,
@@ -369,7 +438,7 @@ def to_dict(
 
 
 def to_dict(
-    quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any],
+    quantity: ScalarQuantity[Any] | Vector2[Any] | Vector3[Any] | _Reading,
     *,
     unit: UnitDef | AffineUnitDef | LogarithmicUnitDef | str | None = None,
     form: ValueForm = ValueForm.Exact,
@@ -378,9 +447,10 @@ def to_dict(
 
     Parameters
     ----------
-    quantity : ScalarQuantity or Vector2 or Vector3
-        A measurement of any quantity type and shape, or a vector of one, which is
-        written as the list of its `value`s and the one `unit`.
+    quantity : ScalarQuantity or Vector2 or Vector3 or Uncertain
+        A measurement of any quantity type and shape; a vector of one, which is
+        written as the list of its `value`s and the one `unit`; or one with its
+        uncertainty, which adds the key `uncertainty`.
     unit : unit constant or str, optional
         The unit to write it in: a unit constant of the quantity, such as `VOLT`, or a
         spelling that the table of the quantity reads, such as ``"V"``, and the
@@ -424,6 +494,10 @@ def to_dict(
         parts = [to_dict(c, unit=unit, form=form) for c in quantity.components]
         return {"value": [p["value"] for p in parts], "unit": parts[0]["unit"]}
     if not isinstance(quantity, ScalarQuantity):
+        if _is_uncertain(quantity):
+            from kuchka.internal import uncertain_wire  # noqa: PLC0415 -- opt-in
+
+            return uncertain_wire.to_dict(cast("Any", quantity), unit, form)
         msg = f"to_dict writes a measurement, not {type(quantity).__name__}."
         raise TypeError(msg)
     if not isinstance(form, ValueForm):
@@ -438,6 +512,15 @@ def to_dict(
         else _magnitude_text(magnitude)
     )
     return {"value": value, "unit": written.symbol}
+
+
+@overload
+def from_dict(
+    data: Mapping[str, object],
+    quantity: type[_UncertainT],
+    *,
+    allow_archaic: ArchaicPolicy | bool = ...,
+) -> _UncertainT: ...
 
 
 @overload
@@ -510,6 +593,11 @@ def from_dict(
     2800 mV
 
     """
+    if _is_uncertain(quantity):
+        if not isinstance(data, Mapping):
+            msg = f"an Uncertain is read from a mapping, not {data!r}."
+            raise ParseError(msg)
+        return load(data, quantity, allow_archaic=allow_archaic)
     parts = vector_parts(quantity)
     name = quantity.__name__ if parts is None else name_of(*parts)
     if not isinstance(data, Mapping):
@@ -526,6 +614,18 @@ def from_dict(
         )
         raise ParseError(msg)
     return load(data, quantity, allow_archaic=allow_archaic)
+
+
+def _is_uncertain(value: object) -> bool:
+    """Whether `value` is an `Uncertain`, or `Uncertain` or `Uncertain[Q]` itself.
+
+    Nothing is one before `kuchka.uncertainty` is imported, so this imports nothing.
+    """
+    module: Any = modules.get("kuchka.uncertainty")
+    if module is None:
+        return False
+    cls = module.Uncertain
+    return isinstance(value, cls) or value is cls or get_origin(value) is cls
 
 
 def _dump_vector(vector: Vector2[Any] | Vector3[Any]) -> str:

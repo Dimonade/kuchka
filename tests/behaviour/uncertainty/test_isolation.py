@@ -46,6 +46,17 @@ assert "kuchka.numpy._uncertain_array_operators" in sys.modules
 """
 
 
+NOT_LOADED_BY_WIRE = """
+import sys
+
+from kuchka import Voltage, Volt, wire
+
+wire.load("5 V", Voltage)
+wire.to_dict(Volt(5))
+assert "kuchka.uncertainty" not in sys.modules, "uncertainty imported by wire"
+"""
+
+
 def _run(program: str) -> None:
     result = subprocess.run(
         [sys.executable, "-c", program], capture_output=True, text=True, check=False
@@ -64,3 +75,7 @@ def test_the_module_needs_no_third_party_library() -> None:
 def test_exact_arrays_do_not_load_uncertainty() -> None:
     pytest.importorskip("numpy")
     _run(NOT_LOADED_BY_EXACT_ARRAYS)
+
+
+def test_plain_quantities_cross_the_wire_without_uncertainty() -> None:
+    _run(NOT_LOADED_BY_WIRE)

@@ -174,7 +174,8 @@ The display follows the GUM: the uncertainty is shown to a small number of signi
 The text form lives in `kuchka.wire`, which is the one place that decides what an `Uncertain` is written as, and `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` call it, as they do for a quantity.
 They ship together.
 The form is the nominal and the uncertainty, each as a quantity with its unit, so that both display units read back: `5 V ± 10 mV`, with `+/-` accepted on reading.
-A mapping carries `value`, `unit`, and `uncertainty`.
+A mapping carries `value`, `unit`, and `uncertainty`, the last a mapping of its own `value` and `unit`, so that both display units survive.
+A unit written once for both parts, as in `5 ± 0.01 V`, is refused, since it would have to be guessed.
 A value that is read back is an independent source, because a correlation does not survive a boundary.
 
 ## Keeping containers open

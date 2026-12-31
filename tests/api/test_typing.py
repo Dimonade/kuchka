@@ -113,6 +113,7 @@ for _uncertainty_fixture in (
     "uncertainty_propagation",
     "uncertainty_vectors",
     "uncertainty_arrays",
+    "uncertainty_wire",
 ):
     FIXTURES[_uncertainty_fixture] = (
         _FIXTURES / f"{_uncertainty_fixture}.py",
