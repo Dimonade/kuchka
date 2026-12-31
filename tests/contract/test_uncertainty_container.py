@@ -116,7 +116,9 @@ def test_every_point_type_has_its_own_overload_on_the_constructor_and_plus_minus
     expected = {cls.__name__ for cls in POINT_TYPES}
 
     assert _point_overloads_of(Uncertain.__new__, "nominal") == expected
-    assert _point_overloads_of(plus_minus, "nominal") == expected
+    # the overloads for a vector are of containers, not of points
+    containers = {"Vector2[_LinearT]", "Vector3[_LinearT]"}
+    assert _point_overloads_of(plus_minus, "nominal") - containers == expected
 
 
 def test_every_point_type_has_its_own_overload_on_the_uncertainty_descriptor() -> None:

@@ -108,7 +108,11 @@ def _for(checker: str) -> list[object]:
     return params
 
 
-for _uncertainty_fixture in ("uncertainty_container", "uncertainty_propagation"):
+for _uncertainty_fixture in (
+    "uncertainty_container",
+    "uncertainty_propagation",
+    "uncertainty_vectors",
+):
     FIXTURES[_uncertainty_fixture] = (
         _FIXTURES / f"{_uncertainty_fixture}.py",
         None,
