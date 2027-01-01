@@ -2,7 +2,7 @@
 
 [limit]
 minimum_efficiency = "91 %"
-coverage = 2  # the coverage factor k: about 95 % for a normal distribution
+coverage = 2                # the coverage factor k: about 95 % for a normal distribution
 
 # A datasheet accuracy: a fraction of the reading plus a floor.
 [meters.handheld]

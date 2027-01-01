@@ -30,14 +30,14 @@ Where nothing says how the error is spread inside the limit, it is usual to take
 
 The uncertainty has the type of a difference of `Q`, is never negative, and can be zero.
 
-| `Q` | Uncertainty | Operations |
-| --- | --- | --- |
-| Linear | `Q` | `+`, `-`, `*`, `/`, `**`, scaling, negation, `abs` |
-| `Temperature` | `TemperatureDelta` | point and difference arithmetic |
-| `Instant` | `Time` | point and difference arithmetic |
-| `PowerLevel`, `VoltageLevel` | `LogarithmicRatio` | level and ratio arithmetic |
-| `LogarithmicRatio` | `LogarithmicRatio` | `+`, `-`, `/`, scaling, negation, `abs` |
-| `Angle` | `Angle` | wrapping `+` and `-`, scaling, negation |
+| `Q`                          | Uncertainty        | Operations                                         |
+| ---------------------------- | ------------------ | -------------------------------------------------- |
+| Linear                       | `Q`                | `+`, `-`, `*`, `/`, `**`, scaling, negation, `abs` |
+| `Temperature`                | `TemperatureDelta` | point and difference arithmetic                    |
+| `Instant`                    | `Time`             | point and difference arithmetic                    |
+| `PowerLevel`, `VoltageLevel` | `LogarithmicRatio` | level and ratio arithmetic                         |
+| `LogarithmicRatio`           | `LogarithmicRatio` | `+`, `-`, `/`, scaling, negation, `abs`            |
+| `Angle`                      | `Angle`            | wrapping `+` and `-`, scaling, negation            |
 
 An operation that `Q` refuses is refused for `Uncertain[Q]` with the same error.
 A product whose dimensions cancel to a plain number, such as `Frequency * Time`, is refused too, since an `Uncertain` always holds a quantity.
@@ -65,14 +65,14 @@ A power of one reading is written with `**`, which treats it as the one variable
 
 ## Propagation is first order
 
-| Operation | Uncertainty of the result |
-| --- | --- |
-| `a + b`, `a - b` | `sqrt(ua² + ub²)` |
-| `-a`, `abs(a)` | `ua` |
-| `k * a`, `a / k` | `abs(k) * ua`, or `ua / abs(k)` |
-| `a * b` | `sqrt((b * ua)² + (a * ub)²)` |
-| `a / b` | `sqrt((ua / b)² + (a * ub / b²)²)` |
-| `a ** n` | `abs(n * a ** (n - 1)) * ua` |
+| Operation        | Uncertainty of the result          |
+| ---------------- | ---------------------------------- |
+| `a + b`, `a - b` | `sqrt(ua² + ub²)`                  |
+| `-a`, `abs(a)`   | `ua`                               |
+| `k * a`, `a / k` | `abs(k) * ua`, or `ua / abs(k)`    |
+| `a * b`          | `sqrt((b * ua)² + (a * ub)²)`      |
+| `a / b`          | `sqrt((ua / b)² + (a * ub / b²)²)` |
+| `a ** n`         | `abs(n * a ** (n - 1)) * ua`       |
 
 A first-order result linearises around the nominal values, so it stops being a good summary where the curve matters over the width of the uncertainty:
 
@@ -166,11 +166,11 @@ An `Uncertain` is a marginal: it says nothing about how two values are related.
 A unit written once for both, as in `5 ± 0.01 V`, is refused.
 [The wire form](wire_form.md) has the mapping.
 
-| Library | A field that holds a reading |
-| --- | --- |
-| Pydantic | `Annotated[Uncertain[Voltage], Quantity]`, from `kuchka.pydantic` |
-| `msgspec` | `Uncertain[Voltage]`, with the hooks of `kuchka.msgspec` |
-| `attrs` | `attrs.field(converter=parse_field(Voltage))`, from `kuchka.uncertainty.attrs` |
+| Library   | A field that holds a reading                                                   |
+| --------- | ------------------------------------------------------------------------------ |
+| Pydantic  | `Annotated[Uncertain[Voltage], Quantity]`, from `kuchka.pydantic`              |
+| `msgspec` | `Uncertain[Voltage]`, with the hooks of `kuchka.msgspec`                       |
+| `attrs`   | `attrs.field(converter=parse_field(Voltage))`, from `kuchka.uncertainty.attrs` |
 
 `Bounds` is not for such a field: a validator states which bound it compares.
 
