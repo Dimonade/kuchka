@@ -41,6 +41,16 @@ quantity, and for a `Proportion` also a number.
 `make_dec_hook(allow_archaic=True)` returns a decoding hook that reads archaic units,
 as `parse` does with the same argument.
 
+With an uncertainty
+-------------------
+A field `Uncertain[Voltage]` holds an `Uncertain[Voltage]`: the decoding hook reads
+text such as `"5 V ± 10 mV"`, or a mapping with its `uncertainty`, as
+`kuchka.uncertainty.wire.load` does, and the encoding hook writes the text.
+A quantity with no uncertainty is refused.
+A generic struct reads `Uncertain[Q]` as the bound of `Q` where that is a quantity type.
+`msgspec` hands the schema hook the class alone, so the schema of such a field is a
+string that does not name the quantity type.
+
 The module imports `msgspec`, an extra of the package (`kuchka[msgspec]`); the quantity
 classes carry no `msgspec` code, and `import kuchka` loads none.
 
@@ -75,9 +85,14 @@ A value that is no voltage is a validation error with the path of the field:
 
 from __future__ import annotations
 
+from sys import modules
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import TypeGuard
+from typing import TypeVar
+from typing import cast
+from typing import get_args
+from typing import get_origin
 
 try:
     import msgspec  # noqa: F401 -- the module is for installs with msgspec
@@ -87,12 +102,16 @@ except (
     msg = "kuchka.msgspec needs msgspec: `pip install kuchka[msgspec]`."
     raise ImportError(msg) from exc
 
+from kuchka.errors import ParseError
 from kuchka.internal.reading import ArchaicPolicy
 from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
 from kuchka.internal.reading import unit_presence_policy_of
+from kuchka.internal.reading import unit_table_of
 from kuchka.internal.vector_wire import vector_parts
 from kuchka.internal.wire_schema import json_schema
+from kuchka.internal.wire_schema import uncertain_argument
+from kuchka.internal.wire_schema import uncertain_json_schema
 from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.vectors import Vector2
 from kuchka.vectors import Vector3
@@ -111,6 +130,44 @@ def _is_quantity_type(target: object) -> TypeGuard[type[Any]]:
     if isinstance(target, type) and issubclass(target, ScalarQuantity):
         return True
     return vector_parts(target) is not None
+
+
+def _is_reading(value: object) -> bool:
+    """Return whether `value` is an `Uncertain`, importing nothing to say so."""
+    module: Any = modules.get("kuchka.uncertainty")
+    return module is not None and isinstance(value, module.Uncertain)
+
+
+def _load_uncertain(
+    argument: object,
+    obj: object,
+    policy: ArchaicPolicy,
+    presence: UnitPresencePolicy,
+) -> Any:  # noqa: ANN401 -- an `Uncertain`
+    """Read `obj` for a field of `Uncertain[argument]`.
+
+    A type parameter not yet given is read as its bound where that is a quantity type
+    with units. Otherwise the field holds a reading that is already built.
+    """
+    from kuchka.uncertainty import wire as uncertain_wire  # noqa: PLC0415 -- opt-in
+
+    quantity: Any = argument
+    if isinstance(argument, TypeVar):
+        quantity = argument.__bound__
+        try:
+            unit_table_of(quantity)
+        except TypeError:
+            kind = quantity if isinstance(quantity, type) else ScalarQuantity
+            if _is_reading(obj) and isinstance(getattr(obj, "nominal", None), kind):
+                return obj
+            msg = (
+                f"{obj!r} is not an Uncertain of {kind.__name__}: text is read once "
+                f"the type {argument.__name__} is given, as in Struct[Voltage]."
+            )
+            raise ParseError(msg) from None
+    return uncertain_wire.load(
+        obj, cast("Any", quantity), allow_archaic=policy, require_unit=presence
+    )
 
 
 def make_dec_hook(
@@ -143,6 +200,9 @@ def make_dec_hook(
     presence = unit_presence_policy_of(require_unit)
 
     def dec_hook(target: type, obj: Any) -> Any:  # noqa: ANN401 -- msgspec's hook type
+        argument = uncertain_argument(target)
+        if argument is not None:
+            return _load_uncertain(argument, obj, policy, presence)
         if not _is_quantity_type(target):
             raise NotImplementedError
         return load(obj, target, allow_archaic=policy, require_unit=presence)
@@ -166,7 +226,7 @@ def kuchka_enc_hook(obj: object) -> Any:  # noqa: ANN401 -- msgspec's hook type
     Returns
     -------
     str
-        `kuchka.wire.dump(obj)` for a quantity.
+        `kuchka.wire.dump(obj)` for a quantity, or one with its uncertainty.
 
     Raises
     ------
@@ -174,8 +234,8 @@ def kuchka_enc_hook(obj: object) -> Any:  # noqa: ANN401 -- msgspec's hook type
         `obj` is no quantity, which lets the hooks of an application take it.
 
     """
-    if isinstance(obj, (ScalarQuantity, Vector2, Vector3)):
-        return dump(obj)
+    if isinstance(obj, (ScalarQuantity, Vector2, Vector3)) or _is_reading(obj):
+        return dump(cast("Any", obj))
     raise NotImplementedError
 
 
@@ -215,6 +275,18 @@ def kuchka_schema_hook(target: type) -> dict[str, Any]:
             ),
             "examples": [example],
         }
+    module: Any = modules.get("kuchka.uncertainty")
+    if module is not None and target is module.Uncertain:
+        return {
+            "type": "string",
+            "description": (
+                "A value with its standard uncertainty, each a number and a unit, "
+                'such as "5 V ± 10 mV".'
+            ),
+            "examples": ["5 V ± 10 mV"],
+        }
+    if module is not None and get_origin(target) is module.Uncertain:
+        return uncertain_json_schema(get_args(target)[0])
     if not _is_quantity_type(target):
         raise NotImplementedError
     return json_schema(target)
