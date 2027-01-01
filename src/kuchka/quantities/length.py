@@ -94,6 +94,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
+    from kuchka.quantities.thermodynamics.thermal_conductivity import (
+        ThermalConductivity,
+    )
 
 
 class Length(LinearQuantity):
@@ -167,6 +171,8 @@ class Length(LinearQuantity):
     def __mul__(self, other: TemperatureDelta) -> LengthTemperature: ...
     @overload
     def __mul__(self, other: TemperatureGradient) -> TemperatureDelta: ...
+    @overload
+    def __mul__(self, other: ThermalConductivity) -> ThermalConductance: ...
     @overload
     def __mul__(self, other: Velocity) -> KinematicViscosity: ...
     @overload

@@ -43,6 +43,7 @@ NO_LADDER = {
     "CurrentSquared": BY_A_MILLION,
     "ElectricFieldStrengthSquared": BY_A_MILLION,
     "TemperatureGradient": NOT_PREFIXED,
+    "ThermalResistance": NOT_PREFIXED,
     "VoltageSquared": BY_A_MILLION,
     "TimeCubed": BY_A_MILLION,
     "TimeFourthPower": BY_A_MILLION,

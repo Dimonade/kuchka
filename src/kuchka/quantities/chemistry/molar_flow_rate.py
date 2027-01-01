@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.chemistry.molar_charge import MolarCharge
     from kuchka.quantities.chemistry.molar_concentration import MolarConcentration
     from kuchka.quantities.chemistry.molar_energy import MolarEnergy
+    from kuchka.quantities.chemistry.molar_heat_capacity import MolarHeatCapacity
     from kuchka.quantities.chemistry.molar_mass import MolarMass
     from kuchka.quantities.chemistry.molar_volume import MolarVolume
     from kuchka.quantities.current import Current
@@ -31,6 +32,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
 
 
 class MolarFlowRate(LinearQuantity):
@@ -46,6 +48,8 @@ class MolarFlowRate(LinearQuantity):
     def __mul__(self, other: MolarCharge) -> Current: ...
     @overload
     def __mul__(self, other: MolarEnergy) -> Power: ...
+    @overload
+    def __mul__(self, other: MolarHeatCapacity) -> ThermalConductance: ...
     @overload
     def __mul__(self, other: MolarMass) -> MassFlowRate: ...
     @overload

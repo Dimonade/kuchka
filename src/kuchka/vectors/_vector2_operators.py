@@ -167,9 +167,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
     from kuchka.vectors import Vector2
 
     _ComponentT = TypeVar(
@@ -279,7 +281,9 @@ if TYPE_CHECKING:
         SurfaceTension,
         TemperatureDelta,
         TemperatureGradient,
+        ThermalConductance,
         ThermalConductivity,
+        ThermalResistance,
         Time,
         TimeCubed,
         TimeFourthPower,
@@ -782,6 +786,10 @@ class _Vector2Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector2Operators[Length], other: TemperatureGradient
     ) -> Vector2[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _Vector2Operators[Length], other: ThermalConductivity
+    ) -> Vector2[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _Vector2Operators[Length], other: Velocity
@@ -1593,6 +1601,10 @@ class _Vector2Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector2Operators[Length], other: TemperatureGradient
     ) -> Vector2[TemperatureDelta]: ...
+    @overload
+    def __rmul__(
+        self: _Vector2Operators[Length], other: ThermalConductivity
+    ) -> Vector2[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _Vector2Operators[Length], other: Velocity

@@ -116,7 +116,9 @@ from kuchka.quantities import SurfaceTension
 from kuchka.quantities import Temperature
 from kuchka.quantities import TemperatureDelta
 from kuchka.quantities import TemperatureGradient
+from kuchka.quantities import ThermalConductance
 from kuchka.quantities import ThermalConductivity
+from kuchka.quantities import ThermalResistance
 from kuchka.quantities import Time
 from kuchka.quantities import TimeCubed
 from kuchka.quantities import TimeFourthPower
@@ -189,6 +191,7 @@ from kuchka.units import CelsiusPerMillimeter
 from kuchka.units import CelsiusPerMillimetre
 from kuchka.units import CelsiusPerMinute
 from kuchka.units import CelsiusPerSecond
+from kuchka.units import CelsiusPerWatt
 from kuchka.units import Centigray
 from kuchka.units import CentigrayPerMinute
 from kuchka.units import Centimeter
@@ -376,8 +379,10 @@ from kuchka.units import KelvinPerMeter
 from kuchka.units import KelvinPerMetre
 from kuchka.units import KelvinPerMillimeter
 from kuchka.units import KelvinPerMillimetre
+from kuchka.units import KelvinPerMilliwatt
 from kuchka.units import KelvinPerMinute
 from kuchka.units import KelvinPerSecond
+from kuchka.units import KelvinPerWatt
 from kuchka.units import Kibibit
 from kuchka.units import KibibitPerSecond
 from kuchka.units import Kibibyte
@@ -756,6 +761,7 @@ from kuchka.units import MillivoltPerMetre
 from kuchka.units import Milliwatt
 from kuchka.units import MilliwattHour
 from kuchka.units import MilliwattPerGram
+from kuchka.units import MilliwattPerKelvin
 from kuchka.units import MilliwattPerKilogram
 from kuchka.units import MilliwattPerMeterKelvin
 from kuchka.units import MilliwattPerMetreKelvin
@@ -1040,6 +1046,7 @@ from kuchka.units import WattHourPerSquareMetre
 from kuchka.units import WattPerCentimeterKelvin
 from kuchka.units import WattPerCentimetreKelvin
 from kuchka.units import WattPerGram
+from kuchka.units import WattPerKelvin
 from kuchka.units import WattPerKilogram
 from kuchka.units import WattPerMeterKelvin
 from kuchka.units import WattPerMetreKelvin
@@ -1129,6 +1136,7 @@ __all__ = [
     "CelsiusPerMillimetre",
     "CelsiusPerMinute",
     "CelsiusPerSecond",
+    "CelsiusPerWatt",
     "Centigray",
     "CentigrayPerMinute",
     "Centimeter",
@@ -1352,8 +1360,10 @@ __all__ = [
     "KelvinPerMetre",
     "KelvinPerMillimeter",
     "KelvinPerMillimetre",
+    "KelvinPerMilliwatt",
     "KelvinPerMinute",
     "KelvinPerSecond",
+    "KelvinPerWatt",
     "Kibibit",
     "KibibitPerSecond",
     "Kibibyte",
@@ -1749,6 +1759,7 @@ __all__ = [
     "Milliwatt",
     "MilliwattHour",
     "MilliwattPerGram",
+    "MilliwattPerKelvin",
     "MilliwattPerKilogram",
     "MilliwattPerMeterKelvin",
     "MilliwattPerMetreKelvin",
@@ -2036,7 +2047,9 @@ __all__ = [
     "Teravolt",
     "Terawatt",
     "Tesla",
+    "ThermalConductance",
     "ThermalConductivity",
+    "ThermalResistance",
     "ThermochemicalBritishThermalUnit",
     "ThermochemicalBritishThermalUnitPerFahrenheit",
     "ThermochemicalBritishThermalUnitPerPoundFahrenheit",
@@ -2087,6 +2100,7 @@ __all__ = [
     "WattPerCentimeterKelvin",
     "WattPerCentimetreKelvin",
     "WattPerGram",
+    "WattPerKelvin",
     "WattPerKilogram",
     "WattPerMeterKelvin",
     "WattPerMetreKelvin",

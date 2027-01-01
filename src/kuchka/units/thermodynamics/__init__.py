@@ -20,7 +20,9 @@ from kuchka.units.thermodynamics import reciprocal_temperature
 from kuchka.units.thermodynamics import specific_entropy
 from kuchka.units.thermodynamics import specific_heat_capacity
 from kuchka.units.thermodynamics import temperature_gradient
+from kuchka.units.thermodynamics import thermal_conductance
 from kuchka.units.thermodynamics import thermal_conductivity
+from kuchka.units.thermodynamics import thermal_resistance
 from kuchka.units.thermodynamics.entropy import *
 from kuchka.units.thermodynamics.heat_capacity import *
 from kuchka.units.thermodynamics.heat_flux import *
@@ -30,7 +32,9 @@ from kuchka.units.thermodynamics.reciprocal_temperature import *
 from kuchka.units.thermodynamics.specific_entropy import *
 from kuchka.units.thermodynamics.specific_heat_capacity import *
 from kuchka.units.thermodynamics.temperature_gradient import *
+from kuchka.units.thermodynamics.thermal_conductance import *
 from kuchka.units.thermodynamics.thermal_conductivity import *
+from kuchka.units.thermodynamics.thermal_resistance import *
 
 __all__: list[str] = []
 __all__ += entropy.__all__
@@ -42,4 +46,6 @@ __all__ += reciprocal_temperature.__all__
 __all__ += temperature_gradient.__all__
 __all__ += specific_entropy.__all__
 __all__ += specific_heat_capacity.__all__
+__all__ += thermal_conductance.__all__
 __all__ += thermal_conductivity.__all__
+__all__ += thermal_resistance.__all__

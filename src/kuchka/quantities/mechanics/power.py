@@ -52,13 +52,19 @@ if TYPE_CHECKING:
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
     from kuchka.quantities.thermodynamics.length_temperature import LengthTemperature
+    from kuchka.quantities.thermodynamics.reciprocal_temperature import (
+        ReciprocalTemperature,
+    )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 class Power(LinearQuantity):
@@ -75,7 +81,11 @@ class Power(LinearQuantity):
     @overload
     def __mul__(self, other: Proportion) -> Power: ...
     @overload
+    def __mul__(self, other: ReciprocalTemperature) -> ThermalConductance: ...
+    @overload
     def __mul__(self, other: Resistance) -> VoltageSquared: ...
+    @overload
+    def __mul__(self, other: ThermalResistance) -> TemperatureDelta: ...
     @overload
     def __mul__(self, other: Time) -> Energy: ...
     @overload
@@ -150,6 +160,10 @@ class Power(LinearQuantity):
     def __truediv__(self, other: SpecificPower) -> Mass: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> KinematicViscosity: ...
+    @overload
+    def __truediv__(self, other: TemperatureDelta) -> ThermalConductance: ...
+    @overload
+    def __truediv__(self, other: ThermalConductance) -> TemperatureDelta: ...
     @overload
     def __truediv__(self, other: ThermalConductivity) -> LengthTemperature: ...
     @overload

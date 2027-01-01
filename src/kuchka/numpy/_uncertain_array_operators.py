@@ -169,9 +169,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
     from kuchka.uncertainty import Uncertain
 
 
@@ -2109,6 +2111,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Frequency],
+        other: UncertainArray[HeatCapacity]
+        | QuantityArray[HeatCapacity]
+        | Uncertain[HeatCapacity]
+        | HeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Frequency],
         other: UncertainArray[Impulse]
         | QuantityArray[Impulse]
         | UncertainArray[Momentum]
@@ -2303,6 +2313,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[HeatCapacity],
+        other: UncertainArray[Frequency]
+        | QuantityArray[Frequency]
+        | Uncertain[Frequency]
+        | Frequency,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[HeatCapacity],
         other: UncertainArray[HeatingRate]
         | QuantityArray[HeatingRate]
         | Uncertain[HeatingRate]
@@ -2332,6 +2350,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[Force]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[HeatCapacity],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[Time]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[HeatFlux],
@@ -2928,6 +2954,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Length],
+        other: UncertainArray[ThermalConductivity]
+        | QuantityArray[ThermalConductivity]
+        | Uncertain[ThermalConductivity]
+        | ThermalConductivity,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Length],
@@ -3598,6 +3632,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[MassFlowRate],
+        other: UncertainArray[SpecificHeatCapacity]
+        | QuantityArray[SpecificHeatCapacity]
+        | Uncertain[SpecificHeatCapacity]
+        | SpecificHeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[MassFlowRate],
         other: UncertainArray[Time] | QuantityArray[Time] | Uncertain[Time] | Time,
     ) -> UncertainArray[Mass]: ...
     @overload
@@ -3816,6 +3858,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[MolarFlowRate],
+        other: UncertainArray[MolarHeatCapacity]
+        | QuantityArray[MolarHeatCapacity]
+        | Uncertain[MolarHeatCapacity]
+        | MolarHeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[MolarFlowRate],
         other: UncertainArray[MolarMass]
         | QuantityArray[MolarMass]
         | Uncertain[MolarMass]
@@ -3858,6 +3908,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[Molality]
         | Molality,
     ) -> UncertainArray[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[MolarHeatCapacity],
+        other: UncertainArray[MolarFlowRate]
+        | QuantityArray[MolarFlowRate]
+        | Uncertain[MolarFlowRate]
+        | MolarFlowRate,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[MolarHeatCapacity],
@@ -4222,11 +4280,27 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Power],
+        other: UncertainArray[ReciprocalTemperature]
+        | QuantityArray[ReciprocalTemperature]
+        | Uncertain[ReciprocalTemperature]
+        | ReciprocalTemperature,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Power],
         other: UncertainArray[Resistance]
         | QuantityArray[Resistance]
         | Uncertain[Resistance]
         | Resistance,
     ) -> UncertainArray[VoltageSquared]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Power],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[TemperatureDelta]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Power],
@@ -5112,11 +5186,27 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Proportion],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Proportion],
         other: UncertainArray[ThermalConductivity]
         | QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
         | ThermalConductivity,
     ) -> UncertainArray[ThermalConductivity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Proportion],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[ThermalResistance]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Proportion],
@@ -5258,6 +5348,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[MolarEnergy]
         | MolarEnergy,
     ) -> UncertainArray[MolarHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ReciprocalTemperature],
+        other: UncertainArray[Power] | QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[ReciprocalTemperature],
@@ -5755,6 +5850,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainArrayOperators[SpecificHeatCapacity],
+        other: UncertainArray[MassFlowRate]
+        | QuantityArray[MassFlowRate]
+        | Uncertain[MassFlowRate]
+        | MassFlowRate,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[SpecificHeatCapacity],
         other: UncertainArray[MolarMass]
         | QuantityArray[MolarMass]
         | Uncertain[MolarMass]
@@ -6069,6 +6172,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[SpecificEnergy]: ...
     @overload
     def __mul__(
+        self: _UncertainArrayOperators[TemperatureDelta],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __mul__(
         self: _UncertainArrayOperators[TemperatureGradient],
         other: UncertainArray[Area] | QuantityArray[Area] | Uncertain[Area] | Area,
     ) -> UncertainArray[LengthTemperature]: ...
@@ -6122,6 +6233,35 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[HeatingRate]: ...
     @overload
     def __mul__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[Proportion]
+        | QuantityArray[Proportion]
+        | Uncertain[Proportion]
+        | Proportion,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[TemperatureDelta]
+        | QuantityArray[TemperatureDelta]
+        | Uncertain[TemperatureDelta]
+        | TemperatureDelta,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[Time] | QuantityArray[Time] | Uncertain[Time] | Time,
+    ) -> UncertainArray[HeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ThermalConductivity],
+        other: UncertainArray[Length]
+        | QuantityArray[Length]
+        | Uncertain[Length]
+        | Length,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainArrayOperators[ThermalConductivity],
         other: UncertainArray[LengthTemperature]
         | QuantityArray[LengthTemperature]
@@ -6144,6 +6284,27 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[HeatFlux]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: UncertainArray[HeatCapacity]
+        | QuantityArray[HeatCapacity]
+        | Uncertain[HeatCapacity]
+        | HeatCapacity,
+    ) -> UncertainArray[Time]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: UncertainArray[Power] | QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: UncertainArray[Proportion]
+        | QuantityArray[Proportion]
+        | Uncertain[Proportion]
+        | Proportion,
+    ) -> UncertainArray[ThermalResistance]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Time],
@@ -6412,6 +6573,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[SurfaceTension]
         | SurfaceTension,
     ) -> UncertainArray[MassFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _UncertainArrayOperators[Time],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[HeatCapacity]: ...
     @overload
     def __mul__(
         self: _UncertainArrayOperators[Time],
@@ -8752,6 +8921,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Frequency],
+        other: QuantityArray[HeatCapacity] | Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Frequency],
         other: QuantityArray[Impulse]
         | QuantityArray[Momentum]
         | Uncertain[Impulse]
@@ -8900,6 +9074,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[HeatCapacity],
+        other: QuantityArray[Frequency] | Uncertain[Frequency] | Frequency,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[HeatCapacity],
         other: QuantityArray[HeatingRate] | Uncertain[HeatingRate] | HeatingRate,
     ) -> UncertainArray[Power]: ...
     @overload
@@ -8921,6 +9100,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[Force]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[HeatCapacity],
+        other: QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[Time]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[HeatFlux],
@@ -9380,6 +9566,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[TemperatureDelta]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Length],
+        other: QuantityArray[ThermalConductivity]
+        | Uncertain[ThermalConductivity]
+        | ThermalConductivity,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Length],
@@ -9882,6 +10075,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[MassFlowRate],
+        other: QuantityArray[SpecificHeatCapacity]
+        | Uncertain[SpecificHeatCapacity]
+        | SpecificHeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[MassFlowRate],
         other: QuantityArray[Time] | Uncertain[Time] | Time,
     ) -> UncertainArray[Mass]: ...
     @overload
@@ -10038,6 +10238,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[MolarFlowRate],
+        other: QuantityArray[MolarHeatCapacity]
+        | Uncertain[MolarHeatCapacity]
+        | MolarHeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[MolarFlowRate],
         other: QuantityArray[MolarMass] | Uncertain[MolarMass] | MolarMass,
     ) -> UncertainArray[MassFlowRate]: ...
     @overload
@@ -10067,6 +10274,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         self: _UncertainArrayOperators[MolarHeatCapacity],
         other: QuantityArray[Molality] | Uncertain[Molality] | Molality,
     ) -> UncertainArray[SpecificHeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[MolarHeatCapacity],
+        other: QuantityArray[MolarFlowRate] | Uncertain[MolarFlowRate] | MolarFlowRate,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[MolarHeatCapacity],
@@ -10343,8 +10555,22 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Power],
+        other: QuantityArray[ReciprocalTemperature]
+        | Uncertain[ReciprocalTemperature]
+        | ReciprocalTemperature,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Power],
         other: QuantityArray[Resistance] | Uncertain[Resistance] | Resistance,
     ) -> UncertainArray[VoltageSquared]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Power],
+        other: QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[TemperatureDelta]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Power],
@@ -11014,10 +11240,24 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Proportion],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Proportion],
         other: QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
         | ThermalConductivity,
     ) -> UncertainArray[ThermalConductivity]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Proportion],
+        other: QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[ThermalResistance]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Proportion],
@@ -11120,6 +11360,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         self: _UncertainArrayOperators[ReciprocalTemperature],
         other: QuantityArray[MolarEnergy] | Uncertain[MolarEnergy] | MolarEnergy,
     ) -> UncertainArray[MolarHeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[ReciprocalTemperature],
@@ -11489,6 +11734,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[SpecificHeatCapacity],
+        other: QuantityArray[MassFlowRate] | Uncertain[MassFlowRate] | MassFlowRate,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[SpecificHeatCapacity],
         other: QuantityArray[MolarMass] | Uncertain[MolarMass] | MolarMass,
     ) -> UncertainArray[MolarHeatCapacity]: ...
     @overload
@@ -11718,6 +11968,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[SpecificEnergy]: ...
     @overload
     def __rmul__(
+        self: _UncertainArrayOperators[TemperatureDelta],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __rmul__(
         self: _UncertainArrayOperators[TemperatureGradient],
         other: QuantityArray[Area] | Uncertain[Area] | Area,
     ) -> UncertainArray[LengthTemperature]: ...
@@ -11757,6 +12014,28 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[HeatingRate]: ...
     @overload
     def __rmul__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[Proportion] | Uncertain[Proportion] | Proportion,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[TemperatureDelta]
+        | Uncertain[TemperatureDelta]
+        | TemperatureDelta,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[Time] | Uncertain[Time] | Time,
+    ) -> UncertainArray[HeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ThermalConductivity],
+        other: QuantityArray[Length] | Uncertain[Length] | Length,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _UncertainArrayOperators[ThermalConductivity],
         other: QuantityArray[LengthTemperature]
         | Uncertain[LengthTemperature]
@@ -11774,6 +12053,21 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[HeatFlux]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[HeatCapacity] | Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> UncertainArray[Time]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[TemperatureDelta]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[Proportion] | Uncertain[Proportion] | Proportion,
+    ) -> UncertainArray[ThermalResistance]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Time],
@@ -11979,6 +12273,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[SurfaceTension]
         | SurfaceTension,
     ) -> UncertainArray[MassFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainArrayOperators[Time],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[HeatCapacity]: ...
     @overload
     def __rmul__(
         self: _UncertainArrayOperators[Time],
@@ -14256,6 +14557,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Frequency],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[HeatCapacity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Frequency],
         other: QuantityArray[Time] | Uncertain[Time] | Time,
     ) -> UncertainArray[TimeSquared]: ...
     @overload
@@ -14317,6 +14625,18 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         self: _UncertainArrayOperators[HeatCapacity],
         other: QuantityArray[Power] | Uncertain[Power] | Power,
     ) -> UncertainArray[HeatingRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[HeatCapacity],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[HeatCapacity],
+        other: QuantityArray[Time] | Uncertain[Time] | Time,
+    ) -> UncertainArray[ThermalResistance]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[HeatFlux],
@@ -14776,6 +15096,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureDelta]
         | TemperatureDelta,
     ) -> UncertainArray[TemperatureGradient]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Length],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[ThermalConductivity]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Length],
@@ -15346,6 +15673,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[Frequency]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainArrayOperators[MassFlowRate],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[SpecificHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainArrayOperators[Molality],
         other: QuantityArray[AmountOfSubstance]
         | Uncertain[AmountOfSubstance]
@@ -15564,6 +15898,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[MolarFlowRate],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[MolarHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[MolarFlowRate],
         other: QuantityArray[VolumetricFlowRate]
         | Uncertain[VolumetricFlowRate]
         | VolumetricFlowRate,
@@ -15592,6 +15933,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[SpecificHeatCapacity]
         | SpecificHeatCapacity,
     ) -> UncertainArray[Molality]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[MolarHeatCapacity],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[MolarFlowRate]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[MolarMass],
@@ -15854,6 +16202,20 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         self: _UncertainArrayOperators[Power],
         other: QuantityArray[Power] | Uncertain[Power] | Power,
     ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Power],
+        other: QuantityArray[TemperatureDelta]
+        | Uncertain[TemperatureDelta]
+        | TemperatureDelta,
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Power],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Power],
@@ -16532,10 +16894,24 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Proportion],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Proportion],
         other: QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
         | ThermalConductivity,
     ) -> UncertainArray[ThermalConductivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Proportion],
+        other: QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[ThermalResistance]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Proportion],
@@ -16650,6 +17026,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[ReciprocalTemperature]
         | ReciprocalTemperature,
     ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ReciprocalTemperature],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Power]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Resistance],
@@ -17088,6 +17471,13 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[SpecificHeatCapacity],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[MassFlowRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[SpecificHeatCapacity],
         other: QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
         | ThermalConductivity,
@@ -17316,6 +17706,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[TemperatureDelta],
+        other: QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[TemperatureDelta],
         other: QuantityArray[Proportion] | Uncertain[Proportion] | Proportion,
     ) -> UncertainArray[ReciprocalTemperature]: ...
     @overload
@@ -17378,6 +17773,28 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[HeatCapacity] | Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> UncertainArray[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[Proportion] | Uncertain[Proportion] | Proportion,
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainArrayOperators[ThermalConductivity],
         other: QuantityArray[HeatFlux] | Uncertain[HeatFlux] | HeatFlux,
     ) -> UncertainArray[TemperatureGradient]: ...
@@ -17389,10 +17806,41 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[ThermalConductivity],
+        other: QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Length]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalConductivity],
         other: QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
         | ThermalConductivity,
     ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[Proportion] | Uncertain[Proportion] | Proportion,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[TemperatureDelta]
+        | Uncertain[TemperatureDelta]
+        | TemperatureDelta,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: QuantityArray[Time] | Uncertain[Time] | Time,
+    ) -> UncertainArray[HeatCapacity]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Time],
@@ -17485,6 +17933,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[SurfaceTension]
         | SurfaceTension,
     ) -> UncertainArray[HeatFlux]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[Time],
+        other: QuantityArray[HeatCapacity] | Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Time],
@@ -18305,6 +18758,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _UncertainArrayOperators[TemperatureDelta], other: Numeric
     ) -> UncertainArray[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalConductance], other: Numeric
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainArrayOperators[ThermalResistance], other: Numeric
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __rtruediv__(
         self: _UncertainArrayOperators[Time], other: Numeric
@@ -21064,6 +21525,19 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     ) -> UncertainArray[Mass]: ...
     @overload
     def __truediv__(
+        self: _UncertainArrayOperators[HeatCapacity],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Time]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[HeatCapacity],
+        other: UncertainArray[Time] | QuantityArray[Time] | Uncertain[Time] | Time,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __truediv__(
         self: _UncertainArrayOperators[HeatFlux],
         other: UncertainArray[Acceleration]
         | QuantityArray[Acceleration]
@@ -23599,6 +24073,22 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[Power],
+        other: UncertainArray[TemperatureDelta]
+        | QuantityArray[TemperatureDelta]
+        | Uncertain[TemperatureDelta]
+        | TemperatureDelta,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[Power],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[Power],
         other: UncertainArray[ThermalConductivity]
         | QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
@@ -23912,6 +24402,22 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureDelta]
         | TemperatureDelta,
     ) -> UncertainArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[Proportion],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[Proportion],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[ThermalConductance]: ...
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[Proportion],
@@ -24867,6 +25373,11 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[TemperatureDelta],
+        other: UncertainArray[Power] | QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[TemperatureDelta],
         other: UncertainArray[Proportion]
         | QuantityArray[Proportion]
         | Uncertain[Proportion]
@@ -24891,6 +25402,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[TemperatureDelta],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[TemperatureDelta],
         other: UncertainArray[Time] | QuantityArray[Time] | Uncertain[Time] | Time,
     ) -> UncertainArray[HeatingRate]: ...
     @overload
@@ -24909,6 +25428,99 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[TemperatureGradient]
         | TemperatureGradient,
     ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[Frequency]
+        | QuantityArray[Frequency]
+        | Uncertain[Frequency]
+        | Frequency,
+    ) -> UncertainArray[HeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[HeatCapacity]
+        | QuantityArray[HeatCapacity]
+        | Uncertain[HeatCapacity]
+        | HeatCapacity,
+    ) -> UncertainArray[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[Length]
+        | QuantityArray[Length]
+        | Uncertain[Length]
+        | Length,
+    ) -> UncertainArray[ThermalConductivity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[MassFlowRate]
+        | QuantityArray[MassFlowRate]
+        | Uncertain[MassFlowRate]
+        | MassFlowRate,
+    ) -> UncertainArray[SpecificHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[MolarFlowRate]
+        | QuantityArray[MolarFlowRate]
+        | Uncertain[MolarFlowRate]
+        | MolarFlowRate,
+    ) -> UncertainArray[MolarHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[MolarHeatCapacity]
+        | QuantityArray[MolarHeatCapacity]
+        | Uncertain[MolarHeatCapacity]
+        | MolarHeatCapacity,
+    ) -> UncertainArray[MolarFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[Power] | QuantityArray[Power] | Uncertain[Power] | Power,
+    ) -> UncertainArray[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[Proportion]
+        | QuantityArray[Proportion]
+        | Uncertain[Proportion]
+        | Proportion,
+    ) -> UncertainArray[ThermalConductance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[ReciprocalTemperature]
+        | QuantityArray[ReciprocalTemperature]
+        | Uncertain[ReciprocalTemperature]
+        | ReciprocalTemperature,
+    ) -> UncertainArray[Power]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[SpecificHeatCapacity]
+        | QuantityArray[SpecificHeatCapacity]
+        | Uncertain[SpecificHeatCapacity]
+        | SpecificHeatCapacity,
+    ) -> UncertainArray[MassFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[ThermalConductance]
+        | QuantityArray[ThermalConductance]
+        | Uncertain[ThermalConductance]
+        | ThermalConductance,
+    ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalConductance],
+        other: UncertainArray[ThermalConductivity]
+        | QuantityArray[ThermalConductivity]
+        | Uncertain[ThermalConductivity]
+        | ThermalConductivity,
+    ) -> UncertainArray[Length]: ...
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[ThermalConductivity],
@@ -24940,6 +25552,22 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | QuantityArray[ThermalConductivity]
         | Uncertain[ThermalConductivity]
         | ThermalConductivity,
+    ) -> UncertainArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: UncertainArray[Proportion]
+        | QuantityArray[Proportion]
+        | Uncertain[Proportion]
+        | Proportion,
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[ThermalResistance],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
     ) -> UncertainArray[Proportion]: ...
     @overload
     def __truediv__(
@@ -24976,6 +25604,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[Time],
+        other: UncertainArray[HeatCapacity]
+        | QuantityArray[HeatCapacity]
+        | Uncertain[HeatCapacity]
+        | HeatCapacity,
+    ) -> UncertainArray[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[Time],
         other: UncertainArray[Inductance]
         | QuantityArray[Inductance]
         | Uncertain[Inductance]
@@ -25005,6 +25641,14 @@ class _UncertainArrayOperators(Generic[_LinearT]):
         | Uncertain[Resistance]
         | Resistance,
     ) -> UncertainArray[Capacitance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainArrayOperators[Time],
+        other: UncertainArray[ThermalResistance]
+        | QuantityArray[ThermalResistance]
+        | Uncertain[ThermalResistance]
+        | ThermalResistance,
+    ) -> UncertainArray[HeatCapacity]: ...
     @overload
     def __truediv__(
         self: _UncertainArrayOperators[Time],
