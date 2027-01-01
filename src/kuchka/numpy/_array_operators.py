@@ -187,8010 +187,4598 @@ class _QuantityArrayOperators(Generic[_LinearT]):
 
     @overload  # type: ignore[performance-limit, unused-ignore]
     def __mul__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AbsorbedDose],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AbsorbedDose]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AbsorbedDoseRate],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AbsorbedDoseRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AbsorbedDoseRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AbsorbedDoseRate],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[AbsorbedDose]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Activity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[Volume],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarCharge],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarEnergy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarEntropy],
+        other: QuantityArray[MolarEntropy] | MolarEntropy,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarMass],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarVolume],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[AngularDisplacement],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[AngularMomentum],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[AngularAcceleration],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[MomentOfInertia],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularAcceleration],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[AngularDisplacement],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[AngularDisplacement],
+        other: QuantityArray[Torque] | Torque,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[Time] | Time
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularMomentum],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularMomentum],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularMomentum], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[AngularMomentum],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularMomentum], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AngularMomentum],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[AngularMomentum],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[MomentOfInertia],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Momentum]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Momentum] | Momentum,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Torque] | Torque,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[MomentOfInertia],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ApparentPower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[ApparentPower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ApparentPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Area],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[ElectricFluxDensity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[ElectricFluxDensity]
+        | QuantityArray[SurfaceChargeDensity]
+        | ElectricFluxDensity
+        | SurfaceChargeDensity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Fluence]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[Fluence]
+        | QuantityArray[SurfaceTension]
+        | Fluence
+        | SurfaceTension,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[HeatFlux] | HeatFlux
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Illuminance]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[Illuminance] | Illuminance,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Luminance]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Luminance] | Luminance
     ) -> QuantityArray[LuminousIntensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[LuminousExposure]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[MagneticFluxDensity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[ResistancePerLength]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[SurfaceChargeDensity]
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[SurfaceTension]
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[TemperatureGradient]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[VolumeChargeDensity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[BaudRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[BaudRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[BaudRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[BaudRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[BaudRate], other: QuantityArray[Time] | Time
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Capacitance],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Capacitance],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[VoltageSquared]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[CatalyticActivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[CatalyticActivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Charge],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[EntitiesPerAmount]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[MagneticFluxDensity]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Conductance],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Conductance],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Conductance],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Conductance],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Power] | Power
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[VoltageSquared]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Current] | Current
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Current],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Current],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Time] | Time
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[CurrentSquared],
-        other: QuantityArray[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Data], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Data], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[DataRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Data], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Data],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Data]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[DataRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[DataRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Data]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Density]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[SpecificEnergy] | SpecificEnergy,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[VelocitySquared]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[VelocitySquared] | VelocitySquared,
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Density], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[VolumetricFlowRate]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[Acceleration],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[DynamicViscosity],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Stress]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[DynamicViscosity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[DynamicViscosity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Capacitance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Charge],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[ElectricFluxDensity],
+        other: QuantityArray[ElectricFluxDensity] | ElectricFluxDensity,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[SpecificCurrent],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Area],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Capacitance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[ElectricFluxDensity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFluxDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricFluxDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Time],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Voltage],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[EntitiesPerAmount]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[LuminousEfficacy]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Energy],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Time] | Time
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[EntitiesPerAmount],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[EntitiesPerAmount],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[EntitiesPerAmount],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: QuantityArray[Entropy]
+        self: _QuantityArrayOperators[EntitiesPerAmount],
+        other: QuantityArray[Entropy] | Entropy,
     ) -> QuantityArray[MolarEntropy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[EntitiesPerAmount],
-        other: QuantityArray[HeatCapacity],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[EntitiesPerAmount],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[EntitiesPerAmount],
-        other: QuantityArray[MolarFlowRate],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[EntitiesPerAmount],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[EntitiesPerAmount],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[EntitiesPerAmount]
+        self: _QuantityArrayOperators[Entropy],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarEntropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Entropy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EquivalentDose], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[EquivalentDose],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EquivalentDose]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[EquivalentDoseRate],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EquivalentDoseRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[EquivalentDoseRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[EquivalentDoseRate],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[EquivalentDose]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Exposure], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Exposure],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Exposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ExposureRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[ExposureRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ExposureRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ExposureRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[ExposureRate], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Exposure]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[Acceleration],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[FirstMomentOfMass],
+        other: QuantityArray[Jerk] | Jerk,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[FirstMomentOfMass],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[SpecificActivity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Fluence],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Fluence]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[AngularDisplacement],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[AngularMomentum]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Area] | Area
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Data]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Data] | Data
     ) -> QuantityArray[DataRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Stress]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Energy] | Energy
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Snap]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[LuminousEnergy]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[LuminousEnergy] | LuminousEnergy,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[LuminousExposure]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[TemperatureDelta]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Time] | Time
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[TimeFourthPower]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[TimeFourthPower] | TimeFourthPower,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[HeatCapacity],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[HeatCapacity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[LuminousEfficacy]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Fluence]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[HeatCapacity]
+        self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[HeatingRate],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[HeatingRate],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[Time] | Time
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Area] | Area
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Time] | Time
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impedance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Impedance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Impedance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Time] | Time
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[CurrentSquared]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[Snap]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Length] | Length
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[TimeCubed] | TimeCubed
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[KinematicViscosity],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[KinematicViscosity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[LuminousExposure],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[MassFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[SurfaceTension],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[KinematicViscosity],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[AngularAcceleration]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[AngularAcceleration]
+        | QuantityArray[AngularVelocitySquared]
+        | AngularAcceleration
+        | AngularVelocitySquared,
     ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[AngularDisplacement]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[AngularJerk]
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[AngularVelocity]
-    ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[AngularVelocitySquared],
-    ) -> QuantityArray[Acceleration]: ...
+        other: QuantityArray[AngularDisplacement]
+        | QuantityArray[Proportion]
+        | AngularDisplacement
+        | Proportion,
+    ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[AngularJerk] | AngularJerk,
+    ) -> QuantityArray[Jerk]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[AngularVelocity]
+        | QuantityArray[Frequency]
+        | AngularVelocity
+        | Frequency,
+    ) -> QuantityArray[Velocity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Frequency]
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[LinearChargeDensity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Pressure]
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Proportion]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[ResistancePerLength]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[TemperatureDelta]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[TemperatureGradient]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[VolumeChargeDensity]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[ThermalConductivity],
+        other: QuantityArray[ThermalConductivity] | ThermalConductivity,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[LinearChargeDensity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Voltage],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Luminance], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Luminance], other: QuantityArray[Area] | Area
     ) -> QuantityArray[LuminousIntensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Luminance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Luminance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Luminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Luminance], other: QuantityArray[SolidAngle]
+        self: _QuantityArrayOperators[Luminance],
+        other: QuantityArray[SolidAngle] | SolidAngle,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[LuminousEfficacy],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[LuminousEfficacy],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[LuminousEfficacy],
+        other: QuantityArray[Power] | Power,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousEfficacy],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousEfficacy],
-        other: QuantityArray[SurfaceTension],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[LuminousEnergy],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[LuminousEnergy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousEnergy],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousExposure], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[LuminousExposure],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousExposure], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[LuminousExposure],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[LuminousFlux],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Time] | Time
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousIntensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousIntensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[LuminousIntensity],
-        other: QuantityArray[SolidAngle],
+        other: QuantityArray[SolidAngle] | SolidAngle,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[MagneticFieldStrength],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[MagneticFluxDensity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[MagneticFluxDensity],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Current],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Magnetization], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Magnetization],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Magnetization]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Area] | Area
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[EntitiesPerAmount]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Length] | Length
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Molality] | Molality
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificCurrent]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificEntropy]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificEntropy] | SpecificEntropy,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificHeatCapacity]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SpecificPower]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[Molality], other: QuantityArray[Density] | Density
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Molality], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[MolarHeatCapacity]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarCharge],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarCharge],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[MolarCharge],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[MolarMass],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[Density]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[MolarVolume],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[MolarConcentration],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarEnergy],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarEnergy],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarEntropy],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarEntropy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarEntropy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarEntropy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarFlowRate],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[Time] | Time
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[MolarHeatCapacity],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarMass],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[Molality] | Molality,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarMass],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[Density]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarMass],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
         self: _QuantityArrayOperators[MolarVolume],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarVolume],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[Pressure]
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MolarVolume],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MomentOfInertia],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MomentOfInertia],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[MomentOfInertia],
-        other: QuantityArray[AngularVelocitySquared],
+        other: QuantityArray[AngularVelocitySquared] | AngularVelocitySquared,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MomentOfInertia],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[AngularVelocity]
+        | QuantityArray[Frequency]
+        | AngularVelocity
+        | Frequency,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Frequency]
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Time] | Time
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permeability],
-        other: QuantityArray[CurrentSquared],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Permeability],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permeability],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Permeability],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permeability],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Permeability],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Permeability],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permittivity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[ElectricFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permittivity],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permittivity],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Permittivity],
-        other: QuantityArray[VoltageSquared],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[LuminousEfficacy]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Length] | Length
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Time] | Time
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[AbsorbedDose]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[AbsorbedDose] | AbsorbedDose,
     ) -> QuantityArray[AbsorbedDose]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[AbsorbedDoseRate],
+        other: QuantityArray[AbsorbedDoseRate] | AbsorbedDoseRate,
     ) -> QuantityArray[AbsorbedDoseRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Activity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Activity] | Activity,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[AngularDisplacement],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[AngularJerk]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[AngularMomentum]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[AngularVelocitySquared],
+        other: QuantityArray[AngularVelocitySquared] | AngularVelocitySquared,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[ApparentPower]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[ApparentPower] | ApparentPower,
     ) -> QuantityArray[ApparentPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[BaudRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[BaudRate] | BaudRate,
     ) -> QuantityArray[BaudRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[CatalyticActivity],
+        other: QuantityArray[CatalyticActivity] | CatalyticActivity,
     ) -> QuantityArray[CatalyticActivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[CurrentSquared]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Data]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Data] | Data
     ) -> QuantityArray[Data]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[DataRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[DataRate] | DataRate,
     ) -> QuantityArray[DataRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[Density]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricFluxDensity],
+        other: QuantityArray[ElectricFluxDensity] | ElectricFluxDensity,
     ) -> QuantityArray[ElectricFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Energy] | Energy
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[EnergyDensity] | EnergyDensity,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Entropy]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Entropy] | Entropy,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[EquivalentDose]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[EquivalentDose] | EquivalentDose,
     ) -> QuantityArray[EquivalentDose]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[EquivalentDoseRate],
+        other: QuantityArray[EquivalentDoseRate] | EquivalentDoseRate,
     ) -> QuantityArray[EquivalentDoseRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Exposure]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Exposure] | Exposure,
     ) -> QuantityArray[Exposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[ExposureRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[ExposureRate] | ExposureRate,
     ) -> QuantityArray[ExposureRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Fluence]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Fluence] | Fluence,
     ) -> QuantityArray[Fluence]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[HeatCapacity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Illuminance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Illuminance] | Illuminance,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Impedance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Impedance] | Impedance,
     ) -> QuantityArray[Impedance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Impulse] | Impulse,
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[LengthTemperature],
+        other: QuantityArray[LengthTemperature] | LengthTemperature,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Luminance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Luminance] | Luminance,
     ) -> QuantityArray[Luminance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[LuminousEnergy]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[LuminousEnergy] | LuminousEnergy,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[LuminousExposure],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[LuminousFlux]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[LuminousFlux] | LuminousFlux,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[LuminousIntensity],
+        other: QuantityArray[LuminousIntensity] | LuminousIntensity,
     ) -> QuantityArray[LuminousIntensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Magnetization]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Magnetization] | Magnetization,
     ) -> QuantityArray[Magnetization]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarEntropy]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarEntropy] | MolarEntropy,
     ) -> QuantityArray[MolarEntropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MomentOfInertia]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Momentum]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Momentum] | Momentum,
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Power] | Power
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Pressure]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Pressure] | Pressure,
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Reactance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Reactance] | Reactance,
     ) -> QuantityArray[Reactance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[ReactivePower]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[ReactivePower] | ReactivePower,
     ) -> QuantityArray[ReactivePower]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SampleRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SampleRate] | SampleRate,
     ) -> QuantityArray[SampleRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SamplingPeriod]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SamplingPeriod] | SamplingPeriod,
     ) -> QuantityArray[SamplingPeriod]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[Snap]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SolidAngle]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SolidAngle] | SolidAngle,
     ) -> QuantityArray[SolidAngle]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[SpecificActivity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SpecificCurrent]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SpecificEnergy] | SpecificEnergy,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SpecificEntropy]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SpecificEntropy] | SpecificEntropy,
     ) -> QuantityArray[SpecificEntropy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SpecificPower]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Stress]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Stress] | Stress
     ) -> QuantityArray[Stress]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ThermalConductivity],
+        other: QuantityArray[ThermalConductivity] | ThermalConductivity,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[TimeFourthPower]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[TimeFourthPower] | TimeFourthPower,
     ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Torque] | Torque
     ) -> QuantityArray[Torque]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[VelocitySquared]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[VelocitySquared] | VelocitySquared,
     ) -> QuantityArray[VelocitySquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[VoltageSquared]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Reactance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Reactance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Reactance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ReactivePower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[ReactivePower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ReactivePower]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[Energy],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[HeatingRate],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[LengthTemperature],
+        other: QuantityArray[LengthTemperature] | LengthTemperature,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[MolarEnergy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[CurrentSquared]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Length] | Length
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Resistance],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Power] | Power
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Resistance],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[ResistancePerLength],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[Current],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[ResistancePerLength],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[ResistancePerLength],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SampleRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SampleRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SampleRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SampleRate], other: QuantityArray[SamplingPeriod]
+        self: _QuantityArrayOperators[SampleRate],
+        other: QuantityArray[SamplingPeriod]
+        | QuantityArray[Time]
+        | SamplingPeriod
+        | Time,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SampleRate], other: QuantityArray[Time]
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SamplingPeriod],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SamplingPeriod]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: QuantityArray[SampleRate]
+        self: _QuantityArrayOperators[SamplingPeriod],
+        other: QuantityArray[SampleRate] | SampleRate,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Snap],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Snap]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Snap], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Snap], other: QuantityArray[TimeCubed] | TimeCubed
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[TimeFourthPower]
+        self: _QuantityArrayOperators[Snap],
+        other: QuantityArray[TimeFourthPower] | TimeFourthPower,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Snap],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SolidAngle], other: QuantityArray[Luminance]
+        self: _QuantityArrayOperators[SolidAngle],
+        other: QuantityArray[Luminance] | Luminance,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SolidAngle],
-        other: QuantityArray[LuminousIntensity],
+        other: QuantityArray[LuminousIntensity] | LuminousIntensity,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SolidAngle], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SolidAngle],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SolidAngle]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[SpecificActivity],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[SpecificActivity],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[SpecificActivity],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificActivity],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[SpecificActivity],
+        other: QuantityArray[Force] | Force,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Impulse]
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Mass]
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: QuantityArray[Momentum]
+        self: _QuantityArrayOperators[SpecificActivity],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificActivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Mass] | Mass,
+    ) -> QuantityArray[Activity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[SpecificActivity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[MassFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificCurrent],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[MassFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Time] | Time
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[SpecificEntropy],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificEntropy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificEntropy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[HeatingRate],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[SpecificHeatCapacity],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[MolarMass],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Time] | Time
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Stress], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Stress],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Stress]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Stress], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Stress], other: QuantityArray[Time] | Time
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceActivity],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceActivity],
-        other: QuantityArray[LuminousEnergy],
+        other: QuantityArray[LuminousEnergy] | LuminousEnergy,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceActivity],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[SurfaceChargeDensity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Voltage],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Time] | Time
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[TemperatureDelta],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[HeatCapacity],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[TemperatureDelta],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[TemperatureGradient],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[HeatCapacity],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[TemperatureGradient],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[ThermalConductivity],
+        other: QuantityArray[ThermalConductivity] | ThermalConductivity,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[LengthTemperature],
+        other: QuantityArray[LengthTemperature] | LengthTemperature,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[AbsorbedDoseRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[AbsorbedDoseRate] | AbsorbedDoseRate,
     ) -> QuantityArray[AbsorbedDose]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[AngularAcceleration]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[AngularJerk]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[BaudRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[BaudRate]
+        | QuantityArray[Frequency]
+        | QuantityArray[SampleRate]
+        | BaudRate
+        | Frequency
+        | SampleRate,
     ) -> NDArray[np.float64]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Current] | Current
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[DataRate]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[DataRate] | DataRate
     ) -> QuantityArray[Data]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Time],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | QuantityArray[Stress]
+        | EnergyDensity
+        | Pressure
+        | Stress,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[EquivalentDoseRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[EquivalentDoseRate] | EquivalentDoseRate,
     ) -> QuantityArray[EquivalentDose]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[ExposureRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[ExposureRate] | ExposureRate,
     ) -> QuantityArray[Exposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Frequency]
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[HeatFlux] | HeatFlux
     ) -> QuantityArray[Fluence]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Illuminance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Illuminance] | Illuminance,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[LuminousFlux]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[LuminousFlux] | LuminousFlux,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[MagneticFieldStrength]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Momentum]
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Power] | Power
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Pressure]
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[ResistancePerLength]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[SampleRate]
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[SpecificCurrent]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[SpecificPower]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Stress]
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Time] | Time
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[TimeCubed] | TimeCubed
     ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Torque] | Torque
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[VolumetricFlowRate]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[AngularJerk]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[SpecificPower]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Time] | Time
     ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[TimeFourthPower],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[TimeFourthPower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: QuantityArray[Snap]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[TimeFourthPower],
+        other: QuantityArray[Snap] | Snap,
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TimeSquared],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[Acceleration] | Acceleration,
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[AngularJerk]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Force] | Force
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Time]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Proportion]
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Snap]
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[SpecificEnergy]
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[SpecificPower]
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[SurfaceTension]
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Time]
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[TimeSquared]
-    ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[TimeSquared],
-        other: QuantityArray[VelocitySquared],
+        other: QuantityArray[Proportion] | Proportion,
+    ) -> QuantityArray[TimeSquared]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Snap] | Snap
+    ) -> QuantityArray[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[AngularDisplacement]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[SpecificPower] | SpecificPower,
+    ) -> QuantityArray[KinematicViscosity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
+    ) -> QuantityArray[Mass]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Time] | Time
+    ) -> QuantityArray[TimeCubed]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
+    ) -> QuantityArray[TimeFourthPower]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Torque], other: QuantityArray[Time] | Time
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[AngularVelocity]
+        | QuantityArray[Frequency]
+        | AngularVelocity
+        | Frequency,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Area] | Area
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Frequency]
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Length] | Length
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Velocity],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Velocity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Pressure]
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Velocity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Velocity],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Length]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[VelocitySquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Velocity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[MassFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VelocitySquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Area]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Current] | Current
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[SpecificCurrent]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Time] | Time
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VoltageSquared],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[Volume],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[Volume], other: QuantityArray[Density] | Density
     ) -> QuantityArray[Mass]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[EntitiesPerAmount]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[MolarConcentration]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[VolumeChargeDensity]
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: QuantityArray[Area]
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[ElectricalResistivity],
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[KinematicViscosity],
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: QuantityArray[Length]
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[MagneticFlux],
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[MolarVolume],
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[Proportion],
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[Velocity],
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[Area] | Area,
+    ) -> QuantityArray[LinearChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
+    ) -> QuantityArray[MagneticFluxDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
+    ) -> QuantityArray[MagneticFieldStrength]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[Length] | Length,
+    ) -> QuantityArray[SurfaceChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
+    ) -> QuantityArray[DynamicViscosity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[MolarVolume] | MolarVolume,
+    ) -> QuantityArray[MolarCharge]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[Proportion] | Proportion,
+    ) -> QuantityArray[VolumeChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[Velocity] | Velocity,
+    ) -> QuantityArray[CurrentDensity]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[Volume] | Volume,
+    ) -> QuantityArray[Charge]: ...
+    @overload
+    def __mul__(
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[VolumetricFlowRate],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[EnergyDensity],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Power]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[Pressure],
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[VolumetricFlowRate],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __mul__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[VolumeChargeDensity],
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: Proportion
-    ) -> QuantityArray[AbsorbedDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AbsorbedDoseRate], other: Proportion
-    ) -> QuantityArray[AbsorbedDoseRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AbsorbedDoseRate], other: Time
-    ) -> QuantityArray[AbsorbedDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: DynamicViscosity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: FirstMomentOfMass
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Frequency
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Impulse
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Length
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Mass
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Momentum
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Proportion
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Time
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: TimeSquared
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Acceleration], other: Velocity
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Activity], other: Proportion
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Length
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Proportion
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Volume
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: EntitiesPerAmount
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Frequency
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarCharge
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarEnergy
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarEntropy
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarHeatCapacity
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarMass
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarVolume
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Proportion
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: AngularDisplacement
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: AngularMomentum
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Frequency
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Length
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: MomentOfInertia
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Proportion
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Time
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: TimeSquared
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: AngularAcceleration
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: Frequency
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: Length
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: Proportion
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: Torque
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: Length
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: Proportion
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: Time
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: TimeCubed
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularJerk], other: TimeSquared
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularMomentum], other: AngularAcceleration
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularMomentum], other: AngularVelocity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularMomentum], other: Frequency
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularMomentum], other: Proportion
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: AngularMomentum
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: AngularVelocity
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: FirstMomentOfMass
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Frequency
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Length
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: MomentOfInertia
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Momentum
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Proportion
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Time
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Torque
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Velocity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocitySquared], other: Length
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocitySquared], other: MomentOfInertia
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[AngularVelocitySquared], other: Proportion
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ApparentPower], other: Proportion
-    ) -> QuantityArray[ApparentPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: CurrentDensity
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: ElectricFluxDensity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: EnergyDensity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Fluence
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Frequency
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: HeatFlux
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Illuminance
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Length
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Luminance
-    ) -> QuantityArray[LuminousIntensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: LuminousExposure
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: MagneticFluxDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Mass
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Pressure
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Proportion
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: ResistancePerLength
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: SurfaceActivity
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: SurfaceChargeDensity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: SurfaceTension
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: TemperatureGradient
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: Velocity
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Area], other: VolumeChargeDensity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[BaudRate], other: Proportion
-    ) -> QuantityArray[BaudRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[BaudRate], other: Time
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: ElectricFieldStrength
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: Frequency
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: Inductance
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: Proportion
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: Resistance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: Voltage
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Capacitance], other: VoltageSquared
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CatalyticActivity], other: Proportion
-    ) -> QuantityArray[CatalyticActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: ElectricFieldStrength
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: Frequency
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: MagneticFluxDensity
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: Proportion
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: Resistance
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: SpecificActivity
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: SurfaceActivity
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Charge], other: Voltage
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: ElectricFieldStrength
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: ElectricalResistivity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: Inductance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: MagneticFlux
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: MagneticFluxDensity
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: Power
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: Proportion
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: Resistance
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: Time
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: Voltage
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Conductance], other: VoltageSquared
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: Current
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: Inductance
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: MagneticFlux
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: MagneticFluxDensity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: Proportion
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: Resistance
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: ResistancePerLength
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: Time
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Current], other: Voltage
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Area
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: ElectricalResistivity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Inductance
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Length
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: MagneticFlux
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Proportion
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Time
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Voltage
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Inductance
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Permeability
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Proportion
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Resistance
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Data], other: Frequency
-    ) -> QuantityArray[DataRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Data], other: Proportion
-    ) -> QuantityArray[Data]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DataRate], other: Proportion
-    ) -> QuantityArray[DataRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DataRate], other: Time
-    ) -> QuantityArray[Data]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: KinematicViscosity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: Molality
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: MolarVolume
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: Proportion
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: SpecificActivity
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: SpecificCharge
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: SpecificEnergy
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: VelocitySquared
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: Volume
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Density], other: VolumetricFlowRate
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Acceleration
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Frequency
-    ) -> QuantityArray[Stress]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: KinematicViscosity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Length
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Proportion
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: SpecificCharge
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: SpecificHeatCapacity
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Velocity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: VolumetricFlowRate
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Capacitance
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Charge
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Conductance
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: ElectricFluxDensity
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: ElectricalConductivity,
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Length
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: LinearChargeDensity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: MagneticFieldStrength,
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Permittivity
-    ) -> QuantityArray[ElectricFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Proportion
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: SpecificCharge
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: SpecificCurrent
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Area
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Capacitance
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Conductance
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Permittivity
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Proportion
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: Area
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: ElectricFieldStrength
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: Proportion
-    ) -> QuantityArray[ElectricFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity],
-        other: ElectricalResistivity,
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Length
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: MagneticFlux
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity],
-        other: MagneticFluxDensity,
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Proportion
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Time
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Voltage
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Conductance
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: CurrentDensity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity],
-        other: ElectricalConductivity,
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: LinearChargeDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity],
-        other: MagneticFieldStrength,
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Permittivity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Proportion
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: VolumeChargeDensity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: Frequency
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: LuminousEfficacy
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: Proportion
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: ReciprocalTemperature
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: SpecificActivity
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Energy], other: SurfaceActivity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Area
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Length
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: MolarVolume
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Proportion
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Time
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Velocity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Volume
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EnergyDensity], other: VolumetricFlowRate
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: AmountOfSubstance
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Charge
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Energy
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Entropy
-    ) -> QuantityArray[MolarEntropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: HeatCapacity
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Mass
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: MolarFlowRate
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Proportion
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Volume
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Entropy], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarEntropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Entropy], other: Proportion
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EquivalentDose], other: Proportion
-    ) -> QuantityArray[EquivalentDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EquivalentDoseRate], other: Proportion
-    ) -> QuantityArray[EquivalentDoseRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[EquivalentDoseRate], other: Time
-    ) -> QuantityArray[EquivalentDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Exposure], other: Proportion
-    ) -> QuantityArray[Exposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ExposureRate], other: Proportion
-    ) -> QuantityArray[ExposureRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ExposureRate], other: Time
-    ) -> QuantityArray[Exposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Acceleration
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: AngularVelocity
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Jerk
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Length
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Proportion
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: SpecificActivity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: SurfaceActivity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Fluence], other: Area
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Fluence], other: Proportion
-    ) -> QuantityArray[Fluence]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Force], other: Length
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Force], other: Proportion
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Force], other: SpecificActivity
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Force], other: Time
-    ) -> QuantityArray[Impulse]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Force], other: TimeSquared
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Force], other: Velocity
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Acceleration
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: AmountOfSubstance
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: AngularAcceleration
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: AngularDisplacement
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: AngularMomentum
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: AngularVelocity
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Area
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Capacitance
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Charge
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Data
-    ) -> QuantityArray[DataRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: DynamicViscosity
-    ) -> QuantityArray[Stress]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Energy
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Impulse
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Inductance
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Jerk
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Length
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: LinearChargeDensity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: LuminousEnergy
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: LuminousExposure
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: MagneticFlux
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Mass
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: MassFlowRate
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Momentum
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Permeability
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Permittivity
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Proportion
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: SpecificCharge
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: SpecificEnergy
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: SurfaceChargeDensity
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: SurfaceTension
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: TemperatureDelta
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Time
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: TimeCubed
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: TimeFourthPower
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: TimeSquared
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Velocity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: VelocitySquared
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Frequency], other: Volume
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: HeatingRate
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: Proportion
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: TemperatureDelta
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatCapacity], other: TemperatureGradient
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: Area
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: LuminousEfficacy
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: Proportion
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: Resistance
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: Time
-    ) -> QuantityArray[Fluence]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: TimeCubed
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatFlux], other: TimeSquared
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: HeatCapacity
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: Proportion
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: ReciprocalTemperature
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: SpecificHeatCapacity
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[HeatingRate], other: Time
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Illuminance], other: Area
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Illuminance], other: Proportion
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Illuminance], other: Time
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impedance], other: Proportion
-    ) -> QuantityArray[Impedance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: Acceleration
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: Frequency
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: Proportion
-    ) -> QuantityArray[Impulse]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: SpecificActivity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: Time
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Impulse], other: Velocity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: Capacitance
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: Conductance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: Current
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: CurrentDensity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: CurrentSquared
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: Frequency
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: Proportion
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Inductance], other: Velocity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: FirstMomentOfMass
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: Frequency
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: Length
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: Proportion
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: Time
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: TimeCubed
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Jerk], other: TimeSquared
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Density
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: DynamicViscosity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Length
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: LuminousExposure
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: MagneticFluxDensity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: MassFlowRate
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Permeability
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Proportion
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: SurfaceChargeDensity
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: SurfaceTension
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Time
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: VolumeChargeDensity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Acceleration
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: ActivityConcentration
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: AngularAcceleration
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: AngularDisplacement
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: AngularJerk
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: AngularVelocity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: AngularVelocitySquared
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Area
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: CurrentDensity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: DynamicViscosity
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: ElectricFieldStrength
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: ElectricalConductivity
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: EnergyDensity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: FirstMomentOfMass
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Force
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Frequency
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Jerk
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: KinematicViscosity
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Length
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: LinearChargeDensity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: MagneticFieldStrength
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Mass
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Permeability
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Permittivity
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Pressure
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Proportion
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Resistance
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: ResistancePerLength
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: SurfaceChargeDensity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: SurfaceTension
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: TemperatureDelta
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: TemperatureGradient
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: Velocity
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Length], other: VolumeChargeDensity
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LengthTemperature], other: Proportion
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LengthTemperature], other: ReciprocalTemperature
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LengthTemperature], other: ThermalConductivity
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: ElectricFieldStrength
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: ElectricalResistivity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Frequency
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Length
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: MagneticFluxDensity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Proportion
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: ResistancePerLength
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Velocity
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Voltage
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Luminance], other: Area
-    ) -> QuantityArray[LuminousIntensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Luminance], other: Proportion
-    ) -> QuantityArray[Luminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Luminance], other: SolidAngle
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: Energy
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: HeatFlux
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: Power
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: Proportion
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: SurfaceTension
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: Frequency
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: Proportion
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: SurfaceActivity
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousExposure], other: Area
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousExposure], other: Frequency
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousExposure], other: KinematicViscosity
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousExposure], other: Proportion
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Proportion
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Time
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: Proportion
-    ) -> QuantityArray[LuminousIntensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: SolidAngle
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: ElectricalResistivity,
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Length
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: MagneticFlux
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: MagneticFluxDensity
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Permeability
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Proportion
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Resistance
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Time
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Conductance
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Current
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: CurrentDensity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: ElectricalConductivity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Frequency
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: MagneticFieldStrength
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Proportion
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: SpecificCharge
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: SurfaceChargeDensity
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFlux], other: VolumeChargeDensity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Area
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Charge
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Conductance
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Current
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: ElectricalConductivity,
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: KinematicViscosity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: LinearChargeDensity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: MagneticFieldStrength
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Proportion
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: SpecificCharge
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Velocity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Magnetization], other: Proportion
-    ) -> QuantityArray[Magnetization]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Acceleration
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Area
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Frequency
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Length
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Molality
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Proportion
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificActivity
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificCharge
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificCurrent
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificEnergy
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificEntropy
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificHeatCapacity
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificPower
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: Velocity
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Mass], other: VelocitySquared
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Frequency
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: KinematicViscosity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Molality
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Proportion
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: SpecificCharge
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: SpecificEnergy
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Time
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Velocity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: VelocitySquared
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: Density
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: Mass
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: MassFlowRate
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: MolarCharge
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: MolarHeatCapacity
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: MolarMass
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Molality], other: Proportion
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: AmountOfSubstance
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: Molality
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: MolarConcentration
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: MolarFlowRate
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: Proportion
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarCharge], other: Voltage
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: MolarCharge
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: MolarMass
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: MolarVolume
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: Proportion
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: Volume
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarConcentration], other: VolumetricFlowRate
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarEnergy], other: AmountOfSubstance
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarEnergy], other: MolarFlowRate
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarEnergy], other: Proportion
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarEnergy], other: ReciprocalTemperature
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarEntropy], other: AmountOfSubstance
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarEntropy], other: Proportion
-    ) -> QuantityArray[MolarEntropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: EntitiesPerAmount
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MolarCharge
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MolarEnergy
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MolarMass
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MolarVolume
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: Proportion
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: Time
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: AmountOfSubstance
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: Molality
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: Proportion
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: TemperatureDelta
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: AmountOfSubstance
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: Molality
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: MolarConcentration
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: MolarFlowRate
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: Proportion
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: SpecificCharge
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: SpecificEnergy
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: SpecificHeatCapacity
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarMass], other: VelocitySquared
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: AmountOfSubstance
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: Density
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: EnergyDensity
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: MolarConcentration
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: MolarFlowRate
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: Pressure
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: Proportion
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MolarVolume], other: VolumeChargeDensity
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: AngularAcceleration
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: AngularVelocity
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: AngularVelocitySquared
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: Proportion
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: Acceleration
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: AngularVelocity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: Frequency
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: Proportion
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: SpecificActivity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: Time
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Momentum], other: Velocity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: CurrentSquared
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: Frequency
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: KinematicViscosity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: Length
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: MagneticFieldStrength
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: Proportion
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permeability], other: Velocity
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: ElectricFieldStrength
-    ) -> QuantityArray[ElectricFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: ElectricalResistivity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: Frequency
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: Length
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: Proportion
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: Velocity
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: Voltage
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Permittivity], other: VoltageSquared
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Power], other: Conductance
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Power], other: LuminousEfficacy
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Power], other: Proportion
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Power], other: Resistance
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Power], other: Time
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: Area
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: Length
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: MolarVolume
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: Proportion
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: Time
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: Velocity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: Volume
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Pressure], other: VolumetricFlowRate
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AbsorbedDose
-    ) -> QuantityArray[AbsorbedDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AbsorbedDoseRate
-    ) -> QuantityArray[AbsorbedDoseRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Acceleration
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Activity
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ActivityConcentration
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AmountOfSubstance
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AngularAcceleration
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AngularDisplacement
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AngularJerk
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AngularMomentum
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AngularVelocity
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: AngularVelocitySquared
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ApparentPower
-    ) -> QuantityArray[ApparentPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Area
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: BaudRate
-    ) -> QuantityArray[BaudRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Capacitance
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: CatalyticActivity
-    ) -> QuantityArray[CatalyticActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Charge
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Conductance
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Current
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: CurrentDensity
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: CurrentSquared
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Data
-    ) -> QuantityArray[Data]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: DataRate
-    ) -> QuantityArray[DataRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Density
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: DynamicViscosity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricFieldStrength
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricFluxDensity
-    ) -> QuantityArray[ElectricFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricalConductivity
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricalResistivity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Energy
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: EnergyDensity
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: EntitiesPerAmount
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Entropy
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: EquivalentDose
-    ) -> QuantityArray[EquivalentDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: EquivalentDoseRate
-    ) -> QuantityArray[EquivalentDoseRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Exposure
-    ) -> QuantityArray[Exposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ExposureRate
-    ) -> QuantityArray[ExposureRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: FirstMomentOfMass
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Fluence
-    ) -> QuantityArray[Fluence]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Force
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Frequency
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: HeatCapacity
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: HeatFlux
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: HeatingRate
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Illuminance
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Impedance
-    ) -> QuantityArray[Impedance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Impulse
-    ) -> QuantityArray[Impulse]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Inductance
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Jerk
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: KinematicViscosity
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Length
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LengthTemperature
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LinearChargeDensity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Luminance
-    ) -> QuantityArray[Luminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LuminousEfficacy
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LuminousEnergy
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LuminousExposure
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LuminousFlux
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: LuminousIntensity
-    ) -> QuantityArray[LuminousIntensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MagneticFieldStrength
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MagneticFlux
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MagneticFluxDensity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Magnetization
-    ) -> QuantityArray[Magnetization]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Mass
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MassFlowRate
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Molality
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarCharge
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarConcentration
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarEnergy
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarEntropy
-    ) -> QuantityArray[MolarEntropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarFlowRate
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarHeatCapacity
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarMass
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MolarVolume
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: MomentOfInertia
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Momentum
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Permeability
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Permittivity
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Power
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Pressure
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Proportion
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Reactance
-    ) -> QuantityArray[Reactance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ReactivePower
-    ) -> QuantityArray[ReactivePower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ReciprocalTemperature
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Resistance
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ResistancePerLength
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SampleRate
-    ) -> QuantityArray[SampleRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SamplingPeriod
-    ) -> QuantityArray[SamplingPeriod]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Snap
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SolidAngle
-    ) -> QuantityArray[SolidAngle]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificActivity
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificCharge
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificCurrent
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificEnergy
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificEntropy
-    ) -> QuantityArray[SpecificEntropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificHeatCapacity
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SpecificPower
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Stress
-    ) -> QuantityArray[Stress]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SurfaceActivity
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SurfaceChargeDensity
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: SurfaceTension
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: TemperatureDelta
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: TemperatureGradient
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: ThermalConductivity
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Time
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: TimeCubed
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: TimeFourthPower
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: TimeSquared
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Torque
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Velocity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: VelocitySquared
-    ) -> QuantityArray[VelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Voltage
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: VoltageSquared
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: Volume
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: VolumeChargeDensity
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Proportion], other: VolumetricFlowRate
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Reactance], other: Proportion
-    ) -> QuantityArray[Reactance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReactivePower], other: Proportion
-    ) -> QuantityArray[ReactivePower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: Energy
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: HeatingRate
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: LengthTemperature
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: MolarEnergy
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: Proportion
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: SpecificEnergy
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: TemperatureDelta
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: VelocitySquared
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Capacitance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Charge
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Conductance
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Current
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: CurrentSquared
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: HeatFlux
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Length
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: MagneticFieldStrength
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Power
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Proportion
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: SurfaceChargeDensity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Resistance], other: Time
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Area
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Current
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Length
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: LinearChargeDensity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Proportion
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Time
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SampleRate], other: Proportion
-    ) -> QuantityArray[SampleRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SampleRate], other: SamplingPeriod
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SampleRate], other: Time
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: Proportion
-    ) -> QuantityArray[SamplingPeriod]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: SampleRate
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Snap], other: Proportion
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Snap], other: Time
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Snap], other: TimeCubed
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Snap], other: TimeFourthPower
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Snap], other: TimeSquared
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SolidAngle], other: Luminance
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SolidAngle], other: LuminousIntensity
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SolidAngle], other: Proportion
-    ) -> QuantityArray[SolidAngle]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Charge
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Density
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Energy
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: FirstMomentOfMass
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Force
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Impulse
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Mass
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Momentum
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Proportion
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Density
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: DynamicViscosity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: ElectricFieldStrength
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Frequency
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: MagneticFlux
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: MagneticFluxDensity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Mass
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: MassFlowRate
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: MolarMass
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Proportion
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: ElectricFieldStrength
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Mass
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Proportion
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Time
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Voltage
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Density
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Frequency
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Mass
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: MassFlowRate
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: MolarMass
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Proportion
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: ReciprocalTemperature
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Time
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: TimeSquared
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: Mass
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: Proportion
-    ) -> QuantityArray[SpecificEntropy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: DynamicViscosity
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: HeatingRate
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: Mass
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: MolarMass
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: Proportion
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: TemperatureDelta
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: TemperatureGradient
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: Mass
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: Proportion
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: Time
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: TimeCubed
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SpecificPower], other: TimeSquared
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Stress], other: Proportion
-    ) -> QuantityArray[Stress]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Stress], other: Time
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Area
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Charge
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Energy
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: FirstMomentOfMass
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: LuminousEnergy
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Proportion
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Volume
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: VolumetricFlowRate
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Area
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Frequency
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: KinematicViscosity
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Length
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: MagneticFlux
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Proportion
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Resistance
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Velocity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Voltage
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Area
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Frequency
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: KinematicViscosity
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Length
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: LuminousEfficacy
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Proportion
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Time
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[SurfaceTension], other: TimeSquared
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: Frequency
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: HeatCapacity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: Length
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: MolarHeatCapacity
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: Proportion
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: ReciprocalTemperature
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: SpecificHeatCapacity
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: Area
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: HeatCapacity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: Length
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: Proportion
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: SpecificHeatCapacity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: ThermalConductivity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: Velocity
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: LengthTemperature
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: Proportion
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: TemperatureGradient
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: AbsorbedDoseRate
-    ) -> QuantityArray[AbsorbedDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Acceleration
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: AngularAcceleration
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: AngularJerk
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: AngularVelocity
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: BaudRate
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Conductance
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Current
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: CurrentDensity
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: DataRate
-    ) -> QuantityArray[Data]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: ElectricalConductivity
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: EnergyDensity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: EquivalentDoseRate
-    ) -> QuantityArray[EquivalentDose]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: ExposureRate
-    ) -> QuantityArray[Exposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Force
-    ) -> QuantityArray[Impulse]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Frequency
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: HeatFlux
-    ) -> QuantityArray[Fluence]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: HeatingRate
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Illuminance
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Impulse
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Jerk
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: KinematicViscosity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: LuminousFlux
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: MagneticFieldStrength
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: MassFlowRate
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: MolarFlowRate
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Momentum
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Power
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Pressure
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Proportion
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Resistance
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: ResistancePerLength
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: SampleRate
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Snap
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: SpecificCurrent
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: SpecificEnergy
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: SpecificPower
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Stress
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: SurfaceTension
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Time
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: TimeCubed
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: TimeSquared
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Torque
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Velocity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: VelocitySquared
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: Voltage
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Time], other: VolumetricFlowRate
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: AngularJerk
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: Frequency
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: HeatFlux
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: Jerk
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: Proportion
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: Snap
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: SpecificPower
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeCubed], other: Time
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: Frequency
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: Proportion
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: Snap
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Acceleration
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: AngularAcceleration
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: AngularJerk
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Force
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Frequency
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: HeatFlux
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Jerk
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Proportion
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Snap
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: SpecificEnergy
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: SpecificPower
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: SurfaceTension
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: Time
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: TimeSquared
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[TimeSquared], other: VelocitySquared
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Torque], other: AngularDisplacement
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Torque], other: AngularVelocity
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Torque], other: Proportion
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Torque], other: Time
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Acceleration
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: AngularVelocity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Area
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: DynamicViscosity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: EnergyDensity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Force
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Frequency
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Impulse
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Inductance
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Length
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: LinearChargeDensity
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: MagneticFluxDensity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Mass
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: MassFlowRate
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Momentum
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Permeability
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Permittivity
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Pressure
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Proportion
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: SurfaceChargeDensity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: TemperatureGradient
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Time
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: Velocity
-    ) -> QuantityArray[VelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Velocity], other: VolumeChargeDensity
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Density
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Frequency
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Mass
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: MassFlowRate
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: MolarMass
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Proportion
-    ) -> QuantityArray[VelocitySquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: ReciprocalTemperature
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Time
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VelocitySquared], other: TimeSquared
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Capacitance
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Charge
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Conductance
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Current
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: CurrentDensity
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: ElectricalConductivity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: LinearChargeDensity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: MolarCharge
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Permittivity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Proportion
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: SpecificCurrent
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: SurfaceChargeDensity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Time
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Voltage], other: Voltage
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Capacitance
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Conductance
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Permittivity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Proportion
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: ActivityConcentration
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: Density
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: EnergyDensity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: Frequency
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: MolarConcentration
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: Pressure
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: Proportion
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: SurfaceActivity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[Volume], other: VolumeChargeDensity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Area
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: ElectricalResistivity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: KinematicViscosity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Length
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: MagneticFlux
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: MolarVolume
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Proportion
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Velocity
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Volume
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: VolumetricFlowRate
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Density
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: DynamicViscosity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: EnergyDensity
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: MolarConcentration
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Pressure
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Proportion
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: SurfaceActivity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Time
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __mul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: VolumeChargeDensity
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __mul__(self, other: Numeric | Proportion) -> Self: ...
@@ -8282,7 +4870,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Acceleration], other: Impulse
+        self: _QuantityArrayOperators[Acceleration], other: Impulse | Momentum
     ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
@@ -8292,10 +4880,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Acceleration], other: Mass
     ) -> QuantityArray[Force]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Acceleration], other: Momentum
-    ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Acceleration], other: Proportion
@@ -8522,15 +5106,16 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Area], other: ElectricFluxDensity
+        self: _QuantityArrayOperators[Area],
+        other: ElectricFluxDensity | SurfaceChargeDensity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Area], other: EnergyDensity
+        self: _QuantityArrayOperators[Area], other: EnergyDensity | Pressure
     ) -> QuantityArray[Force]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Area], other: Fluence
+        self: _QuantityArrayOperators[Area], other: Fluence | SurfaceTension
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
@@ -8566,10 +5151,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Area], other: Pressure
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __rmul__(
         self: _QuantityArrayOperators[Area], other: Proportion
     ) -> QuantityArray[Area]: ...
     @overload
@@ -8580,14 +5161,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Area], other: SurfaceActivity
     ) -> QuantityArray[Activity]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Area], other: SurfaceChargeDensity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Area], other: SurfaceTension
-    ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Area], other: TemperatureGradient
@@ -9298,7 +5871,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Frequency], other: Impulse
+        self: _QuantityArrayOperators[Frequency], other: Impulse | Momentum
     ) -> QuantityArray[Force]: ...
     @overload
     def __rmul__(
@@ -9338,10 +5911,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Frequency], other: Momentum
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __rmul__(
         self: _QuantityArrayOperators[Frequency], other: Permeability
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
@@ -9358,7 +5927,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Frequency], other: SpecificEnergy
+        self: _QuantityArrayOperators[Frequency],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __rmul__(
@@ -9392,10 +5962,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Frequency], other: Velocity
     ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Frequency], other: VelocitySquared
-    ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Frequency], other: Volume
@@ -9626,11 +6192,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Length], other: AngularAcceleration
+        self: _QuantityArrayOperators[Length],
+        other: AngularAcceleration | AngularVelocitySquared,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Length], other: AngularDisplacement
+        self: _QuantityArrayOperators[Length], other: AngularDisplacement | Proportion
     ) -> QuantityArray[Length]: ...
     @overload
     def __rmul__(
@@ -9638,12 +6205,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Length], other: AngularVelocity
+        self: _QuantityArrayOperators[Length], other: AngularVelocity | Frequency
     ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Length], other: AngularVelocitySquared
-    ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Length], other: Area
@@ -9666,7 +6229,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Length], other: EnergyDensity
+        self: _QuantityArrayOperators[Length], other: EnergyDensity | Pressure
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __rmul__(
@@ -9676,10 +6239,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Length], other: Force
     ) -> QuantityArray[Energy]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Length], other: Frequency
-    ) -> QuantityArray[Velocity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Length], other: Jerk
@@ -9712,14 +6271,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Length], other: Permittivity
     ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Length], other: Pressure
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Length], other: Proportion
-    ) -> QuantityArray[Length]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Length], other: Resistance
@@ -10045,7 +6596,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Current]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Mass], other: SpecificEnergy
+        self: _QuantityArrayOperators[Mass], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
@@ -10063,10 +6614,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Mass], other: Velocity
     ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Mass], other: VelocitySquared
-    ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[MassFlowRate], other: Frequency
@@ -10089,7 +6636,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Current]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: SpecificEnergy
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
@@ -10099,10 +6647,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[MassFlowRate], other: Velocity
     ) -> QuantityArray[Force]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[MassFlowRate], other: VelocitySquared
-    ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Molality], other: Density
@@ -10273,16 +6817,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[MolarMass], other: SpecificEnergy
+        self: _QuantityArrayOperators[MolarMass],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[MolarMass], other: SpecificHeatCapacity
     ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[MolarMass], other: VelocitySquared
-    ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[MolarVolume], other: AmountOfSubstance
@@ -10293,7 +6834,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[MolarVolume], other: EnergyDensity
+        self: _QuantityArrayOperators[MolarVolume], other: EnergyDensity | Pressure
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rmul__(
@@ -10303,10 +6844,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[MolarVolume], other: MolarFlowRate
     ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[MolarVolume], other: Pressure
-    ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[MolarVolume], other: Proportion
@@ -10337,11 +6874,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Momentum], other: AngularVelocity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Momentum], other: Frequency
+        self: _QuantityArrayOperators[Momentum], other: AngularVelocity | Frequency
     ) -> QuantityArray[Force]: ...
     @overload
     def __rmul__(
@@ -10977,16 +7510,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: SpecificEnergy
+        self: _QuantityArrayOperators[ReciprocalTemperature],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[ReciprocalTemperature], other: TemperatureDelta
     ) -> NDArray[np.float64]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: VelocitySquared
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Resistance], other: Capacitance
@@ -11065,11 +7595,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SampleRate]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[SampleRate], other: SamplingPeriod
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[SampleRate], other: Time
+        self: _QuantityArrayOperators[SampleRate], other: SamplingPeriod | Time
     ) -> NDArray[np.float64]: ...
     @overload
     def __rmul__(
@@ -11133,16 +7659,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Impulse
+        self: _QuantityArrayOperators[SpecificActivity], other: Impulse | Momentum
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[SpecificActivity], other: Mass
     ) -> QuantityArray[Activity]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Momentum
-    ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[SpecificActivity], other: Proportion
@@ -11497,7 +8019,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: BaudRate
+        self: _QuantityArrayOperators[Time], other: BaudRate | Frequency | SampleRate
     ) -> NDArray[np.float64]: ...
     @overload
     def __rmul__(
@@ -11521,7 +8043,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: EnergyDensity
+        self: _QuantityArrayOperators[Time], other: EnergyDensity | Pressure | Stress
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rmul__(
@@ -11537,10 +8059,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: Frequency
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __rmul__(
         self: _QuantityArrayOperators[Time], other: HeatFlux
     ) -> QuantityArray[Fluence]: ...
     @overload
@@ -11553,7 +8071,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: Impulse
+        self: _QuantityArrayOperators[Time], other: Impulse | Momentum
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __rmul__(
@@ -11581,16 +8099,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: Momentum
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __rmul__(
         self: _QuantityArrayOperators[Time], other: Power
     ) -> QuantityArray[Energy]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Time], other: Pressure
-    ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Time], other: Proportion
@@ -11605,10 +8115,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: SampleRate
-    ) -> NDArray[np.float64]: ...
-    @overload
-    def __rmul__(
         self: _QuantityArrayOperators[Time], other: Snap
     ) -> QuantityArray[Jerk]: ...
     @overload
@@ -11617,16 +8123,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Time], other: SpecificEnergy
+        self: _QuantityArrayOperators[Time], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Time], other: SpecificPower
     ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Time], other: Stress
-    ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Time], other: SurfaceTension
@@ -11651,10 +8153,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Time], other: Velocity
     ) -> QuantityArray[Length]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Time], other: VelocitySquared
-    ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Time], other: Voltage
@@ -11745,7 +8243,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[TimeSquared], other: SpecificEnergy
+        self: _QuantityArrayOperators[TimeSquared],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Area]: ...
     @overload
     def __rmul__(
@@ -11763,10 +8262,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[TimeSquared], other: TimeSquared
     ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[TimeSquared], other: VelocitySquared
-    ) -> QuantityArray[Area]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Torque], other: AngularDisplacement
@@ -11789,7 +8284,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Velocity], other: AngularVelocity
+        self: _QuantityArrayOperators[Velocity], other: AngularVelocity | Frequency
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rmul__(
@@ -11801,7 +8296,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Velocity], other: EnergyDensity
+        self: _QuantityArrayOperators[Velocity], other: EnergyDensity | Pressure
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __rmul__(
@@ -11809,11 +8304,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Velocity], other: Frequency
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Velocity], other: Impulse
+        self: _QuantityArrayOperators[Velocity], other: Impulse | Momentum
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
@@ -11841,20 +8332,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Force]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Velocity], other: Momentum
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __rmul__(
         self: _QuantityArrayOperators[Velocity], other: Permeability
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Velocity], other: Permittivity
     ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Velocity], other: Pressure
-    ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Velocity], other: Proportion
@@ -11997,7 +8480,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Mass]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[Volume], other: EnergyDensity
+        self: _QuantityArrayOperators[Volume], other: EnergyDensity | Pressure
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
@@ -12011,10 +8494,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(
         self: _QuantityArrayOperators[Volume], other: MolarConcentration
     ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[Volume], other: Pressure
-    ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[Volume], other: Proportion
@@ -12077,16 +8556,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Energy]: ...
     @overload
     def __rmul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: EnergyDensity
+        self: _QuantityArrayOperators[VolumetricFlowRate],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[VolumetricFlowRate], other: MolarConcentration
     ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __rmul__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Pressure
-    ) -> QuantityArray[Power]: ...
     @overload
     def __rmul__(
         self: _QuantityArrayOperators[VolumetricFlowRate], other: Proportion
@@ -12146,7 +8622,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Acceleration], other: SpecificEnergy
+        self: _QuantityArrayOperators[Acceleration],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Length]: ...
     @overload
     def __rtruediv__(
@@ -12158,25 +8635,18 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Acceleration], other: VelocitySquared
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Activity], other: Activity
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Activity
+        self: _QuantityArrayOperators[ActivityConcentration],
+        other: Activity | Frequency,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ActivityConcentration],
         other: ActivityConcentration,
     ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Frequency
-    ) -> QuantityArray[Volume]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ActivityConcentration], other: SurfaceActivity
@@ -12370,7 +8840,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Area], other: Activity
+        self: _QuantityArrayOperators[Area], other: Activity | Frequency
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __rtruediv__(
@@ -12398,11 +8868,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Area], other: Frequency
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Area], other: Impulse
+        self: _QuantityArrayOperators[Area], other: Impulse | Momentum
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
@@ -12436,10 +8902,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Area], other: MomentOfInertia
     ) -> QuantityArray[Mass]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Area], other: Momentum
-    ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Area], other: Power
@@ -12694,7 +9156,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Density], other: EnergyDensity
+        self: _QuantityArrayOperators[Density], other: EnergyDensity | Pressure
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __rtruediv__(
@@ -12714,10 +9176,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Density], other: Pressure
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Density], other: VolumeChargeDensity
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
@@ -12730,7 +9188,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: EnergyDensity
+        self: _QuantityArrayOperators[DynamicViscosity],
+        other: EnergyDensity | Pressure | Stress,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
@@ -12742,7 +9201,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Impulse
+        self: _QuantityArrayOperators[DynamicViscosity], other: Impulse | Momentum
     ) -> QuantityArray[Area]: ...
     @overload
     def __rtruediv__(
@@ -12752,18 +9211,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[DynamicViscosity], other: MassFlowRate
     ) -> QuantityArray[Length]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Momentum
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Pressure
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Stress
-    ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[DynamicViscosity], other: SurfaceTension
@@ -12792,11 +9239,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: ElectricFluxDensity
+        self: _QuantityArrayOperators[ElectricFieldStrength],
+        other: ElectricFluxDensity | SurfaceChargeDensity,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: EnergyDensity
+        self: _QuantityArrayOperators[ElectricFieldStrength],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __rtruediv__(
@@ -12821,15 +9270,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Pressure
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: SurfaceChargeDensity,
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength], other: SurfaceTension
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
@@ -12844,16 +9284,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: EnergyDensity,
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: HeatFlux
     ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Pressure
-    ) -> QuantityArray[Permittivity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
@@ -12976,7 +9412,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Volume]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: EnergyDensity
+        self: _QuantityArrayOperators[EnergyDensity], other: EnergyDensity | Pressure
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
@@ -12994,10 +9430,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[EnergyDensity], other: Power
     ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Pressure
-    ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[EnergyDensity], other: SurfaceTension
@@ -13084,16 +9516,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Impulse
+        self: _QuantityArrayOperators[FirstMomentOfMass], other: Impulse | Momentum
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[FirstMomentOfMass], other: MomentOfInertia
     ) -> QuantityArray[Length]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Momentum
-    ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[FirstMomentOfMass], other: Power
@@ -13112,7 +9540,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Force], other: Energy
+        self: _QuantityArrayOperators[Force], other: Energy | Torque
     ) -> QuantityArray[Length]: ...
     @overload
     def __rtruediv__(
@@ -13124,7 +9552,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Force], other: Impulse
+        self: _QuantityArrayOperators[Force], other: Impulse | Momentum
     ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
@@ -13132,16 +9560,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Force], other: Momentum
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Force], other: Power
     ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Force], other: Torque
-    ) -> QuantityArray[Length]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Frequency], other: Acceleration
@@ -13180,7 +9600,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: EnergyDensity
+        self: _QuantityArrayOperators[Frequency],
+        other: EnergyDensity | Pressure | Stress,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
@@ -13204,7 +9625,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: Impulse
+        self: _QuantityArrayOperators[Frequency], other: Impulse | Momentum
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __rtruediv__(
@@ -13232,16 +9653,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: Momentum
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Frequency], other: Power
     ) -> QuantityArray[Energy]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: Pressure
-    ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Frequency], other: Proportion
@@ -13264,12 +9677,9 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: SpecificEnergy
+        self: _QuantityArrayOperators[Frequency],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: Stress
-    ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Frequency], other: SurfaceTension
@@ -13294,10 +9704,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Frequency], other: Velocity
     ) -> QuantityArray[Length]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Frequency], other: VelocitySquared
-    ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Frequency], other: Voltage
@@ -13332,7 +9738,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Fluence
+        self: _QuantityArrayOperators[HeatFlux], other: Fluence | SurfaceTension
     ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
@@ -13354,10 +9760,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[HeatFlux], other: Power
     ) -> QuantityArray[Area]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: SurfaceTension
-    ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[HeatingRate], other: Frequency
@@ -13404,7 +9806,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Impulse], other: EnergyDensity
+        self: _QuantityArrayOperators[Impulse], other: EnergyDensity | Pressure
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __rtruediv__(
@@ -13416,20 +9818,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Impulse], other: Impulse
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Impulse], other: Momentum
+        self: _QuantityArrayOperators[Impulse], other: Impulse | Momentum
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Impulse], other: Power
     ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Impulse], other: Pressure
-    ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Inductance], other: ElectricalResistivity
@@ -13532,11 +9926,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: SpecificEnergy
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: VelocitySquared
+        self: _QuantityArrayOperators[KinematicViscosity],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
@@ -13572,7 +9963,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Length], other: Energy
+        self: _QuantityArrayOperators[Length], other: Energy | Torque
     ) -> QuantityArray[Force]: ...
     @overload
     def __rtruediv__(
@@ -13584,7 +9975,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Length], other: Impulse
+        self: _QuantityArrayOperators[Length], other: Impulse | Momentum
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __rtruediv__(
@@ -13620,15 +10011,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Length], other: Momentum
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Length], other: Resistance
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Length], other: SpecificEnergy
+        self: _QuantityArrayOperators[Length], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rtruediv__(
@@ -13652,16 +10039,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Length], other: Torque
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Length], other: Velocity
     ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Length], other: VelocitySquared
-    ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Length], other: Voltage
@@ -13704,7 +10083,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Impulse
+        self: _QuantityArrayOperators[LinearChargeDensity], other: Impulse | Momentum
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __rtruediv__(
@@ -13722,10 +10101,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: MagneticFluxDensity
     ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Momentum
-    ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[LinearChargeDensity], other: SurfaceTension
@@ -13817,7 +10192,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: EnergyDensity
+        self: _QuantityArrayOperators[MagneticFieldStrength],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __rtruediv__(
@@ -13842,10 +10218,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Pressure
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength], other: Voltage
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
@@ -13866,7 +10238,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Impulse
+        self: _QuantityArrayOperators[MagneticFlux], other: Impulse | Momentum
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __rtruediv__(
@@ -13886,20 +10258,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Momentum
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: SpecificEnergy
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MagneticFlux], other: SurfaceTension
     ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: VelocitySquared
-    ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MagneticFlux], other: Voltage
@@ -13914,7 +10279,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: EnergyDensity
+        self: _QuantityArrayOperators[MagneticFluxDensity],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __rtruediv__(
@@ -13932,10 +10298,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity], other: MassFlowRate
     ) -> QuantityArray[Charge]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Pressure
-    ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity], other: SurfaceChargeDensity
@@ -13958,7 +10320,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Mass], other: Activity
+        self: _QuantityArrayOperators[Mass], other: Activity | Frequency
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __rtruediv__(
@@ -13990,15 +10352,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Mass], other: Frequency
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Mass], other: HeatCapacity
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Mass], other: Impulse
+        self: _QuantityArrayOperators[Mass], other: Impulse | Momentum
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
@@ -14018,10 +10376,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Area]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Mass], other: Momentum
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Mass], other: Power
     ) -> QuantityArray[SpecificPower]: ...
     @overload
@@ -14038,7 +10392,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Impulse
+        self: _QuantityArrayOperators[MassFlowRate], other: Impulse | Momentum
     ) -> QuantityArray[Length]: ...
     @overload
     def __rtruediv__(
@@ -14052,10 +10406,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[MassFlowRate], other: MolarFlowRate
     ) -> QuantityArray[Molality]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Momentum
-    ) -> QuantityArray[Length]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MassFlowRate], other: SurfaceTension
@@ -14086,16 +10436,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Molality], other: SpecificEnergy
+        self: _QuantityArrayOperators[Molality], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Molality], other: SpecificHeatCapacity
     ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Molality], other: VelocitySquared
-    ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MolarCharge], other: Charge
@@ -14130,7 +10476,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: EnergyDensity
+        self: _QuantityArrayOperators[MolarConcentration],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rtruediv__(
@@ -14140,10 +10487,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[MolarConcentration], other: MolarFlowRate
     ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: Pressure
-    ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[MolarConcentration], other: Proportion
@@ -14158,7 +10501,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: EnergyDensity
+        self: _QuantityArrayOperators[MolarEnergy], other: EnergyDensity | Pressure
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __rtruediv__(
@@ -14174,15 +10517,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: Pressure
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: SpecificEnergy
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: VelocitySquared
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __rtruediv__(
@@ -14314,7 +10650,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Momentum], other: EnergyDensity
+        self: _QuantityArrayOperators[Momentum], other: EnergyDensity | Pressure
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __rtruediv__(
@@ -14326,20 +10662,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Momentum], other: Impulse
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Momentum], other: Momentum
+        self: _QuantityArrayOperators[Momentum], other: Impulse | Momentum
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Momentum], other: Power
     ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Momentum], other: Pressure
-    ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Permeability], other: ElectricalResistivity
@@ -14378,7 +10706,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Permittivity], other: ElectricFluxDensity
+        self: _QuantityArrayOperators[Permittivity],
+        other: ElectricFluxDensity | SurfaceChargeDensity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __rtruediv__(
@@ -14386,7 +10715,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Permittivity], other: EnergyDensity
+        self: _QuantityArrayOperators[Permittivity], other: EnergyDensity | Pressure
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __rtruediv__(
@@ -14400,14 +10729,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Permittivity], other: Permittivity
     ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Permittivity], other: Pressure
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Permittivity], other: SurfaceChargeDensity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Permittivity], other: Time
@@ -14442,7 +10763,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Volume]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Pressure], other: EnergyDensity
+        self: _QuantityArrayOperators[Pressure], other: EnergyDensity | Pressure
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
@@ -14460,10 +10781,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Pressure], other: Power
     ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Pressure], other: Pressure
-    ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Pressure], other: SurfaceTension
@@ -15095,16 +11412,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Activity
+        self: _QuantityArrayOperators[SpecificActivity], other: Activity | Frequency
     ) -> QuantityArray[Mass]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificActivity], other: ActivityConcentration
     ) -> QuantityArray[Density]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Frequency
-    ) -> QuantityArray[Mass]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificActivity], other: Jerk
@@ -15163,11 +11476,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: SpecificEnergy
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: VelocitySquared
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __rtruediv__(
@@ -15191,16 +11501,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: SpecificEnergy
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificCurrent], other: SpecificPower
     ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: VelocitySquared
-    ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificEnergy], other: Area
@@ -15211,7 +11518,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Mass]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: EnergyDensity
+        self: _QuantityArrayOperators[SpecificEnergy], other: EnergyDensity | Pressure
     ) -> QuantityArray[Density]: ...
     @overload
     def __rtruediv__(
@@ -15227,11 +11534,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Pressure
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificEnergy
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
@@ -15241,10 +11545,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificEnergy], other: SpecificPower
     ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: VelocitySquared
-    ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificEntropy], other: Entropy
@@ -15267,7 +11567,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: SpecificEnergy
+        self: _QuantityArrayOperators[SpecificHeatCapacity],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __rtruediv__(
@@ -15283,10 +11584,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: VelocitySquared
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[SpecificPower], other: Area
     ) -> QuantityArray[TimeCubed]: ...
     @overload
@@ -15299,16 +11596,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Mass]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: SpecificEnergy
+        self: _QuantityArrayOperators[SpecificPower],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SpecificPower], other: SpecificPower
     ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: VelocitySquared
-    ) -> QuantityArray[Time]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Stress], other: Stress
@@ -15319,7 +11613,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Activity
+        self: _QuantityArrayOperators[SurfaceActivity], other: Activity | Frequency
     ) -> QuantityArray[Area]: ...
     @overload
     def __rtruediv__(
@@ -15329,10 +11623,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[SurfaceActivity], other: DynamicViscosity
     ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Frequency
-    ) -> QuantityArray[Area]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SurfaceActivity], other: HeatFlux
@@ -15363,7 +11653,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: EnergyDensity
+        self: _QuantityArrayOperators[SurfaceChargeDensity],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __rtruediv__(
@@ -15382,10 +11673,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity], other: MassFlowRate
     ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Pressure
-    ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity], other: SurfaceChargeDensity
@@ -15448,16 +11735,13 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: SpecificEnergy
+        self: _QuantityArrayOperators[TemperatureDelta],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[TemperatureDelta], other: TemperatureDelta
     ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: VelocitySquared
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[TemperatureGradient], other: Acceleration
@@ -15556,11 +11840,11 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[ExposureRate]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Time], other: Fluence
+        self: _QuantityArrayOperators[Time], other: Fluence | SurfaceTension
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Time], other: Impulse
+        self: _QuantityArrayOperators[Time], other: Impulse | Momentum
     ) -> QuantityArray[Force]: ...
     @overload
     def __rtruediv__(
@@ -15600,10 +11884,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Time], other: Momentum
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Time], other: Permeability
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
@@ -15620,16 +11900,12 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Time], other: SpecificEnergy
+        self: _QuantityArrayOperators[Time], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Time], other: SurfaceChargeDensity
     ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Time], other: SurfaceTension
-    ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Time], other: TemperatureDelta
@@ -15654,10 +11930,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Time], other: Velocity
     ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Time], other: VelocitySquared
-    ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Time], other: Volume
@@ -15808,7 +12080,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Velocity], other: Impulse
+        self: _QuantityArrayOperators[Velocity], other: Impulse | Momentum
     ) -> QuantityArray[Mass]: ...
     @overload
     def __rtruediv__(
@@ -15824,10 +12096,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Velocity], other: Momentum
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Velocity], other: Power
     ) -> QuantityArray[Force]: ...
     @overload
@@ -15836,7 +12104,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Velocity], other: SpecificEnergy
+        self: _QuantityArrayOperators[Velocity], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __rtruediv__(
@@ -15852,10 +12120,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Velocity], other: VelocitySquared
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __rtruediv__(
         self: _QuantityArrayOperators[Velocity], other: VolumetricFlowRate
     ) -> QuantityArray[Area]: ...
     @overload
@@ -15868,7 +12132,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Mass]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: EnergyDensity
+        self: _QuantityArrayOperators[VelocitySquared], other: EnergyDensity | Pressure
     ) -> QuantityArray[Density]: ...
     @overload
     def __rtruediv__(
@@ -15884,11 +12148,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Pressure
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: SpecificEnergy
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: SpecificEnergy | VelocitySquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
@@ -15898,10 +12159,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[VelocitySquared], other: SpecificPower
     ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: VelocitySquared
-    ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Voltage], other: Charge
@@ -15916,7 +12173,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Charge]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Voltage], other: EnergyDensity
+        self: _QuantityArrayOperators[Voltage], other: EnergyDensity | Pressure
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __rtruediv__(
@@ -15948,11 +12205,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Current]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Voltage], other: Pressure
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Voltage], other: SpecificEnergy
+        self: _QuantityArrayOperators[Voltage], other: SpecificEnergy | VelocitySquared
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __rtruediv__(
@@ -15962,10 +12215,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Voltage], other: SurfaceTension
     ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Voltage], other: VelocitySquared
-    ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Voltage], other: Voltage
@@ -15992,7 +12241,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[Volume], other: Activity
+        self: _QuantityArrayOperators[Volume], other: Activity | Frequency
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __rtruediv__(
@@ -16006,10 +12255,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[Volume], other: Energy
     ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[Volume], other: Frequency
-    ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[Volume], other: Mass
@@ -16048,7 +12293,8 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __rtruediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: EnergyDensity
+        self: _QuantityArrayOperators[VolumeChargeDensity],
+        other: EnergyDensity | Pressure,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __rtruediv__(
@@ -16066,10 +12312,6 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity], other: MolarCharge
     ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __rtruediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Pressure
-    ) -> QuantityArray[Voltage]: ...
     @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity], other: SurfaceChargeDensity
@@ -16175,8355 +12417,4737 @@ class _QuantityArrayOperators(Generic[_LinearT]):
 
     @overload  # type: ignore[performance-limit, unused-ignore]
     def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: QuantityArray[AbsorbedDose]
+        self: _QuantityArrayOperators[AbsorbedDose],
+        other: QuantityArray[AbsorbedDose] | AbsorbedDose,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AbsorbedDose],
-        other: QuantityArray[AbsorbedDoseRate],
+        other: QuantityArray[AbsorbedDoseRate] | AbsorbedDoseRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AbsorbedDose],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AbsorbedDose]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AbsorbedDose], other: QuantityArray[Time] | Time
     ) -> QuantityArray[AbsorbedDoseRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AbsorbedDoseRate],
-        other: QuantityArray[AbsorbedDoseRate],
+        other: QuantityArray[AbsorbedDoseRate] | AbsorbedDoseRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AbsorbedDoseRate],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AbsorbedDoseRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration]
+        | QuantityArray[AngularVelocitySquared]
+        | AngularAcceleration
+        | AngularVelocitySquared,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity]
+        | QuantityArray[Frequency]
+        | AngularVelocity
+        | Frequency,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[AngularVelocitySquared],
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Frequency]
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Momentum]
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Snap]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Acceleration],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Acceleration],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[Activity]
+        self: _QuantityArrayOperators[Activity],
+        other: QuantityArray[Activity] | Activity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Activity],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Activity], other: QuantityArray[Area] | Area
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Activity], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Activity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Activity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Activity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Activity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Activity], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[Density],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ActivityConcentration],
-        other: QuantityArray[SpecificActivity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[AmountOfSubstance],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[AmountOfSubstance],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[MolarFlowRate],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AmountOfSubstance],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AmountOfSubstance],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[AmountOfSubstance],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[AngularJerk],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularAcceleration],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularAcceleration],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[AngularDisplacement],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[AngularJerk],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularDisplacement],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[TimeCubed],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularDisplacement],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularJerk],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[AngularJerk]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AngularJerk],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularMomentum],
-        other: QuantityArray[AngularMomentum],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularMomentum],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularMomentum],
-        other: QuantityArray[MomentOfInertia],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AngularMomentum],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularMomentum],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[AngularMomentum],
+        other: QuantityArray[Torque] | Torque,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[AngularDisplacement],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[AngularJerk],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[AngularVelocity],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocity],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[AngularJerk]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[AngularAcceleration],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[AngularDisplacement],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[AngularVelocity],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[AngularVelocitySquared],
+        other: QuantityArray[AngularVelocitySquared] | AngularVelocitySquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ApparentPower],
-        other: QuantityArray[ApparentPower],
+        other: QuantityArray[ApparentPower] | ApparentPower,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[ApparentPower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[ApparentPower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ApparentPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[SpecificPower]
+        self: _QuantityArrayOperators[Area],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[Time] | Time
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Area], other: QuantityArray[TimeCubed] | TimeCubed
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Area], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[BaudRate], other: QuantityArray[BaudRate]
+        self: _QuantityArrayOperators[BaudRate],
+        other: QuantityArray[BaudRate] | BaudRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[BaudRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[BaudRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[BaudRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Capacitance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Capacitance], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CatalyticActivity],
-        other: QuantityArray[CatalyticActivity],
+        other: QuantityArray[CatalyticActivity] | CatalyticActivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CatalyticActivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[CatalyticActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[AmountOfSubstance]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Area] | Area
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Current] | Current
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Length] | Length
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[LinearChargeDensity]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Charge],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Charge], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: QuantityArray[VolumeChargeDensity]
+        self: _QuantityArrayOperators[Charge],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Conductance],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Conductance],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Area] | Area
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Current] | Current
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Length] | Length
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Current],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Current],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[SpecificCurrent]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Current],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Current], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Current],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Current], other: QuantityArray[VolumetricFlowRate]
+        self: _QuantityArrayOperators[Current],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[CurrentDensity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentDensity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Power]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[CurrentSquared],
-        other: QuantityArray[CurrentSquared],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Power] | Power,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[CurrentSquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Data], other: QuantityArray[Data]
+        self: _QuantityArrayOperators[Data], other: QuantityArray[Data] | Data
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Data], other: QuantityArray[DataRate]
+        self: _QuantityArrayOperators[Data], other: QuantityArray[DataRate] | DataRate
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Data], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Data],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Data]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Data], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Data], other: QuantityArray[Time] | Time
     ) -> QuantityArray[DataRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Data]
+        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Data] | Data
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: QuantityArray[DataRate]
+        self: _QuantityArrayOperators[DataRate],
+        other: QuantityArray[DataRate] | DataRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[DataRate],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Data]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[DataRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[DataRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[Density], other: QuantityArray[Density] | Density
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[MolarConcentration]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Density], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Density],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[DynamicViscosity],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[EnergyDensity],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[DynamicViscosity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Current],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[HeatFlux],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: QuantityArray[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFluxDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFluxDensity],
-        other: QuantityArray[ElectricFluxDensity],
+        other: QuantityArray[ElectricFluxDensity] | ElectricFluxDensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFluxDensity],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricFluxDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalConductivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[ElectricalResistivity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Inductance],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ElectricalResistivity],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[AmountOfSubstance]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[AngularDisplacement]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[AngularDisplacement] | AngularDisplacement,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[AngularMomentum]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Energy],
-        other: QuantityArray[AngularVelocitySquared],
+        other: QuantityArray[AngularVelocitySquared] | AngularVelocitySquared,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Fluence]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Current] | Current
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[CurrentSquared]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Energy] | Energy
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Fluence]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Fluence]
+        | QuantityArray[SurfaceTension]
+        | Fluence
+        | SurfaceTension,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[HeatCapacity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[MomentOfInertia]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[AngularVelocitySquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Power] | Power
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[SurfaceTension]
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[TemperatureDelta]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Power]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Torque] | Torque
     ) -> QuantityArray[AngularDisplacement]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[VoltageSquared]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Energy], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: QuantityArray[VolumetricFlowRate]
+        self: _QuantityArrayOperators[Energy],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[EnergyDensity],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Momentum]
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[EnergyDensity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EnergyDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: QuantityArray[Voltage]
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EnergyDensity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EntitiesPerAmount],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EntitiesPerAmount],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[AmountOfSubstance]
+        self: _QuantityArrayOperators[Entropy],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarEntropy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[Entropy]
+        self: _QuantityArrayOperators[Entropy], other: QuantityArray[Entropy] | Entropy
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Entropy], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificEntropy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[MolarEntropy]
+        self: _QuantityArrayOperators[Entropy],
+        other: QuantityArray[MolarEntropy] | MolarEntropy,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Entropy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: QuantityArray[SpecificEntropy]
+        self: _QuantityArrayOperators[Entropy],
+        other: QuantityArray[SpecificEntropy] | SpecificEntropy,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EquivalentDose],
-        other: QuantityArray[EquivalentDose],
+        other: QuantityArray[EquivalentDose] | EquivalentDose,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EquivalentDose],
-        other: QuantityArray[EquivalentDoseRate],
+        other: QuantityArray[EquivalentDoseRate] | EquivalentDoseRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDose], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[EquivalentDose],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EquivalentDose]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDose], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[EquivalentDose], other: QuantityArray[Time] | Time
     ) -> QuantityArray[EquivalentDoseRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EquivalentDoseRate],
-        other: QuantityArray[EquivalentDoseRate],
+        other: QuantityArray[EquivalentDoseRate] | EquivalentDoseRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[EquivalentDoseRate],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[EquivalentDoseRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: QuantityArray[Exposure]
+        self: _QuantityArrayOperators[Exposure],
+        other: QuantityArray[Exposure] | Exposure,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: QuantityArray[ExposureRate]
+        self: _QuantityArrayOperators[Exposure],
+        other: QuantityArray[ExposureRate] | ExposureRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Exposure],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Exposure]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Exposure], other: QuantityArray[Time] | Time
     ) -> QuantityArray[ExposureRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[ExposureRate], other: QuantityArray[ExposureRate]
+        self: _QuantityArrayOperators[ExposureRate],
+        other: QuantityArray[ExposureRate] | ExposureRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[ExposureRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[ExposureRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ExposureRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[FirstMomentOfMass],
+        other: QuantityArray[Force] | Force,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Impulse]
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Length]
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Mass]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: QuantityArray[Momentum]
+        self: _QuantityArrayOperators[FirstMomentOfMass],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Length] | Length,
+    ) -> QuantityArray[Mass]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[FirstMomentOfMass],
+        other: QuantityArray[Mass] | Mass,
+    ) -> QuantityArray[Length]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[FirstMomentOfMass],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[FirstMomentOfMass],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Fluence]
+        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Fluence] | Fluence
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Fluence],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Fluence],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Fluence]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Fluence], other: QuantityArray[Time] | Time
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Charge] | Charge
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[CurrentSquared]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Force],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[HeatCapacity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Length] | Length
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[LinearChargeDensity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Force],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[TemperatureGradient]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Force], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Force], other: QuantityArray[VoltageSquared]
+        self: _QuantityArrayOperators[Force],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Area] | Area
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Frequency],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Frequency],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Frequency], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[HeatCapacity],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[HeatCapacity]
+        self: _QuantityArrayOperators[HeatCapacity],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[HeatCapacity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatCapacity],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[CurrentDensity]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatFlux],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatFlux],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Energy] | Energy
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatFlux],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[HeatFlux],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatFlux],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatFlux],
-        other: QuantityArray[ThermalConductivity],
+        other: QuantityArray[ThermalConductivity] | ThermalConductivity,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[HeatFlux], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatingRate],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[HeatingRate],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[HeatingRate],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Illuminance]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[Illuminance] | Illuminance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Luminance]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[Luminance] | Luminance,
     ) -> QuantityArray[SolidAngle]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Illuminance],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[LuminousEnergy]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[LuminousEnergy] | LuminousEnergy,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Illuminance],
-        other: QuantityArray[LuminousExposure],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: QuantityArray[SolidAngle]
+        self: _QuantityArrayOperators[Illuminance],
+        other: QuantityArray[SolidAngle] | SolidAngle,
     ) -> QuantityArray[Luminance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Illuminance],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impedance], other: QuantityArray[Impedance]
+        self: _QuantityArrayOperators[Impedance],
+        other: QuantityArray[Impedance] | Impedance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impedance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Impedance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Impedance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Area] | Area
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Length] | Length
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Impulse],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Impulse]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Impulse],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Inductance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Inductance], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[AngularJerk]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[AngularJerk] | AngularJerk,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[ElectricFieldStrength]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Force] | Force
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[SpecificCurrent]
+        self: _QuantityArrayOperators[Jerk],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Jerk], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Snap]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[KinematicViscosity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[KinematicViscosity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[SpecificPower],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[AngularDisplacement]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[AngularDisplacement]
+        | QuantityArray[Proportion]
+        | AngularDisplacement
+        | Proportion,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[LengthTemperature]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[LengthTemperature] | LengthTemperature,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Proportion]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
         self: _QuantityArrayOperators[Length],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[TimeFourthPower]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[TimeFourthPower] | TimeFourthPower,
     ) -> QuantityArray[Snap]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Length],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Length], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Length], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[LengthTemperature],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[LengthTemperature],
+        other: QuantityArray[LengthTemperature] | LengthTemperature,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LengthTemperature],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[LinearChargeDensity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Capacitance],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[LinearChargeDensity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[LinearChargeDensity],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[Voltage],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LinearChargeDensity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Luminance], other: QuantityArray[Luminance]
+        self: _QuantityArrayOperators[Luminance],
+        other: QuantityArray[Luminance] | Luminance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Luminance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Luminance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Luminance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousEfficacy],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousEfficacy],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Area] | Area
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[LuminousEnergy],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousEnergy],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousEnergy],
-        other: QuantityArray[LuminousEnergy],
+        other: QuantityArray[LuminousEnergy] | LuminousEnergy,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousEnergy],
-        other: QuantityArray[LuminousExposure],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousEnergy],
-        other: QuantityArray[LuminousFlux],
+        other: QuantityArray[LuminousFlux] | LuminousFlux,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[LuminousEnergy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[LuminousEnergy], other: QuantityArray[Time] | Time
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[Illuminance],
+        other: QuantityArray[Illuminance] | Illuminance,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[LuminousExposure],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousExposure],
-        other: QuantityArray[SurfaceTension],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[LuminousExposure],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Illuminance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[LuminousFlux],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[LuminousEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Illuminance]
+        self: _QuantityArrayOperators[LuminousFlux],
+        other: QuantityArray[Illuminance] | Illuminance,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousFlux],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[LuminousExposure]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousFlux],
-        other: QuantityArray[LuminousEfficacy],
+        other: QuantityArray[LuminousEfficacy] | LuminousEfficacy,
     ) -> QuantityArray[Power]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousFlux],
-        other: QuantityArray[LuminousEnergy],
+        other: QuantityArray[LuminousEnergy] | LuminousEnergy,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousFlux],
-        other: QuantityArray[LuminousExposure],
+        other: QuantityArray[LuminousExposure] | LuminousExposure,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[LuminousFlux]
+        self: _QuantityArrayOperators[LuminousFlux],
+        other: QuantityArray[LuminousFlux] | LuminousFlux,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousFlux],
-        other: QuantityArray[LuminousIntensity],
+        other: QuantityArray[LuminousIntensity] | LuminousIntensity,
     ) -> QuantityArray[SolidAngle]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Power] | Power
     ) -> QuantityArray[LuminousEfficacy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[LuminousFlux],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: QuantityArray[SolidAngle]
+        self: _QuantityArrayOperators[LuminousFlux],
+        other: QuantityArray[SolidAngle] | SolidAngle,
     ) -> QuantityArray[LuminousIntensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[LuminousIntensity],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Luminance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousIntensity],
-        other: QuantityArray[Luminance],
+        other: QuantityArray[Luminance] | Luminance,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousIntensity],
-        other: QuantityArray[LuminousIntensity],
+        other: QuantityArray[LuminousIntensity] | LuminousIntensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[LuminousIntensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[LuminousIntensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[Voltage],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Area] | Area
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFlux],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[MagneticFlux],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Inductance],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MagneticFluxDensity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Magnetization],
-        other: QuantityArray[Magnetization],
+        other: QuantityArray[Magnetization] | Magnetization,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Magnetization], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Magnetization],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Magnetization]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[AmountOfSubstance]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Density] | Density
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[HeatFlux] | HeatFlux
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[MolarMass] | MolarMass
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Time] | Time
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[TimeCubed] | TimeCubed
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Mass],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Mass], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[SurfaceTension],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[Time] | Time
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[MassFlowRate],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MassFlowRate],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Molality], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Molality],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[Charge]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[Charge] | Charge,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarCharge],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: QuantityArray[SpecificCharge]
+        self: _QuantityArrayOperators[MolarCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarCharge],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[MolarConcentration],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[Molality],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarConcentration],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarEnergy],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarEnergy],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[Pressure]
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[MolarEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarEnergy],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarEnergy],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: QuantityArray[Voltage]
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarEntropy],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Entropy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: QuantityArray[Entropy]
+        self: _QuantityArrayOperators[MolarEntropy],
+        other: QuantityArray[Entropy] | Entropy,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: QuantityArray[MolarEntropy]
+        self: _QuantityArrayOperators[MolarEntropy],
+        other: QuantityArray[MolarEntropy] | MolarEntropy,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarEntropy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarEntropy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarFlowRate],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarFlowRate],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarFlowRate],
-        other: QuantityArray[MolarFlowRate],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarFlowRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarFlowRate],
-        other: QuantityArray[VolumetricFlowRate],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[HeatCapacity],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[MolarEnergy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[MolarMass],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarHeatCapacity],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarMass],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarMass],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MolarVolume],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[MolarVolume],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[MomentOfInertia],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MomentOfInertia],
-        other: QuantityArray[FirstMomentOfMass],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[MomentOfInertia],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[MomentOfInertia],
+        other: QuantityArray[Mass] | Mass,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[MomentOfInertia],
-        other: QuantityArray[MomentOfInertia],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[MomentOfInertia],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[AngularVelocity]
+        | QuantityArray[Frequency]
+        | AngularVelocity
+        | Frequency,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Area] | Area
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Frequency]
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Length] | Length
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Momentum],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[MassFlowRate]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Momentum]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Momentum],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Permeability]
+        self: _QuantityArrayOperators[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Permeability],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Permeability],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Permeability], other: QuantityArray[Time] | Time
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Permittivity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Permittivity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Permittivity], other: QuantityArray[Time] | Time
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[AngularAcceleration]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[AngularMomentum]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[AngularVelocity] | AngularVelocity,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Area] | Area
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Current] | Current
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[CurrentSquared]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[CurrentSquared] | CurrentSquared,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Energy] | Energy
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[HeatCapacity]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[HeatCapacity] | HeatCapacity,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[HeatFlux] | HeatFlux
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[HeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[LengthTemperature]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[LengthTemperature] | LengthTemperature,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Mass]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Mass] | Mass
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[MolarFlowRate]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Momentum]
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Power] | Power
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Pressure]
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Power]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[CurrentSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[SpecificPower]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[Mass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[SurfaceTension]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[ThermalConductivity]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[ThermalConductivity] | ThermalConductivity,
     ) -> QuantityArray[LengthTemperature]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Torque] | Torque
     ) -> QuantityArray[AngularVelocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Velocity] | Velocity
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Power], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Power], other: QuantityArray[VoltageSquared]
+        self: _QuantityArrayOperators[Power],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Density]
+        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Density] | Density
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[EnergyDensity]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Impulse]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[Impulse] | QuantityArray[Momentum] | Impulse | Momentum,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Momentum]
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[SpecificEnergy]
+        self: _QuantityArrayOperators[Pressure],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[VelocitySquared]
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Pressure], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Pressure],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[AmountOfSubstance],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[EntitiesPerAmount],
+        other: QuantityArray[EntitiesPerAmount] | EntitiesPerAmount,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarMass]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarMass]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarMass] | MolarMass,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[ReciprocalTemperature],
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SampleRate]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SampleRate] | SampleRate,
     ) -> QuantityArray[SamplingPeriod]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[SamplingPeriod]
+        self: _QuantityArrayOperators[Proportion],
+        other: QuantityArray[SamplingPeriod] | SamplingPeriod,
     ) -> QuantityArray[SampleRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Proportion],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Proportion], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Reactance], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Reactance],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Reactance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Reactance], other: QuantityArray[Reactance]
+        self: _QuantityArrayOperators[Reactance],
+        other: QuantityArray[Reactance] | Reactance,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[ReactivePower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[ReactivePower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ReactivePower]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ReactivePower],
-        other: QuantityArray[ReactivePower],
+        other: QuantityArray[ReactivePower] | ReactivePower,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: QuantityArray[ReciprocalTemperature],
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Frequency]
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Inductance]
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Length]
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Permeability]
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Proportion]
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Resistance]
+        other: QuantityArray[ReciprocalTemperature] | ReciprocalTemperature,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Resistance],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[Frequency] | Frequency,
+    ) -> QuantityArray[Inductance]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Inductance] | Inductance,
+    ) -> QuantityArray[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Length] | Length
+    ) -> QuantityArray[ResistancePerLength]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Permeability] | Permeability,
+    ) -> QuantityArray[Velocity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Proportion] | Proportion,
+    ) -> QuantityArray[Resistance]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Resistance] | Resistance,
+    ) -> QuantityArray[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Resistance],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Permeability]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[Permeability],
+        other: QuantityArray[Permeability] | Permeability,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ResistancePerLength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ResistancePerLength],
-        other: QuantityArray[ResistancePerLength],
+        other: QuantityArray[ResistancePerLength] | ResistancePerLength,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SampleRate], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SampleRate],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SampleRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SampleRate], other: QuantityArray[SampleRate]
+        self: _QuantityArrayOperators[SampleRate],
+        other: QuantityArray[SampleRate] | SampleRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SamplingPeriod],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SamplingPeriod]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SamplingPeriod],
-        other: QuantityArray[SamplingPeriod],
+        other: QuantityArray[SamplingPeriod] | SamplingPeriod,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Snap], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Snap], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Snap],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Snap]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Snap], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SolidAngle], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SolidAngle],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SolidAngle]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SolidAngle], other: QuantityArray[SolidAngle]
+        self: _QuantityArrayOperators[SolidAngle],
+        other: QuantityArray[SolidAngle] | SolidAngle,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificActivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificActivity],
-        other: QuantityArray[SpecificActivity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[MolarCharge]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificCharge],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificCharge],
-        other: QuantityArray[SpecificCurrent],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Time]
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Charge]
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Frequency]
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificCharge], other: QuantityArray[Time] | Time
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificCurrent],
-        other: QuantityArray[SpecificActivity],
+        other: QuantityArray[Charge] | Charge,
+    ) -> QuantityArray[SpecificActivity]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[Frequency] | Frequency,
+    ) -> QuantityArray[SpecificCharge]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[Proportion] | Proportion,
+    ) -> QuantityArray[SpecificCurrent]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[SpecificCurrent],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Charge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificCurrent],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificCurrent],
-        other: QuantityArray[SpecificCurrent],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[Acceleration],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[MolarEnergy]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificEnergy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[SpecificCurrent],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[SpecificPower],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Time] | Time
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[SpecificEnergy],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEnergy],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: QuantityArray[Voltage]
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificEntropy],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificEntropy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificEntropy],
-        other: QuantityArray[SpecificEntropy],
+        other: QuantityArray[SpecificEntropy] | SpecificEntropy,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[Molality],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[MolarHeatCapacity],
+        other: QuantityArray[MolarHeatCapacity] | MolarHeatCapacity,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[ReciprocalTemperature]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Energy]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[Energy] | Energy,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[HeatingRate]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower],
-        other: QuantityArray[SpecificActivity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[Energy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower],
-        other: QuantityArray[SpecificCurrent],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower],
-        other: QuantityArray[SpecificPower],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[SpecificPower],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SpecificPower],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: QuantityArray[Voltage]
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: QuantityArray[DynamicViscosity]
+        self: _QuantityArrayOperators[Stress],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Stress],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Stress],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Stress]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: QuantityArray[Stress]
+        self: _QuantityArrayOperators[Stress], other: QuantityArray[Stress] | Stress
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceActivity],
-        other: QuantityArray[ActivityConcentration],
+        other: QuantityArray[ActivityConcentration] | ActivityConcentration,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[ActivityConcentration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SurfaceActivity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceActivity],
-        other: QuantityArray[SurfaceActivity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Conductance],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Length],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Permittivity],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SurfaceChargeDensity],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Current] | Current,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[CurrentDensity],
+        other: QuantityArray[CurrentDensity] | CurrentDensity,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[LinearChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[EnergyDensity],
+        other: QuantityArray[EnergyDensity]
+        | QuantityArray[Pressure]
+        | EnergyDensity
+        | Pressure,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[MassFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[HeatFlux]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[HeatFlux] | HeatFlux,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Pressure]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[LinearChargeDensity],
+        other: QuantityArray[LinearChargeDensity] | LinearChargeDensity,
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[CurrentDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[MassFlowRate],
+        other: QuantityArray[MassFlowRate] | MassFlowRate,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Pressure]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[SurfaceTension]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[SurfaceChargeDensity],
+        other: QuantityArray[SurfaceChargeDensity] | SurfaceChargeDensity,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[SurfaceTension],
-        other: QuantityArray[SurfaceTension],
+        other: QuantityArray[SurfaceTension] | SurfaceTension,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Time] | Time
     ) -> QuantityArray[HeatFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[SurfaceTension],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[SurfaceChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[HeatingRate],
+        other: QuantityArray[HeatingRate] | HeatingRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[TemperatureDelta],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TemperatureDelta],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[TemperatureDelta],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[HeatingRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TemperatureGradient]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TemperatureGradient],
-        other: QuantityArray[TemperatureGradient],
+        other: QuantityArray[TemperatureGradient] | TemperatureGradient,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[DynamicViscosity],
+        other: QuantityArray[DynamicViscosity] | DynamicViscosity,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[ThermalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[DynamicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[ThermalConductivity],
-        other: QuantityArray[ThermalConductivity],
+        other: QuantityArray[ThermalConductivity] | ThermalConductivity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Conductance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Conductance] | Conductance,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[ElectricalResistivity]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[Permittivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Frequency] | Frequency
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Conductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Permittivity]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Permittivity] | Permittivity,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Time], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Time], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Time],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[TimeFourthPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[Time] | Time
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[TimeFourthPower]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[TimeFourthPower] | TimeFourthPower,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: QuantityArray[TimeSquared]
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: QuantityArray[Proportion]
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: QuantityArray[Time]
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[TimeCubed],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TimeFourthPower],
-        other: QuantityArray[TimeFourthPower],
+        other: QuantityArray[Proportion] | Proportion,
+    ) -> QuantityArray[TimeFourthPower]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[TimeFourthPower],
+        other: QuantityArray[Time] | Time,
+    ) -> QuantityArray[TimeCubed]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[TimeFourthPower],
+        other: QuantityArray[TimeCubed] | TimeCubed,
+    ) -> QuantityArray[Time]: ...
+    @overload
+    def __truediv__(
+        self: _QuantityArrayOperators[TimeFourthPower],
+        other: QuantityArray[TimeFourthPower] | TimeFourthPower,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[TimeFourthPower],
-        other: QuantityArray[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Capacitance]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[Capacitance] | Capacitance,
     ) -> QuantityArray[Inductance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Inductance]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[Inductance] | Inductance,
     ) -> QuantityArray[Capacitance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[TimeSquared],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[AngularAcceleration]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[AngularAcceleration] | AngularAcceleration,
     ) -> QuantityArray[MomentOfInertia]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[AngularMomentum]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[AngularMomentum] | AngularMomentum,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Force]
+        self: _QuantityArrayOperators[Torque], other: QuantityArray[Force] | Force
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[AngularMomentum]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Torque], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Force]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[MomentOfInertia]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[MomentOfInertia] | MomentOfInertia,
     ) -> QuantityArray[AngularAcceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Torque],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Torque]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: QuantityArray[Torque]
+        self: _QuantityArrayOperators[Torque], other: QuantityArray[Torque] | Torque
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Acceleration]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[AngularVelocity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[AngularVelocity]
+        | QuantityArray[Frequency]
+        | AngularVelocity
+        | Frequency,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[FirstMomentOfMass]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[FirstMomentOfMass] | FirstMomentOfMass,
     ) -> QuantityArray[SpecificActivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Frequency]
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Jerk]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Jerk] | Jerk
     ) -> QuantityArray[TimeSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Snap]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Snap] | Snap
     ) -> QuantityArray[TimeCubed]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[SpecificActivity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[SpecificActivity] | SpecificActivity,
     ) -> QuantityArray[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[SurfaceActivity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[SurfaceActivity] | SurfaceActivity,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Time] | Time
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[TimeCubed]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[TimeCubed] | TimeCubed,
     ) -> QuantityArray[Snap]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[TimeSquared]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[TimeSquared] | TimeSquared,
     ) -> QuantityArray[Jerk]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Velocity], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[Acceleration],
+        other: QuantityArray[Acceleration] | Acceleration,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[Acceleration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[MagneticFlux],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[SpecificCurrent]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Molality]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Molality] | Molality,
     ) -> QuantityArray[MolarEnergy]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[MolarEnergy],
+        other: QuantityArray[MolarEnergy] | MolarEnergy,
     ) -> QuantityArray[Molality]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VelocitySquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[SpecificCurrent],
+        other: QuantityArray[SpecificCurrent] | SpecificCurrent,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[SpecificEnergy],
+        other: QuantityArray[SpecificEnergy]
+        | QuantityArray[VelocitySquared]
+        | SpecificEnergy
+        | VelocitySquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[SpecificHeatCapacity],
+        other: QuantityArray[SpecificHeatCapacity] | SpecificHeatCapacity,
     ) -> QuantityArray[TemperatureDelta]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[SpecificPower],
+        other: QuantityArray[SpecificPower] | SpecificPower,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[TemperatureDelta],
+        other: QuantityArray[TemperatureDelta] | TemperatureDelta,
     ) -> QuantityArray[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Time] | Time,
     ) -> QuantityArray[SpecificPower]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Velocity]
+        self: _QuantityArrayOperators[VelocitySquared],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VelocitySquared],
-        other: QuantityArray[VelocitySquared],
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: QuantityArray[Voltage]
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Current]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Current] | Current
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[ElectricFieldStrength],
+        other: QuantityArray[ElectricFieldStrength] | ElectricFieldStrength,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[ElectricalResistivity],
+        other: QuantityArray[ElectricalResistivity] | ElectricalResistivity,
     ) -> QuantityArray[MagneticFieldStrength]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Frequency]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[MagneticFlux]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[KinematicViscosity]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Length] | Length
     ) -> QuantityArray[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[MagneticFieldStrength],
+        other: QuantityArray[MagneticFieldStrength] | MagneticFieldStrength,
     ) -> QuantityArray[ElectricalResistivity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[MagneticFlux]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[MagneticFlux] | MagneticFlux,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[Voltage],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[Voltage],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Current]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[Voltage], other: QuantityArray[Voltage] | Voltage
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Area] | Area
     ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VoltageSquared],
-        other: QuantityArray[ElectricFieldStrengthSquared],
+        other: QuantityArray[ElectricFieldStrengthSquared]
+        | ElectricFieldStrengthSquared,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Power]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Power] | Power,
     ) -> QuantityArray[Resistance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VoltageSquared]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Resistance]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Resistance] | Resistance,
     ) -> QuantityArray[Power]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: QuantityArray[Voltage]
+        self: _QuantityArrayOperators[VoltageSquared],
+        other: QuantityArray[Voltage] | Voltage,
     ) -> QuantityArray[Voltage]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VoltageSquared],
-        other: QuantityArray[VoltageSquared],
+        other: QuantityArray[VoltageSquared] | VoltageSquared,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[AmountOfSubstance]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[AmountOfSubstance] | AmountOfSubstance,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[Volume], other: QuantityArray[Area] | Area
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[Volume], other: QuantityArray[Length] | Length
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[MolarVolume]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[AmountOfSubstance]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Proportion]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Time]
+        self: _QuantityArrayOperators[Volume], other: QuantityArray[Time] | Time
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[Volume], other: QuantityArray[Volume] | Volume
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: QuantityArray[VolumetricFlowRate]
+        self: _QuantityArrayOperators[Volume],
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Time]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[Density],
+        other: QuantityArray[Density] | Density,
     ) -> QuantityArray[SpecificCharge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[ElectricalConductivity],
+        other: QuantityArray[ElectricalConductivity] | ElectricalConductivity,
     ) -> QuantityArray[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[MagneticFluxDensity],
+        other: QuantityArray[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> QuantityArray[ElectricalConductivity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[MolarCharge],
+        other: QuantityArray[MolarCharge] | MolarCharge,
     ) -> QuantityArray[MolarConcentration]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[MolarConcentration],
+        other: QuantityArray[MolarConcentration] | MolarConcentration,
     ) -> QuantityArray[MolarCharge]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VolumeChargeDensity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[SpecificCharge],
+        other: QuantityArray[SpecificCharge] | SpecificCharge,
     ) -> QuantityArray[Density]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: QuantityArray[VolumeChargeDensity],
+        other: QuantityArray[VolumeChargeDensity] | VolumeChargeDensity,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: QuantityArray[Area]
+        self: _QuantityArrayOperators[VolumetricFlowRate],
+        other: QuantityArray[Area] | Area,
     ) -> QuantityArray[Velocity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[Frequency],
+        other: QuantityArray[Frequency] | Frequency,
     ) -> QuantityArray[Volume]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[KinematicViscosity],
+        other: QuantityArray[KinematicViscosity] | KinematicViscosity,
     ) -> QuantityArray[Length]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: QuantityArray[Length]
+        self: _QuantityArrayOperators[VolumetricFlowRate],
+        other: QuantityArray[Length] | Length,
     ) -> QuantityArray[KinematicViscosity]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[MolarFlowRate],
+        other: QuantityArray[MolarFlowRate] | MolarFlowRate,
     ) -> QuantityArray[MolarVolume]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[MolarVolume],
+        other: QuantityArray[MolarVolume] | MolarVolume,
     ) -> QuantityArray[MolarFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[Proportion],
+        other: QuantityArray[Proportion] | Proportion,
     ) -> QuantityArray[VolumetricFlowRate]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[Velocity],
+        other: QuantityArray[Velocity] | Velocity,
     ) -> QuantityArray[Area]: ...
     @overload
     def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: QuantityArray[Volume]
+        self: _QuantityArrayOperators[VolumetricFlowRate],
+        other: QuantityArray[Volume] | Volume,
     ) -> QuantityArray[Frequency]: ...
     @overload
     def __truediv__(
         self: _QuantityArrayOperators[VolumetricFlowRate],
-        other: QuantityArray[VolumetricFlowRate],
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: AbsorbedDose
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: AbsorbedDoseRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: Proportion
-    ) -> QuantityArray[AbsorbedDose]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDose], other: Time
-    ) -> QuantityArray[AbsorbedDoseRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDoseRate], other: AbsorbedDoseRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AbsorbedDoseRate], other: Proportion
-    ) -> QuantityArray[AbsorbedDoseRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Acceleration
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: AngularAcceleration
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: AngularVelocity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: AngularVelocitySquared
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: ElectricFieldStrength
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Frequency
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Impulse
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Jerk
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Momentum
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Proportion
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Snap
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: SpecificCharge
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: SpecificHeatCapacity
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: SurfaceActivity
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: TemperatureGradient
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Time
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: TimeSquared
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: Velocity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Acceleration], other: VolumetricFlowRate
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: Activity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: ActivityConcentration
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: Area
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: Mass
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: Proportion
-    ) -> QuantityArray[Activity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: SpecificActivity
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: SurfaceActivity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Activity], other: Volume
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ActivityConcentration],
-        other: ActivityConcentration,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Density
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: Proportion
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ActivityConcentration], other: SpecificActivity
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: AmountOfSubstance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Mass
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Molality
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarConcentration
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: MolarFlowRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Proportion
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Time
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AmountOfSubstance], other: Volume
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: AngularAcceleration
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: AngularJerk
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: AngularVelocity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Frequency
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Proportion
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularAcceleration], other: Time
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: AngularAcceleration
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: AngularDisplacement
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: AngularJerk
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: AngularVelocity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: Proportion
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: Time
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: TimeCubed
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularDisplacement], other: TimeSquared
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: AngularAcceleration
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: AngularJerk
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: Frequency
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularJerk], other: Proportion
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: AngularMomentum
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: AngularVelocity
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: MomentOfInertia
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: Proportion
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: Time
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularMomentum], other: Torque
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: AngularAcceleration
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: AngularDisplacement
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: AngularJerk
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: AngularVelocity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Frequency
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Proportion
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: Time
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocity], other: TimeSquared
-    ) -> QuantityArray[AngularJerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: AngularAcceleration,
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: AngularDisplacement,
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocitySquared], other: AngularVelocity
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocitySquared],
-        other: AngularVelocitySquared,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[AngularVelocitySquared], other: Proportion
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ApparentPower], other: ApparentPower
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ApparentPower], other: Proportion
-    ) -> QuantityArray[ApparentPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: Area
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: KinematicViscosity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: Length
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: Proportion
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: SpecificEnergy
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: SpecificPower
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: Time
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: TimeCubed
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Area], other: VelocitySquared
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[BaudRate], other: BaudRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[BaudRate], other: Proportion
-    ) -> QuantityArray[BaudRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: Capacitance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: Conductance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: Length
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: Permittivity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: Proportion
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Capacitance], other: Time
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CatalyticActivity], other: CatalyticActivity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CatalyticActivity], other: Proportion
-    ) -> QuantityArray[CatalyticActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: AmountOfSubstance
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Area
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Capacitance
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Charge
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Conductance
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Current
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Length
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: LinearChargeDensity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: MagneticFlux
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Mass
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: MolarCharge
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Proportion
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: SpecificCharge
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: SurfaceChargeDensity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Time
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Voltage
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: Volume
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Charge], other: VolumeChargeDensity
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Capacitance
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Conductance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: ElectricalConductivity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Frequency
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Length
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Permittivity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Proportion
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Conductance], other: Velocity
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Area
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Charge
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Conductance
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Current
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: CurrentDensity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Frequency
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: KinematicViscosity
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Length
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: LinearChargeDensity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: MagneticFieldStrength
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Mass
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: MassFlowRate
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: MolarCharge
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: MolarFlowRate
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Proportion
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: SpecificCharge
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: SpecificCurrent
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: SurfaceChargeDensity
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Velocity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: Voltage
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: VolumeChargeDensity
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Current], other: VolumetricFlowRate
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Charge
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: CurrentDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: ElectricFieldStrength
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: ElectricalConductivity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Frequency
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Proportion
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: SurfaceActivity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: SurfaceChargeDensity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: Velocity
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentDensity], other: VolumeChargeDensity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Conductance
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Current
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: CurrentSquared
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Power
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[CurrentSquared], other: Proportion
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Data], other: Data
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Data], other: DataRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Data], other: Proportion
-    ) -> QuantityArray[Data]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Data], other: Time
-    ) -> QuantityArray[DataRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: Data
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: DataRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: Frequency
-    ) -> QuantityArray[Data]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DataRate], other: Proportion
-    ) -> QuantityArray[DataRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Density], other: Density
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Density], other: MolarConcentration
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Density], other: MolarMass
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Density], other: Proportion
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Density
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: DynamicViscosity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: EnergyDensity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: FirstMomentOfMass
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: KinematicViscosity
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: LinearChargeDensity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: MagneticFlux
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: MagneticFluxDensity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Pressure
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: Proportion
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: SurfaceActivity
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[DynamicViscosity], other: VolumeChargeDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Current
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: CurrentDensity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: ElectricalResistivity,
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength],
-        other: MagneticFieldStrength,
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: MagneticFluxDensity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Proportion
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Resistance
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: ResistancePerLength
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrength], other: Velocity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared],
-        other: ElectricFieldStrengthSquared,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: HeatFlux
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Proportion
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFieldStrengthSquared], other: Resistance
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: ElectricFieldStrength
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: ElectricFluxDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: Permittivity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricFluxDensity], other: Proportion
-    ) -> QuantityArray[ElectricFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalConductivity],
-        other: ElectricalConductivity,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Frequency
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Permittivity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalConductivity], other: Proportion
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Area
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity],
-        other: ElectricalResistivity,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Inductance
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: KinematicViscosity
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Length
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Permeability
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Proportion
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Resistance
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: ResistancePerLength
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ElectricalResistivity], other: Velocity
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Acceleration
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: AmountOfSubstance
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: AngularDisplacement
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: AngularMomentum
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: AngularVelocity
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: AngularVelocitySquared
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Area
-    ) -> QuantityArray[Fluence]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Capacitance
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Charge
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Current
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: CurrentSquared
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: DynamicViscosity
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Energy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: EnergyDensity
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: FirstMomentOfMass
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Fluence
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Force
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: HeatCapacity
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Impulse
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Inductance
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: KinematicViscosity
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Length
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: MagneticFlux
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Mass
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: MassFlowRate
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: MolarEnergy
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: MomentOfInertia
-    ) -> QuantityArray[AngularVelocitySquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Momentum
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Power
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Pressure
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Proportion
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: SpecificEnergy
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: SurfaceTension
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: TemperatureDelta
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Time
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Torque
-    ) -> QuantityArray[AngularDisplacement]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: VelocitySquared
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Voltage
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: VoltageSquared
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: Volume
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Energy], other: VolumetricFlowRate
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Density
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: DynamicViscosity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: ElectricFieldStrength
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity],
-        other: ElectricFieldStrengthSquared,
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: EnergyDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Frequency
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Impulse
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: MagneticFieldStrength
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: MagneticFluxDensity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: MolarConcentration
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: MolarEnergy
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Momentum
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Permittivity
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Pressure
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Proportion
-    ) -> QuantityArray[EnergyDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: SpecificEnergy
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: SurfaceChargeDensity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: VelocitySquared
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: Voltage
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EnergyDensity], other: VolumeChargeDensity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: EntitiesPerAmount
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EntitiesPerAmount], other: Proportion
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: AmountOfSubstance
-    ) -> QuantityArray[MolarEntropy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: Entropy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: Mass
-    ) -> QuantityArray[SpecificEntropy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: MolarEntropy
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: Proportion
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Entropy], other: SpecificEntropy
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDose], other: EquivalentDose
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDose], other: EquivalentDoseRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDose], other: Proportion
-    ) -> QuantityArray[EquivalentDose]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDose], other: Time
-    ) -> QuantityArray[EquivalentDoseRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDoseRate], other: EquivalentDoseRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[EquivalentDoseRate], other: Proportion
-    ) -> QuantityArray[EquivalentDoseRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: Exposure
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: ExposureRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: Proportion
-    ) -> QuantityArray[Exposure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Exposure], other: Time
-    ) -> QuantityArray[ExposureRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ExposureRate], other: ExposureRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ExposureRate], other: Proportion
-    ) -> QuantityArray[ExposureRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: FirstMomentOfMass
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Force
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Impulse
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Length
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Mass
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Momentum
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: Proportion
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[FirstMomentOfMass], other: TimeSquared
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: Fluence
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: HeatFlux
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: Proportion
-    ) -> QuantityArray[Fluence]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Fluence], other: Time
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Acceleration
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: AngularVelocity
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Area
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Charge
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: CurrentSquared
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: DynamicViscosity
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: ElectricFieldStrength
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: EnergyDensity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Force
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Frequency
-    ) -> QuantityArray[Impulse]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: HeatCapacity
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Impulse
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: KinematicViscosity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Length
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: LinearChargeDensity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: MagneticFieldStrength
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: MagneticFlux
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Mass
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: MassFlowRate
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Momentum
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Permeability
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Permittivity
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Pressure
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Proportion
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: SurfaceTension
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: TemperatureGradient
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Velocity
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: Voltage
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Force], other: VoltageSquared
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: ActivityConcentration
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: Area
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: EntitiesPerAmount
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: Frequency
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: HeatingRate
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: MagneticFluxDensity
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: Mass
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: MolarFlowRate
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: Proportion
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: ReciprocalTemperature
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: SpecificActivity
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: SpecificCharge
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: SurfaceActivity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Frequency], other: Volume
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: AmountOfSubstance
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: Energy
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: HeatCapacity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: Mass
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: MolarHeatCapacity
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: Proportion
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: ReciprocalTemperature
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatCapacity], other: SpecificHeatCapacity
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Acceleration
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Conductance
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: CurrentDensity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: DynamicViscosity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: ElectricFieldStrength
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Energy
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: EnergyDensity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Frequency
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: HeatFlux
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: MagneticFieldStrength
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Pressure
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Proportion
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: SurfaceActivity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: SurfaceTension
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: TemperatureGradient
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: ThermalConductivity
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatFlux], other: Voltage
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: Frequency
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: HeatingRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: Proportion
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: TemperatureDelta
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: TemperatureGradient
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[HeatingRate], other: Velocity
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: Frequency
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: HeatFlux
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: Illuminance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: Luminance
-    ) -> QuantityArray[SolidAngle]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: LuminousEfficacy
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: LuminousEnergy
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: LuminousExposure
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: Proportion
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: SolidAngle
-    ) -> QuantityArray[Luminance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Illuminance], other: SurfaceActivity
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impedance], other: Impedance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impedance], other: Proportion
-    ) -> QuantityArray[Impedance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Area
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: DynamicViscosity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: FirstMomentOfMass
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Force
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Frequency
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Impulse
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Length
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: LinearChargeDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: MagneticFlux
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Mass
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: MassFlowRate
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Momentum
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Proportion
-    ) -> QuantityArray[Impulse]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Time
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Impulse], other: Velocity
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: Inductance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: Length
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: Permeability
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: Proportion
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: Resistance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Inductance], other: Time
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Acceleration
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: AngularJerk
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: ElectricFieldStrength
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Force
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Frequency
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Jerk
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Proportion
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Snap
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: SpecificActivity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: SpecificCurrent
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Jerk], other: Time
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Area
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Frequency
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: KinematicViscosity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Length
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: MagneticFlux
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Proportion
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: SpecificCharge
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: SpecificEnergy
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: SpecificPower
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: TimeSquared
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: Velocity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[KinematicViscosity], other: VelocitySquared
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Acceleration
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: AngularDisplacement
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Conductance
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: ElectricalResistivity
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Jerk
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Length
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: LengthTemperature
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Proportion
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: ReciprocalTemperature
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Snap
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Time
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: TimeCubed
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: TimeFourthPower
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: TimeSquared
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Length], other: Velocity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: Area
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: Length
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: LengthTemperature
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: Proportion
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: TemperatureDelta
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LengthTemperature], other: TemperatureGradient
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Area
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Capacitance
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: ElectricFieldStrength
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity],
-        other: ElectricalConductivity,
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Length
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: LinearChargeDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: MagneticFieldStrength
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: MagneticFlux
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Permittivity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Proportion
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: SurfaceChargeDensity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Time
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: Voltage
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LinearChargeDensity], other: VolumeChargeDensity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Luminance], other: Luminance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Luminance], other: Proportion
-    ) -> QuantityArray[Luminance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: LuminousEfficacy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEfficacy], other: Proportion
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: Area
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: Energy
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: LuminousEfficacy
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: LuminousEnergy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: LuminousExposure
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: LuminousFlux
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: Proportion
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousEnergy], other: Time
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: Illuminance
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: LuminousEfficacy
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: LuminousExposure
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: Proportion
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: SurfaceTension
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousExposure], other: Time
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Area
-    ) -> QuantityArray[Illuminance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Frequency
-    ) -> QuantityArray[LuminousEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Illuminance
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: KinematicViscosity
-    ) -> QuantityArray[LuminousExposure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: LuminousEfficacy
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: LuminousEnergy
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: LuminousExposure
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: LuminousFlux
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: LuminousIntensity
-    ) -> QuantityArray[SolidAngle]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Power
-    ) -> QuantityArray[LuminousEfficacy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: Proportion
-    ) -> QuantityArray[LuminousFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousFlux], other: SolidAngle
-    ) -> QuantityArray[LuminousIntensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: Area
-    ) -> QuantityArray[Luminance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: Luminance
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: LuminousIntensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[LuminousIntensity], other: Proportion
-    ) -> QuantityArray[LuminousIntensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Conductance
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: CurrentDensity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: DynamicViscosity
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: ElectricalConductivity,
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Frequency
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: KinematicViscosity
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Length
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: LinearChargeDensity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: MagneticFieldStrength,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Proportion
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: SpecificCharge
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength],
-        other: SurfaceChargeDensity,
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Velocity
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: Voltage
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFieldStrength], other: VolumeChargeDensity
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Area
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Charge
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Current
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: ElectricalResistivity
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Inductance
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: LinearChargeDensity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: MagneticFlux
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: MagneticFluxDensity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Proportion
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Resistance
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Time
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFlux], other: Voltage
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: CurrentDensity
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: ElectricalResistivity
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Inductance
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: LinearChargeDensity
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: MagneticFieldStrength
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: MagneticFluxDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Permeability
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Proportion
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: Resistance
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: ResistancePerLength
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: SurfaceChargeDensity
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MagneticFluxDensity], other: VolumeChargeDensity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Magnetization], other: Magnetization
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Magnetization], other: Proportion
-    ) -> QuantityArray[Magnetization]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: AmountOfSubstance
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: Density
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: HeatFlux
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: Mass
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: MassFlowRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: MolarMass
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: Proportion
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: SurfaceTension
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: Time
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: TimeCubed
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: TimeSquared
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Mass], other: Volume
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Charge
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Density
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: DynamicViscosity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Frequency
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: HeatFlux
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Length
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: MagneticFlux
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: MagneticFluxDensity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Mass
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: MassFlowRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: MolarFlowRate
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: MolarMass
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Proportion
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: SurfaceChargeDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: SurfaceTension
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: Time
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: TimeSquared
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MassFlowRate], other: VolumetricFlowRate
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Molality], other: Molality
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Molality], other: Proportion
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: Charge
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: EntitiesPerAmount
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: MolarCharge
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: MolarMass
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: MolarVolume
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: Proportion
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: SpecificCharge
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarCharge], other: VolumeChargeDensity
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: Density
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: Molality
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: MolarConcentration
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarConcentration], other: Proportion
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: Energy
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: EnergyDensity
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: EntitiesPerAmount
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: MolarCharge
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: MolarEnergy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: MolarHeatCapacity
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: Pressure
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: Proportion
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: SpecificEnergy
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: TemperatureDelta
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: VelocitySquared
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEnergy], other: Voltage
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: EntitiesPerAmount
-    ) -> QuantityArray[Entropy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: Entropy
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: MolarEntropy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarEntropy], other: Proportion
-    ) -> QuantityArray[MolarEntropy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: AmountOfSubstance
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: Frequency
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MassFlowRate
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: Molality
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MolarConcentration
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: MolarFlowRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: Proportion
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarFlowRate], other: VolumetricFlowRate
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: EntitiesPerAmount
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: HeatCapacity
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: MolarEnergy
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: MolarHeatCapacity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: MolarMass
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: Proportion
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: ReciprocalTemperature
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarHeatCapacity], other: SpecificHeatCapacity
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: Density
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: EntitiesPerAmount
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: Mass
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: MolarMass
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: MolarVolume
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarMass], other: Proportion
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: EntitiesPerAmount
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: MolarVolume
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: Proportion
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MolarVolume], other: Volume
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: Area
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: FirstMomentOfMass
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: Length
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: Mass
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: MomentOfInertia
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[MomentOfInertia], other: Proportion
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: AngularVelocity
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Area
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: DynamicViscosity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: FirstMomentOfMass
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Force
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Frequency
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Impulse
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Length
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: LinearChargeDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: MagneticFlux
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Mass
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: MassFlowRate
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Momentum
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Proportion
-    ) -> QuantityArray[Momentum]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Time
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Momentum], other: Velocity
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: Permeability
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: Proportion
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: ResistancePerLength
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permeability], other: Time
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: ElectricalConductivity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: Permittivity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: Proportion
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Permittivity], other: Time
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: AngularAcceleration
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: AngularMomentum
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: AngularVelocity
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Area
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Conductance
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Current
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: CurrentSquared
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Energy
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: EnergyDensity
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: FirstMomentOfMass
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Force
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Frequency
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: HeatCapacity
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: HeatFlux
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: HeatingRate
-    ) -> QuantityArray[HeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Impulse
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Jerk
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: KinematicViscosity
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: LengthTemperature
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Mass
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: MolarEnergy
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: MolarFlowRate
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Momentum
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Power
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Pressure
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Proportion
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Resistance
-    ) -> QuantityArray[CurrentSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: SpecificEnergy
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: SpecificPower
-    ) -> QuantityArray[Mass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: SurfaceTension
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: ThermalConductivity
-    ) -> QuantityArray[LengthTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Torque
-    ) -> QuantityArray[AngularVelocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Velocity
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: VelocitySquared
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: Voltage
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Power], other: VoltageSquared
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Density
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: DynamicViscosity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: ElectricFieldStrength
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: ElectricFieldStrengthSquared
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: EnergyDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Frequency
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Impulse
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: MagneticFieldStrength
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: MagneticFluxDensity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: MolarConcentration
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: MolarEnergy
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Momentum
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Permittivity
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Pressure
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Proportion
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: SpecificEnergy
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: SurfaceChargeDensity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: VelocitySquared
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: Voltage
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Pressure], other: VolumeChargeDensity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: AmountOfSubstance
-    ) -> QuantityArray[EntitiesPerAmount]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: Conductance
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricalConductivity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: ElectricalResistivity
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: EntitiesPerAmount
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: Frequency
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: Molality
-    ) -> QuantityArray[MolarMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: MolarConcentration
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: MolarMass
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: MolarVolume
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: Proportion
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: ReciprocalTemperature
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: Resistance
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: SampleRate
-    ) -> QuantityArray[SamplingPeriod]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: SamplingPeriod
-    ) -> QuantityArray[SampleRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: TemperatureDelta
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Proportion], other: Time
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Reactance], other: Proportion
-    ) -> QuantityArray[Reactance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Reactance], other: Reactance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ReactivePower], other: Proportion
-    ) -> QuantityArray[ReactivePower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ReactivePower], other: ReactivePower
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ReciprocalTemperature], other: Proportion
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ReciprocalTemperature],
-        other: ReciprocalTemperature,
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Frequency
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Inductance
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Length
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Permeability
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Proportion
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Resistance
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: ResistancePerLength
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Resistance], other: Velocity
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Frequency
-    ) -> QuantityArray[Permeability]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Permeability
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: Proportion
-    ) -> QuantityArray[ResistancePerLength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ResistancePerLength], other: ResistancePerLength
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SampleRate], other: Proportion
-    ) -> QuantityArray[SampleRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SampleRate], other: SampleRate
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: Proportion
-    ) -> QuantityArray[SamplingPeriod]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SamplingPeriod], other: SamplingPeriod
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: Frequency
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: Jerk
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: Proportion
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Snap], other: Snap
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SolidAngle], other: Proportion
-    ) -> QuantityArray[SolidAngle]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SolidAngle], other: SolidAngle
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificActivity], other: Proportion
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificActivity], other: SpecificActivity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Molality
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: MolarCharge
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Proportion
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: SpecificCharge
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: SpecificCurrent
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCharge], other: Time
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Charge
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Frequency
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: Proportion
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: SpecificActivity
-    ) -> QuantityArray[Charge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: SpecificCharge
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificCurrent], other: SpecificCurrent
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Acceleration
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Frequency
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: KinematicViscosity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Length
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: MagneticFlux
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Molality
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: MolarEnergy
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Proportion
-    ) -> QuantityArray[SpecificEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificCharge
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificCurrent
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificEnergy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificHeatCapacity
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: SpecificPower
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: TemperatureDelta
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Time
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Velocity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: VelocitySquared
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEnergy], other: Voltage
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: Proportion
-    ) -> QuantityArray[SpecificEntropy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificEntropy], other: SpecificEntropy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: Molality
-    ) -> QuantityArray[MolarHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: MolarHeatCapacity
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: Proportion
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: SpecificEnergy
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: SpecificHeatCapacity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificHeatCapacity], other: VelocitySquared
-    ) -> QuantityArray[ReciprocalTemperature]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Acceleration
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Energy
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: HeatingRate
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Jerk
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Length
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Proportion
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: SpecificActivity
-    ) -> QuantityArray[Energy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: SpecificCurrent
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: SpecificEnergy
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: SpecificHeatCapacity
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: SpecificPower
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Velocity
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: VelocitySquared
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SpecificPower], other: Voltage
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: DynamicViscosity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: Frequency
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: Proportion
-    ) -> QuantityArray[Stress]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Stress], other: Stress
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: ActivityConcentration
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Length
-    ) -> QuantityArray[ActivityConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: Proportion
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceActivity], other: SurfaceActivity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Conductance
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: CurrentDensity
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity],
-        other: ElectricFieldStrength,
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Length
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: MagneticFluxDensity
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Permittivity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Proportion
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: SurfaceChargeDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: Time
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceChargeDensity], other: VolumeChargeDensity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Capacitance
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Current
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: CurrentDensity
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: DynamicViscosity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: ElectricFieldStrength
-    ) -> QuantityArray[LinearChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension],
-        other: ElectricFieldStrengthSquared,
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: EnergyDensity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Frequency
-    ) -> QuantityArray[MassFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: HeatFlux
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Length
-    ) -> QuantityArray[Pressure]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: LinearChargeDensity
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: MagneticFlux
-    ) -> QuantityArray[CurrentDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: MagneticFluxDensity
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: MassFlowRate
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Pressure
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Proportion
-    ) -> QuantityArray[SurfaceTension]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: SurfaceChargeDensity
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: SurfaceTension
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Time
-    ) -> QuantityArray[HeatFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Velocity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[SurfaceTension], other: Voltage
-    ) -> QuantityArray[SurfaceChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: HeatingRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: Length
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: Proportion
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: TemperatureDelta
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: TemperatureGradient
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureDelta], other: Time
-    ) -> QuantityArray[HeatingRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: Proportion
-    ) -> QuantityArray[TemperatureGradient]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TemperatureGradient], other: TemperatureGradient
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: DynamicViscosity
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: Proportion
-    ) -> QuantityArray[ThermalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: SpecificHeatCapacity
-    ) -> QuantityArray[DynamicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[ThermalConductivity], other: ThermalConductivity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Capacitance
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Conductance
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: ElectricalResistivity
-    ) -> QuantityArray[Permittivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Frequency
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Inductance
-    ) -> QuantityArray[Conductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Permittivity
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Proportion
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Resistance
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: Time
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Time], other: TimeSquared
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: Frequency
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: Proportion
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: Time
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: TimeCubed
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: TimeFourthPower
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeCubed], other: TimeSquared
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: Proportion
-    ) -> QuantityArray[TimeFourthPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: Time
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: TimeCubed
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: TimeFourthPower
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeFourthPower], other: TimeSquared
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: Capacitance
-    ) -> QuantityArray[Inductance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: Frequency
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: Inductance
-    ) -> QuantityArray[Capacitance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: Proportion
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: Time
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: TimeCubed
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[TimeSquared], other: TimeSquared
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: AngularAcceleration
-    ) -> QuantityArray[MomentOfInertia]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: AngularMomentum
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: Force
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: Frequency
-    ) -> QuantityArray[AngularMomentum]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: Length
-    ) -> QuantityArray[Force]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: MomentOfInertia
-    ) -> QuantityArray[AngularAcceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: Proportion
-    ) -> QuantityArray[Torque]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Torque], other: Torque
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Acceleration
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: AngularVelocity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: FirstMomentOfMass
-    ) -> QuantityArray[SpecificActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Frequency
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Jerk
-    ) -> QuantityArray[TimeSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Length
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Proportion
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Snap
-    ) -> QuantityArray[TimeCubed]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: SpecificActivity
-    ) -> QuantityArray[FirstMomentOfMass]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: SurfaceActivity
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Time
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: TimeCubed
-    ) -> QuantityArray[Snap]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: TimeSquared
-    ) -> QuantityArray[Jerk]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Velocity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Velocity], other: Volume
-    ) -> QuantityArray[SurfaceActivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Acceleration
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Frequency
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: KinematicViscosity
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Length
-    ) -> QuantityArray[Acceleration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: MagneticFlux
-    ) -> QuantityArray[SpecificCurrent]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Molality
-    ) -> QuantityArray[MolarEnergy]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: MolarEnergy
-    ) -> QuantityArray[Molality]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Proportion
-    ) -> QuantityArray[VelocitySquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: SpecificCharge
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: SpecificCurrent
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: SpecificEnergy
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: SpecificHeatCapacity
-    ) -> QuantityArray[TemperatureDelta]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: SpecificPower
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: TemperatureDelta
-    ) -> QuantityArray[SpecificHeatCapacity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Time
-    ) -> QuantityArray[SpecificPower]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Velocity
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: VelocitySquared
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VelocitySquared], other: Voltage
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: Current
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: ElectricFieldStrength
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: ElectricalResistivity
-    ) -> QuantityArray[MagneticFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: Frequency
-    ) -> QuantityArray[MagneticFlux]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: KinematicViscosity
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: Length
-    ) -> QuantityArray[ElectricFieldStrength]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: MagneticFieldStrength
-    ) -> QuantityArray[ElectricalResistivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: MagneticFlux
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: MagneticFluxDensity
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: Proportion
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: Resistance
-    ) -> QuantityArray[Current]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Voltage], other: Voltage
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Area
-    ) -> QuantityArray[ElectricFieldStrengthSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared],
-        other: ElectricFieldStrengthSquared,
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Power
-    ) -> QuantityArray[Resistance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Proportion
-    ) -> QuantityArray[VoltageSquared]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Resistance
-    ) -> QuantityArray[Power]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: Voltage
-    ) -> QuantityArray[Voltage]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VoltageSquared], other: VoltageSquared
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: AmountOfSubstance
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: Area
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: Length
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: MolarVolume
-    ) -> QuantityArray[AmountOfSubstance]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: Proportion
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: Time
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: Volume
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[Volume], other: VolumetricFlowRate
-    ) -> QuantityArray[Time]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Density
-    ) -> QuantityArray[SpecificCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity],
-        other: ElectricalConductivity,
-    ) -> QuantityArray[MagneticFluxDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: MagneticFluxDensity
-    ) -> QuantityArray[ElectricalConductivity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: MolarCharge
-    ) -> QuantityArray[MolarConcentration]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: MolarConcentration
-    ) -> QuantityArray[MolarCharge]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: Proportion
-    ) -> QuantityArray[VolumeChargeDensity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: SpecificCharge
-    ) -> QuantityArray[Density]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumeChargeDensity], other: VolumeChargeDensity
-    ) -> QuantityArray[Proportion]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Area
-    ) -> QuantityArray[Velocity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Frequency
-    ) -> QuantityArray[Volume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: KinematicViscosity
-    ) -> QuantityArray[Length]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Length
-    ) -> QuantityArray[KinematicViscosity]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: MolarFlowRate
-    ) -> QuantityArray[MolarVolume]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: MolarVolume
-    ) -> QuantityArray[MolarFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Proportion
-    ) -> QuantityArray[VolumetricFlowRate]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Velocity
-    ) -> QuantityArray[Area]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: Volume
-    ) -> QuantityArray[Frequency]: ...
-    @overload
-    def __truediv__(
-        self: _QuantityArrayOperators[VolumetricFlowRate], other: VolumetricFlowRate
+        other: QuantityArray[VolumetricFlowRate] | VolumetricFlowRate,
     ) -> QuantityArray[Proportion]: ...
     @overload
     def __truediv__(self, other: Numeric | Proportion) -> Self: ...

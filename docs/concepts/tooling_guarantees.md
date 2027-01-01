@@ -75,6 +75,10 @@ A vector is not affected, because its class is generic and `ty` refuses `Vector3
 Before 2.2, `mypy` types `Vector3[Length]` as a call of the constructor, which refuses a valid annotation on `x: Vector3[Length] = wire.load(text, Vector3[Length])`.
 `parse`, `load`, and `from_dict` therefore also take any callable that returns a vector, and `mypy` then accepts a vector of another type read into the annotation.
 
+The uncertainty readers take the nominal quantity class (`Voltage`) instead of an
+overloaded generic constructor (`Uncertain[Voltage]`). This lets old mypy infer
+`Uncertain[Voltage]` from the target without relying on constructor overload order.
+
 A method that exists only for some quantity types, such as `abs` on a wrapper of a quantity, is declared with a `self` bound to what supports it: `def __abs__(self: Wrapper[_A]) -> Wrapper[_A]` with `_A` bound to `SupportsAbs[Any]`.
 `ty` and `pyright` refuse the wrapper of an `Angle` or a `Temperature`, and accept the wrapper of a `Voltage`.
 `mypy` accepts all of them on every release from 1.11 to 2.4.1, and the runtime raises for the two.
@@ -88,6 +92,7 @@ A container that is generic over quantities (a vector, an array, a value with an
 - The tool writes the operators into a module of their own, as a mixin with one overload list per operator and a delegation to `_operate(method, other)`.
 - The container is written by hand. It derives from the mixin and implements `_operate`, so the behaviour is hand-written, small, and checked by `mypy --strict`.
 - The `self` of each overload names the quantity type, and the result names the container: `def __mul__(self: _ArrayOperators[Voltage], other: Array[Current]) -> Array[Power]`.
+- For exact and uncertain arrays, binary overloads with the same receiver and result combine their exact operand types in a union. The generator does not widen a quantity to a base class or combine different results, and numeric scaling, reciprocals of numbers, and powers keep their original signatures.
 - A container declares the forms it has: container with container, container with a quantity in either order, container with a number, powers, `dot`, and listed tables such as a cross product.
   A pair the registry has no result for is not declared, so a checker refuses it.
 - A container with its own type variable, because it holds more than linear quantities, names it in the specification, and it names any quantity type as a kind, whatever its shape.
@@ -136,8 +141,15 @@ For the same container, a small file that imports it, on the same machine, again
 | `pyright` | +2.2 s    | -      |
 | `ty`      | about 0 s | -      |
 
-The budget of a feature is one second over the baseline of a file on any checker, and `benchmarks/typecheck.py` measures it for a container.
-The tool refuses a container of more than 8,000 overloads, and a container that is over its budget declares fewer quantity types or drops the forms with a quantity on the left, which are the largest part of the table.
+For checkers other than Pyright, the budget of a feature is one second over a core-only file.
+For cold Pyright, compare against the same workload on a pinned baseline wheel,
+using the separate [import and arithmetic budgets](../../benchmarks/README.md#installed-wheel-type-checking).
+`benchmarks/typecheck.py --user-file` checks both workloads against an installed
+wheel, with separate results for core quantities, exact arrays, traces, scalar
+uncertainty, and uncertain arrays.
+The generator refuses a container of more than 16,000 overloads.
+Investigate a reproducible timing regression without weakening the types or
+refusals of existing operations.
 
 ## Adding a feature that is generic over quantities
 

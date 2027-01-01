@@ -27,6 +27,7 @@ operator calls, so the hand-written code stays small and under `mypy --strict`.
 mypy compares the overloads of a method pairwise and the time grows with their
 square, so the project's own mypy run leaves the generated module out and ty and
 pyright, which are fast on it, check it (see `docs/concepts/tooling_guarantees.md`).
+`Uncertain` takes its operators from such a module too, `kuchka._uncertain_operators`.
 
     uv run python tools/generate_overloads.py          # rewrite the modules
     uv run python tools/generate_overloads.py --check  # exit 1 if one is out of date
@@ -44,10 +45,13 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING
+from typing import Any
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Sequence
+
+    from kuchka.quantities.base import ScalarQuantity
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -226,18 +230,21 @@ def _overloads(method: str, pairs: list[tuple[str, str]]) -> list[str]:
     return mark_limit(lines)
 
 
-MAX_OVERLOADS = 8000
+MAX_OVERLOADS = 16000
 """The most overloads the mixin of one container may declare.
 
 The cost to a user is about a millisecond per overload on pyright and less on ty and
 mypy, so this is a ceiling on what one feature adds to a type-checker run of code that
 imports it, and the budget of the feature is what holds it lower.
-The registry has about 1900 products and quotients, which is about 5700 overloads for
-a container that declares all three forms of them.
+The count grows with the registry, which is still growing, so the ceiling is a guard
+against a container that multiplies its forms, set well above what any declares.
 """
 
 REFLECTED = {"__mul__": "__rmul__", "__truediv__": "__rtruediv__"}
 """The method Python calls on the right operand for each operator."""
+
+NUMBER_PRIORITY = 2
+"""Number scaling and reciprocals come after the exact operand shapes."""
 
 
 @dataclass(frozen=True)
@@ -286,6 +293,8 @@ class Container:
     """`container * container` and `container / container`, element by element."""
     with_quantities: bool = False
     """A container and a quantity, in either order, with `*` and `/`."""
+    group_operands: bool = False
+    """Combine exact operands with the same receiver and result in binary operators."""
     with_numbers: bool = True
     """A container and a plain number: `*` and `/`, and with `reciprocals` the
     `number / container` of a type that has a reciprocal."""
@@ -317,6 +326,13 @@ class Container:
     dimensionless: str | None = None
     """What a container of a dimensionless result is written as, or `None` if the pair
     is not declared (and a type checker refuses it)."""
+    operand_form: str = "{0}"
+    """How a quantity operand named `{0}` is written, such as `Uncertain[{0}] | {0}`."""
+    scalar_form: str = "{0}"
+    """How a result that is one value of type `{0}` is written."""
+    peer: str | None = None
+    """A second container that `dot` and the listed methods take, such as the exact
+    vector beside the vector with an uncertainty."""
     imports: tuple[str, ...] = ()
     """The import lines that the forms above need, such as one for `dimensionless`,
     written under `TYPE_CHECKING` in the module of the mixin."""
@@ -339,6 +355,29 @@ def _vector(name: str, cross: str, *, wrapped: bool) -> Container:
     )
 
 
+def _uncertain_vector(name: str, cross: str, *, wrapped: bool) -> Container:
+    """Return the specification of `name` with an uncertainty on each component."""
+    return Container(
+        module="kuchka.uncertainty",
+        name=f"Uncertain{name}",
+        operators=f"kuchka.uncertainty._{name.lower()}_operators",
+        kinds=_vector_kinds.KINDS,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        reciprocals=False,
+        squares=True,
+        dot=True,
+        tables=(Table(cross, _vector_kinds.CROSS_RULES, wrapped=wrapped),),
+        operand_form="Uncertain[{0}] | {0}",
+        scalar_form="Uncertain[{0}]",
+        peer=name,
+        imports=(
+            "from kuchka.uncertainty._scalar import Uncertain",
+            f"from kuchka.vectors import {name}",
+        ),
+    )
+
+
 CONTAINERS: tuple[Container, ...] = (
     Container(
         module="kuchka.numpy",
@@ -349,6 +388,7 @@ CONTAINERS: tuple[Container, ...] = (
         scale_operand="Numeric | Proportion",
         powers=True,
         dimensionless="NDArray[np.float64]",
+        group_operands=True,
         imports=("import numpy as np", "from numpy.typing import NDArray"),
     ),
     Container(
@@ -362,8 +402,26 @@ CONTAINERS: tuple[Container, ...] = (
         # No `Trace` of plain numbers: a pair with such a result is not declared.
         dimensionless=None,
     ),
+    Container(
+        module="kuchka.numpy.uncertain_array",
+        name="UncertainArray",
+        operators="kuchka.numpy._uncertain_array_operators",
+        with_containers=True,
+        with_quantities=True,
+        scale_operand="Numeric | Proportion",
+        powers=True,
+        operand_form="Uncertain[{0}] | {0}",
+        group_operands=True,
+        peer="QuantityArray",
+        imports=(
+            "from kuchka.numpy import QuantityArray",
+            "from kuchka.uncertainty import Uncertain",
+        ),
+    ),
     _vector("Vector2", "cross_z", wrapped=False),
     _vector("Vector3", "cross", wrapped=True),
+    _uncertain_vector("Vector2", "cross_z", wrapped=False),
+    _uncertain_vector("Vector3", "cross", wrapped=True),
 )
 """The containers this tool writes operators for, each added with the container."""
 
@@ -399,7 +457,9 @@ class _Declarer:
         self.kinds = _named(spec, "kinds", spec.kinds, types)
         self.operands = _named(spec, "operands", spec.operands, types)
         self.types = types
-        self.entries: dict[str, list[tuple[tuple[int, str, str], list[str]]]] = {}
+        self.entries: dict[
+            str, list[tuple[tuple[int, str, str], str | None, str | None, str]]
+        ] = {}
 
     def add(
         self,
@@ -419,19 +479,20 @@ class _Declarer:
         if result is None:
             return
         kind, operand = signature
+        self.entries.setdefault(method, []).append((key, kind, operand, result))
+
+    def signature(
+        self, method: str, kind: str | None, operand: str | None, result: str
+    ) -> list[str]:
+        """Render a single overload."""
         mixin = mixin_name(self.spec)
         first = "self" if kind is None else f"self: {mixin}[{kind}]"
         parameter = PARAMETERS.get(method, "other")
         taking = "" if operand is None else f", {parameter}: {operand}"
-        self.entries.setdefault(method, []).append(
-            (
-                key,
-                [
-                    f"{INDENT}@overload",
-                    (f"{INDENT}def {method}({first}{taking}) -> {result}: ..."),
-                ],
-            )
-        )
+        return [
+            f"{INDENT}@overload",
+            f"{INDENT}def {method}({first}{taking}) -> {result}: ...",
+        ]
 
     def container_of(self, result: str | None) -> str | None:
         """Return the container of the type `result`, or what a dimensionless one is."""
@@ -444,9 +505,19 @@ class _Declarer:
             raise SystemExit(msg)
         return f"{self.spec.name}[{result}]"
 
+    def scalar_of(self, result: str | None) -> str | None:
+        """Return how one value of the type `result` is written."""
+        if result is None:
+            return None
+        return self.spec.scalar_form.format(result)
+
+    def peer_of(self, kind: str) -> str:
+        """Return the operand of a method that takes a container of `kind`."""
+        own = f"{self.spec.name}[{kind}]"
+        return own if self.spec.peer is None else f"{own} | {self.spec.peer}[{kind}]"
+
     def operators(self) -> None:
         """Declare `*` and `/` between containers and with quantities, both ways."""
-        name = self.spec.name
         for method, operation in OPERATIONS.items():
             for left in self.kinds:
                 if self.spec.with_containers:
@@ -454,8 +525,17 @@ class _Declarer:
                         self.add(
                             method,
                             (0, left.__name__, right.__name__),
-                            (left.__name__, f"{name}[{right.__name__}]"),
+                            (left.__name__, self.peer_of(right.__name__)),
                             self.container_of(combined(operation, left, right)),
+                        )
+                        if self.spec.peer is None:
+                            continue
+                        # `peer <operation> container`: the exact one on the left.
+                        self.add(
+                            REFLECTED[method],
+                            (0, left.__name__, right.__name__),
+                            (left.__name__, f"{self.spec.peer}[{right.__name__}]"),
+                            self.container_of(combined(operation, right, left)),
                         )
                 if not self.spec.with_quantities:
                     continue
@@ -463,7 +543,7 @@ class _Declarer:
                     self.add(
                         method,
                         (1, left.__name__, other.__name__),
-                        (left.__name__, other.__name__),
+                        (left.__name__, self.spec.operand_form.format(other.__name__)),
                         self.container_of(combined(operation, left, other)),
                     )
                     # `other <operation> container`: the quantity is the left operand.
@@ -472,7 +552,7 @@ class _Declarer:
                     self.add(
                         REFLECTED[method],
                         (1, left.__name__, other.__name__),
-                        (left.__name__, other.__name__),
+                        (left.__name__, self.spec.operand_form.format(other.__name__)),
                         self.container_of(combined(operation, other, left)),
                     )
 
@@ -480,13 +560,18 @@ class _Declarer:
         """Declare a container with a plain number: scaling and the reciprocal."""
         if self.spec.scaled is None:
             for method in (*OPERATIONS, "__rmul__"):
-                self.add(method, (2, "", ""), (None, self.spec.scale_operand), "Self")
+                self.add(
+                    method,
+                    (NUMBER_PRIORITY, "", ""),
+                    (None, self.spec.scale_operand),
+                    "Self",
+                )
         else:
             for kind in _named(self.spec, "scaled", self.spec.scaled, self.types):
                 for method in (*OPERATIONS, "__rmul__"):
                     self.add(
                         method,
-                        (2, kind.__name__, ""),
+                        (NUMBER_PRIORITY, kind.__name__, ""),
                         (kind.__name__, self.spec.scale_operand),
                         self.container_of(kind.__name__),
                     )
@@ -495,7 +580,7 @@ class _Declarer:
         for kind in self.kinds:
             self.add(
                 RECIPROCAL,
-                (2, kind.__name__, ""),
+                (NUMBER_PRIORITY, kind.__name__, ""),
                 (kind.__name__, "Numeric"),
                 self.container_of(reciprocal_of(kind)),
             )
@@ -507,7 +592,7 @@ class _Declarer:
                 "norm_squared",
                 (0, kind.__name__, ""),
                 (kind.__name__, None),
-                power_of(kind, 2),
+                self.scalar_of(power_of(kind, 2)),
             )
 
     def powers(self) -> None:
@@ -528,8 +613,8 @@ class _Declarer:
                 self.add(
                     "dot",
                     (0, left.__name__, right.__name__),
-                    (left.__name__, f"{self.spec.name}[{right.__name__}]"),
-                    combined(operator.mul, left, right),
+                    (left.__name__, self.peer_of(right.__name__)),
+                    self.scalar_of(combined(operator.mul, left, right)),
                 )
 
     def table(self, table: Table) -> None:
@@ -539,9 +624,34 @@ class _Declarer:
             self.add(
                 table.method,
                 (0, left, right),
-                (left, f"{self.spec.name}[{right}]"),
-                f"{self.spec.name}[{result}]" if table.wrapped else result,
+                (left, self.peer_of(right)),
+                f"{self.spec.name}[{result}]"
+                if table.wrapped
+                else self.scalar_of(result),
             )
+
+    def signatures(self, method: str) -> list[tuple[str | None, str | None, str]]:
+        """Keep first occurrence order, merging only exact binary operand shapes."""
+        groups: dict[tuple[str | None, str], int] = {}
+        ordered: list[tuple[str | None, str | None, str]] = []
+        is_binary = method in OPERATIONS or method in REFLECTED.values()
+        for key, kind, operand, result in sorted(
+            self.entries[method], key=lambda entry: entry[0]
+        ):
+            if (
+                self.spec.group_operands
+                and is_binary
+                and key[0] < NUMBER_PRIORITY
+                and operand is not None
+            ):
+                group = (kind, result)
+                if (index := groups.get(group)) is not None:
+                    prior = ordered[index][1]
+                    ordered[index] = (kind, f"{prior} | {operand}", result)
+                    continue
+                groups[group] = len(ordered)
+            ordered.append((kind, operand, result))
+        return ordered
 
     def lines(self) -> dict[str, list[str]]:
         """Return the lines of every method, refusing a container over the ceiling."""
@@ -556,11 +666,11 @@ class _Declarer:
             method: mark_limit(
                 [
                     line
-                    for _, lines in sorted(entries, key=lambda e: e[0])
-                    for line in lines
+                    for kind, operand, result in self.signatures(method)
+                    for line in self.signature(method, kind, operand, result)
                 ]
             )
-            for method, entries in self.entries.items()
+            for method in self.entries
         }
 
 
@@ -743,6 +853,15 @@ def _needed_type_imports(tree: ast.Module, homes: dict[str, str]) -> dict[str, s
         if isinstance(node, ast.ImportFrom):
             bound.update(alias.asname or alias.name for alias in node.names)
     used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    used |= {
+        arg.value
+        for call in ast.walk(tree)
+        if isinstance(call, ast.Call)
+        and isinstance(call.func, ast.Name)
+        and call.func.id == "TypeVar"
+        for arg in call.args[1:]
+        if isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+    }
     return {name: homes[name] for name in sorted(used & homes.keys() - bound)}
 
 
@@ -819,6 +938,331 @@ def tidy(text: str, path: Path) -> str:
     return text
 
 
+UNCERTAINTY = ROOT / "src" / "kuchka" / "uncertainty" / "_types.py"
+UNCERTAINTY_REGION = f"{BEGIN} uncertainty types"
+UNCERTAINTY_OPERATORS = "kuchka._uncertain_operators"
+"""The generated module that holds the operators of `Uncertain`."""
+
+UNCERTAINTY_MODULE = '''\
+"""The operators of `Uncertain`, with the type of what each returns.
+
+Written by `tools/generate_overloads.py` from the registry: edit the generator, not
+this module.
+`Uncertain` derives from `_UncertainOperators` and implements `_operate`, which each
+operator calls.
+"""
+# ruff: noqa: ANN401
+# A literal exponent has its own result beside the fallback for any `int`.
+# pyright: reportOverlappingOverload=false
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from typing import Any
+from typing import Generic
+from typing import Literal
+from typing import TypeVar
+from typing import overload
+
+if TYPE_CHECKING:
+    from kuchka.numeric import Numeric
+    from kuchka.quantities.base import LinearQuantity
+    from kuchka.quantities.base import ScalarQuantity
+    from kuchka.uncertainty import Uncertain
+
+_Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
+
+
+class _UncertainOperators(Generic[_Q]):
+    """The operators of `Uncertain`, implemented by its `_operate`."""
+
+    __slots__ = ()
+
+    def _operate(self, method: str, other: object) -> Any:
+        """Return what the operator `method` gives with `other`."""
+        raise NotImplementedError
+
+{body}
+'''
+UNCERTAINTY_METHODS: dict[str, Callable[[object], object]] = {
+    "__neg__": operator.neg,
+}
+
+
+def uncertainty_types() -> list[type[ScalarQuantity[Any]]]:
+    """Return every concrete quantity type that is its own uncertainty type."""
+    found = []
+    for name in quantities.__all__:
+        cls = getattr(quantities, name)
+        if (
+            isinstance(cls, type)
+            and issubclass(cls, quantities.ScalarQuantity)
+            and "dimension" in vars(cls)
+            and cls._uncertainty_type() is cls
+        ):
+            found.append(cls)
+    types = sorted(found, key=lambda cls: cls.__name__)
+    for first in types:
+        for second in types:
+            if first is not second and issubclass(first, second):
+                msg = f"{first.__name__} is a subclass of {second.__name__}"
+                raise SystemExit(f"constraints would overlap: {msg}")
+    return types
+
+
+def uncertainty_region(types: list[type[ScalarQuantity[Any]]]) -> list[str]:
+    """Return the lines of the type variable constrained to `types`."""
+    own = ", ".join(f'"{cls.__name__}"' for cls in types)
+    return [
+        UNCERTAINTY_REGION,
+        f'_S = TypeVar("_S", {own})',
+        '"""A quantity type that is its own uncertainty type: all but the points."""',
+        END,
+    ]
+
+
+def _raw_overload_line(
+    method: str, receiver_type: str, parameter: str, result: str
+) -> list[str]:
+    suffix = f", {parameter}" if parameter else ""
+    signature = f"def {method}(self: {receiver_type}{suffix}) -> Uncertain[{result}]:"
+    return [f"{INDENT}@overload", f"{INDENT}{signature} ..."]
+
+
+def _overload_line(
+    method: str, receiver: str, parameter: str, result: str
+) -> list[str]:
+    receiver_type = f"_UncertainOperators[{receiver}]"
+    return _raw_overload_line(method, receiver_type, parameter, result)
+
+
+def uncertainty_operation_types(
+    types: list[type[ScalarQuantity[Any]]],
+    operation: Callable[[object], object],
+) -> list[type[ScalarQuantity[Any]]]:
+    """Return the types whose quantity accepts `operation`."""
+    accepted = []
+    for cls in types:
+        value = cls._make(Fraction(5), cls.canonical_unit)
+        try:
+            result = operation(value)
+        except (MeasurementError, TypeError):
+            continue
+        if type(result) is cls:
+            accepted.append(cls)
+    return accepted
+
+
+def non_linear_self_quotients(
+    types: list[type[ScalarQuantity[Any]]],
+) -> list[tuple[str, str]]:
+    """Return `(type_name, result_name)` for non-linear types supporting `q / q`."""
+    pairs = []
+    for cls in types:
+        if issubclass(cls, LinearQuantity):
+            continue
+        value: Any = cls._make(Fraction(6), cls.canonical_unit)
+        try:
+            result = value / value
+        except (MeasurementError, TypeError):
+            continue
+        if isinstance(result, quantities.ScalarQuantity):
+            pairs.append((cls.__name__, type(result).__name__))
+    return pairs
+
+
+def _uncertainty_point_overloads(method: str) -> list[str]:
+    """Return the overloads of `+` and `-` that involve a point on a scale."""
+    points = [
+        (cls.__name__, cls._uncertainty_type().__name__)
+        for cls in quantity_types()
+        if cls._uncertainty_type() is not cls
+    ]
+    reflected = method.startswith("__r")
+    subtracting = method.endswith("sub__")
+    triples: list[tuple[str, str, str]] = []
+    for point, delta in points:
+        if not subtracting:
+            triples.append((point, delta, point))
+        elif not reflected:
+            triples += [(point, delta, point), (point, point, delta)]
+        else:
+            triples += [(delta, point, point), (point, point, delta)]
+    if not subtracting:
+        triples += [(delta, point, point) for point, delta in points]
+    lines: list[str] = []
+    for receiver, operand, result in triples:
+        parameter = f"other: {operand}"
+        if not reflected:
+            parameter = f"other: Uncertain[{operand}] | {operand}"
+        lines += _overload_line(method, receiver, parameter, result)
+    return lines
+
+
+def _uncertainty_additive_region(
+    method: str,
+    types: list[type[ScalarQuantity[Any]]],
+    *,
+    reflected: bool,
+) -> list[str]:
+    lines: list[str] = []
+    for cls in (*types, LinearQuantity):
+        name = cls.__name__
+        operand = (
+            f"other: {name}" if reflected else f"other: Uncertain[{name}] | {name}"
+        )
+        lines += _overload_line(method, name, operand, name)
+    return lines + _uncertainty_point_overloads(method)
+
+
+def _uncertainty_neg_region(types: list[type[ScalarQuantity[Any]]]) -> list[str]:
+    lines: list[str] = []
+    for cls in types:
+        lines += _overload_line("__neg__", cls.__name__, "", cls.__name__)
+    lines += _overload_line("__neg__", "LinearQuantity", "", "LinearQuantity")
+    return lines
+
+
+def uncertainty_pairs(
+    types: list[type[ScalarQuantity[Any]]], operation: Callable[[Any, Any], object]
+) -> dict[tuple[str, str], str]:
+    """Return the result of `left <operation> right` for each pair that has one.
+
+    A pair whose result is a plain number has none: there is no `Uncertain` of it.
+    """
+    found = {}
+    for left in types:
+        for right in types:
+            x: Any = left._make(Fraction(12), left.canonical_unit)
+            y: Any = right._make(Fraction(3), right.canonical_unit)
+            try:
+                result = operation(x, y)
+            except (MeasurementError, TypeError):
+                continue
+            if isinstance(result, ScalarQuantity):
+                found[left.__name__, right.__name__] = type(result).__name__
+    return found
+
+
+def _either(name: str) -> str:
+    return f"other: Uncertain[{name}] | {name}"
+
+
+def _uncertainty_products(
+    method: str,
+    pairs: dict[tuple[str, str], str],
+    scalable: list[type[ScalarQuantity[Any]]],
+) -> list[str]:
+    """Return the overloads of `*` or `/` with the `Uncertain` on the left."""
+    lines: list[str] = []
+    for (left, right), result in pairs.items():
+        lines += _overload_line(method, left, _either(right), result)
+    for cls in scalable:
+        name = cls.__name__
+        lines += _overload_line(method, name, "other: Numeric", name)
+    # code that is generic over the quantity type knows only that it is linear
+    return lines + _overload_line(
+        method,
+        "LinearQuantity",
+        "other: Uncertain[Any] | LinearQuantity | Numeric",
+        "LinearQuantity",
+    )
+
+
+def _uncertainty_reflected_quotients(
+    quotients: dict[tuple[str, str], str], linear: list[type[LinearQuantity]]
+) -> list[str]:
+    """Return the overloads of `left / Uncertain`, with `left` exact or a number."""
+    lines: list[str] = []
+    for (left, right), result in quotients.items():
+        lines += _overload_line("__rtruediv__", right, f"other: {left}", result)
+    for cls in linear:
+        if (reciprocal := reciprocal_of(cls)) is not None:
+            lines += _overload_line(
+                "__rtruediv__", cls.__name__, "other: Numeric", reciprocal
+            )
+    return lines + _overload_line(
+        "__rtruediv__",
+        "LinearQuantity",
+        "other: LinearQuantity | Numeric",
+        "LinearQuantity",
+    )
+
+
+def _uncertainty_powers(linear: list[type[LinearQuantity]]) -> list[str]:
+    """Return the overloads of `**`: the exact literals, then any `int`."""
+    lines: list[str] = []
+    for cls in linear:
+        name = cls.__name__
+        literals = {0: "Proportion", 1: name}
+        if (reciprocal := reciprocal_of(cls)) is not None:
+            literals[-1] = reciprocal
+        for exponent in POWERS:
+            if (powered := power_of(cls, exponent)) is not None:
+                literals[exponent] = powered
+        if power_of(cls, 5) == name:
+            lines += _overload_line("__pow__", name, "exponent: int", name)
+            continue
+        for exponent, result in sorted(literals.items()):
+            literal = f"exponent: Literal[{exponent}]"
+            lines += _overload_line("__pow__", name, literal, result)
+        lines += _overload_line("__pow__", name, "exponent: int", "LinearQuantity")
+    return lines + _overload_line(
+        "__pow__", "LinearQuantity", "exponent: int", "LinearQuantity"
+    )
+
+
+def uncertainty_regions(
+    types: list[type[ScalarQuantity[Any]]],
+    linear: list[type[LinearQuantity]],
+) -> dict[str, list[str]]:
+    """Return the overloads of every operator of `Uncertain`."""
+    negated = uncertainty_operation_types(types, UNCERTAINTY_METHODS["__neg__"])
+    products = uncertainty_pairs(types, operator.mul)
+    quotients = uncertainty_pairs(types, operator.truediv)
+    scalable = uncertainty_operation_types(types, lambda value: operator.mul(value, 2))
+    return {
+        "__add__": _uncertainty_additive_region("__add__", types, reflected=False),
+        "__radd__": _uncertainty_additive_region("__radd__", types, reflected=True),
+        "__sub__": _uncertainty_additive_region("__sub__", types, reflected=False),
+        "__rsub__": _uncertainty_additive_region("__rsub__", types, reflected=True),
+        "__neg__": _uncertainty_neg_region(negated),
+        "__mul__": _uncertainty_products("__mul__", products, scalable),
+        "__truediv__": _uncertainty_products("__truediv__", quotients, scalable),
+        "__rtruediv__": _uncertainty_reflected_quotients(quotients, linear),
+        "__pow__": _uncertainty_powers(linear),
+    }
+
+
+def render_uncertainty_operators(
+    types: list[type[ScalarQuantity[Any]]], linear: list[type[LinearQuantity]]
+) -> str:
+    """Return the text of the module that holds the operators of `Uncertain`."""
+    body: list[str] = []
+    for method, overloads in uncertainty_regions(types, linear).items():
+        parameter = PARAMETERS.get(method, "other")
+        unary = method == "__neg__"
+        taking = "" if unary else f", {parameter}: Any"
+        passed = "None" if unary else parameter
+        body += overloads
+        body += [
+            f"{INDENT}def {method}(self{taking}) -> Any:",
+            f'{INDENT}{INDENT}return self._operate("{method}", {passed})',
+            "",
+        ]
+        if method == "__mul__":
+            body += [f"{INDENT}__rmul__ = __mul__", ""]
+    return UNCERTAINTY_MODULE.format(body="\n".join(body))
+
+
+def place_region(text: str, header: str, region: list[str]) -> str:
+    """Return `text` with the lines from `header` to `END` replaced by `region`."""
+    lines = text.splitlines()
+    begin = lines.index(header)
+    end = next(i for i in range(begin, len(lines)) if lines[i] == region[-1])
+    return "\n".join([*lines[:begin], *region, *lines[end + 1 :]]) + "\n"
+
+
 def generate(
     containers: Sequence[Container] | None = None, *, root: Path = SRC
 ) -> dict[Path, str]:
@@ -845,11 +1289,20 @@ def generate(
         for method, overloads in wanted[cls.__name__].items():
             lines = place(lines, cls.__name__, method, overloads)
         changed[path] = "\n".join(lines) + "\n"
+    text = changed.get(UNCERTAINTY, UNCERTAINTY.read_text(encoding="utf-8"))
+    uncertainty_kinds = uncertainty_types()
+    text = place_region(text, UNCERTAINTY_REGION, uncertainty_region(uncertainty_kinds))
+    changed[UNCERTAINTY] = text
     result = {}
     for path, text in changed.items():
         tidied = tidy(fix_imports(text, homes), path)
         if tidied != path.read_text(encoding="utf-8"):
             result[path] = tidied
+    path = SRC / f"{UNCERTAINTY_OPERATORS.replace('.', '/')}.py"
+    rendered = render_uncertainty_operators(uncertainty_kinds, types)
+    tidied = tidy(fix_imports(rendered, homes), path)
+    if not path.exists() or tidied != path.read_text(encoding="utf-8"):
+        result[path] = tidied
     every = quantity_types()
     for container in containers:
         path = root / f"{container.operators.replace('.', '/')}.py"

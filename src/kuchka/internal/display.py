@@ -24,14 +24,14 @@ from decimal import Context
 from decimal import Decimal
 from decimal import Inexact
 from decimal import localcontext
-from typing import TYPE_CHECKING
+from fractions import Fraction
 from typing import Final
-
-if TYPE_CHECKING:
-    from fractions import Fraction
 
 DISPLAY_DIGITS: Final = 28
 """Significant digits shown when a format spec gives no precision."""
+
+GUM_DIGITS: Final = 2
+"""Significant digits of the uncertainty shown when no precision is given."""
 
 DISPLAY_ROUNDING: Final = ROUND_HALF_UP
 """How a tie rounds: away from zero, so `2.665` shows as `2.67` at two places."""
@@ -40,6 +40,19 @@ _GUARD_DIGITS: Final = 5
 """Digits kept beyond the requested precision before the marker digit."""
 
 _PRECISION: Final = re.compile(r"\.(\d+)")
+
+_UNCERTAIN_SPEC: Final = re.compile(
+    r"\A"
+    r"(?:(?P<fill>.)?(?P<align>[<>^]))?"
+    r"(?P<sign>[+\- ])?"
+    r"(?P<zero_sign>z)?"
+    r"(?P<width>[1-9]\d*)?"
+    r"(?P<grouping>[,_])?"
+    r"(?:\.(?P<precision>\d+))?"
+    r"(?P<kind>[fFgG])?"
+    r"\Z",
+    re.DOTALL,
+)
 
 
 def _context(precision: int, rounding: str) -> Context:
@@ -109,4 +122,121 @@ def render(value: Fraction, format_spec: str = "f") -> str:
         return format(number, format_spec)
 
 
-__all__ = ["DISPLAY_DIGITS", "DISPLAY_ROUNDING", "render"]
+def _parse_uncertain_spec(format_spec: str) -> tuple[str, str, str, str, str, str, int]:
+    """Parse an `Uncertain` format spec into its alignment, rounding, and mode parts."""
+    matched = _UNCERTAIN_SPEC.match(format_spec)
+    if matched is None:
+        raise ValueError(f"invalid format string: {format_spec!r}")
+    fill, align, sign, zero_sign, width, grouping, precision_text, kind_raw = (
+        matched.groups("")
+    )
+    kind = kind_raw.lower()
+    nominal_group = "," if grouping else ""
+    nominal_prefix = f"{sign}{zero_sign}{nominal_group}"
+    if not precision_text:
+        if kind == "f":
+            msg = (
+                "invalid format string: 'f' on Uncertain requires a '.precision', "
+                "such as '.3f'"
+            )
+            raise ValueError(msg)
+        return fill, align, width, nominal_prefix, grouping, "g", GUM_DIGITS
+    count = int(precision_text)
+    if count > MAX_PREC // 2:
+        raise ValueError(f"invalid format string: precision {count} is too large")
+    if kind == "":
+        msg = (
+            "invalid format string: give 'f' for decimal places or 'g' for "
+            "significant digits of the uncertainty"
+        )
+        raise ValueError(msg)
+    if kind == "g" and count == 0:
+        msg = "invalid format string: precision 0 is not allowed with 'g' on Uncertain"
+        raise ValueError(msg)
+    return fill, align, width, nominal_prefix, grouping, kind, count
+
+
+def _render_gum_pair(
+    nominal: Fraction,
+    uncertainty: Fraction,
+    nominal_prefix: str,
+    decimal_grouping: str,
+    sig_digits: int,
+) -> tuple[str, str]:
+    """Render `(nominal, uncertainty)` to `sig_digits` uncertainty digits."""
+    if uncertainty == 0:
+        return render(nominal, f"{nominal_prefix}f"), "0"
+    marked_unc = _with_marker(
+        uncertainty, max(DISPLAY_DIGITS, sig_digits) + _GUARD_DIGITS
+    )
+    rounded_unc = _context(sig_digits, DISPLAY_ROUNDING).plus(marked_unc)
+    quantum_exp = rounded_unc.adjusted() - (sig_digits - 1)
+    if quantum_exp <= 0:
+        places = -quantum_exp
+        nominal_text = render(nominal, f"{nominal_prefix}.{places}f")
+        unc_digits = max(DISPLAY_DIGITS, sig_digits + places) + _GUARD_DIGITS
+        with localcontext(_context(unc_digits + 1, DISPLAY_ROUNDING)):
+            uncertainty_text = format(rounded_unc, f"{decimal_grouping}.{places}f")
+        return nominal_text, uncertainty_text
+    scaled_nominal = Fraction(nominal.numerator, nominal.denominator * 10**quantum_exp)
+    nom_digits = (
+        max(DISPLAY_DIGITS, _integer_digits(scaled_nominal) + quantum_exp)
+        + _GUARD_DIGITS
+    )
+    rounded_scaled = _context(nom_digits, DISPLAY_ROUNDING).quantize(
+        _with_marker(scaled_nominal, nom_digits), Decimal(1)
+    )
+    nom_sign, nom_mantissa, _ = rounded_scaled.as_tuple()
+    shifted_nominal = (
+        Decimal((nom_sign, (0,), 0))
+        if nom_mantissa == (0,)
+        else Decimal((nom_sign, nom_mantissa, quantum_exp))
+    )
+    unc_digits = max(nom_digits, sig_digits + quantum_exp + _GUARD_DIGITS)
+    with localcontext(_context(unc_digits + 1, DISPLAY_ROUNDING)):
+        return (
+            format(shifted_nominal, f"{nominal_prefix}.0f"),
+            format(rounded_unc, f"{decimal_grouping}.0f"),
+        )
+
+
+def render_uncertain(
+    nominal: Fraction, uncertainty: Fraction, format_spec: str = ""
+) -> str:
+    """Format `(nominal, uncertainty)` as `'nominal ± uncertainty'` per the GUM.
+
+    With an empty spec or `g` / `.Ng`, `uncertainty` is rounded once from its exact
+    value to two (or `N`) significant digits and `nominal` is rounded once to the same
+    decimal place; when `uncertainty` is zero, `nominal` renders at full positional
+    precision alongside `'0'`.
+    With `.Nf`, both render to `N` decimal places.
+    Ties follow `DISPLAY_ROUNDING`, and rendering is always positional and independent
+    of the caller's active `Decimal` context.
+    """
+    fill, align, width, nominal_prefix, grouping, mode, count = _parse_uncertain_spec(
+        format_spec
+    )
+    decimal_grouping = "," if grouping else ""
+    if mode == "f":
+        nominal_text = render(nominal, f"{nominal_prefix}.{count}f")
+        uncertainty_text = render(uncertainty, f"{decimal_grouping}.{count}f")
+    else:
+        nominal_text, uncertainty_text = _render_gum_pair(
+            nominal, uncertainty, nominal_prefix, decimal_grouping, count
+        )
+    if grouping == "_":
+        nominal_text = nominal_text.replace(",", "_")
+        uncertainty_text = uncertainty_text.replace(",", "_")
+    pair = f"{nominal_text} \u00b1 {uncertainty_text}"
+    if not width:
+        return pair
+    return format(pair, f"{fill}{align or '>'}{width}s")
+
+
+__all__ = [
+    "DISPLAY_DIGITS",
+    "DISPLAY_ROUNDING",
+    "GUM_DIGITS",
+    "render",
+    "render_uncertain",
+]

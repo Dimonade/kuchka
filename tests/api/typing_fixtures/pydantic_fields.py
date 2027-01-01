@@ -19,6 +19,7 @@ from kuchka import Volt
 from kuchka import Voltage
 from kuchka.pydantic import Bounds
 from kuchka.pydantic import Quantity
+from kuchka.uncertainty import Uncertain
 
 
 class PowerSupplyConfig(BaseModel):
@@ -70,3 +71,15 @@ class Stage(BaseModel):
 stage = Stage.model_validate({"position": "[1, 2, 0] m"})  # OK
 position: Vector3[Length] = stage.position  # OK
 wrong_position: Vector2[Length] = stage.position  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+
+class Calibration(BaseModel):
+    """A measured offset with its uncertainty."""
+
+    offset: Annotated[Uncertain[Voltage], Quantity]
+
+
+calibration = Calibration.model_validate({"offset": "5 V ± 10 mV"})  # OK
+offset: Uncertain[Voltage] = calibration.offset  # OK
+wrong_offset: Uncertain[Current] = calibration.offset  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+exact_offset: Voltage = calibration.offset  # type: ignore[assignment]  # ty: ignore[invalid-assignment]

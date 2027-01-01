@@ -16,6 +16,8 @@ from kuchka import Volt
 from kuchka import Voltage
 from kuchka.msgspec import kuchka_dec_hook
 from kuchka.msgspec import kuchka_enc_hook
+from kuchka.uncertainty import Uncertain
+from kuchka.uncertainty import plus_minus
 
 
 class Payload(msgspec.Struct):
@@ -51,3 +53,20 @@ pose: Pose = msgspec.json.decode(
 )  # OK
 at: Vector3[Length] = pose.position  # OK
 wrong_vector: Vector2[Length] = pose.position  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+
+
+class Calibration(msgspec.Struct):
+    """A measured offset with its uncertainty."""
+
+    offset: Uncertain[Voltage]
+
+
+calibration: Calibration = msgspec.json.decode(
+    '{"offset": "5 V ± 10 mV"}'.encode(), type=Calibration, dec_hook=kuchka_dec_hook
+)  # OK
+offset: Uncertain[Voltage] = calibration.offset  # OK
+wrong_offset: Uncertain[Current] = calibration.offset  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+exact_offset: Voltage = calibration.offset  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+from_reading = Calibration(offset=plus_minus(Volt(5), Volt(1)))  # OK
+_exact_reading = Calibration(offset=Volt(5))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+_text_reading = Calibration(offset="5 V ± 1 V")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

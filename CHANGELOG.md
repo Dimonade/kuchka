@@ -9,6 +9,13 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **Measurement uncertainty** (`from kuchka.uncertainty import plus_minus`):
+  `Uncertain[Q]` holds a quantity with its standard uncertainty and propagates it to first order, with the result types of the quantities.
+  `UncertainVector2`, `UncertainVector3`, and `kuchka.numpy.uncertain_array.UncertainArray` do the same for vectors and captures.
+  `wire`, Pydantic, `msgspec`, and `attrs` read and write it as `5 V ± 10 mV`.
+  `import kuchka` does not load it.
+  See [Measurement uncertainty](docs/concepts/uncertainty.md) and the [converter efficiency example](docs/examples/converter_efficiency/README.md).
+
 - **Array quantities** (`uv add "kuchka[numpy]"`):
   one-dimensional captures of one quantity, with the quantity type checked statically.
   `import kuchka` does not import NumPy.

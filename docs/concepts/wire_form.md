@@ -114,6 +114,26 @@ wire.to_dict(Volt(1), form=True)  # rejected: `TypeError`.
 A float is exact only where it reads back to the same decimal: `4.2` does, and a third of a volt does not, so the default is the one that round-trips.
 A magnitude beyond the range of a `float`, or so small that a `float` would write it as zero, is refused with an `InvalidMeasurementError` and never written as a wrong number.
 
+## With a standard uncertainty
+
+`wire.dump` writes the nominal value and its uncertainty with their own units, separated by `±`. The reader also accepts `+/-`.
+`wire.to_dict` writes the nominal `value` and `unit` and adds an `uncertainty` mapping with its own `value` and `unit`. When reading a mapping, `uncertainty` must be a mapping too.
+To read either form, use the opt-in `kuchka.uncertainty.wire` readers and pass the nominal quantity type:
+
+```python
+from kuchka.uncertainty import plus_minus
+from kuchka.uncertainty import wire as uncertain_wire
+
+reading = plus_minus(Volt(5), Millivolt(10))
+wire.dump(reading)  # '5 V ± 10 mV'
+uncertain_wire.load("5 V +/- 10 mV", Voltage) == reading  # True
+uncertain_wire.from_dict(wire.to_dict(reading), Voltage) == reading  # True
+```
+
+Both readers return `Uncertain[Voltage]` for a `Voltage` target.
+With a point on a scale, write the uncertainty in a difference unit, as in `"20 °C ± 0.5 ΔC"`.
+An uncertainty read back is independent: the wire form does not carry correlations.
+
 ## Errors
 
 Every refusal of data is a `ParseError`, and a `ParseError` is a `ValueError`: text that is no measurement of the type, an unknown unit, a number with no unit, a measurement of another quantity type, and a value the quantity cannot hold, such as `-300 °C`.

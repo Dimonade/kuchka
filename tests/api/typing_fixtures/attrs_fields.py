@@ -19,6 +19,9 @@ from kuchka import Vector3
 from kuchka import Volt
 from kuchka import Voltage
 from kuchka.attrs import parse_field
+from kuchka.uncertainty import Uncertain
+from kuchka.uncertainty import plus_minus
+from kuchka.uncertainty.attrs import parse_field as parse_uncertain
 
 
 @attrs.define(frozen=True)
@@ -59,3 +62,18 @@ stage_from_text = Stage("[1, 2, 0] m")  # OK
 stage_position: Vector3[Length] = stage_from_text.position  # OK
 wrong_vector: Vector2[Length] = stage_from_text.position  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
 _bare_number_vector = Stage(3.3)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+@attrs.define(frozen=True)
+class Calibration:
+    """A measured offset with its uncertainty."""
+
+    offset: Uncertain[Voltage] = attrs.field(converter=parse_uncertain(Voltage))
+
+
+calibration = Calibration("5 V ± 10 mV")  # OK
+from_reading = Calibration(plus_minus(Volt(5), Volt(1)))  # OK
+offset: Uncertain[Voltage] = calibration.offset  # OK
+wrong_offset: Uncertain[Current] = calibration.offset  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+exact_offset: Voltage = calibration.offset  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+_exact_reading = Calibration(Volt(5))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

@@ -16,6 +16,8 @@ The array is floating point where a scalar is exact.
 The concept page on array quantities says where precision changes.
 
 `import kuchka` imports no NumPy; this module does, so it is imported by name.
+For samples with an uncertainty, import `UncertainArray` from
+`kuchka.numpy.uncertain_array` explicitly.
 
 Examples
 --------

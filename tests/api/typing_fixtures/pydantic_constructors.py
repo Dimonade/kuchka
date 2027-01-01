@@ -16,6 +16,8 @@ from kuchka import Ampere
 from kuchka import Volt
 from kuchka import Voltage
 from kuchka.pydantic import Quantity
+from kuchka.uncertainty import Uncertain
+from kuchka.uncertainty import plus_minus
 
 
 class Limit(BaseModel):
@@ -40,3 +42,14 @@ class Range(BaseModel, Generic[_QuantityT]):
 
 
 _range_of_another_type = Range[Voltage](minimum=Ampere(1), maximum=Volt(5))  # type: ignore[arg-type]
+
+
+class Calibration(BaseModel):
+    """A measured offset with its uncertainty."""
+
+    offset: Annotated[Uncertain[Voltage], Quantity]
+
+
+from_reading = Calibration(offset=plus_minus(Volt(5), Volt(1)))  # OK
+_exact_reading = Calibration(offset=Volt(5))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+_text_reading = Calibration(offset="5 V ± 1 V")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

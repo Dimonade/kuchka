@@ -11,6 +11,7 @@ Pyright is held to the same rule, in strict mode with
 ``reportUnnecessaryTypeIgnoreComment``, since it honours ``# type: ignore`` comments of
 any code.
 Pyrefly is held on its strict preset with `unused-type-ignore`, which does the same.
+Selected uncertainty fixtures also hold ty to its rule-specific ignore comments.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from pathlib import Path
 import pytest
 
 from tests.support import libraries
+from tests.support.static_checkers import TY_CONFIG
 from tests.support.static_checkers import pyrefly_command
 from tests.support.static_checkers import require_or_skip
 
@@ -108,6 +110,23 @@ def _for(checker: str) -> list[object]:
     return params
 
 
+for _uncertainty_fixture in (
+    "uncertainty_container",
+    "uncertainty_propagation",
+    "uncertainty_vectors",
+    "uncertainty_arrays",
+    "uncertainty_wire",
+):
+    _checkers = FIXTURES["should_fail"][2]
+    if _uncertainty_fixture in {"uncertainty_vectors", "uncertainty_arrays"}:
+        _checkers += ("ty",)
+    FIXTURES[_uncertainty_fixture] = (
+        _FIXTURES / f"{_uncertainty_fixture}.py",
+        "numpy" if _uncertainty_fixture == "uncertainty_arrays" else None,
+        _checkers,
+    )
+
+
 @pytest.mark.parametrize("name", _for("mypy"))
 def test_mypy_agrees_with_runtime_on_the_fixture(name: str) -> None:
     require_or_skip("mypy")
@@ -163,5 +182,30 @@ def test_pyrefly_agrees_with_runtime_on_the_fixture(name: str) -> None:
     )
     assert result.returncode == 0, (
         "pyrefly did not cleanly accept/reject exactly the lines the fixture "
+        f"expects it to.\n\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+    )
+
+
+@pytest.mark.parametrize("name", _for("ty"))
+def test_ty_agrees_with_runtime_on_the_fixture(name: str) -> None:
+    require_or_skip("ty")
+    fixture = _fixture(name)
+    result = subprocess.run(
+        [
+            "ty",
+            "check",
+            "--config-file",
+            str(TY_CONFIG),
+            "--python",
+            sys.prefix,
+            "--error-on-warning",
+            str(fixture),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, (
+        "ty did not cleanly accept/reject exactly the lines the fixture "
         f"expects it to.\n\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}"
     )

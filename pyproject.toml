@@ -135,8 +135,12 @@ disallow_untyped_defs = false
 # `tools/generate_overloads.py`.
 [[tool.mypy.overrides]]
 module = [
+  "kuchka._uncertain_operators",
+  "kuchka.uncertainty._vector2_operators",
+  "kuchka.uncertainty._vector3_operators",
   "kuchka.numpy._array_operators",
   "kuchka.numpy._trace_operators",
+  "kuchka.numpy._uncertain_array_operators",
   "kuchka.vectors._vector2_operators",
   "kuchka.vectors._vector3_operators",
 ]
@@ -358,6 +362,7 @@ commands = [
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_array_overloads.py",
+    "tests/contract/test_grouped_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -416,6 +421,7 @@ commands = [
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_array_overloads.py",
+    "tests/contract/test_grouped_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -435,6 +441,7 @@ commands = [
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_array_overloads.py",
+    "tests/contract/test_grouped_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",
@@ -451,9 +458,11 @@ commands = [
   [
     "pytest",
     "-q",
+    "tests/api/test_typing.py",
     "tests/contract/test_static_types_agree_with_runtime.py",
     "tests/api/test_generated_container_overloads.py",
     "tests/contract/test_array_overloads.py",
+    "tests/contract/test_grouped_array_overloads.py",
     "tests/contract/test_vector_overloads.py",
     "tests/contract/test_vector_static_gaps.py",
     "tests/docs/test_examples_type_check.py",

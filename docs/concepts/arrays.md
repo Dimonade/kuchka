@@ -71,6 +71,10 @@ sag = rail - rail.max()  # QuantityArray(Voltage, [-13, 0, -17, -10] mV)
 
 A result that leaves the floats raises `InvalidMeasurementError`, and a zero among divisors raises `DivisionByZeroError`.
 
+`QuantityArray` and `UncertainArray` both require a literal `2`, `3`, or `4` in checked code, and only when that power has a registered result type.
+For example, `rail ** 2` gives an array of `VoltageSquared`, but `rail ** 3` and `rail ** exponent` with an arbitrary `int` are refused by the checker.
+At runtime an `int` whose value is a supported exponent works; the typing rule keeps an unknown exponent from hiding an unsupported one.
+
 ## Masks
 
 A comparison with a quantity of the same type gives a boolean mask, which indexes the array:
@@ -142,10 +146,13 @@ edge[::2].sample_rate  # 500000 Sa/s
 - A slice with a step keeps every `k`-th sample with no filter against aliasing.
 - Traces add and subtract on one grid, else `GridMismatchError`; they take an offset of their quantity.
 - With one value on the other side, a number or a quantity, a trace multiplies, divides, and takes powers as an array does: `edge / Ohm(10)` is a trace of currents.
-    A result that would be plain numbers, such as hertz times seconds, stays with `samples`.
+  A result that would be plain numbers, such as hertz times seconds, stays with `samples`.
 - A trace has no comparisons or reductions: use `samples`. Put a result back on the grid with `with_samples`, as in `edge.with_samples(edge.samples * current)`.
 
 ## What an array does not do
 
-Complex samples and FFTs, uncertainty, filtering, resampling, interpolation, irregular sampling, more than one dimension, arrays of vectors, a wire form, and pandas or SciPy wrappers are not part of it.
+`QuantityArray` and `Trace` do not carry uncertainty.
+For samples with a standard uncertainty, import `UncertainArray` from `kuchka.numpy.uncertain_array`.
+
+Complex samples and FFTs, filtering, resampling, interpolation, irregular sampling, more than one dimension, arrays of vectors, a wire form, and pandas or SciPy wrappers are not part of it.
 For signal processing, take `float_in(unit)`, work on the numbers, and give the result its unit again with `QuantityArray.of` and `with_samples`.

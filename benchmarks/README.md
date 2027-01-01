@@ -251,3 +251,47 @@ For where the time of one construction goes, per function:
 ```sh
 uv run python benchmarks/construction.py --profile
 ```
+
+## Installed-wheel type checking
+
+```sh
+uv run python benchmarks/typecheck.py --user-file
+uv run python benchmarks/typecheck.py --user-file --checkers mypy pyright --baseline-wheel PATH
+```
+
+The script builds the checkout's wheel, installs it with the `numpy` extra into a temporary environment outside the checkout, and runs the available checkers against that environment.
+It measures separate import-only and checked arithmetic files for core quantities, exact arrays, traces, scalar uncertainty, and uncertain arrays. The arithmetic includes mixed exact/uncertain and reflected operands.
+Every check must pass, including the arithmetic files' exact `assert_type` checks, for the script to report a time for that row.
+
+For a before/after comparison, build the baseline wheel before making the change and pass it with `--baseline-wheel PATH`. Both wheels must support the same imports. The candidate comes from the current checkout unless you pass `--wheel PATH`. The script isolates the two installations, reports their NumPy and checker versions, alternates their run order per workload, and shows the candidate's percentage change. Negative is faster.
+Use `--repeats N` to choose the sample count for each median and observed range. Compare the ranges as well as the medians; a small difference inside the run-to-run spread is not conclusive.
+Cold times start a fresh checker process; warm mypy times use a cache primed separately for each file.
+These are CLI timings, not editor-session timings.
+
+For cold Pyright, use the wheel built from `992e801` as the reference until the
+next baseline is recorded. Compare each workload with the same workload on that
+wheel in the same run, using the same checker and Python versions:
+
+```sh
+git worktree add --detach ../kuchka-typecheck-baseline 992e801
+uv build --wheel --out-dir ../kuchka-typecheck-baseline/dist ../kuchka-typecheck-baseline
+uv run --group pyright python benchmarks/typecheck.py --user-file --checkers pyright --repeats 3 --baseline-wheel ../kuchka-typecheck-baseline/dist/kuchka-0.3.0-py3-none-any.whl
+```
+
+- **Import-only budget:** at most `max(0.25 s, 10%)` above the reference median for
+  that feature. This catches accidental dependencies in opt-in imports.
+- **Arithmetic budget:** at most `max(0.50 s, 10%)` above the reference median for
+  that feature. Compare exact and uncertain workloads separately.
+
+The fixed allowances leave room for CLI startup and run-to-run noise.
+If a result crosses its budget, repeat on a quiet machine with more samples and
+inspect the ranges before treating it as a regression. The goal is to preserve
+or improve today's cost without giving up exact inference or operand refusals.
+
+The benchmark is not a CI timing gate. The installed-wheel CI checks correctness separately:
+
+```sh
+uv run --no-project python .ci/run_consumer_tests.py wheel --typing
+```
+
+That runs the core tests before installing the NumPy extra, then tests import isolation, runtime propagation, exact inference, and intentional refusals with the four supported checkers.
