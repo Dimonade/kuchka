@@ -47,6 +47,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
+    from kuchka.quantities.thermodynamics.specific_heat_capacity import (
+        SpecificHeatCapacity,
+    )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
 
 
 class MassFlowRate(LinearQuantity):
@@ -68,6 +72,8 @@ class MassFlowRate(LinearQuantity):
     def __mul__(self, other: SpecificCharge) -> Current: ...
     @overload
     def __mul__(self, other: SpecificEnergy) -> Power: ...
+    @overload
+    def __mul__(self, other: SpecificHeatCapacity) -> ThermalConductance: ...
     @overload
     def __mul__(self, other: Time) -> Mass: ...
     @overload

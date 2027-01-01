@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.chemistry.molar_heat_capacity import MolarHeatCapacity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.energy import Energy
+    from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.mechanics.specific_energy import SpecificEnergy
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
@@ -55,6 +56,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 class TemperatureDelta(LinearQuantity):
@@ -79,6 +82,8 @@ class TemperatureDelta(LinearQuantity):
     @overload
     def __mul__(self, other: SpecificHeatCapacity) -> SpecificEnergy: ...
     @overload
+    def __mul__(self, other: ThermalConductance) -> Power: ...
+    @overload
     def __mul__(self, other: Numeric) -> TemperatureDelta: ...
     @overload
     def __mul__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction: ...
@@ -95,11 +100,15 @@ class TemperatureDelta(LinearQuantity):
     @overload
     def __truediv__(self, other: Length) -> TemperatureGradient: ...
     @overload
+    def __truediv__(self, other: Power) -> ThermalResistance: ...
+    @overload
     def __truediv__(self, other: Proportion) -> TemperatureDelta: ...
     @overload
     def __truediv__(self, other: TemperatureDelta) -> Proportion: ...
     @overload
     def __truediv__(self, other: TemperatureGradient) -> Length: ...
+    @overload
+    def __truediv__(self, other: ThermalResistance) -> Power: ...
     @overload
     def __truediv__(self, other: Time) -> HeatingRate: ...
     @overload

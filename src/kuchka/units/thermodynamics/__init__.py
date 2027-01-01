@@ -22,7 +22,7 @@ from kuchka.units.thermodynamics import specific_heat_capacity
 from kuchka.units.thermodynamics import temperature_gradient
 from kuchka.units.thermodynamics import thermal_conductance
 from kuchka.units.thermodynamics import thermal_conductivity
-from kuchka.units.thermodynamics import thermal_resestance
+from kuchka.units.thermodynamics import thermal_resistance
 from kuchka.units.thermodynamics.entropy import *
 from kuchka.units.thermodynamics.heat_capacity import *
 from kuchka.units.thermodynamics.heat_flux import *
@@ -32,7 +32,7 @@ from kuchka.units.thermodynamics.reciprocal_temperature import *
 from kuchka.units.thermodynamics.specific_entropy import *
 from kuchka.units.thermodynamics.specific_heat_capacity import *
 from kuchka.units.thermodynamics.temperature_gradient import *
-from kuchka.units.thermodinamics.thermal_conductance import *
+from kuchka.units.thermodynamics.thermal_conductance import *
 from kuchka.units.thermodynamics.thermal_conductivity import *
 from kuchka.units.thermodynamics.thermal_resistance import *
 

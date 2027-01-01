@@ -9,7 +9,7 @@ from kuchka.quantities.thermodynamics import length_temperature
 from kuchka.quantities.thermodynamics import reciprocal_temperature
 from kuchka.quantities.thermodynamics import specific_heat_capacity
 from kuchka.quantities.thermodynamics import temperature_gradient
-from kuchka.qunatities.thermodynamics import thermal_conductance
+from kuchka.quantities.thermodynamics import thermal_conductance
 from kuchka.quantities.thermodynamics import thermal_conductivity
 from kuchka.quantities.thermodynamics import thermal_resistance
 from kuchka.quantities.thermodynamics.heat_capacity import *

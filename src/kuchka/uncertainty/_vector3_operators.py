@@ -128,6 +128,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
@@ -747,6 +748,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Length],
         other: Uncertain[TemperatureGradient] | TemperatureGradient,
     ) -> UncertainVector3[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[ThermalConductivity] | ThermalConductivity,
+    ) -> UncertainVector3[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Length], other: Uncertain[Velocity] | Velocity
@@ -1759,6 +1765,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Length],
         other: Uncertain[TemperatureGradient] | TemperatureGradient,
     ) -> UncertainVector3[TemperatureDelta]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[ThermalConductivity] | ThermalConductivity,
+    ) -> UncertainVector3[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Length], other: Uncertain[Velocity] | Velocity

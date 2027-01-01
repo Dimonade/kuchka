@@ -165,9 +165,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 _Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
@@ -298,7 +300,9 @@ _S = TypeVar(
     "SurfaceTension",
     "TemperatureDelta",
     "TemperatureGradient",
+    "ThermalConductance",
     "ThermalConductivity",
+    "ThermalResistance",
     "Time",
     "TimeCubed",
     "TimeFourthPower",

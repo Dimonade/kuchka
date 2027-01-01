@@ -29,6 +29,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.force import Force
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.temporal import Frequency
+    from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermal import TemperatureDelta
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
     from kuchka.quantities.thermodynamics.reciprocal_temperature import (
@@ -41,6 +43,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 class HeatCapacity(LinearQuantity):
@@ -68,6 +72,8 @@ class HeatCapacity(LinearQuantity):
     @overload
     def __mul__(self, other: EntitiesPerAmount) -> MolarHeatCapacity: ...
     @overload
+    def __mul__(self, other: Frequency) -> ThermalConductance: ...
+    @overload
     def __mul__(self, other: HeatingRate) -> Power: ...
     @overload
     def __mul__(self, other: Proportion) -> HeatCapacity: ...
@@ -75,6 +81,8 @@ class HeatCapacity(LinearQuantity):
     def __mul__(self, other: TemperatureDelta) -> Energy: ...
     @overload
     def __mul__(self, other: TemperatureGradient) -> Force: ...
+    @overload
+    def __mul__(self, other: ThermalResistance) -> Time: ...
     @overload
     def __mul__(self, other: Numeric) -> HeatCapacity: ...
     @overload
@@ -103,6 +111,10 @@ class HeatCapacity(LinearQuantity):
     def __truediv__(self, other: ReciprocalTemperature) -> Energy: ...
     @overload
     def __truediv__(self, other: SpecificHeatCapacity) -> Mass: ...
+    @overload
+    def __truediv__(self, other: ThermalConductance) -> Time: ...
+    @overload
+    def __truediv__(self, other: Time) -> ThermalConductance: ...
     @overload
     def __truediv__(self, other: Numeric) -> HeatCapacity: ...
     @overload

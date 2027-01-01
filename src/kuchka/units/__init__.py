@@ -172,7 +172,7 @@ from kuchka.units.thermodynamics.specific_heat_capacity import *
 from kuchka.units.thermodynamics.temperature_gradient import *
 from kuchka.units.thermodynamics.thermal_conductance import *
 from kuchka.units.thermodynamics.thermal_conductivity import *
-from kuchka.units.thermodynamics.thermal_resistnace import *
+from kuchka.units.thermodynamics.thermal_resistance import *
 
 if TYPE_CHECKING:
     from collections.abc import Callable

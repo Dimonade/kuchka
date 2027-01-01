@@ -168,9 +168,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 class _TraceOperators(Generic[_LinearT]):
@@ -1133,6 +1135,10 @@ class _TraceOperators(Generic[_LinearT]):
     @overload
     def __mul__(self: _TraceOperators[Frequency], other: Energy) -> Trace[Power]: ...
     @overload
+    def __mul__(
+        self: _TraceOperators[Frequency], other: HeatCapacity
+    ) -> Trace[ThermalConductance]: ...
+    @overload
     def __mul__(self: _TraceOperators[Frequency], other: Impulse) -> Trace[Force]: ...
     @overload
     def __mul__(
@@ -1230,6 +1236,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MolarHeatCapacity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[HeatCapacity], other: Frequency
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[HeatCapacity], other: HeatingRate
     ) -> Trace[Power]: ...
     @overload
@@ -1244,6 +1254,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[HeatCapacity], other: TemperatureGradient
     ) -> Trace[Force]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[HeatCapacity], other: ThermalResistance
+    ) -> Trace[Time]: ...
     @overload
     def __mul__(self: _TraceOperators[HeatFlux], other: Area) -> Trace[Power]: ...
     @overload
@@ -1532,6 +1546,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[Length], other: TemperatureGradient
     ) -> Trace[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Length], other: ThermalConductivity
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Length], other: Velocity
@@ -1867,6 +1885,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[MassFlowRate], other: SpecificEnergy
     ) -> Trace[Power]: ...
     @overload
+    def __mul__(
+        self: _TraceOperators[MassFlowRate], other: SpecificHeatCapacity
+    ) -> Trace[ThermalConductance]: ...
+    @overload
     def __mul__(self: _TraceOperators[MassFlowRate], other: Time) -> Trace[Mass]: ...
     @overload
     def __mul__(
@@ -1982,6 +2004,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Power]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[MolarFlowRate], other: MolarHeatCapacity
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[MolarFlowRate], other: MolarMass
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -2004,6 +2030,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[MolarHeatCapacity], other: Molality
     ) -> Trace[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[MolarHeatCapacity], other: MolarFlowRate
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _TraceOperators[MolarHeatCapacity], other: Proportion
@@ -2188,8 +2218,16 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(self: _TraceOperators[Power], other: Proportion) -> Trace[Power]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Power], other: ReciprocalTemperature
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Power], other: Resistance
     ) -> Trace[VoltageSquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Power], other: ThermalResistance
+    ) -> Trace[TemperatureDelta]: ...
     @overload
     def __mul__(self: _TraceOperators[Power], other: Time) -> Trace[Energy]: ...
     @overload
@@ -2620,8 +2658,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TemperatureGradient]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Proportion], other: ThermalConductance
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Proportion], other: ThermalConductivity
     ) -> Trace[ThermalConductivity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Proportion], other: ThermalResistance
+    ) -> Trace[ThermalResistance]: ...
     @overload
     def __mul__(self: _TraceOperators[Proportion], other: Time) -> Trace[Time]: ...
     @overload
@@ -2688,6 +2734,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[ReciprocalTemperature], other: MolarEnergy
     ) -> Trace[MolarHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalTemperature], other: Power
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _TraceOperators[ReciprocalTemperature], other: Proportion
@@ -2956,6 +3006,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatCapacity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[SpecificHeatCapacity], other: MassFlowRate
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[SpecificHeatCapacity], other: MolarMass
     ) -> Trace[MolarHeatCapacity]: ...
     @overload
@@ -3120,6 +3174,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SpecificEnergy]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[TemperatureDelta], other: ThermalConductance
+    ) -> Trace[Power]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[TemperatureGradient], other: Area
     ) -> Trace[LengthTemperature]: ...
     @overload
@@ -3148,6 +3206,22 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatingRate]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[ThermalConductance], other: Proportion
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ThermalConductance], other: TemperatureDelta
+    ) -> Trace[Power]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ThermalConductance], other: Time
+    ) -> Trace[HeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ThermalConductivity], other: Length
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[ThermalConductivity], other: LengthTemperature
     ) -> Trace[Power]: ...
     @overload
@@ -3158,6 +3232,18 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[ThermalConductivity], other: TemperatureGradient
     ) -> Trace[HeatFlux]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ThermalResistance], other: HeatCapacity
+    ) -> Trace[Time]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ThermalResistance], other: Power
+    ) -> Trace[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ThermalResistance], other: Proportion
+    ) -> Trace[ThermalResistance]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Time], other: AbsorbedDoseRate
@@ -3284,6 +3370,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[Time], other: SurfaceTension
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Time], other: ThermalConductance
+    ) -> Trace[HeatCapacity]: ...
     @overload
     def __mul__(self: _TraceOperators[Time], other: Time) -> Trace[TimeSquared]: ...
     @overload
@@ -4733,6 +4823,10 @@ class _TraceOperators(Generic[_LinearT]):
     @overload
     def __rmul__(self: _TraceOperators[Frequency], other: Energy) -> Trace[Power]: ...
     @overload
+    def __rmul__(
+        self: _TraceOperators[Frequency], other: HeatCapacity
+    ) -> Trace[ThermalConductance]: ...
+    @overload
     def __rmul__(self: _TraceOperators[Frequency], other: Impulse) -> Trace[Force]: ...
     @overload
     def __rmul__(
@@ -4832,6 +4926,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MolarHeatCapacity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[HeatCapacity], other: Frequency
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[HeatCapacity], other: HeatingRate
     ) -> Trace[Power]: ...
     @overload
@@ -4846,6 +4944,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[HeatCapacity], other: TemperatureGradient
     ) -> Trace[Force]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[HeatCapacity], other: ThermalResistance
+    ) -> Trace[Time]: ...
     @overload
     def __rmul__(self: _TraceOperators[HeatFlux], other: Area) -> Trace[Power]: ...
     @overload
@@ -5142,6 +5244,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[Length], other: TemperatureGradient
     ) -> Trace[TemperatureDelta]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Length], other: ThermalConductivity
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Length], other: Velocity
@@ -5479,6 +5585,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[MassFlowRate], other: SpecificEnergy
     ) -> Trace[Power]: ...
     @overload
+    def __rmul__(
+        self: _TraceOperators[MassFlowRate], other: SpecificHeatCapacity
+    ) -> Trace[ThermalConductance]: ...
+    @overload
     def __rmul__(self: _TraceOperators[MassFlowRate], other: Time) -> Trace[Mass]: ...
     @overload
     def __rmul__(
@@ -5594,6 +5704,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Power]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[MolarFlowRate], other: MolarHeatCapacity
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[MolarFlowRate], other: MolarMass
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -5616,6 +5730,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[MolarHeatCapacity], other: Molality
     ) -> Trace[SpecificHeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[MolarHeatCapacity], other: MolarFlowRate
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[MolarHeatCapacity], other: Proportion
@@ -5800,8 +5918,16 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(self: _TraceOperators[Power], other: Proportion) -> Trace[Power]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Power], other: ReciprocalTemperature
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Power], other: Resistance
     ) -> Trace[VoltageSquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Power], other: ThermalResistance
+    ) -> Trace[TemperatureDelta]: ...
     @overload
     def __rmul__(self: _TraceOperators[Power], other: Time) -> Trace[Energy]: ...
     @overload
@@ -6232,8 +6358,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TemperatureGradient]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Proportion], other: ThermalConductance
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Proportion], other: ThermalConductivity
     ) -> Trace[ThermalConductivity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Proportion], other: ThermalResistance
+    ) -> Trace[ThermalResistance]: ...
     @overload
     def __rmul__(self: _TraceOperators[Proportion], other: Time) -> Trace[Time]: ...
     @overload
@@ -6300,6 +6434,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[ReciprocalTemperature], other: MolarEnergy
     ) -> Trace[MolarHeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalTemperature], other: Power
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[ReciprocalTemperature], other: Proportion
@@ -6568,6 +6706,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatCapacity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[SpecificHeatCapacity], other: MassFlowRate
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[SpecificHeatCapacity], other: MolarMass
     ) -> Trace[MolarHeatCapacity]: ...
     @overload
@@ -6732,6 +6874,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SpecificEnergy]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[TemperatureDelta], other: ThermalConductance
+    ) -> Trace[Power]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[TemperatureGradient], other: Area
     ) -> Trace[LengthTemperature]: ...
     @overload
@@ -6760,6 +6906,22 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatingRate]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[ThermalConductance], other: Proportion
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ThermalConductance], other: TemperatureDelta
+    ) -> Trace[Power]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ThermalConductance], other: Time
+    ) -> Trace[HeatCapacity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ThermalConductivity], other: Length
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[ThermalConductivity], other: LengthTemperature
     ) -> Trace[Power]: ...
     @overload
@@ -6770,6 +6932,18 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[ThermalConductivity], other: TemperatureGradient
     ) -> Trace[HeatFlux]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ThermalResistance], other: HeatCapacity
+    ) -> Trace[Time]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ThermalResistance], other: Power
+    ) -> Trace[TemperatureDelta]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ThermalResistance], other: Proportion
+    ) -> Trace[ThermalResistance]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Time], other: AbsorbedDoseRate
@@ -6896,6 +7070,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[Time], other: SurfaceTension
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Time], other: ThermalConductance
+    ) -> Trace[HeatCapacity]: ...
     @overload
     def __rmul__(self: _TraceOperators[Time], other: Time) -> Trace[TimeSquared]: ...
     @overload
@@ -8461,6 +8639,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MassFlowRate]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Frequency], other: ThermalConductance
+    ) -> Trace[HeatCapacity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Frequency], other: Time
     ) -> Trace[TimeSquared]: ...
     @overload
@@ -8511,6 +8693,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[HeatCapacity], other: Power
     ) -> Trace[HeatingRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[HeatCapacity], other: ThermalConductance
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[HeatCapacity], other: Time
+    ) -> Trace[ThermalResistance]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[HeatFlux], other: ElectricFieldStrengthSquared
@@ -8825,6 +9015,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Length], other: TemperatureDelta
     ) -> Trace[TemperatureGradient]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Length], other: ThermalConductance
+    ) -> Trace[ThermalConductivity]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Length], other: Torque) -> Trace[Force]: ...
     @overload
@@ -9229,6 +9423,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[MassFlowRate], other: ThermalConductance
+    ) -> Trace[SpecificHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Molality], other: AmountOfSubstance
     ) -> Trace[Mass]: ...
     @overload
@@ -9385,6 +9583,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MolarEnergy]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[MolarFlowRate], other: ThermalConductance
+    ) -> Trace[MolarHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[MolarFlowRate], other: VolumetricFlowRate
     ) -> Trace[MolarVolume]: ...
     @overload
@@ -9403,6 +9605,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[MolarHeatCapacity], other: SpecificHeatCapacity
     ) -> Trace[Molality]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[MolarHeatCapacity], other: ThermalConductance
+    ) -> Trace[MolarFlowRate]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[MolarMass], other: Density
@@ -9593,6 +9799,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Power], other: Power
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Power], other: TemperatureDelta
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Power], other: ThermalConductance
+    ) -> Trace[ReciprocalTemperature]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Power], other: VoltageSquared
@@ -10043,8 +10257,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TemperatureGradient]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Proportion], other: ThermalConductance
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Proportion], other: ThermalConductivity
     ) -> Trace[ThermalConductivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Proportion], other: ThermalResistance
+    ) -> Trace[ThermalResistance]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Proportion], other: Time) -> Trace[Time]: ...
     @overload
@@ -10123,6 +10345,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[ReciprocalTemperature], other: ReciprocalTemperature
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalTemperature], other: ThermalConductance
+    ) -> Trace[Power]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Resistance], other: ElectricFieldStrength
@@ -10425,6 +10651,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatingRate]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[SpecificHeatCapacity], other: ThermalConductance
+    ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[SpecificHeatCapacity], other: ThermalConductivity
     ) -> Trace[DynamicViscosity]: ...
     @overload
@@ -10589,6 +10819,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MolarHeatCapacity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[TemperatureDelta], other: Power
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[TemperatureDelta], other: Proportion
     ) -> Trace[ReciprocalTemperature]: ...
     @overload
@@ -10633,6 +10867,22 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[ThermalConductance], other: HeatCapacity
+    ) -> Trace[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalConductance], other: Power
+    ) -> Trace[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalConductance], other: Proportion
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalConductance], other: ThermalConductance
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[ThermalConductivity], other: HeatFlux
     ) -> Trace[TemperatureGradient]: ...
     @overload
@@ -10641,8 +10891,28 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LengthTemperature]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[ThermalConductivity], other: ThermalConductance
+    ) -> Trace[Length]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[ThermalConductivity], other: ThermalConductivity
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalResistance], other: Proportion
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalResistance], other: TemperatureDelta
+    ) -> Trace[Power]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalResistance], other: ThermalResistance
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalResistance], other: Time
+    ) -> Trace[HeatCapacity]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Time], other: AbsorbedDose
@@ -10697,6 +10967,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Time], other: Fluence
     ) -> Trace[HeatFlux]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Time], other: HeatCapacity
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Time], other: Impulse) -> Trace[Force]: ...
     @overload
@@ -11289,6 +11563,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[TemperatureDelta], other: Numeric
     ) -> Trace[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalConductance], other: Numeric
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ThermalResistance], other: Numeric
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Time], other: Numeric
@@ -12726,6 +13008,14 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Mass]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[HeatCapacity], other: ThermalConductance
+    ) -> Trace[Time]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[HeatCapacity], other: Time
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[HeatFlux], other: Acceleration
     ) -> Trace[DynamicViscosity]: ...
     @overload
@@ -14030,6 +14320,14 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[KinematicViscosity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Power], other: TemperatureDelta
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Power], other: ThermalConductance
+    ) -> Trace[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Power], other: ThermalConductivity
     ) -> Trace[LengthTemperature]: ...
     @overload
@@ -14192,6 +14490,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[Proportion], other: TemperatureDelta
     ) -> Trace[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Proportion], other: ThermalConductance
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Proportion], other: ThermalResistance
+    ) -> Trace[ThermalConductance]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Proportion], other: Time
@@ -14682,6 +14988,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TemperatureGradient]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[TemperatureDelta], other: Power
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[TemperatureDelta], other: Proportion
     ) -> Trace[TemperatureDelta]: ...
     @overload
@@ -14694,6 +15004,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Length]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[TemperatureDelta], other: ThermalResistance
+    ) -> Trace[Power]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[TemperatureDelta], other: Time
     ) -> Trace[HeatingRate]: ...
     @overload
@@ -14704,6 +15018,54 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[TemperatureGradient], other: TemperatureGradient
     ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: Frequency
+    ) -> Trace[HeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: HeatCapacity
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: Length
+    ) -> Trace[ThermalConductivity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: MassFlowRate
+    ) -> Trace[SpecificHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: MolarFlowRate
+    ) -> Trace[MolarHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: MolarHeatCapacity
+    ) -> Trace[MolarFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: Power
+    ) -> Trace[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: Proportion
+    ) -> Trace[ThermalConductance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: ReciprocalTemperature
+    ) -> Trace[Power]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: SpecificHeatCapacity
+    ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: ThermalConductance
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalConductance], other: ThermalConductivity
+    ) -> Trace[Length]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[ThermalConductivity], other: DynamicViscosity
@@ -14719,6 +15081,14 @@ class _TraceOperators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _TraceOperators[ThermalConductivity], other: ThermalConductivity
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalResistance], other: Proportion
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ThermalResistance], other: ThermalResistance
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
@@ -14738,6 +15108,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TimeSquared]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Time], other: HeatCapacity
+    ) -> Trace[ThermalResistance]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Time], other: Inductance
     ) -> Trace[Conductance]: ...
     @overload
@@ -14750,6 +15124,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[Time], other: Resistance
     ) -> Trace[Capacitance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Time], other: ThermalResistance
+    ) -> Trace[HeatCapacity]: ...
     @overload
     def __truediv__(self: _TraceOperators[Time], other: Time) -> Trace[Proportion]: ...
     @overload

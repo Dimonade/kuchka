@@ -173,9 +173,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 class Proportion(LinearQuantity):
@@ -398,7 +400,11 @@ class Proportion(LinearQuantity):
     @overload
     def __mul__(self, other: TemperatureGradient) -> TemperatureGradient: ...
     @overload
+    def __mul__(self, other: ThermalConductance) -> ThermalConductance: ...
+    @overload
     def __mul__(self, other: ThermalConductivity) -> ThermalConductivity: ...
+    @overload
+    def __mul__(self, other: ThermalResistance) -> ThermalResistance: ...
     @overload
     def __mul__(self, other: Time) -> Time: ...
     @overload
@@ -467,6 +473,10 @@ class Proportion(LinearQuantity):
     def __truediv__(self, other: SamplingPeriod) -> SampleRate: ...
     @overload
     def __truediv__(self, other: TemperatureDelta) -> ReciprocalTemperature: ...
+    @overload
+    def __truediv__(self, other: ThermalConductance) -> ThermalResistance: ...
+    @overload
+    def __truediv__(self, other: ThermalResistance) -> ThermalConductance: ...
     @overload
     def __truediv__(self, other: Time) -> Frequency: ...
     @overload

@@ -175,9 +175,11 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.temperature_gradient import (
         TemperatureGradient,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
     from kuchka.quantities.thermodynamics.thermal_conductivity import (
         ThermalConductivity,
     )
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
     from kuchka.uncertainty import Uncertain
 
 _Q = TypeVar("_Q", bound="ScalarQuantity[Any]")
@@ -694,9 +696,19 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __add__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __add__(
         self: _UncertainOperators[ThermalConductivity],
         other: Uncertain[ThermalConductivity] | ThermalConductivity,
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __add__(
+        self: _UncertainOperators[ThermalResistance],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __add__(
         self: _UncertainOperators[Time], other: Uncertain[Time] | Time
@@ -1218,8 +1230,16 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __radd__(
+        self: _UncertainOperators[ThermalConductance], other: ThermalConductance
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __radd__(
         self: _UncertainOperators[ThermalConductivity], other: ThermalConductivity
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __radd__(
+        self: _UncertainOperators[ThermalResistance], other: ThermalResistance
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __radd__(self: _UncertainOperators[Time], other: Time) -> Uncertain[Time]: ...
     @overload
@@ -1807,9 +1827,19 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __sub__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __sub__(
         self: _UncertainOperators[ThermalConductivity],
         other: Uncertain[ThermalConductivity] | ThermalConductivity,
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __sub__(
+        self: _UncertainOperators[ThermalResistance],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __sub__(
         self: _UncertainOperators[Time], other: Uncertain[Time] | Time
@@ -2330,8 +2360,16 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __rsub__(
+        self: _UncertainOperators[ThermalConductance], other: ThermalConductance
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __rsub__(
         self: _UncertainOperators[ThermalConductivity], other: ThermalConductivity
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __rsub__(
+        self: _UncertainOperators[ThermalResistance], other: ThermalResistance
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __rsub__(self: _UncertainOperators[Time], other: Time) -> Uncertain[Time]: ...
     @overload
@@ -2741,8 +2779,16 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __neg__(
+        self: _UncertainOperators[ThermalConductance],
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __neg__(
         self: _UncertainOperators[ThermalConductivity],
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __neg__(
+        self: _UncertainOperators[ThermalResistance],
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __neg__(self: _UncertainOperators[Time]) -> Uncertain[Time]: ...
     @overload
@@ -3960,6 +4006,11 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Power]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[Frequency],
+        other: Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[Frequency], other: Uncertain[Impulse] | Impulse
     ) -> Uncertain[Force]: ...
     @overload
@@ -4080,6 +4131,10 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[MolarHeatCapacity]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[HeatCapacity], other: Uncertain[Frequency] | Frequency
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[HeatCapacity],
         other: Uncertain[HeatingRate] | HeatingRate,
     ) -> Uncertain[Power]: ...
@@ -4098,6 +4153,11 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[HeatCapacity],
         other: Uncertain[TemperatureGradient] | TemperatureGradient,
     ) -> Uncertain[Force]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[HeatCapacity],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[Time]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[HeatFlux], other: Uncertain[Area] | Area
@@ -4464,6 +4524,11 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[Length],
         other: Uncertain[TemperatureGradient] | TemperatureGradient,
     ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[Length],
+        other: Uncertain[ThermalConductivity] | ThermalConductivity,
+    ) -> Uncertain[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[Length], other: Uncertain[Velocity] | Velocity
@@ -4874,6 +4939,11 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Power]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[MassFlowRate],
+        other: Uncertain[SpecificHeatCapacity] | SpecificHeatCapacity,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[MassFlowRate], other: Uncertain[Time] | Time
     ) -> Uncertain[Mass]: ...
     @overload
@@ -5011,6 +5081,11 @@ class _UncertainOperators(Generic[_Q]):
     @overload
     def __mul__(
         self: _UncertainOperators[MolarFlowRate],
+        other: Uncertain[MolarHeatCapacity] | MolarHeatCapacity,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[MolarFlowRate],
         other: Uncertain[MolarMass] | MolarMass,
     ) -> Uncertain[MassFlowRate]: ...
     @overload
@@ -5037,6 +5112,11 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[MolarHeatCapacity],
         other: Uncertain[Molality] | Molality,
     ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[MolarHeatCapacity],
+        other: Uncertain[MolarFlowRate] | MolarFlowRate,
+    ) -> Uncertain[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[MolarHeatCapacity],
@@ -5258,8 +5338,18 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Power]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[Power],
+        other: Uncertain[ReciprocalTemperature] | ReciprocalTemperature,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[Power], other: Uncertain[Resistance] | Resistance
     ) -> Uncertain[VoltageSquared]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[Power],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[TemperatureDelta]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[Power], other: Uncertain[Time] | Time
@@ -5791,8 +5881,18 @@ class _UncertainOperators(Generic[_Q]):
     @overload
     def __mul__(
         self: _UncertainOperators[Proportion],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[Proportion],
         other: Uncertain[ThermalConductivity] | ThermalConductivity,
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[Proportion],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[Proportion], other: Uncertain[Time] | Time
@@ -5876,6 +5976,11 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[ReciprocalTemperature],
         other: Uncertain[MolarEnergy] | MolarEnergy,
     ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ReciprocalTemperature],
+        other: Uncertain[Power] | Power,
+    ) -> Uncertain[ThermalConductance]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[ReciprocalTemperature],
@@ -6187,6 +6292,11 @@ class _UncertainOperators(Generic[_Q]):
     @overload
     def __mul__(
         self: _UncertainOperators[SpecificHeatCapacity],
+        other: Uncertain[MassFlowRate] | MassFlowRate,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[SpecificHeatCapacity],
         other: Uncertain[MolarMass] | MolarMass,
     ) -> Uncertain[MolarHeatCapacity]: ...
     @overload
@@ -6383,6 +6493,11 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[SpecificEnergy]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[TemperatureDelta],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[TemperatureGradient], other: Uncertain[Area] | Area
     ) -> Uncertain[LengthTemperature]: ...
     @overload
@@ -6417,6 +6532,25 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[HeatingRate]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[Proportion] | Proportion,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[TemperatureDelta] | TemperatureDelta,
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalConductance], other: Uncertain[Time] | Time
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalConductivity],
+        other: Uncertain[Length] | Length,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[ThermalConductivity],
         other: Uncertain[LengthTemperature] | LengthTemperature,
     ) -> Uncertain[Power]: ...
@@ -6430,6 +6564,20 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[ThermalConductivity],
         other: Uncertain[TemperatureGradient] | TemperatureGradient,
     ) -> Uncertain[HeatFlux]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalResistance],
+        other: Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> Uncertain[Time]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalResistance], other: Uncertain[Power] | Power
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalResistance],
+        other: Uncertain[Proportion] | Proportion,
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[Time],
@@ -6586,6 +6734,11 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[Time],
         other: Uncertain[SurfaceTension] | SurfaceTension,
     ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[Time],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[HeatCapacity]: ...
     @overload
     def __mul__(
         self: _UncertainOperators[Time], other: Uncertain[Time] | Time
@@ -7546,8 +7699,16 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __mul__(
+        self: _UncertainOperators[ThermalConductance], other: Numeric
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __mul__(
         self: _UncertainOperators[ThermalConductivity], other: Numeric
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainOperators[ThermalResistance], other: Numeric
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __mul__(self: _UncertainOperators[Time], other: Numeric) -> Uncertain[Time]: ...
     @overload
@@ -9297,6 +9458,15 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Mass]: ...
     @overload
     def __truediv__(
+        self: _UncertainOperators[HeatCapacity],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[Time]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[HeatCapacity], other: Uncertain[Time] | Time
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __truediv__(
         self: _UncertainOperators[HeatFlux],
         other: Uncertain[Acceleration] | Acceleration,
     ) -> Uncertain[DynamicViscosity]: ...
@@ -10855,6 +11025,16 @@ class _UncertainOperators(Generic[_Q]):
     @overload
     def __truediv__(
         self: _UncertainOperators[Power],
+        other: Uncertain[TemperatureDelta] | TemperatureDelta,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[Power],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[Power],
         other: Uncertain[ThermalConductivity] | ThermalConductivity,
     ) -> Uncertain[LengthTemperature]: ...
     @overload
@@ -11045,6 +11225,16 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[Proportion],
         other: Uncertain[TemperatureDelta] | TemperatureDelta,
     ) -> Uncertain[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[Proportion],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[Proportion],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[ThermalConductance]: ...
     @overload
     def __truediv__(
         self: _UncertainOperators[Proportion], other: Uncertain[Time] | Time
@@ -11624,6 +11814,10 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __truediv__(
+        self: _UncertainOperators[TemperatureDelta], other: Uncertain[Power] | Power
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __truediv__(
         self: _UncertainOperators[TemperatureDelta],
         other: Uncertain[Proportion] | Proportion,
     ) -> Uncertain[TemperatureDelta]: ...
@@ -11639,6 +11833,11 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Length]: ...
     @overload
     def __truediv__(
+        self: _UncertainOperators[TemperatureDelta],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __truediv__(
         self: _UncertainOperators[TemperatureDelta], other: Uncertain[Time] | Time
     ) -> Uncertain[HeatingRate]: ...
     @overload
@@ -11651,6 +11850,64 @@ class _UncertainOperators(Generic[_Q]):
         self: _UncertainOperators[TemperatureGradient],
         other: Uncertain[TemperatureGradient] | TemperatureGradient,
     ) -> Uncertain[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[Frequency] | Frequency,
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[HeatCapacity] | HeatCapacity,
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance], other: Uncertain[Length] | Length
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[MassFlowRate] | MassFlowRate,
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[MolarFlowRate] | MolarFlowRate,
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[MolarHeatCapacity] | MolarHeatCapacity,
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance], other: Uncertain[Power] | Power
+    ) -> Uncertain[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[Proportion] | Proportion,
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[ReciprocalTemperature] | ReciprocalTemperature,
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[SpecificHeatCapacity] | SpecificHeatCapacity,
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[ThermalConductance] | ThermalConductance,
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalConductance],
+        other: Uncertain[ThermalConductivity] | ThermalConductivity,
+    ) -> Uncertain[Length]: ...
     @overload
     def __truediv__(
         self: _UncertainOperators[ThermalConductivity],
@@ -11673,6 +11930,16 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Proportion]: ...
     @overload
     def __truediv__(
+        self: _UncertainOperators[ThermalResistance],
+        other: Uncertain[Proportion] | Proportion,
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalResistance],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __truediv__(
         self: _UncertainOperators[Time], other: Uncertain[Capacitance] | Capacitance
     ) -> Uncertain[Resistance]: ...
     @overload
@@ -11690,6 +11957,10 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TimeSquared]: ...
     @overload
     def __truediv__(
+        self: _UncertainOperators[Time], other: Uncertain[HeatCapacity] | HeatCapacity
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __truediv__(
         self: _UncertainOperators[Time], other: Uncertain[Inductance] | Inductance
     ) -> Uncertain[Conductance]: ...
     @overload
@@ -11704,6 +11975,11 @@ class _UncertainOperators(Generic[_Q]):
     def __truediv__(
         self: _UncertainOperators[Time], other: Uncertain[Resistance] | Resistance
     ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[Time],
+        other: Uncertain[ThermalResistance] | ThermalResistance,
+    ) -> Uncertain[HeatCapacity]: ...
     @overload
     def __truediv__(
         self: _UncertainOperators[Time], other: Uncertain[Time] | Time
@@ -12618,8 +12894,16 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __truediv__(
+        self: _UncertainOperators[ThermalConductance], other: Numeric
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __truediv__(
         self: _UncertainOperators[ThermalConductivity], other: Numeric
     ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainOperators[ThermalResistance], other: Numeric
+    ) -> Uncertain[ThermalResistance]: ...
     @overload
     def __truediv__(
         self: _UncertainOperators[Time], other: Numeric
@@ -14148,6 +14432,14 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Mass]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainOperators[ThermalConductance], other: HeatCapacity
+    ) -> Uncertain[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[Time], other: HeatCapacity
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainOperators[Acceleration], other: HeatFlux
     ) -> Uncertain[DynamicViscosity]: ...
     @overload
@@ -15500,6 +15792,14 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[KinematicViscosity]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainOperators[TemperatureDelta], other: Power
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalConductance], other: Power
+    ) -> Uncertain[TemperatureDelta]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainOperators[ThermalConductivity], other: Power
     ) -> Uncertain[LengthTemperature]: ...
     @overload
@@ -15666,6 +15966,14 @@ class _UncertainOperators(Generic[_Q]):
     def __rtruediv__(
         self: _UncertainOperators[TemperatureDelta], other: Proportion
     ) -> Uncertain[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalConductance], other: Proportion
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalResistance], other: Proportion
+    ) -> Uncertain[ThermalConductance]: ...
     @overload
     def __rtruediv__(
         self: _UncertainOperators[Time], other: Proportion
@@ -16164,6 +16472,10 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TemperatureGradient]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainOperators[Power], other: TemperatureDelta
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainOperators[Proportion], other: TemperatureDelta
     ) -> Uncertain[TemperatureDelta]: ...
     @overload
@@ -16176,6 +16488,10 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[Length]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainOperators[ThermalResistance], other: TemperatureDelta
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainOperators[Time], other: TemperatureDelta
     ) -> Uncertain[HeatingRate]: ...
     @overload
@@ -16186,6 +16502,54 @@ class _UncertainOperators(Generic[_Q]):
     def __rtruediv__(
         self: _UncertainOperators[TemperatureGradient], other: TemperatureGradient
     ) -> Uncertain[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[Frequency], other: ThermalConductance
+    ) -> Uncertain[HeatCapacity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[HeatCapacity], other: ThermalConductance
+    ) -> Uncertain[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[Length], other: ThermalConductance
+    ) -> Uncertain[ThermalConductivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[MassFlowRate], other: ThermalConductance
+    ) -> Uncertain[SpecificHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[MolarFlowRate], other: ThermalConductance
+    ) -> Uncertain[MolarHeatCapacity]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[MolarHeatCapacity], other: ThermalConductance
+    ) -> Uncertain[MolarFlowRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[Power], other: ThermalConductance
+    ) -> Uncertain[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[Proportion], other: ThermalConductance
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ReciprocalTemperature], other: ThermalConductance
+    ) -> Uncertain[Power]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[SpecificHeatCapacity], other: ThermalConductance
+    ) -> Uncertain[MassFlowRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalConductance], other: ThermalConductance
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalConductivity], other: ThermalConductance
+    ) -> Uncertain[Length]: ...
     @overload
     def __rtruediv__(
         self: _UncertainOperators[DynamicViscosity], other: ThermalConductivity
@@ -16201,6 +16565,14 @@ class _UncertainOperators(Generic[_Q]):
     @overload
     def __rtruediv__(
         self: _UncertainOperators[ThermalConductivity], other: ThermalConductivity
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[Proportion], other: ThermalResistance
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalResistance], other: ThermalResistance
     ) -> Uncertain[Proportion]: ...
     @overload
     def __rtruediv__(
@@ -16220,6 +16592,10 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[TimeSquared]: ...
     @overload
     def __rtruediv__(
+        self: _UncertainOperators[HeatCapacity], other: Time
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
         self: _UncertainOperators[Inductance], other: Time
     ) -> Uncertain[Conductance]: ...
     @overload
@@ -16234,6 +16610,10 @@ class _UncertainOperators(Generic[_Q]):
     def __rtruediv__(
         self: _UncertainOperators[Resistance], other: Time
     ) -> Uncertain[Capacitance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalResistance], other: Time
+    ) -> Uncertain[HeatCapacity]: ...
     @overload
     def __rtruediv__(
         self: _UncertainOperators[Time], other: Time
@@ -16718,6 +17098,14 @@ class _UncertainOperators(Generic[_Q]):
     def __rtruediv__(
         self: _UncertainOperators[TemperatureDelta], other: Numeric
     ) -> Uncertain[ReciprocalTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalConductance], other: Numeric
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __rtruediv__(
+        self: _UncertainOperators[ThermalResistance], other: Numeric
+    ) -> Uncertain[ThermalConductance]: ...
     @overload
     def __rtruediv__(
         self: _UncertainOperators[Time], other: Numeric
@@ -18063,6 +18451,22 @@ class _UncertainOperators(Generic[_Q]):
     ) -> Uncertain[LinearQuantity]: ...
     @overload
     def __pow__(
+        self: _UncertainOperators[ThermalConductance], exponent: Literal[-1]
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalConductance], exponent: Literal[0]
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalConductance], exponent: Literal[1]
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalConductance], exponent: int
+    ) -> Uncertain[LinearQuantity]: ...
+    @overload
+    def __pow__(
         self: _UncertainOperators[ThermalConductivity], exponent: Literal[0]
     ) -> Uncertain[Proportion]: ...
     @overload
@@ -18072,6 +18476,22 @@ class _UncertainOperators(Generic[_Q]):
     @overload
     def __pow__(
         self: _UncertainOperators[ThermalConductivity], exponent: int
+    ) -> Uncertain[LinearQuantity]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalResistance], exponent: Literal[-1]
+    ) -> Uncertain[ThermalConductance]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalResistance], exponent: Literal[0]
+    ) -> Uncertain[Proportion]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalResistance], exponent: Literal[1]
+    ) -> Uncertain[ThermalResistance]: ...
+    @overload
+    def __pow__(
+        self: _UncertainOperators[ThermalResistance], exponent: int
     ) -> Uncertain[LinearQuantity]: ...
     @overload
     def __pow__(

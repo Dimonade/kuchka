@@ -17,6 +17,12 @@ from kuchka.quantities.base.registry import _register
 
 if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
+    from kuchka.quantities.mechanics.power import Power
+    from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.temporal import Time
+    from kuchka.quantities.thermal import TemperatureDelta
+    from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
 
 
 class ThermalResistance(LinearQuantity):
@@ -24,6 +30,60 @@ class ThermalResistance(LinearQuantity):
 
     dimension: ClassVar[Dimension] = THERMAL_RESISTANCE
     __slots__ = ()
+
+    # BEGIN GENERATED __mul__
+    @overload
+    def __mul__(self, other: HeatCapacity) -> Time: ...
+    @overload
+    def __mul__(self, other: Power) -> TemperatureDelta: ...
+    @overload
+    def __mul__(self, other: Proportion) -> ThermalResistance: ...
+    @overload
+    def __mul__(self, other: ThermalConductance) -> Fraction: ...
+    @overload
+    def __mul__(self, other: Numeric) -> ThermalResistance: ...
+    @overload
+    def __mul__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __mul__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
+        return super().__mul__(other)
+
+    # BEGIN GENERATED __truediv__
+    @overload
+    def __truediv__(self, other: Proportion) -> ThermalResistance: ...
+    @overload
+    def __truediv__(self, other: ThermalResistance) -> Proportion: ...
+    @overload
+    def __truediv__(self, other: Numeric) -> ThermalResistance: ...
+    @overload
+    def __truediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
+        return super().__truediv__(other)
+
+    # BEGIN GENERATED __rtruediv__
+    @overload
+    def __rtruediv__(self, other: Numeric) -> ThermalConductance: ...
+    @overload
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction:
+        return super().__rtruediv__(other)
 
 
 _register(THERMAL_RESISTANCE, ThermalResistance)

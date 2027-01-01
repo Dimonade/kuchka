@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities.chemistry.molality import Molality
     from kuchka.quantities.chemistry.molar_energy import MolarEnergy
+    from kuchka.quantities.chemistry.molar_flow_rate import MolarFlowRate
     from kuchka.quantities.chemistry.molar_mass import MolarMass
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermal import TemperatureDelta
@@ -32,6 +33,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
 
 
 class MolarHeatCapacity(LinearQuantity):
@@ -58,6 +60,8 @@ class MolarHeatCapacity(LinearQuantity):
     def __mul__(self, other: AmountOfSubstance) -> HeatCapacity: ...
     @overload
     def __mul__(self, other: Molality) -> SpecificHeatCapacity: ...
+    @overload
+    def __mul__(self, other: MolarFlowRate) -> ThermalConductance: ...
     @overload
     def __mul__(self, other: Proportion) -> MolarHeatCapacity: ...
     @overload

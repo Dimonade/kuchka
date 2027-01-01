@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.chemistry.molar_heat_capacity import MolarHeatCapacity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.energy import Energy
+    from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.mechanics.specific_energy import SpecificEnergy
     from kuchka.quantities.mechanics.velocity_squared import VelocitySquared
     from kuchka.quantities.proportion import Proportion
@@ -31,6 +32,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.thermodynamics.specific_heat_capacity import (
         SpecificHeatCapacity,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
 
 
 class ReciprocalTemperature(LinearQuantity):
@@ -54,6 +56,8 @@ class ReciprocalTemperature(LinearQuantity):
     def __mul__(self, other: LengthTemperature) -> Length: ...
     @overload
     def __mul__(self, other: MolarEnergy) -> MolarHeatCapacity: ...
+    @overload
+    def __mul__(self, other: Power) -> ThermalConductance: ...
     @overload
     def __mul__(self, other: Proportion) -> ReciprocalTemperature: ...
     @overload

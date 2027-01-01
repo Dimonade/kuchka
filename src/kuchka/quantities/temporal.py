@@ -147,11 +147,14 @@ if TYPE_CHECKING:
     from kuchka.quantities.radiation.specific_activity import SpecificActivity
     from kuchka.quantities.radiation.surface_activity import SurfaceActivity
     from kuchka.quantities.thermal import TemperatureDelta
+    from kuchka.quantities.thermodynamics.heat_capacity import HeatCapacity
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
     from kuchka.quantities.thermodynamics.heating_rate import HeatingRate
     from kuchka.quantities.thermodynamics.reciprocal_temperature import (
         ReciprocalTemperature,
     )
+    from kuchka.quantities.thermodynamics.thermal_conductance import ThermalConductance
+    from kuchka.quantities.thermodynamics.thermal_resistance import ThermalResistance
 
 
 class Time(LinearQuantity):
@@ -217,7 +220,7 @@ class Time(LinearQuantity):
         return self._split(self._clock_units)
 
     # BEGIN GENERATED __mul__
-    @overload
+    @overload  # type: ignore[performance-limit, unused-ignore]
     def __mul__(self, other: AbsorbedDoseRate) -> AbsorbedDose: ...
     @overload
     def __mul__(self, other: Acceleration) -> Velocity: ...
@@ -296,6 +299,8 @@ class Time(LinearQuantity):
     @overload
     def __mul__(self, other: SurfaceTension) -> MassFlowRate: ...
     @overload
+    def __mul__(self, other: ThermalConductance) -> HeatCapacity: ...
+    @overload
     def __mul__(self, other: Time) -> TimeSquared: ...
     @overload
     def __mul__(self, other: TimeCubed) -> TimeFourthPower: ...
@@ -332,6 +337,8 @@ class Time(LinearQuantity):
     @overload
     def __truediv__(self, other: Frequency) -> TimeSquared: ...
     @overload
+    def __truediv__(self, other: HeatCapacity) -> ThermalResistance: ...
+    @overload
     def __truediv__(self, other: Inductance) -> Conductance: ...
     @overload
     def __truediv__(self, other: Permittivity) -> ElectricalResistivity: ...
@@ -339,6 +346,8 @@ class Time(LinearQuantity):
     def __truediv__(self, other: Proportion) -> Time: ...
     @overload
     def __truediv__(self, other: Resistance) -> Capacitance: ...
+    @overload
+    def __truediv__(self, other: ThermalResistance) -> HeatCapacity: ...
     @overload
     def __truediv__(self, other: Time) -> Proportion: ...
     @overload
@@ -468,6 +477,8 @@ class Frequency(LinearQuantity):
     def __mul__(self, other: DynamicViscosity) -> Stress: ...
     @overload
     def __mul__(self, other: Energy) -> Power: ...
+    @overload
+    def __mul__(self, other: HeatCapacity) -> ThermalConductance: ...
     @overload
     def __mul__(self, other: Impulse) -> Force: ...
     @overload
