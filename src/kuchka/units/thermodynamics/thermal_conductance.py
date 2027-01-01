@@ -46,6 +46,7 @@ See Also
 --------
 ThermalResistance : the reciprocal temperature-difference-per-power quantity.
 ThermalConductivity : heat-transfer power per length and temperature difference.
+
 """
 
 from __future__ import annotations
@@ -110,6 +111,7 @@ def WattPerKelvin(value: Numeric) -> ThermalConductance:
     >>> from kuchka.units import THERMAL_CONDUCTANCE_UNITS
     >>> THERMAL_CONDUCTANCE_UNITS["W/K"](2)
     2 W/K
+
     """
     return ThermalConductance.of(value, WATT_PER_KELVIN)
 
@@ -141,18 +143,19 @@ def MilliwattPerKelvin(value: Numeric) -> ThermalConductance:
     >>> from kuchka.units import MILLIWATT
     >>> (MilliwattPerKelvin(25) * DeltaKelvin(4)).to(MILLIWATT)
     100 mW
+
     """
     return ThermalConductance.of(value, MILLIWATT_PER_KELVIN)
 
 
-THERMAL_CONDUCTANCE_UNITS: Mapping[
-    str, Callable[[Numeric], ThermalConductance]
-] = unit_table(
-    "THERMAL_CONDUCTANCE_UNITS",
-    {
-        MILLIWATT_PER_KELVIN: MilliwattPerKelvin,
-        WATT_PER_KELVIN: WattPerKelvin,
-    },
+THERMAL_CONDUCTANCE_UNITS: Mapping[str, Callable[[Numeric], ThermalConductance]] = (
+    unit_table(
+        "THERMAL_CONDUCTANCE_UNITS",
+        {
+            MILLIWATT_PER_KELVIN: MilliwattPerKelvin,
+            WATT_PER_KELVIN: WattPerKelvin,
+        },
+    )
 )
 
 THERMAL_CONDUCTANCE_LADDERS: tuple[tuple[UnitDef, ...], ...] = (

@@ -47,6 +47,7 @@ See Also
 --------
 ThermalConductance : the reciprocal power-per-temperature-difference quantity.
 ThermalConductivity : heat-transfer power per length and temperature difference.
+
 """
 
 from __future__ import annotations
@@ -122,6 +123,7 @@ def KelvinPerWatt(value: Numeric) -> ThermalResistance:
     >>> from kuchka.units import THERMAL_RESISTANCE_UNITS
     >>> THERMAL_RESISTANCE_UNITS["K/W"](2)
     2 K/W
+
     """
     return ThermalResistance.of(value, KELVIN_PER_WATT)
 
@@ -157,6 +159,7 @@ def CelsiusPerWatt(value: Numeric) -> ThermalResistance:
     >>> from kuchka.units import THERMAL_RESISTANCE_UNITS
     >>> THERMAL_RESISTANCE_UNITS["°C/W"](2.5)
     2.5 °C/W
+
     """
     return ThermalResistance.of(value, CELSIUS_PER_WATT)
 
@@ -186,19 +189,20 @@ def KelvinPerMilliwatt(value: Numeric) -> ThermalResistance:
     >>> from kuchka import Milliwatt
     >>> KelvinPerMilliwatt(4) * Milliwatt(2)
     8 ΔK
+
     """
     return ThermalResistance.of(value, KELVIN_PER_MILLIWATT)
 
 
-THERMAL_RESISTANCE_UNITS: Mapping[
-    str, Callable[[Numeric], ThermalResistance]
-] = unit_table(
-    "THERMAL_RESISTANCE_UNITS",
-    {
-        CELSIUS_PER_WATT: CelsiusPerWatt,
-        KELVIN_PER_MILLIWATT: KelvinPerMilliwatt,
-        KELVIN_PER_WATT: KelvinPerWatt,
-    },
+THERMAL_RESISTANCE_UNITS: Mapping[str, Callable[[Numeric], ThermalResistance]] = (
+    unit_table(
+        "THERMAL_RESISTANCE_UNITS",
+        {
+            CELSIUS_PER_WATT: CelsiusPerWatt,
+            KELVIN_PER_MILLIWATT: KelvinPerMilliwatt,
+            KELVIN_PER_WATT: KelvinPerWatt,
+        },
+    )
 )
 
 __all__ = [

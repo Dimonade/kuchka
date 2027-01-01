@@ -10,13 +10,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import ClassVar
+from typing import overload
 
 from kuchka.dimensions import THERMAL_RESISTANCE
+from kuchka.internal.typing import override
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.registry import _register
 
 if TYPE_CHECKING:
+    from fractions import Fraction
+
     from kuchka.dimensions import Dimension
+    from kuchka.numeric import Numeric
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Time
