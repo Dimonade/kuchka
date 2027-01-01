@@ -50,6 +50,7 @@ To learn more, take the [Quick start](#quick-start), read how `kuchka` compares 
 - [Vectors](#vectors)
 - [Arrays](#arrays)
 - [Traces](#traces)
+- [Uncertainty](#uncertainty)
 - [What's included](#whats-included)
   - [Core](#core)
   - [Chemistry](#chemistry)
@@ -869,6 +870,31 @@ The time grid is three exact values, the start, the sampling period, and the num
 Traces on one grid add and subtract, and traces on different grids are refused.
 [A supply rail through a load step](docs/examples/supply_rail/README.md) takes a capture through to a pass or fail.
 
+## Uncertainty
+
+An instrument reading is a value and how far to trust it:
+
+```python
+from kuchka import Ampere
+from kuchka import Milliampere
+from kuchka import Millivolt
+from kuchka import Volt
+from kuchka import Watt
+from kuchka.uncertainty import plus_minus
+
+voltage = plus_minus(Volt(12), Millivolt(10))
+current = plus_minus(Ampere(0.5), Milliampere(2))
+power = voltage * current
+
+print(power)
+# 6.000 ± 0.025 W
+print(power.upper_bound(k=2) < Watt(6.1))
+# True
+```
+
+The product is an `Uncertain[Power]`, to a type checker too, and a check names the bound it compares.
+[Measurement uncertainty][docs/concepts/uncertainty.md] says what the number means and what it assumes, and [a converter efficiency test][docs/examples/converter_efficiency/README.md] shows two meters reaching different verdicts on one board.
+
 ## What's included
 
 `kuchka` currently covers a growing vocabulary of engineering and scientific quantities.
@@ -1387,6 +1413,7 @@ The repository contains longer, task-oriented examples:
 - **[Working around an unrepresentable intermediate dimension][docs/examples/unrepresentable_dimensions/README.md]** - shows how to handle a fuse's `I²t` and parallel resistor networks when an intermediate dimension has no registered type.
 - **[The phase of a filter, from an FFT][docs/examples/filter_phase_sweep/README.md]** - records a multisine through four RC sections, reads the wrapped phase of each FFT bin as an `Angle`, carries the readings into the accumulated phase with `Angle.unwrapped`, and takes the group delay as a `Time` and the frequency where the lag passes a limit.
 - **[Hiroshimas per datacenter][docs/examples/hiroshimas_per_datacenter/README.md]** - counts the heat of a planned off-grid data center in Hiroshimas, with an efficiency as a `Proportion`, TNT equivalents, terajoules, a fluence over acres, and the Reddit unit of Hiroshimas per Walmart Supercenter built as a reference quantity.
+- **[A converter efficiency test][docs/examples/converter_efficiency/README.md]** - meter accuracies as standard uncertainties, an efficiency with its uncertainty, a verdict that can be inconclusive, and the budget that says which reading to measure better.
 - **[A stage move][docs/examples/stage_move/README.md]** - plans a straight move of a three-axis stage from a spec whose positions, speed limits, and drag are vectors: the path as a norm, the time as a length over a speed, the speed of each axis as a displacement over a time, and the work as a dot product, with the limits checked axis by axis and the spec refused where a unit or an axis is wrong.
 - **[Two Maya inscriptions][docs/examples/maya_long_count/README.md]** - takes the span between two Long Count inscriptions as a difference of `Time` values and writes it back in five places.
 - **[A function generator's amplitude][docs/examples/function_generator/README.md]** - one setting followed through two loads, three notations (Vpp, Vrms, and dBm), three waveforms, and a DC offset: a signal kept as its exact mean square, power levels, a load as a voltage divider, and a limit that holds for every notation.
@@ -1418,11 +1445,12 @@ Current gaps include:
 
 - Arrays are one-dimensional captures of one linear quantity, in floating point: no multidimensional arrays, FFT or complex samples, resampling, or arrays of vectors.
 - There is no Pandas or SciPy integration.
-- There are no complex or phasor quantities and no measurement uncertainty.
+- There are no complex or phasor quantities.
+- Measurement uncertainty is first order, and does not track correlations.
 - Of the levels against a reference, the power levels dBW and dBm and the voltage levels dBV, dBmV, dBµV, and dBu are provided, beside the pure decibel; dBFS and the sound pressure level are not.
 
 `kuchka.pydantic`, `kuchka.msgspec`, and `kuchka.attrs` serve Pydantic v2 models, `msgspec` structs, and `attrs` classes, and `kuchka.wire` is the text form they read and write.
-Planned for `1.0.0` and after: report and tabular data-layer integrations, `Complex[Q]` and `Uncertain[Q]`.
+Planned for `1.0.0` and after: report and tabular data-layer integrations, and `Complex[Q]`.
 
 ## Stability
 
@@ -1486,6 +1514,7 @@ Deeper design material is kept separately:
 - **[Copying, pickling, and persistence][docs/concepts/persistence.md]** - what `copy` and `pickle` guarantee, why pickle is not a storage format, and how to store a value as exact text and a unit symbol.
 - **[Vectors][docs/concepts/vectors.md]** - `Vector2` and `Vector3`: the components as exact quantities of one type, the one approximation in the norm, the dot product, and the cross products that are declared and why they are not the products of the quantities.
 - **[Array quantities][docs/concepts/arrays.md]** - `QuantityArray`: captures as one NumPy buffer that keeps its quantity type, where precision changes, and how numbers get in and out.
+- **[Measurement uncertainty][docs/concepts/uncertainty.md]** - `Uncertain[Q]`: what the standard uncertainty means, how it propagates, uncertain vectors and arrays, and what is not tracked.
 - **[Operations by shape][docs/concepts/operations.md]** - what each operator, comparison, method, and NumPy function gives for a quantity, a vector, and an array.
 - **[Bounds][docs/concepts/bounds.md]** - `Bounds(gt=Volt(0), le=Volt(60))`: the range a field accepts, exactly and in any unit, as a Pydantic annotation, an `attrs` validator, or a check in a `msgspec` struct.
 - **[The wire form][docs/concepts/wire_form.md]** - `wire.dump` and `wire.load`: a measurement as one exact string, what a boundary may deliver for a field, and why a bare number is refused.
@@ -1503,6 +1532,7 @@ Deeper design material is kept separately:
 [docs/concepts/angle_bridges.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angle_bridges.md
 [docs/concepts/angles.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/angles.md
 [docs/concepts/arrays.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/arrays.md
+[docs/concepts/uncertainty.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/uncertainty.md
 [docs/concepts/auto_scaling.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/auto_scaling.md
 [docs/concepts/operations.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/operations.md
 [docs/concepts/bounds.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/bounds.md
@@ -1515,6 +1545,7 @@ Deeper design material is kept separately:
 [docs/concepts/vectors.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/vectors.md
 [docs/concepts/wire_form.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/concepts/wire_form.md
 [docs/examples/config_migration/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/config_migration/README.md
+[docs/examples/converter_efficiency/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/converter_efficiency/README.md
 [docs/examples/filter_phase_sweep/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/filter_phase_sweep/README.md
 [docs/examples/function_generator/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/function_generator/README.md
 [docs/examples/supply_rail/README.md]: https://github.com/Dimonade/kuchka/blob/HEAD/docs/examples/supply_rail/README.md

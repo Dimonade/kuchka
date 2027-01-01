@@ -147,7 +147,7 @@ using the separate [import and arithmetic budgets](../../benchmarks/README.md#in
 `benchmarks/typecheck.py --user-file` checks both workloads against an installed
 wheel, with separate results for core quantities, exact arrays, traces, scalar
 uncertainty, and uncertain arrays.
-The generator refuses a container of more than 8,000 overloads.
+The generator refuses a container of more than 16,000 overloads.
 Investigate a reproducible timing regression without weakening the types or
 refusals of existing operations.
 

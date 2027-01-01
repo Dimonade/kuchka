@@ -1,0 +1,28 @@
+# The efficiency test of a 12 V to 5 V converter, and the meters on the bench.
+
+[limit]
+minimum_efficiency = "91 %"
+coverage = 2  # the coverage factor k: about 95 % for a normal distribution
+
+# A datasheet accuracy: a fraction of the reading plus a floor.
+[meters.handheld]
+voltage = { of_reading = "0.05 %", floor = "10 mV" }
+current = { of_reading = "0.5 %", floor = "2 mA" }
+
+[meters.bench]
+voltage = { of_reading = "0.01 %", floor = "2 mV" }
+current = { of_reading = "0.05 %", floor = "200 uA" }
+
+[[boards]]
+serial = "A-017"
+input_voltage = "12.003 V"
+input_current = "452.1 mA"
+output_voltage = "4.998 V"
+output_current = "991.2 mA"
+
+[[boards]]
+serial = "A-018"
+input_voltage = "12.001 V"
+input_current = "452.3 mA"
+output_voltage = "4.981 V"
+output_current = "975.4 mA"
