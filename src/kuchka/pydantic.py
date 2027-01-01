@@ -30,6 +30,29 @@ in a `class Range(BaseModel, Generic[Q])` is a quantity field of `Voltage` in
 which reads text, and the class itself, with no parameter, holds a quantity of any type
 that is already built, since text does not say which type to read.
 
+With an uncertainty
+-------------------
+`Annotated[Uncertain[Voltage], Quantity]` holds an `Uncertain[Voltage]`, read by
+`kuchka.uncertainty.wire.load`: an instance, text such as `"5 V ± 10 mV"`, or a mapping
+with its `uncertainty`.
+A quantity with no uncertainty is refused.
+`model_dump()` keeps the object, and the JSON forms write the text.
+`Bounds` is not offered on such a field, since a value with an uncertainty has no order:
+a validator of the model states which bound it compares.
+A generic model takes `Annotated[Uncertain[Q], Quantity]`.
+
+>>> from typing import Annotated
+>>> from pydantic import BaseModel
+>>> from kuchka import Voltage
+>>> from kuchka.uncertainty import Uncertain
+>>> class Calibration(BaseModel):
+...     offset: Annotated[Uncertain[Voltage], Quantity]
+>>> calibration = Calibration.model_validate({"offset": "5 V +/- 10 mV"})
+>>> calibration.offset
+5.000 ± 0.010 V
+>>> calibration.model_dump_json()
+'{"offset":"5 V ± 10 mV"}'
+
 The module imports `pydantic`, an extra of the package (`kuchka[pydantic]`); the
 quantity classes themselves carry no Pydantic code, and `import kuchka` loads none.
 
@@ -96,9 +119,11 @@ A model generic over the quantity type reads text once the parameter is given:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from sys import modules
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import TypeVar
+from typing import cast
 
 try:
     from pydantic import PydanticSchemaGenerationError
@@ -117,6 +142,8 @@ from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.vector_wire import vector_parts
 from kuchka.internal.wire_schema import json_schema
+from kuchka.internal.wire_schema import uncertain_argument
+from kuchka.internal.wire_schema import uncertain_json_schema
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.quantities.base.storage import ScalarQuantity
 from kuchka.vectors import Vector2
@@ -133,6 +160,7 @@ if TYPE_CHECKING:
 _METADATA_KEY = "kuchka.quantity"
 _BOUNDS_KEY = "kuchka.bounds"
 _PRESENCE_KEY = "kuchka.unit_presence"
+_UNCERTAIN_KEY = "kuchka.uncertain_quantity"
 _QuantityT = TypeVar("_QuantityT", bound=_OrderedScalarMixin)
 
 
@@ -144,10 +172,76 @@ def _to_json(value: object) -> object:
     """
     if isinstance(value, (ScalarQuantity, Vector2, Vector3)):
         return dump(value)
+    if _is_reading(value):
+        return dump(cast("Any", value))
     if isinstance(value, str):
         return value
     msg = f"cannot write {type(value).__name__} ({value!r}) as a quantity."
     raise TypeError(msg)
+
+
+def _is_reading(value: object) -> bool:
+    """Return whether `value` is an `Uncertain`, importing nothing to say so."""
+    module: Any = modules.get("kuchka.uncertainty")
+    return module is not None and isinstance(value, module.Uncertain)
+
+
+def _uncertain_schema(
+    argument: object, allow_archaic: ArchaicPolicy, require_unit: UnitPresencePolicy
+) -> CoreSchema:
+    """Return the schema of a field of `Uncertain[argument]`.
+
+    A type parameter not yet given is read as its bound where that is a quantity type
+    with units. Otherwise the field holds a reading that is already built.
+    """
+    from kuchka.uncertainty import wire as uncertain_wire  # noqa: PLC0415 -- opt-in
+
+    quantity: Any = argument
+    if isinstance(argument, TypeVar):
+        quantity = argument.__bound__
+        if not (isinstance(quantity, type) and _is_quantity_type(quantity)):
+            return _instance_schema(argument)
+    # a type with no units is reported when the class is defined
+    unit_table_of(quantity)
+
+    def validate(value: object) -> Any:  # noqa: ANN401 -- an `Uncertain`
+        return uncertain_wire.load(
+            value, quantity, allow_archaic=allow_archaic, require_unit=require_unit
+        )
+
+    return core_schema.no_info_plain_validator_function(
+        validate,
+        serialization=core_schema.plain_serializer_function_ser_schema(
+            _to_json, when_used="json"
+        ),
+        metadata={_UNCERTAIN_KEY: quantity},
+    )
+
+
+def _instance_schema(parameter: TypeVar) -> CoreSchema:
+    """Return the schema of a reading whose quantity type is not yet known."""
+    from kuchka.uncertainty import Uncertain  # noqa: PLC0415 -- opt-in
+
+    bound = parameter.__bound__
+    kind = bound if isinstance(bound, type) else ScalarQuantity
+
+    def validate(value: object) -> Any:  # noqa: ANN401 -- an `Uncertain`
+        if isinstance(value, Uncertain) and isinstance(value.nominal, kind):
+            return value
+        msg = (
+            f"{value!r} is not an Uncertain of {kind.__name__}: the type "
+            f"{parameter.__name__} is given when the model is parametrized, and text "
+            "is read then."
+        )
+        raise ValueError(msg)
+
+    return core_schema.no_info_plain_validator_function(
+        validate,
+        serialization=core_schema.plain_serializer_function_ser_schema(
+            _to_json, when_used="json"
+        ),
+        metadata={_UNCERTAIN_KEY: parameter},
+    )
 
 
 def _all_metadata(schema: CoreSchema, key: str) -> list[Any]:
@@ -291,6 +385,13 @@ class _Quantity:
         handler: GetCoreSchemaHandler,
     ) -> CoreSchema:
         """Return the schema of a field of the quantity type `source`."""
+        argument = uncertain_argument(source)
+        if argument is not None:
+            policy = archaic_policy_of(self.allow_archaic)
+            presence = unit_presence_policy_of(self.require_unit)
+            # bounds written before are refused by `Bounds` itself
+            _bounds_written_before(source, handler)
+            return _uncertain_schema(argument, policy, presence)
         if isinstance(source, TypeVar):
             archaic_policy_of(self.allow_archaic)
             open_schema = _open_schema(
@@ -325,6 +426,11 @@ class _Quantity:
         handler: GetJsonSchemaHandler,
     ) -> JsonSchemaValue:
         """Return the JSON Schema of a quantity field: its text, and a number if any."""
+        reading = _metadata_of(schema, _UNCERTAIN_KEY)
+        if reading is not None:
+            if isinstance(reading, type):
+                return uncertain_json_schema(reading)
+            return {"type": "string", "description": "A value and its uncertainty."}
         quantity = _metadata_of(schema, _METADATA_KEY)
         if quantity is None:  # pragma: no cover -- a schema that holds no quantity
             return {"type": "string", "description": "A number and a unit."}
@@ -362,6 +468,12 @@ class Bounds(_Bounds[_QuantityT]):
         self, source: type[Any] | TypeVar, handler: GetCoreSchemaHandler
     ) -> CoreSchema:
         """Return the schema of the field with the bounds checked after it is read."""
+        if uncertain_argument(source) is not None:
+            msg = (
+                "Bounds does not take a field of Uncertain: compare a bound of it, "
+                "such as `upper_bound(k=2)`, in a validator of the model."
+            )
+            raise TypeError(msg)
         # A parameter not yet given is checked when the model is parametrized.
         if not isinstance(source, TypeVar) and not (
             isinstance(source, type) and issubclass(source, self.quantity)

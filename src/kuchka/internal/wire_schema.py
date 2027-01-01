@@ -8,7 +8,10 @@ writes.
 
 from __future__ import annotations
 
+from sys import modules
 from typing import Any
+from typing import get_args
+from typing import get_origin
 
 from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import example_unit
@@ -17,6 +20,45 @@ from kuchka.internal.vector_wire import example_of
 from kuchka.internal.vector_wire import name_of
 from kuchka.internal.vector_wire import vector_parts
 from kuchka.quantities import Proportion
+
+
+def uncertain_argument(source: object) -> object | None:
+    """Return the `Q` of a field annotated `Uncertain[Q]`, and `None` for another field.
+
+    `Q` may still be a type parameter. Nothing is one before `kuchka.uncertainty` is
+    imported, so this imports nothing.
+
+    Raises
+    ------
+    TypeError
+        The field is `Uncertain` with no quantity type.
+
+    """
+    module: Any = modules.get("kuchka.uncertainty")
+    if module is None:
+        return None
+    if source is module.Uncertain:
+        msg = "name the quantity type of the field, as in Uncertain[Voltage]."
+        raise TypeError(msg)
+    if get_origin(source) is module.Uncertain:
+        parameter: object = get_args(source)[0]
+        return parameter
+    return None
+
+
+def uncertain_json_schema(quantity: type[Any]) -> dict[str, Any]:
+    """Return the JSON Schema of a field of `Uncertain[quantity]`: its text."""
+    spread = quantity._uncertainty_type()  # noqa: SLF001 -- the type of a difference
+    value = example_unit(unit_table_of(quantity))
+    example = f"5 {value} ± 1 {example_unit(unit_table_of(spread))}"
+    return {
+        "type": "string",
+        "description": (
+            f"A {quantity.__name__} with its standard uncertainty, each a number and "
+            f'a unit, such as "{example}".'
+        ),
+        "examples": [example],
+    }
 
 
 def json_schema(
@@ -59,4 +101,4 @@ def json_schema(
     }
 
 
-__all__ = ["json_schema"]
+__all__ = ["json_schema", "uncertain_argument", "uncertain_json_schema"]
