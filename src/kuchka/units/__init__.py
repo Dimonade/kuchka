@@ -170,7 +170,9 @@ from kuchka.units.thermodynamics.reciprocal_temperature import *
 from kuchka.units.thermodynamics.specific_entropy import *
 from kuchka.units.thermodynamics.specific_heat_capacity import *
 from kuchka.units.thermodynamics.temperature_gradient import *
+from kuchka.units.thermodynamics.thermal_conductance import *
 from kuchka.units.thermodynamics.thermal_conductivity import *
+from kuchka.units.thermodynamics.thermal_resistnace import *
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -202,7 +204,9 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.AngularMomentum: ANGULAR_MOMENTUM_UNITS,
     quantities.FirstMomentOfMass: FIRST_MOMENT_OF_MASS_UNITS,
     quantities.MomentOfInertia: MOMENT_OF_INERTIA_UNITS,
+    quantities.ThermalConductance: THERMAL_CONDUCTANCE_UNITS,
     quantities.ThermalConductivity: THERMAL_CONDUCTIVITY_UNITS,
+    quantities.ThermalResistance: THERMAL_RESISTANCE_UNITS,
     quantities.Torque: TORQUE_UNITS,
     quantities.Area: AREA_UNITS,
     quantities.BaudRate: BAUD_RATE_UNITS,
@@ -401,6 +405,7 @@ _LADDERS_OF = {
     quantities.SurfaceTension: SURFACE_TENSION_LADDERS,
     quantities.Temperature: TEMPERATURE_LADDERS,
     quantities.TemperatureDelta: TEMPERATURE_DELTA_LADDERS,
+    quantities.ThermalConductance: THERMAL_CONDUCTANCE_LADDERS,
     quantities.ThermalConductivity: THERMAL_CONDUCTIVITY_LADDERS,
     quantities.Time: TIME_LADDERS,
     quantities.Torque: TORQUE_LADDERS,

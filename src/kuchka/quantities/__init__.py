@@ -154,7 +154,9 @@ from kuchka.quantities.thermodynamics.length_temperature import *
 from kuchka.quantities.thermodynamics.reciprocal_temperature import *
 from kuchka.quantities.thermodynamics.specific_heat_capacity import *
 from kuchka.quantities.thermodynamics.temperature_gradient import *
+from kuchka.quantities.thermodynamics.thermal_conductance import *
 from kuchka.quantities.thermodynamics.thermal_conductivity import *
+from kuchka.quantities.thermodynamics.thermal_resistance import *
 
 __all__: list[str] = []
 __all__ += amount.__all__
