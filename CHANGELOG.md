@@ -27,6 +27,9 @@ See the `Stability` section in `README.md` for what versioning means.
 - **[Operations by shape](docs/concepts/operations.md):**
   summary (or an overview) of what each operation gives for a quantity, a vector, an array, and a trace, with every cell run by a test.
 
+- **Thermal resistance and conductance:**
+  `ThermalResistance` measures temperature difference per unit of heat-transfer power (`K/W`), and `ThermalConductance` its reciprocal (`W/K`).
+
 - **AWG wire-table resistance:** `OhmPerKft` (`Ω/kft`) represents the resistance column used by US wire tables; `OhmPerThousandFeet` is its descriptive alias.
   `AWG` remains a conductor-size designation, and the material, construction, and reference temperature belong to the source table.
 
