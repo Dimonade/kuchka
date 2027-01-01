@@ -17,6 +17,9 @@ It reads what `kuchka.wire.load` reads: a `Voltage`, text such as `"2800 mV"` or
 `"1/3 V"`, and a mapping of a `"value"` and a `"unit"`; a number with no unit is
 refused, and `parse_field(Proportion, require_unit=False)` reads it as a ratio.
 
+For a field with an uncertainty, `Uncertain[Voltage]`, the converter is
+`kuchka.uncertainty.attrs.parse_field(Voltage)`.
+
 The converter is a plain function, so this module imports nothing from `attrs` and
 needs no extra to install.
 `Bounds(gt=Volt(0), le=Volt(60))` is the validator that limits the range of the field.
@@ -76,6 +79,7 @@ from kuchka.internal.reading import unit_presence_policy_of
 from kuchka.internal.reading import unit_table_of
 from kuchka.internal.vector_wire import name_of
 from kuchka.internal.vector_wire import vector_parts
+from kuchka.internal.wire_schema import uncertain_argument
 from kuchka.quantities.base.ordering import _OrderedScalarMixin
 from kuchka.wire import load
 
@@ -179,6 +183,12 @@ def parse_field(
     """
     policy = archaic_policy_of(allow_archaic)
     presence = unit_presence_policy_of(require_unit)
+    if uncertain_argument(quantity) is not None:
+        msg = (
+            "for a field with an uncertainty, name the quantity type in "
+            "`kuchka.uncertainty.attrs.parse_field`, as in parse_field(Voltage)."
+        )
+        raise TypeError(msg)
     parts = vector_parts(quantity)
     unit_table_of(quantity if parts is None else parts[1])
 
