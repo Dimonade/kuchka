@@ -32,13 +32,19 @@ def field_converter(read: Callable[[object], Any]) -> Callable[[Any], Any]:
                 exc.args = (f"{field.name}: {exc}",)
             raise
 
-    class _FieldConverter(Converter):  # type: ignore[type-arg]  # ty: ignore[missing-type-argument]
-        def __call__(
-            self,
-            value: object,
-            instance: object = None,  # noqa: ARG002 -- the protocol of attrs.Converter
-            field: Any = None,  # noqa: ANN401
-        ) -> Any:  # noqa: ANN401
-            return convert(value, field)
+    def call(
+        self: object,  # noqa: ARG001
+        value: object,
+        instance: object = None,  # noqa: ARG001 -- the protocol of attrs.Converter
+        field: Any = None,  # noqa: ANN401
+    ) -> Any:  # noqa: ANN401
+        return convert(value, field)
 
-    return _FieldConverter(convert, takes_field=True)
+    # Built by `type` because releases of the `attrs` stubs disagree on whether
+    # `Converter` declares `__call__`, which no `override` marking satisfies for both.
+    subclass = type("_FieldConverter", (Converter,), {"__call__": call})
+    converter: Callable[[Any], Any] = subclass(convert, takes_field=True)
+    # An instance has no name of its own, and `read` carries the one to show.
+    for attribute in ("__name__", "__qualname__"):
+        setattr(converter, attribute, getattr(read, attribute))
+    return converter
