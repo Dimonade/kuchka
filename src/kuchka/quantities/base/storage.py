@@ -19,7 +19,6 @@ from typing import Generic
 from typing import Never
 from typing import NoReturn
 from typing import Self
-from typing import TypeVar
 
 from kuchka.dimensions import Dimension
 from kuchka.errors import IncompatibleDimensionError
@@ -33,7 +32,14 @@ from kuchka.numeric import to_exact
 from kuchka.numeric import to_float
 from kuchka.quantities.base.units import _DisplayUnit
 
-_UnitT = TypeVar("_UnitT", bound=_DisplayUnit)
+if TYPE_CHECKING:
+    from typing_extensions import TypeVar
+
+    _UnitT = TypeVar("_UnitT", bound=_DisplayUnit, default=Any)
+else:
+    from typing import TypeVar
+
+    _UnitT = TypeVar("_UnitT", bound=_DisplayUnit)
 
 _STATE_LENGTH = 2
 """A pickled state is a (magnitude, display unit) pair."""

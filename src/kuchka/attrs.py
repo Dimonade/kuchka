@@ -20,21 +20,21 @@ refused, and `parse_field(Proportion, require_unit=False)` reads it as a ratio.
 For a field with an uncertainty, `Uncertain[Voltage]`, the converter is
 `kuchka.uncertainty.attrs.parse_field(Voltage)`.
 
-The converter is a plain function, so this module imports nothing from `attrs` and
-needs no extra to install.
+`attrs` is imported when a converter is made, and needs no extra to install.
+What the converter raises for a field begins with the name of the field.
 `Bounds(gt=Volt(0), le=Volt(60))` is the validator that limits the range of the field.
 
 Static types
 ------------
-`pyright` reads the converter in full: the `__init__` of `SensorSpec` takes a `Voltage`,
-a `str`, or a mapping for `threshold`, so `SensorSpec(3.3)` is an error before the
-program runs, and `threshold` is a `Voltage` on the instance.
-`mypy` types the attribute as `Voltage` as well, and its `attrs` plugin accepts only a
-named function, a type, or a lambda as a converter, so it reports `converter=
-parse_field(Voltage)` as unsupported and types the `__init__` parameter as `Any`.
-A converter written as a named function, `def to_voltage(value: Voltage | str |
-Mapping[str, object]) -> Voltage: return load(value, Voltage)` with `load` from
-`kuchka.wire`, gives `mypy` the same `__init__` that `pyright` reads.
+`FieldParser[Voltage]` is the same converter, spelled so that `mypy`, `pyright`, `ty`,
+and `pyrefly` all read it: the `__init__` takes a `Voltage`, a `str`, or a mapping, so
+a bare number is an error before the program runs.
+
+`parse_field(Voltage)` is read in full by `pyright`.
+The `attrs` plugin of `mypy` takes no call as a converter, so `mypy` reports it as
+unsupported and types the `__init__` parameter as `Any`.
+A field that needs `allow_archaic` or `require_unit` is typed under `mypy` by a named
+function that calls `kuchka.wire.load`.
 
 Examples
 --------
@@ -58,7 +58,7 @@ made:
 >>> SensorSpec("150 mA", 0.25)  # doctest: +ELLIPSIS
 Traceback (most recent call last):
 ...
-kuchka.errors.UnknownUnitError: 'mA' is not a unit of Voltage (see VOLTAGE_UNITS).
+kuchka.errors.UnknownUnitError: threshold: 'mA' is not a unit of Voltage (see ...).
 
 """
 
@@ -66,12 +66,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from typing import Any
+from typing import Generic
 from typing import Literal
 from typing import TypeVar
 from typing import overload
 
 from kuchka.bounds import Bounds as _Bounds
 from kuchka.errors import BoundsError
+from kuchka.internal.attrs_converter import field_converter
 from kuchka.internal.reading import ArchaicPolicy
 from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
@@ -197,7 +199,48 @@ def parse_field(
 
     name = quantity.__name__ if parts is None else name_of(*parts)
     convert.__name__ = convert.__qualname__ = f"parse_field({name})"
-    return convert
+    return field_converter(convert)
+
+
+_FieldT = TypeVar("_FieldT", bound="ScalarQuantity[Any] | Vector2[Any] | Vector3[Any]")
+
+if TYPE_CHECKING:
+
+    class FieldParser(Generic[_FieldT]):
+        """`parse_field` written as `FieldParser[Voltage]`, which every checker reads.
+
+        The static shape of a class whose construction returns the measurement, which
+        is what the `attrs` plugin of `mypy` takes a converter's types from.
+        """
+
+        def __new__(  # type: ignore[misc]
+            cls, value: _FieldT | str | Mapping[str, object]
+        ) -> _FieldT:
+            """Give the type of the measurement that the converter returns."""
+            raise NotImplementedError
+
+else:
+
+    class FieldParser:
+        """`parse_field` written as `FieldParser[Voltage]`, which every checker reads.
+
+            limit: Voltage = attrs.field(converter=FieldParser[Voltage])
+
+        `FieldParser[Voltage]` is `parse_field(Voltage)`.
+        A field that needs `allow_archaic` or `require_unit` is written with
+        `parse_field`.
+
+        Examples
+        --------
+        >>> from kuchka import Voltage
+        >>> from kuchka.attrs import FieldParser
+        >>> FieldParser[Voltage]("2800 mV")
+        2800 mV
+
+        """
+
+        def __class_getitem__(cls, quantity: Any) -> Any:  # noqa: ANN401
+            return parse_field(quantity)
 
 
 class Bounds(_Bounds[_OrderedT]):
@@ -231,4 +274,4 @@ class Bounds(_Bounds[_OrderedT]):
             raise TypeError(msg) from exc
 
 
-__all__ = ["Bounds", "parse_field"]
+__all__ = ["Bounds", "FieldParser", "parse_field"]

@@ -21,10 +21,8 @@ and refuses a quantity with no uncertainty.
 order: a validator of the class states which bound it compares, such as
 `value.upper_bound(k=2) < limit`.
 
-The converter is a plain function, so this module imports nothing from `attrs`.
-`pyright` types the `__init__` parameter from the converter. `mypy` does not, as with
-`kuchka.attrs.parse_field`: its `attrs` plugin takes a named function, such as one that
-returns `kuchka.uncertainty.wire.load(value, Voltage)`.
+`FieldParser[Voltage]` is the same converter, spelled so that `mypy` reads it as
+`pyright` does, as with `kuchka.attrs.FieldParser`.
 
 Examples
 --------
@@ -43,7 +41,10 @@ Examples
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from typing import Any
+from typing import Generic
 
+from kuchka.internal.attrs_converter import field_converter
 from kuchka.internal.reading import ArchaicPolicy
 from kuchka.internal.reading import UnitPresencePolicy
 from kuchka.internal.reading import archaic_policy_of
@@ -105,7 +106,36 @@ def parse_field(
 
     name = f"parse_field(Uncertain[{quantity.__name__}])"
     convert.__name__ = convert.__qualname__ = name
-    return convert
+    return field_converter(convert)
 
 
-__all__ = ["parse_field"]
+if TYPE_CHECKING:
+
+    class FieldParser(Generic[_Q]):
+        """`parse_field` as `FieldParser[Voltage]`, which every checker reads."""
+
+        def __new__(  # type: ignore[misc]
+            cls, value: Uncertain[_Q] | str | Mapping[str, object]
+        ) -> Uncertain[_Q]:
+            """Give the type of the measurement that the converter returns."""
+            raise NotImplementedError
+
+else:
+
+    class FieldParser:
+        """`parse_field` written as `FieldParser[Voltage]`, which every checker reads.
+
+        Examples
+        --------
+        >>> from kuchka import Voltage
+        >>> from kuchka.uncertainty.attrs import FieldParser
+        >>> FieldParser[Voltage]("5 V +/- 10 mV")
+        5.000 ± 0.010 V
+
+        """
+
+        def __class_getitem__(cls, quantity: Any) -> Any:  # noqa: ANN401
+            return parse_field(quantity)
+
+
+__all__ = ["FieldParser", "parse_field"]

@@ -8,11 +8,11 @@ reading or adding two readings together has no physical meaning.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from typing import Any
 from typing import ClassVar
 from typing import Generic
 from typing import NoReturn
 from typing import Self
-from typing import TypeVar
 from typing import overload
 
 from kuchka.errors import IncompatibleDimensionError
@@ -31,7 +31,14 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
 
-_DeltaT = TypeVar("_DeltaT", bound=LinearQuantity)
+if TYPE_CHECKING:
+    from typing_extensions import TypeVar
+
+    _DeltaT = TypeVar("_DeltaT", bound=LinearQuantity, default=Any)
+else:
+    from typing import TypeVar
+
+    _DeltaT = TypeVar("_DeltaT", bound=LinearQuantity)
 """The `LinearQuantity` type representing a difference between two readings of a
 particular `AffineQuantity`, e.g. `TemperatureDelta` for `Temperature`.
 

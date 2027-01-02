@@ -163,11 +163,27 @@ SensorSpec(3.3)  # rejected: `ParseError`.
 ```
 
 The attribute is a `Voltage` whatever arrived, and a value that is no voltage fails when the instance is made, with a `ValueError` that says why.
-The converter is a plain function, so `kuchka.attrs` imports nothing from `attrs`.
+What the converter raises begins with the name of the field, such as `threshold: 'mA' is not a unit of Voltage`.
+`attrs` is imported when a converter is made, and needs no extra.
 
-`pyright` reads the converter in full, so `SensorSpec(3.3)` is a static error there.
-`mypy` types the attribute as `Voltage` and reports a converter that is a call as unsupported, because its `attrs` plugin reads only named functions, types, and lambdas.
-A named function gives `mypy` the same `__init__`:
+`kuchka.attrs.FieldParser[Voltage]` is the same converter, and the spelling that `mypy`, `pyright`, `ty`, and `pyrefly` all read, so `SensorSpec(3.3)` is a static error:
+
+```python
+from kuchka.attrs import FieldParser
+
+
+@attrs.define(frozen=True)
+class Supply:
+    limit: Voltage = attrs.field(converter=FieldParser[Voltage])
+
+
+Supply("2800 mV").limit  # 2800 mV
+```
+
+`pyright` also reads `parse_field(Voltage)` in full.
+`mypy` reports it as unsupported, because its `attrs` plugin takes no call as a converter.
+kuchka spells around this with `FieldParser` instead of shipping a `mypy` plugin, which would have to follow the internals of `mypy` from release to release.
+A field that needs `require_unit` or `allow_archaic` takes `parse_field`, and under `mypy` a named function:
 
 ```python
 from kuchka import wire
