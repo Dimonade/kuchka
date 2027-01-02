@@ -50,6 +50,10 @@ from kuchka.quantities import FirstMomentOfMass
 from kuchka.quantities import Fluence
 from kuchka.quantities import Force
 from kuchka.quantities import Frequency
+from kuchka.quantities import FrequencyDrift
+from kuchka.quantities import FrequencySquared
+from kuchka.quantities import FuelConsumption
+from kuchka.quantities import FuelEconomy
 from kuchka.quantities import HeatCapacity
 from kuchka.quantities import HeatFlux
 from kuchka.quantities import HeatingRate
@@ -95,6 +99,7 @@ from kuchka.quantities import Pressure
 from kuchka.quantities import Proportion
 from kuchka.quantities import Reactance
 from kuchka.quantities import ReactivePower
+from kuchka.quantities import ReciprocalArea
 from kuchka.quantities import ReciprocalTemperature
 from kuchka.quantities import Resistance
 from kuchka.quantities import ResistancePerLength
@@ -222,11 +227,13 @@ from kuchka.units import CubicFoot
 from kuchka.units import CubicFootPerMinute
 from kuchka.units import CubicMeter
 from kuchka.units import CubicMeterPerHour
+from kuchka.units import CubicMeterPerMeter
 from kuchka.units import CubicMeterPerMinute
 from kuchka.units import CubicMeterPerMole
 from kuchka.units import CubicMeterPerSecond
 from kuchka.units import CubicMetre
 from kuchka.units import CubicMetrePerHour
+from kuchka.units import CubicMetrePerMetre
 from kuchka.units import CubicMetrePerMinute
 from kuchka.units import CubicMetrePerMole
 from kuchka.units import CubicMetrePerSecond
@@ -304,6 +311,7 @@ from kuchka.units import Gigabyte
 from kuchka.units import GigabytePerSecond
 from kuchka.units import Gigaelectronvolt
 from kuchka.units import Gigahertz
+from kuchka.units import GigahertzPerSecond
 from kuchka.units import Gigajoule
 from kuchka.units import GigajoulePerHour
 from kuchka.units import Gigaohm
@@ -343,11 +351,13 @@ from kuchka.units import Henry
 from kuchka.units import HenryPerMeter
 from kuchka.units import HenryPerMetre
 from kuchka.units import Hertz
+from kuchka.units import HertzPerSecond
 from kuchka.units import Horsepower
 from kuchka.units import Hour
 from kuchka.units import HourCubed
 from kuchka.units import HourFourthPower
 from kuchka.units import HourSquared
+from kuchka.units import ImperialGallon
 from kuchka.units import Inch
 from kuchka.units import Jiffy
 from kuchka.units import Joule
@@ -438,6 +448,7 @@ from kuchka.units import KilogramSquareMetrePerSquareTurn
 from kuchka.units import Kilogray
 from kuchka.units import Kilohenry
 from kuchka.units import Kilohertz
+from kuchka.units import KilohertzPerSecond
 from kuchka.units import Kilojoule
 from kuchka.units import KilojoulePerCubicMeter
 from kuchka.units import KilojoulePerCubicMetre
@@ -457,8 +468,10 @@ from kuchka.units import Kilolux
 from kuchka.units import KiloluxHour
 from kuchka.units import Kilometer
 from kuchka.units import KilometerPerHour
+from kuchka.units import KilometerPerLiter
 from kuchka.units import Kilometre
 from kuchka.units import KilometrePerHour
+from kuchka.units import KilometrePerLitre
 from kuchka.units import Kilomole
 from kuchka.units import KilomolePerHour
 from kuchka.units import KilomolePerSecond
@@ -504,10 +517,14 @@ from kuchka.units import Kiloweber
 from kuchka.units import Knot
 from kuchka.units import LightYear
 from kuchka.units import Liter
+from kuchka.units import LiterPerHundredKilometers
+from kuchka.units import LiterPerKilometer
 from kuchka.units import LiterPerMinute
 from kuchka.units import LiterPerMole
 from kuchka.units import LiterPerSecond
 from kuchka.units import Litre
+from kuchka.units import LitrePerHundredKilometres
+from kuchka.units import LitrePerKilometre
 from kuchka.units import LitrePerMinute
 from kuchka.units import LitrePerMole
 from kuchka.units import LitrePerSecond
@@ -537,6 +554,9 @@ from kuchka.units import Megaelectronvolt
 from kuchka.units import Megagram
 from kuchka.units import Megagray
 from kuchka.units import Megahertz
+from kuchka.units import MegahertzPerHour
+from kuchka.units import MegahertzPerMicrosecond
+from kuchka.units import MegahertzPerSecond
 from kuchka.units import Megajoule
 from kuchka.units import MegajoulePerCubicMeter
 from kuchka.units import MegajoulePerCubicMetre
@@ -562,6 +582,8 @@ from kuchka.units import MegawattPerSquareMeter
 from kuchka.units import MegawattPerSquareMetre
 from kuchka.units import Meter
 from kuchka.units import MeterKelvin
+from kuchka.units import MeterPerCubicMeter
+from kuchka.units import MeterPerLiter
 from kuchka.units import MeterPerOhmSquareMillimeter
 from kuchka.units import MeterPerOhmSquareMillimetre
 from kuchka.units import MeterPerSecond
@@ -570,6 +592,8 @@ from kuchka.units import MeterPerSecondFourthPower
 from kuchka.units import MeterPerSecondSquared
 from kuchka.units import Metre
 from kuchka.units import MetreKelvin
+from kuchka.units import MetrePerCubicMetre
+from kuchka.units import MetrePerLitre
 from kuchka.units import MetrePerOhmSquareMillimetre
 from kuchka.units import MetrePerSecond
 from kuchka.units import MetrePerSecondCubed
@@ -652,6 +676,8 @@ from kuchka.units import MicrowattPerSquareCentimetre
 from kuchka.units import Microweber
 from kuchka.units import Mile
 from kuchka.units import MilePerHour
+from kuchka.units import MilePerImperialGallon
+from kuchka.units import MilePerUSGallon
 from kuchka.units import Milliampere
 from kuchka.units import MilliampereHour
 from kuchka.units import MilliampereHourPerGram
@@ -700,6 +726,7 @@ from kuchka.units import Millihenry
 from kuchka.units import MillihenryPerMeter
 from kuchka.units import MillihenryPerMetre
 from kuchka.units import Millihertz
+from kuchka.units import MillihertzPerSecond
 from kuchka.units import Millijoule
 from kuchka.units import MillijoulePerSquareCentimeter
 from kuchka.units import MillijoulePerSquareCentimetre
@@ -860,6 +887,9 @@ from kuchka.units import PerFahrenheit
 from kuchka.units import PerKelvin
 from kuchka.units import PerMole
 from kuchka.units import PerRankine
+from kuchka.units import PerSecondSquared
+from kuchka.units import PerSquareMeter
+from kuchka.units import PerSquareMetre
 from kuchka.units import Petabit
 from kuchka.units import PetabitPerSecond
 from kuchka.units import Petabyte
@@ -1026,6 +1056,7 @@ from kuchka.units import TurnPerSecondCubed
 from kuchka.units import TurnPerSecondSquared
 from kuchka.units import TurnSquaredPerSecondSquared
 from kuchka.units import UsGallon
+from kuchka.units import USGallonPerHundredMiles
 from kuchka.units import UsGallonPerMinute
 from kuchka.units import Var
 from kuchka.units import Volt
@@ -1170,11 +1201,13 @@ __all__ = [
     "CubicFootPerMinute",
     "CubicMeter",
     "CubicMeterPerHour",
+    "CubicMeterPerMeter",
     "CubicMeterPerMinute",
     "CubicMeterPerMole",
     "CubicMeterPerSecond",
     "CubicMetre",
     "CubicMetrePerHour",
+    "CubicMetrePerMetre",
     "CubicMetrePerMinute",
     "CubicMetrePerMole",
     "CubicMetrePerSecond",
@@ -1262,6 +1295,10 @@ __all__ = [
     "Force",
     "Fortnight",
     "Frequency",
+    "FrequencyDrift",
+    "FrequencySquared",
+    "FuelConsumption",
+    "FuelEconomy",
     "Gal",
     "Gauss",
     "Gibibit",
@@ -1276,6 +1313,7 @@ __all__ = [
     "GigabytePerSecond",
     "Gigaelectronvolt",
     "Gigahertz",
+    "GigahertzPerSecond",
     "Gigajoule",
     "GigajoulePerHour",
     "Gigaohm",
@@ -1318,6 +1356,7 @@ __all__ = [
     "HenryPerMeter",
     "HenryPerMetre",
     "Hertz",
+    "HertzPerSecond",
     "Horsepower",
     "Hour",
     "HourCubed",
@@ -1325,6 +1364,7 @@ __all__ = [
     "HourSquared",
     "Illuminance",
     "Impedance",
+    "ImperialGallon",
     "Impulse",
     "Inch",
     "Inductance",
@@ -1419,6 +1459,7 @@ __all__ = [
     "Kilogray",
     "Kilohenry",
     "Kilohertz",
+    "KilohertzPerSecond",
     "Kilojoule",
     "KilojoulePerCubicMeter",
     "KilojoulePerCubicMetre",
@@ -1438,8 +1479,10 @@ __all__ = [
     "KiloluxHour",
     "Kilometer",
     "KilometerPerHour",
+    "KilometerPerLiter",
     "Kilometre",
     "KilometrePerHour",
+    "KilometrePerLitre",
     "Kilomole",
     "KilomolePerHour",
     "KilomolePerSecond",
@@ -1489,10 +1532,14 @@ __all__ = [
     "LightYear",
     "LinearChargeDensity",
     "Liter",
+    "LiterPerHundredKilometers",
+    "LiterPerKilometer",
     "LiterPerMinute",
     "LiterPerMole",
     "LiterPerSecond",
     "Litre",
+    "LitrePerHundredKilometres",
+    "LitrePerKilometre",
     "LitrePerMinute",
     "LitrePerMole",
     "LitrePerSecond",
@@ -1535,6 +1582,9 @@ __all__ = [
     "Megagram",
     "Megagray",
     "Megahertz",
+    "MegahertzPerHour",
+    "MegahertzPerMicrosecond",
+    "MegahertzPerSecond",
     "Megajoule",
     "MegajoulePerCubicMeter",
     "MegajoulePerCubicMetre",
@@ -1560,6 +1610,8 @@ __all__ = [
     "MegawattPerSquareMetre",
     "Meter",
     "MeterKelvin",
+    "MeterPerCubicMeter",
+    "MeterPerLiter",
     "MeterPerOhmSquareMillimeter",
     "MeterPerOhmSquareMillimetre",
     "MeterPerSecond",
@@ -1568,6 +1620,8 @@ __all__ = [
     "MeterPerSecondSquared",
     "Metre",
     "MetreKelvin",
+    "MetrePerCubicMetre",
+    "MetrePerLitre",
     "MetrePerOhmSquareMillimetre",
     "MetrePerSecond",
     "MetrePerSecondCubed",
@@ -1650,6 +1704,8 @@ __all__ = [
     "Microweber",
     "Mile",
     "MilePerHour",
+    "MilePerImperialGallon",
+    "MilePerUSGallon",
     "Milliampere",
     "MilliampereHour",
     "MilliampereHourPerGram",
@@ -1698,6 +1754,7 @@ __all__ = [
     "MillihenryPerMeter",
     "MillihenryPerMetre",
     "Millihertz",
+    "MillihertzPerSecond",
     "Millijoule",
     "MillijoulePerSquareCentimeter",
     "MillijoulePerSquareCentimetre",
@@ -1868,6 +1925,9 @@ __all__ = [
     "PerKelvin",
     "PerMole",
     "PerRankine",
+    "PerSecondSquared",
+    "PerSquareMeter",
+    "PerSquareMetre",
     "Percent",
     "Permeability",
     "Permittivity",
@@ -1931,6 +1991,7 @@ __all__ = [
     "Ratio",
     "Reactance",
     "ReactivePower",
+    "ReciprocalArea",
     "ReciprocalTemperature",
     "Rem",
     "RemPerHour",
@@ -2071,6 +2132,7 @@ __all__ = [
     "TurnPerSecondCubed",
     "TurnPerSecondSquared",
     "TurnSquaredPerSecondSquared",
+    "USGallonPerHundredMiles",
     "UsGallon",
     "UsGallonPerMinute",
     "Var",

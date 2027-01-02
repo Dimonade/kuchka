@@ -44,6 +44,7 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.length import Length
     from kuchka.quantities.mass import Mass
@@ -74,6 +75,8 @@ class Charge(LinearQuantity):
     def __mul__(self, other: MagneticFluxDensity) -> MassFlowRate: ...
     @overload
     def __mul__(self, other: Proportion) -> Charge: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> SurfaceChargeDensity: ...
     @overload
     def __mul__(self, other: Resistance) -> MagneticFlux: ...
     @overload

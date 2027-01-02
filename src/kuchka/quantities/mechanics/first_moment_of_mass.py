@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.kinematics.acceleration import Acceleration
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.kinematics.velocity import Velocity
@@ -56,6 +57,8 @@ class FirstMomentOfMass(LinearQuantity):
     def __mul__(self, other: Acceleration) -> Energy: ...
     @overload
     def __mul__(self, other: AngularVelocity) -> Momentum: ...
+    @overload
+    def __mul__(self, other: FrequencySquared) -> Force: ...
     @overload
     def __mul__(self, other: Jerk) -> Power: ...
     @overload

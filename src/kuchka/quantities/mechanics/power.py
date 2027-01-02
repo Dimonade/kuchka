@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.angular_acceleration import AngularAcceleration
     from kuchka.quantities.kinematics.angular_velocity import AngularVelocity
@@ -80,6 +81,8 @@ class Power(LinearQuantity):
     def __mul__(self, other: LuminousEfficacy) -> LuminousFlux: ...
     @overload
     def __mul__(self, other: Proportion) -> Power: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> HeatFlux: ...
     @overload
     def __mul__(self, other: ReciprocalTemperature) -> ThermalConductance: ...
     @overload

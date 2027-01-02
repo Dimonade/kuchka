@@ -306,7 +306,7 @@ class UncertainArray(
         first, second = (
             ((value, spread), mine) if reflected else (mine, (value, spread))
         )
-        apply = operator.truediv if divides else operator.mul
+        apply: Any = operator.truediv if divides else operator.mul
         result: Any = apply(first[0], second[0])
         if not isinstance(result, QuantityArray):
             msg = "the result is a plain number, which has no uncertainty of a type."
@@ -320,9 +320,9 @@ class UncertainArray(
                 # |result| times the relative uncertainty of the divisor
                 term = np.abs(result.float_in(unit)) * _relative(part, part_spread)
             else:
-                moved = apply if divides else operator.mul
+                moved: Any = apply if divides else operator.mul
                 size = abs(cast("Any", beside))
-                term = np.abs(cast("Any", moved(part_spread, size)).float_in(unit))
+                term = np.abs(moved(part_spread, size).float_in(unit))
             total = np.hypot(total, term)
         return type(self)(result, QuantityArray.of(result.kind, total, unit))
 

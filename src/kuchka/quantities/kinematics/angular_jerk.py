@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.angular import AngularDisplacement
     from kuchka.quantities.kinematics.angular_acceleration import AngularAcceleration
     from kuchka.quantities.kinematics.angular_velocity import AngularVelocity
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.proportion import Proportion
@@ -75,7 +76,11 @@ class AngularJerk(LinearQuantity):
     @overload
     def __truediv__(self, other: AngularJerk) -> Proportion: ...
     @overload
+    def __truediv__(self, other: AngularVelocity) -> FrequencySquared: ...
+    @overload
     def __truediv__(self, other: Frequency) -> AngularAcceleration: ...
+    @overload
+    def __truediv__(self, other: FrequencySquared) -> AngularVelocity: ...
     @overload
     def __truediv__(self, other: Proportion) -> AngularJerk: ...
     @overload

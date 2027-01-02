@@ -87,6 +87,9 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.fuel import FuelConsumption
+    from kuchka.quantities.geometry.fuel import FuelEconomy
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.information.data import Data
     from kuchka.quantities.information.data_rate import DataRate
@@ -97,6 +100,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_drift import FrequencyDrift
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
@@ -219,6 +224,10 @@ if TYPE_CHECKING:
         Fluence,
         Force,
         Frequency,
+        FrequencyDrift,
+        FrequencySquared,
+        FuelConsumption,
+        FuelEconomy,
         HeatCapacity,
         HeatFlux,
         HeatingRate,
@@ -261,6 +270,7 @@ if TYPE_CHECKING:
         Proportion,
         Reactance,
         ReactivePower,
+        ReciprocalArea,
         ReciprocalTemperature,
         Resistance,
         ResistancePerLength,
@@ -320,6 +330,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector3Operators[Acceleration], other: Frequency
     ) -> Vector3[Jerk]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Acceleration], other: FrequencySquared
+    ) -> Vector3[Snap]: ...
     @overload
     def __mul__(
         self: _Vector3Operators[Acceleration], other: Impulse
@@ -418,6 +432,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[AngularAcceleration]: ...
     @overload
     def __mul__(
+        self: _Vector3Operators[AngularVelocity], other: FrequencySquared
+    ) -> Vector3[AngularJerk]: ...
+    @overload
+    def __mul__(
         self: _Vector3Operators[AngularVelocity], other: Length
     ) -> Vector3[Velocity]: ...
     @overload
@@ -464,6 +482,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector3Operators[Current], other: Proportion
     ) -> Vector3[Current]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Current], other: ReciprocalArea
+    ) -> Vector3[CurrentDensity]: ...
     @overload
     def __mul__(
         self: _Vector3Operators[Current], other: Resistance
@@ -582,6 +604,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Momentum]: ...
     @overload
     def __mul__(
+        self: _Vector3Operators[FirstMomentOfMass], other: FrequencySquared
+    ) -> Vector3[Force]: ...
+    @overload
+    def __mul__(
         self: _Vector3Operators[FirstMomentOfMass], other: Jerk
     ) -> Vector3[Power]: ...
     @overload
@@ -630,6 +656,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector3Operators[Impulse], other: Proportion
     ) -> Vector3[Impulse]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Impulse], other: ReciprocalArea
+    ) -> Vector3[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _Vector3Operators[Impulse], other: SpecificActivity
@@ -724,6 +754,18 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector3Operators[Length], other: Frequency
     ) -> Vector3[Velocity]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Length], other: FrequencyDrift
+    ) -> Vector3[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Length], other: FrequencySquared
+    ) -> Vector3[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Length], other: FuelConsumption
+    ) -> Vector3[Volume]: ...
     @overload
     def __mul__(
         self: _Vector3Operators[Length], other: Jerk
@@ -876,6 +918,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Frequency]: ...
     @overload
     def __mul__(
+        self: _Vector3Operators[MagneticFluxDensity], other: SpecificCurrent
+    ) -> Vector3[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _Vector3Operators[MagneticFluxDensity], other: Velocity
     ) -> Vector3[ElectricFieldStrength]: ...
     @overload
@@ -898,6 +944,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector3Operators[Momentum], other: Proportion
     ) -> Vector3[Momentum]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Momentum], other: ReciprocalArea
+    ) -> Vector3[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _Vector3Operators[Momentum], other: SpecificActivity
@@ -996,6 +1046,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(
         self: _Vector3Operators[Velocity], other: Frequency
     ) -> Vector3[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _Vector3Operators[Velocity], other: FrequencySquared
+    ) -> Vector3[Jerk]: ...
     @overload
     def __mul__(
         self: _Vector3Operators[Velocity], other: Impulse
@@ -1133,6 +1187,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Jerk]: ...
     @overload
     def __rmul__(
+        self: _Vector3Operators[Acceleration], other: FrequencySquared
+    ) -> Vector3[Snap]: ...
+    @overload
+    def __rmul__(
         self: _Vector3Operators[Acceleration], other: Impulse
     ) -> Vector3[Power]: ...
     @overload
@@ -1229,6 +1287,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[AngularAcceleration]: ...
     @overload
     def __rmul__(
+        self: _Vector3Operators[AngularVelocity], other: FrequencySquared
+    ) -> Vector3[AngularJerk]: ...
+    @overload
+    def __rmul__(
         self: _Vector3Operators[AngularVelocity], other: Length
     ) -> Vector3[Velocity]: ...
     @overload
@@ -1275,6 +1337,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector3Operators[Current], other: Proportion
     ) -> Vector3[Current]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Current], other: ReciprocalArea
+    ) -> Vector3[CurrentDensity]: ...
     @overload
     def __rmul__(
         self: _Vector3Operators[Current], other: Resistance
@@ -1395,6 +1461,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Momentum]: ...
     @overload
     def __rmul__(
+        self: _Vector3Operators[FirstMomentOfMass], other: FrequencySquared
+    ) -> Vector3[Force]: ...
+    @overload
+    def __rmul__(
         self: _Vector3Operators[FirstMomentOfMass], other: Jerk
     ) -> Vector3[Power]: ...
     @overload
@@ -1443,6 +1513,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector3Operators[Impulse], other: Proportion
     ) -> Vector3[Impulse]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Impulse], other: ReciprocalArea
+    ) -> Vector3[DynamicViscosity]: ...
     @overload
     def __rmul__(
         self: _Vector3Operators[Impulse], other: SpecificActivity
@@ -1539,6 +1613,18 @@ class _Vector3Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector3Operators[Length], other: Frequency
     ) -> Vector3[Velocity]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Length], other: FrequencyDrift
+    ) -> Vector3[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Length], other: FrequencySquared
+    ) -> Vector3[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Length], other: FuelConsumption
+    ) -> Vector3[Volume]: ...
     @overload
     def __rmul__(
         self: _Vector3Operators[Length], other: Jerk
@@ -1691,6 +1777,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Frequency]: ...
     @overload
     def __rmul__(
+        self: _Vector3Operators[MagneticFluxDensity], other: SpecificCurrent
+    ) -> Vector3[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _Vector3Operators[MagneticFluxDensity], other: Velocity
     ) -> Vector3[ElectricFieldStrength]: ...
     @overload
@@ -1713,6 +1803,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector3Operators[Momentum], other: Proportion
     ) -> Vector3[Momentum]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Momentum], other: ReciprocalArea
+    ) -> Vector3[DynamicViscosity]: ...
     @overload
     def __rmul__(
         self: _Vector3Operators[Momentum], other: SpecificActivity
@@ -1811,6 +1905,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __rmul__(
         self: _Vector3Operators[Velocity], other: Frequency
     ) -> Vector3[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _Vector3Operators[Velocity], other: FrequencySquared
+    ) -> Vector3[Jerk]: ...
     @overload
     def __rmul__(
         self: _Vector3Operators[Velocity], other: Impulse
@@ -1964,12 +2062,24 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Velocity]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Acceleration], other: FrequencyDrift
+    ) -> Vector3[Length]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Acceleration], other: FrequencySquared
+    ) -> Vector3[Length]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Acceleration], other: Impulse
     ) -> Vector3[SpecificActivity]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Acceleration], other: Jerk
     ) -> Vector3[Time]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Acceleration], other: Length
+    ) -> Vector3[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Acceleration], other: Momentum
@@ -2020,6 +2130,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Proportion]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[AngularAcceleration], other: AngularDisplacement
+    ) -> Vector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[AngularAcceleration], other: AngularJerk
     ) -> Vector3[Time]: ...
     @overload
@@ -2030,6 +2144,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _Vector3Operators[AngularAcceleration], other: Frequency
     ) -> Vector3[AngularVelocity]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[AngularAcceleration], other: FrequencySquared
+    ) -> Vector3[AngularDisplacement]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[AngularAcceleration], other: Proportion
@@ -2188,6 +2306,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[SurfaceActivity]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[CurrentDensity], other: Current
+    ) -> Vector3[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[CurrentDensity], other: CurrentDensity
     ) -> Vector3[Proportion]: ...
     @overload
@@ -2206,6 +2328,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _Vector3Operators[CurrentDensity], other: Proportion
     ) -> Vector3[CurrentDensity]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[CurrentDensity], other: ReciprocalArea
+    ) -> Vector3[Current]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[CurrentDensity], other: SurfaceActivity
@@ -2344,12 +2470,20 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Area]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Force], other: FirstMomentOfMass
+    ) -> Vector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Force], other: Force
     ) -> Vector3[Proportion]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Force], other: Frequency
     ) -> Vector3[Impulse]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Force], other: FrequencySquared
+    ) -> Vector3[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Force], other: HeatCapacity
@@ -2508,6 +2642,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Acceleration]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Jerk], other: FrequencySquared
+    ) -> Vector3[Velocity]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Jerk], other: Jerk
     ) -> Vector3[Proportion]: ...
     @overload
@@ -2528,6 +2666,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(self: _Vector3Operators[Jerk], other: Time) -> Vector3[Snap]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Jerk], other: Velocity
+    ) -> Vector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Length], other: Acceleration
     ) -> Vector3[TimeSquared]: ...
     @overload
@@ -2544,6 +2686,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Conductance]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Length], other: FuelEconomy
+    ) -> Vector3[Volume]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Length], other: Jerk
     ) -> Vector3[TimeCubed]: ...
     @overload
@@ -2558,6 +2704,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _Vector3Operators[Length], other: Proportion
     ) -> Vector3[Length]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Length], other: ReciprocalArea
+    ) -> Vector3[Volume]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Length], other: ReciprocalTemperature
@@ -2586,6 +2736,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _Vector3Operators[Length], other: Velocity
     ) -> Vector3[Time]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Length], other: Volume
+    ) -> Vector3[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[MagneticFieldStrength], other: Conductance
@@ -2672,6 +2826,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Permeability]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[MagneticFluxDensity], other: MagneticFlux
+    ) -> Vector3[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[MagneticFluxDensity], other: MagneticFluxDensity
     ) -> Vector3[Proportion]: ...
     @overload
@@ -2682,6 +2840,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _Vector3Operators[MagneticFluxDensity], other: Proportion
     ) -> Vector3[MagneticFluxDensity]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[MagneticFluxDensity], other: ReciprocalArea
+    ) -> Vector3[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[MagneticFluxDensity], other: Resistance
@@ -2772,8 +2934,16 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Mass]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Snap], other: Acceleration
+    ) -> Vector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Snap], other: Frequency
     ) -> Vector3[Jerk]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Snap], other: FrequencySquared
+    ) -> Vector3[Acceleration]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Snap], other: Jerk
@@ -2788,8 +2958,16 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Proportion]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[TemperatureGradient], other: LengthTemperature
+    ) -> Vector3[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[TemperatureGradient], other: Proportion
     ) -> Vector3[TemperatureGradient]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[TemperatureGradient], other: ReciprocalArea
+    ) -> Vector3[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[TemperatureGradient], other: TemperatureGradient
@@ -2856,6 +3034,10 @@ class _Vector3Operators(Generic[_LinearT]):
     ) -> Vector3[Velocity]: ...
     @overload
     def __truediv__(
+        self: _Vector3Operators[Velocity], other: ReciprocalArea
+    ) -> Vector3[VolumetricFlowRate]: ...
+    @overload
+    def __truediv__(
         self: _Vector3Operators[Velocity], other: Snap
     ) -> Vector3[TimeCubed]: ...
     @overload
@@ -2886,6 +3068,10 @@ class _Vector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _Vector3Operators[Velocity], other: Volume
     ) -> Vector3[SurfaceActivity]: ...
+    @overload
+    def __truediv__(
+        self: _Vector3Operators[Velocity], other: VolumetricFlowRate
+    ) -> Vector3[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _Vector3Operators[Voltage], other: Current

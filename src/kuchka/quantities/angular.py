@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.mechanics.energy import Energy
@@ -229,6 +230,8 @@ class AngularDisplacement(LinearQuantity):
     def __mul__(self, other: AngularAcceleration) -> AngularVelocitySquared: ...
     @overload
     def __mul__(self, other: Frequency) -> AngularVelocity: ...
+    @overload
+    def __mul__(self, other: FrequencySquared) -> AngularAcceleration: ...
     @overload
     def __mul__(self, other: Length) -> Length: ...
     @overload

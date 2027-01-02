@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.kinematics.acceleration import Acceleration
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.kinematics.velocity import Velocity
@@ -72,6 +73,8 @@ class Mass(LinearQuantity):
     def __mul__(self, other: EntitiesPerAmount) -> MolarMass: ...
     @overload
     def __mul__(self, other: Frequency) -> MassFlowRate: ...
+    @overload
+    def __mul__(self, other: FrequencySquared) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: Length) -> FirstMomentOfMass: ...
     @overload

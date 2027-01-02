@@ -37,6 +37,8 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
@@ -54,6 +56,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.photometry.luminous_exposure import LuminousExposure
     from kuchka.quantities.photometry.luminous_flux import LuminousFlux
     from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.radiation.surface_activity import SurfaceActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
 
@@ -76,6 +79,8 @@ class KinematicViscosity(LinearQuantity):
     @overload
     def __mul__(self, other: DynamicViscosity) -> Force: ...
     @overload
+    def __mul__(self, other: FrequencySquared) -> SpecificPower: ...
+    @overload
     def __mul__(self, other: Length) -> VolumetricFlowRate: ...
     @overload
     def __mul__(self, other: LuminousExposure) -> LuminousFlux: ...
@@ -87,6 +92,10 @@ class KinematicViscosity(LinearQuantity):
     def __mul__(self, other: Permeability) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: Proportion) -> KinematicViscosity: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> Frequency: ...
+    @overload
+    def __mul__(self, other: SurfaceActivity) -> FrequencySquared: ...
     @overload
     def __mul__(self, other: SurfaceChargeDensity) -> Current: ...
     @overload

@@ -10,6 +10,7 @@ from kuchka import Activity
 from kuchka import Angle
 from kuchka import AngularDisplacement
 from kuchka import ApparentPower
+from kuchka import Area
 from kuchka import BaudRate
 from kuchka import CatalyticActivity
 from kuchka import ElectricFluxDensity
@@ -21,6 +22,10 @@ from kuchka import Exposure
 from kuchka import ExposureRate
 from kuchka import Fluence
 from kuchka import Frequency
+from kuchka import FrequencyDrift
+from kuchka import FrequencySquared
+from kuchka import FuelConsumption
+from kuchka import FuelEconomy
 from kuchka import HeatCapacity
 from kuchka import Impedance
 from kuchka import Impulse
@@ -38,6 +43,7 @@ from kuchka import Pressure
 from kuchka import Proportion
 from kuchka import Reactance
 from kuchka import ReactivePower
+from kuchka import ReciprocalArea
 from kuchka import Resistance
 from kuchka import SampleRate
 from kuchka import SamplingPeriod
@@ -57,8 +63,10 @@ from kuchka import VelocitySquared
 from kuchka import Voltage
 from kuchka import VoltageLevel
 from kuchka.dimensions import ANGLE
+from kuchka.dimensions import AREA
 from kuchka.dimensions import DIMENSIONLESS
 from kuchka.dimensions import FREQUENCY
+from kuchka.dimensions import FREQUENCY_SQUARED
 from kuchka.dimensions import HEAT_CAPACITY
 from kuchka.dimensions import MAGNETIC_FIELD_STRENGTH
 from kuchka.dimensions import MOLAR_FLOW_RATE
@@ -66,6 +74,7 @@ from kuchka.dimensions import MOLAR_HEAT_CAPACITY
 from kuchka.dimensions import MOMENTUM
 from kuchka.dimensions import POWER
 from kuchka.dimensions import PRESSURE
+from kuchka.dimensions import RECIPROCAL_AREA
 from kuchka.dimensions import RESISTANCE
 from kuchka.dimensions import SPECIFIC_CHARGE
 from kuchka.dimensions import SPECIFIC_CURRENT
@@ -88,6 +97,9 @@ SHARED = {
     TIME: (Time, SamplingPeriod, Instant),
     FREQUENCY: (Frequency, SampleRate, BaudRate, Activity),
     TEMPERATURE_DELTA: (TemperatureDelta, Temperature),
+    AREA: (Area, FuelConsumption),
+    FREQUENCY_SQUARED: (FrequencySquared, FrequencyDrift),
+    RECIPROCAL_AREA: (ReciprocalArea, FuelEconomy),
     DIMENSIONLESS: (Proportion, LogarithmicRatio),
     PRESSURE: (Pressure, Stress, EnergyDensity),
     POWER: (Power, PowerLevel, ApparentPower, ReactivePower),

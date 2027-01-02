@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.angular_velocity import AngularVelocity
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.kinematics.velocity import Velocity
@@ -109,9 +110,13 @@ class Force(LinearQuantity):
     @overload
     def __truediv__(self, other: EnergyDensity) -> Area: ...
     @overload
+    def __truediv__(self, other: FirstMomentOfMass) -> FrequencySquared: ...
+    @overload
     def __truediv__(self, other: Force) -> Proportion: ...
     @overload
     def __truediv__(self, other: Frequency) -> Impulse: ...
+    @overload
+    def __truediv__(self, other: FrequencySquared) -> FirstMomentOfMass: ...
     @overload
     def __truediv__(self, other: HeatCapacity) -> TemperatureGradient: ...
     @overload

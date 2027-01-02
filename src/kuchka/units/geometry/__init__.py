@@ -104,10 +104,16 @@ Quantity type representing linear distance and the basis of area and volume.
 from __future__ import annotations
 
 from kuchka.units.geometry import area
+from kuchka.units.geometry import fuel
+from kuchka.units.geometry import reciprocal_area
 from kuchka.units.geometry import volume
 from kuchka.units.geometry.area import *
+from kuchka.units.geometry.fuel import *
+from kuchka.units.geometry.reciprocal_area import *
 from kuchka.units.geometry.volume import *
 
 __all__: list[str] = []
 __all__ += area.__all__
 __all__ += volume.__all__
+__all__ += fuel.__all__
+__all__ += reciprocal_area.__all__

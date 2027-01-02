@@ -21,18 +21,23 @@ if TYPE_CHECKING:
     from kuchka.numeric import Numeric
     from kuchka.quantities.electromagnetics.charge import Charge
     from kuchka.quantities.electromagnetics.current_density import CurrentDensity
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.kinematics.acceleration import Acceleration
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
     from kuchka.quantities.mechanics.energy import Energy
     from kuchka.quantities.mechanics.first_moment_of_mass import FirstMomentOfMass
+    from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
     from kuchka.quantities.mechanics.volumetric_flow_rate import VolumetricFlowRate
     from kuchka.quantities.photometry.illuminance import Illuminance
     from kuchka.quantities.photometry.luminous_energy import LuminousEnergy
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.radiation.activity_concentration import ActivityConcentration
+    from kuchka.quantities.temporal import Frequency
+    from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
 
 
@@ -61,9 +66,13 @@ class SurfaceActivity(LinearQuantity):
     @overload
     def __mul__(self, other: FirstMomentOfMass) -> DynamicViscosity: ...
     @overload
+    def __mul__(self, other: KinematicViscosity) -> FrequencySquared: ...
+    @overload
     def __mul__(self, other: LuminousEnergy) -> Illuminance: ...
     @overload
     def __mul__(self, other: Proportion) -> SurfaceActivity: ...
+    @overload
+    def __mul__(self, other: Time) -> ReciprocalArea: ...
     @overload
     def __mul__(self, other: Volume) -> Velocity: ...
     @overload
@@ -83,9 +92,13 @@ class SurfaceActivity(LinearQuantity):
     @overload
     def __truediv__(self, other: ActivityConcentration) -> Length: ...
     @overload
+    def __truediv__(self, other: Frequency) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: Length) -> ActivityConcentration: ...
     @overload
     def __truediv__(self, other: Proportion) -> SurfaceActivity: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> Frequency: ...
     @overload
     def __truediv__(self, other: SurfaceActivity) -> Proportion: ...
     @overload

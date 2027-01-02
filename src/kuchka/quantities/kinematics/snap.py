@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.kinematics.acceleration import Acceleration
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_fourth_power import TimeFourthPower
@@ -65,7 +66,11 @@ class Snap(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: Acceleration) -> FrequencySquared: ...
+    @overload
     def __truediv__(self, other: Frequency) -> Jerk: ...
+    @overload
+    def __truediv__(self, other: FrequencySquared) -> Acceleration: ...
     @overload
     def __truediv__(self, other: Jerk) -> Frequency: ...
     @overload

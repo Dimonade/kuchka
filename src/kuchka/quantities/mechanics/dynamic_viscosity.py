@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
@@ -42,8 +43,10 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.energy_density import EnergyDensity
     from kuchka.quantities.mechanics.first_moment_of_mass import FirstMomentOfMass
     from kuchka.quantities.mechanics.force import Force
+    from kuchka.quantities.mechanics.impulse import Impulse
     from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
     from kuchka.quantities.mechanics.mass_flow_rate import MassFlowRate
+    from kuchka.quantities.mechanics.momentum import Momentum
     from kuchka.quantities.mechanics.pressure import Pressure
     from kuchka.quantities.mechanics.surface_tension import SurfaceTension
     from kuchka.quantities.mechanics.volumetric_flow_rate import VolumetricFlowRate
@@ -110,6 +113,8 @@ class DynamicViscosity(LinearQuantity):
     @overload
     def __truediv__(self, other: FirstMomentOfMass) -> SurfaceActivity: ...
     @overload
+    def __truediv__(self, other: Impulse) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: KinematicViscosity) -> Density: ...
     @overload
     def __truediv__(self, other: LinearChargeDensity) -> MagneticFluxDensity: ...
@@ -117,6 +122,8 @@ class DynamicViscosity(LinearQuantity):
     def __truediv__(self, other: MagneticFlux) -> VolumeChargeDensity: ...
     @overload
     def __truediv__(self, other: MagneticFluxDensity) -> LinearChargeDensity: ...
+    @overload
+    def __truediv__(self, other: Momentum) -> ReciprocalArea: ...
     @overload
     def __truediv__(self, other: Pressure) -> Time: ...
     @overload

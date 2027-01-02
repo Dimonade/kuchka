@@ -51,6 +51,7 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mass import Mass
@@ -82,6 +83,8 @@ class Current(LinearQuantity):
     def __mul__(self, other: MagneticFluxDensity) -> SurfaceTension: ...
     @overload
     def __mul__(self, other: Proportion) -> Current: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> CurrentDensity: ...
     @overload
     def __mul__(self, other: Resistance) -> Voltage: ...
     @overload

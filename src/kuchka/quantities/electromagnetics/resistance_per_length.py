@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.electrical_conductivity import (
+        ElectricalConductivity,
+    )
     from kuchka.quantities.electromagnetics.electrical_resistivity import (
         ElectricalResistivity,
     )
@@ -32,6 +35,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.permeability import Permeability
     from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.length import Length
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
@@ -58,6 +62,8 @@ class ResistancePerLength(LinearQuantity):
     @overload
     def __mul__(self, other: Current) -> ElectricFieldStrength: ...
     @overload
+    def __mul__(self, other: ElectricalConductivity) -> ReciprocalArea: ...
+    @overload
     def __mul__(self, other: Length) -> Resistance: ...
     @overload
     def __mul__(self, other: LinearChargeDensity) -> MagneticFluxDensity: ...
@@ -78,11 +84,15 @@ class ResistancePerLength(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: ElectricalResistivity) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: Frequency) -> Permeability: ...
     @overload
     def __truediv__(self, other: Permeability) -> Frequency: ...
     @overload
     def __truediv__(self, other: Proportion) -> ResistancePerLength: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> ElectricalResistivity: ...
     @overload
     def __truediv__(self, other: ResistancePerLength) -> Proportion: ...
     @overload

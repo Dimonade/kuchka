@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     )
     from kuchka.quantities.electromagnetics.magnetic_flux import MagneticFlux
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
@@ -66,6 +67,8 @@ class Impulse(LinearQuantity):
     def __mul__(self, other: Frequency) -> Force: ...
     @overload
     def __mul__(self, other: Proportion) -> Impulse: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> DynamicViscosity: ...
     @overload
     def __mul__(self, other: SpecificActivity) -> Acceleration: ...
     @overload

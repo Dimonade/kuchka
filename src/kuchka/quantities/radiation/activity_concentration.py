@@ -19,8 +19,10 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.density import Density
+    from kuchka.quantities.mechanics.volumetric_flow_rate import VolumetricFlowRate
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.radiation.specific_activity import SpecificActivity
     from kuchka.quantities.radiation.surface_activity import SurfaceActivity
@@ -48,6 +50,8 @@ class ActivityConcentration(LinearQuantity):
     def __mul__(self, other: Proportion) -> ActivityConcentration: ...
     @overload
     def __mul__(self, other: Volume) -> Activity: ...
+    @overload
+    def __mul__(self, other: VolumetricFlowRate) -> FrequencySquared: ...
     @overload
     def __mul__(self, other: Numeric) -> ActivityConcentration: ...
     @overload

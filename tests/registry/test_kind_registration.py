@@ -8,6 +8,7 @@ from kuchka import AbsorbedDose
 from kuchka import AbsorbedDoseRate
 from kuchka import Activity
 from kuchka import ApparentPower
+from kuchka import Area
 from kuchka import BaudRate
 from kuchka import CatalyticActivity
 from kuchka import ElectricFluxDensity
@@ -18,6 +19,10 @@ from kuchka import Exposure
 from kuchka import ExposureRate
 from kuchka import Fluence
 from kuchka import Frequency
+from kuchka import FrequencyDrift
+from kuchka import FrequencySquared
+from kuchka import FuelConsumption
+from kuchka import FuelEconomy
 from kuchka import HeatCapacity
 from kuchka import Impedance
 from kuchka import MagneticFieldStrength
@@ -29,6 +34,7 @@ from kuchka import Power
 from kuchka import Pressure
 from kuchka import Reactance
 from kuchka import ReactivePower
+from kuchka import ReciprocalArea
 from kuchka import Resistance
 from kuchka import SampleRate
 from kuchka import SamplingPeriod
@@ -69,6 +75,9 @@ from tests.support.synthetic import registry_state
         (ApparentPower, Power),
         (BaudRate, Frequency),
         (ElectricFluxDensity, SurfaceChargeDensity),
+        (FrequencyDrift, FrequencySquared),
+        (FuelConsumption, Area),
+        (FuelEconomy, ReciprocalArea),
         (Impedance, Resistance),
         (Magnetization, MagneticFieldStrength),
         (Reactance, Resistance),
@@ -98,6 +107,9 @@ def test_only_the_listed_kinds_are_specialisations() -> None:
         Exposure,
         ExposureRate,
         Fluence,
+        FrequencyDrift,
+        FuelConsumption,
+        FuelEconomy,
         Impedance,
         Magnetization,
         Reactance,

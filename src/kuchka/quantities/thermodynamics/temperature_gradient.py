@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
@@ -80,7 +81,11 @@ class TemperatureGradient(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: LengthTemperature) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: Proportion) -> TemperatureGradient: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> LengthTemperature: ...
     @overload
     def __truediv__(self, other: TemperatureGradient) -> Proportion: ...
     @overload

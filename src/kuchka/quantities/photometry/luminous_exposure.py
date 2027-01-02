@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
     from kuchka.quantities.mechanics.surface_tension import SurfaceTension
     from kuchka.quantities.photometry.illuminance import Illuminance
@@ -60,9 +61,13 @@ class LuminousExposure(LinearQuantity):
     @overload
     def __truediv__(self, other: LuminousEfficacy) -> SurfaceTension: ...
     @overload
+    def __truediv__(self, other: LuminousEnergy) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: LuminousExposure) -> Proportion: ...
     @overload
     def __truediv__(self, other: Proportion) -> LuminousExposure: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> LuminousEnergy: ...
     @overload
     def __truediv__(self, other: SurfaceTension) -> LuminousEfficacy: ...
     @overload

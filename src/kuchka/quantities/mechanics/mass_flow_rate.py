@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
@@ -44,6 +45,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.velocity_squared import VelocitySquared
     from kuchka.quantities.mechanics.volumetric_flow_rate import VolumetricFlowRate
     from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.radiation.specific_activity import SpecificActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
@@ -63,11 +65,15 @@ class MassFlowRate(LinearQuantity):
     @overload
     def __mul__(self, other: Frequency) -> SurfaceTension: ...
     @overload
+    def __mul__(self, other: FrequencySquared) -> HeatFlux: ...
+    @overload
     def __mul__(self, other: KinematicViscosity) -> Energy: ...
     @overload
     def __mul__(self, other: Molality) -> MolarFlowRate: ...
     @overload
     def __mul__(self, other: Proportion) -> MassFlowRate: ...
+    @overload
+    def __mul__(self, other: SpecificActivity) -> FrequencySquared: ...
     @overload
     def __mul__(self, other: SpecificCharge) -> Current: ...
     @overload

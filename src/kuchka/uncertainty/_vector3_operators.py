@@ -73,6 +73,9 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.fuel import FuelConsumption
+    from kuchka.quantities.geometry.fuel import FuelEconomy
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.kinematics.acceleration import Acceleration
     from kuchka.quantities.kinematics.angular_acceleration import AngularAcceleration
@@ -81,6 +84,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_drift import FrequencyDrift
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
@@ -161,6 +166,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Acceleration],
         other: Uncertain[Frequency] | Frequency,
     ) -> UncertainVector3[Jerk]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Acceleration],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Snap]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Acceleration],
@@ -282,6 +292,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainVector3Operators[AngularVelocity],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[AngularJerk]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[AngularVelocity],
         other: Uncertain[Length] | Length,
     ) -> UncertainVector3[Velocity]: ...
     @overload
@@ -337,6 +352,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Current],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Current]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Current],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[CurrentDensity]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Current],
@@ -486,6 +506,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainVector3Operators[FirstMomentOfMass],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Force]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[FirstMomentOfMass],
         other: Uncertain[Jerk] | Jerk,
     ) -> UncertainVector3[Power]: ...
     @overload
@@ -550,6 +575,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Impulse],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Impulse]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Impulse],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Impulse],
@@ -672,6 +702,21 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Length],
         other: Uncertain[Frequency] | Frequency,
     ) -> UncertainVector3[Velocity]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FrequencyDrift] | FrequencyDrift,
+    ) -> UncertainVector3[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FuelConsumption] | FuelConsumption,
+    ) -> UncertainVector3[Volume]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Length], other: Uncertain[Jerk] | Jerk
@@ -860,6 +905,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __mul__(
         self: _UncertainVector3Operators[MagneticFluxDensity],
+        other: Uncertain[SpecificCurrent] | SpecificCurrent,
+    ) -> UncertainVector3[FrequencySquared]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[MagneticFluxDensity],
         other: Uncertain[Velocity] | Velocity,
     ) -> UncertainVector3[ElectricFieldStrength]: ...
     @overload
@@ -887,6 +937,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Momentum],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Momentum]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Momentum],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[DynamicViscosity]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Momentum],
@@ -1011,6 +1066,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Velocity],
         other: Uncertain[Frequency] | Frequency,
     ) -> UncertainVector3[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _UncertainVector3Operators[Velocity],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Jerk]: ...
     @overload
     def __mul__(
         self: _UncertainVector3Operators[Velocity], other: Uncertain[Impulse] | Impulse
@@ -1181,6 +1241,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Acceleration],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Snap]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Acceleration],
         other: Uncertain[Impulse] | Impulse,
     ) -> UncertainVector3[Power]: ...
     @overload
@@ -1299,6 +1364,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[AngularVelocity],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[AngularJerk]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[AngularVelocity],
         other: Uncertain[Length] | Length,
     ) -> UncertainVector3[Velocity]: ...
     @overload
@@ -1354,6 +1424,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Current],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Current]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Current],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[CurrentDensity]: ...
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Current],
@@ -1503,6 +1578,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[FirstMomentOfMass],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Force]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[FirstMomentOfMass],
         other: Uncertain[Jerk] | Jerk,
     ) -> UncertainVector3[Power]: ...
     @overload
@@ -1567,6 +1647,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Impulse],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Impulse]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Impulse],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[DynamicViscosity]: ...
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Impulse],
@@ -1689,6 +1774,21 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Length],
         other: Uncertain[Frequency] | Frequency,
     ) -> UncertainVector3[Velocity]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FrequencyDrift] | FrequencyDrift,
+    ) -> UncertainVector3[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FuelConsumption] | FuelConsumption,
+    ) -> UncertainVector3[Volume]: ...
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Length], other: Uncertain[Jerk] | Jerk
@@ -1877,6 +1977,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[MagneticFluxDensity],
+        other: Uncertain[SpecificCurrent] | SpecificCurrent,
+    ) -> UncertainVector3[FrequencySquared]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[MagneticFluxDensity],
         other: Uncertain[Velocity] | Velocity,
     ) -> UncertainVector3[ElectricFieldStrength]: ...
     @overload
@@ -1904,6 +2009,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Momentum],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Momentum]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Momentum],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[DynamicViscosity]: ...
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Momentum],
@@ -2028,6 +2138,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Velocity],
         other: Uncertain[Frequency] | Frequency,
     ) -> UncertainVector3[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _UncertainVector3Operators[Velocity],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Jerk]: ...
     @overload
     def __rmul__(
         self: _UncertainVector3Operators[Velocity], other: Uncertain[Impulse] | Impulse
@@ -2213,12 +2328,27 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Acceleration],
+        other: Uncertain[FrequencyDrift] | FrequencyDrift,
+    ) -> UncertainVector3[Length]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Acceleration],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Length]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Acceleration],
         other: Uncertain[Impulse] | Impulse,
     ) -> UncertainVector3[SpecificActivity]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Acceleration], other: Uncertain[Jerk] | Jerk
     ) -> UncertainVector3[Time]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Acceleration],
+        other: Uncertain[Length] | Length,
+    ) -> UncertainVector3[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Acceleration],
@@ -2280,6 +2410,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[AngularAcceleration],
+        other: Uncertain[AngularDisplacement] | AngularDisplacement,
+    ) -> UncertainVector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[AngularAcceleration],
         other: Uncertain[AngularJerk] | AngularJerk,
     ) -> UncertainVector3[Time]: ...
     @overload
@@ -2292,6 +2427,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[AngularAcceleration],
         other: Uncertain[Frequency] | Frequency,
     ) -> UncertainVector3[AngularVelocity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[AngularAcceleration],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[AngularDisplacement]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[AngularAcceleration],
@@ -2481,6 +2621,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[CurrentDensity],
+        other: Uncertain[Current] | Current,
+    ) -> UncertainVector3[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[CurrentDensity],
         other: Uncertain[CurrentDensity] | CurrentDensity,
     ) -> UncertainVector3[Proportion]: ...
     @overload
@@ -2503,6 +2648,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[CurrentDensity],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[CurrentDensity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[CurrentDensity],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[Current]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[CurrentDensity],
@@ -2673,12 +2823,22 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     ) -> UncertainVector3[Area]: ...
     @overload
     def __truediv__(
+        self: _UncertainVector3Operators[Force],
+        other: Uncertain[FirstMomentOfMass] | FirstMomentOfMass,
+    ) -> UncertainVector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _UncertainVector3Operators[Force], other: Uncertain[Force] | Force
     ) -> UncertainVector3[Proportion]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Force], other: Uncertain[Frequency] | Frequency
     ) -> UncertainVector3[Impulse]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Force],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Force],
@@ -2859,6 +3019,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     ) -> UncertainVector3[Acceleration]: ...
     @overload
     def __truediv__(
+        self: _UncertainVector3Operators[Jerk],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Velocity]: ...
+    @overload
+    def __truediv__(
         self: _UncertainVector3Operators[Jerk], other: Uncertain[Jerk] | Jerk
     ) -> UncertainVector3[Proportion]: ...
     @overload
@@ -2886,6 +3051,10 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     ) -> UncertainVector3[Snap]: ...
     @overload
     def __truediv__(
+        self: _UncertainVector3Operators[Jerk], other: Uncertain[Velocity] | Velocity
+    ) -> UncertainVector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _UncertainVector3Operators[Length],
         other: Uncertain[Acceleration] | Acceleration,
     ) -> UncertainVector3[TimeSquared]: ...
@@ -2906,6 +3075,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     ) -> UncertainVector3[Conductance]: ...
     @overload
     def __truediv__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[FuelEconomy] | FuelEconomy,
+    ) -> UncertainVector3[Volume]: ...
+    @overload
+    def __truediv__(
         self: _UncertainVector3Operators[Length], other: Uncertain[Jerk] | Jerk
     ) -> UncertainVector3[TimeCubed]: ...
     @overload
@@ -2922,6 +3096,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[Length],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[Length]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Length],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[Volume]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Length],
@@ -2954,6 +3133,10 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _UncertainVector3Operators[Length], other: Uncertain[Velocity] | Velocity
     ) -> UncertainVector3[Time]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Length], other: Uncertain[Volume] | Volume
+    ) -> UncertainVector3[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[MagneticFieldStrength],
@@ -3062,6 +3245,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[MagneticFluxDensity],
+        other: Uncertain[MagneticFlux] | MagneticFlux,
+    ) -> UncertainVector3[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[MagneticFluxDensity],
         other: Uncertain[MagneticFluxDensity] | MagneticFluxDensity,
     ) -> UncertainVector3[Proportion]: ...
     @overload
@@ -3074,6 +3262,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         self: _UncertainVector3Operators[MagneticFluxDensity],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[MagneticFluxDensity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[MagneticFluxDensity],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[MagneticFluxDensity],
@@ -3180,8 +3373,18 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     ) -> UncertainVector3[Mass]: ...
     @overload
     def __truediv__(
+        self: _UncertainVector3Operators[Snap],
+        other: Uncertain[Acceleration] | Acceleration,
+    ) -> UncertainVector3[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _UncertainVector3Operators[Snap], other: Uncertain[Frequency] | Frequency
     ) -> UncertainVector3[Jerk]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Snap],
+        other: Uncertain[FrequencySquared] | FrequencySquared,
+    ) -> UncertainVector3[Acceleration]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Snap], other: Uncertain[Jerk] | Jerk
@@ -3198,8 +3401,18 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[TemperatureGradient],
+        other: Uncertain[LengthTemperature] | LengthTemperature,
+    ) -> UncertainVector3[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[TemperatureGradient],
         other: Uncertain[Proportion] | Proportion,
     ) -> UncertainVector3[TemperatureGradient]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[TemperatureGradient],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[TemperatureGradient],
@@ -3277,6 +3490,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     ) -> UncertainVector3[Velocity]: ...
     @overload
     def __truediv__(
+        self: _UncertainVector3Operators[Velocity],
+        other: Uncertain[ReciprocalArea] | ReciprocalArea,
+    ) -> UncertainVector3[VolumetricFlowRate]: ...
+    @overload
+    def __truediv__(
         self: _UncertainVector3Operators[Velocity], other: Uncertain[Snap] | Snap
     ) -> UncertainVector3[TimeCubed]: ...
     @overload
@@ -3312,6 +3530,11 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     def __truediv__(
         self: _UncertainVector3Operators[Velocity], other: Uncertain[Volume] | Volume
     ) -> UncertainVector3[SurfaceActivity]: ...
+    @overload
+    def __truediv__(
+        self: _UncertainVector3Operators[Velocity],
+        other: Uncertain[VolumetricFlowRate] | VolumetricFlowRate,
+    ) -> UncertainVector3[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _UncertainVector3Operators[Voltage], other: Uncertain[Current] | Current

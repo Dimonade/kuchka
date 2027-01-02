@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
     from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.mechanics.energy import Energy
     from kuchka.quantities.mechanics.force import Force
     from kuchka.quantities.mechanics.power import Power
@@ -83,6 +84,8 @@ class VoltageSquared(LinearQuantity):
     def __mul__(self, other: Permittivity) -> Force: ...
     @overload
     def __mul__(self, other: Proportion) -> VoltageSquared: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> ElectricFieldStrengthSquared: ...
     @overload
     def __mul__(self, other: Numeric) -> VoltageSquared: ...
     @overload

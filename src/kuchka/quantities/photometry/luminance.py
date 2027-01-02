@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.luminous_intensity import LuminousIntensity
     from kuchka.quantities.photometry.illuminance import Illuminance
     from kuchka.quantities.proportion import Proportion
@@ -51,7 +52,11 @@ class Luminance(LinearQuantity):
     @overload
     def __truediv__(self, other: Luminance) -> Proportion: ...
     @overload
+    def __truediv__(self, other: LuminousIntensity) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: Proportion) -> Luminance: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> LuminousIntensity: ...
     @overload
     def __truediv__(self, other: Numeric) -> Luminance: ...
     @overload
