@@ -324,6 +324,14 @@ CUBIC_FOOT = UnitDef(
     aliases=powered("ft", 3),
     words=("cubic feet",),
 )
+IMPERIAL_GALLON = UnitDef(
+    "imperial_gallon",
+    "imp gal",
+    Decimal("0.00454609"),
+    VOLUME,
+    words=("imperial gallon",),
+)
+
 US_GALLON = UnitDef(
     "us_gallon",
     "US gal",
@@ -373,6 +381,38 @@ def CubicFoot(value: Numeric) -> Volume:
 
     """
     return Volume.of(value, CUBIC_FOOT)
+
+
+def ImperialGallon(value: Numeric) -> Volume:
+    """Construct a Volume from imperial gallons.
+
+    Parameters
+    ----------
+    value : Numeric
+        Magnitude in imperial gallons, of exactly 4.54609 L each.
+
+    Returns
+    -------
+    Volume
+        Volume represented in imperial gallons.
+
+    Examples
+    --------
+    A narrowboat with a 40 gallon diesel tank holds:
+
+    >>> from kuchka.units import LITRE
+    >>> ImperialGallon(40).to(LITRE)
+    181.8436 L
+
+    A pint is an eighth of an imperial gallon, so a cask of 9 gallons pours:
+
+    >>> from kuchka import Litre
+    >>> from kuchka import Ratio
+    >>> ImperialGallon(9) / Litre(0.56826125) == Ratio(72)
+    True
+
+    """
+    return Volume.of(value, IMPERIAL_GALLON)
 
 
 def UsGallon(value: Numeric) -> Volume:
@@ -567,6 +607,7 @@ VOLUME_UNITS: Mapping[str, Callable[[Numeric], Volume]] = unit_table(
         CUBIC_CENTIMETRE: CubicCentimetre,
         CUBIC_METRE: CubicMetre,
         CUBIC_FOOT: CubicFoot,
+        IMPERIAL_GALLON: ImperialGallon,
         US_GALLON: UsGallon,
         MICROLITRE: Microlitre,
         MILLILITRE: Millilitre,
@@ -593,6 +634,7 @@ __all__ = [
     "CUBIC_METRE",
     "CUBIC_MILLIMETER",
     "CUBIC_MILLIMETRE",
+    "IMPERIAL_GALLON",
     "KILOLITER",
     "KILOLITRE",
     "LITER",
@@ -611,6 +653,7 @@ __all__ = [
     "CubicMetre",
     "CubicMillimeter",
     "CubicMillimetre",
+    "ImperialGallon",
     "Kiloliter",
     "Kilolitre",
     "Liter",

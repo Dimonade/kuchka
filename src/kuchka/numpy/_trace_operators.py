@@ -88,6 +88,9 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.fuel import FuelConsumption
+    from kuchka.quantities.geometry.fuel import FuelEconomy
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.information.data import Data
     from kuchka.quantities.information.data_rate import DataRate
@@ -98,6 +101,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_drift import FrequencyDrift
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
@@ -210,6 +215,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Jerk]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Acceleration], other: FrequencySquared
+    ) -> Trace[Snap]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Acceleration], other: Impulse
     ) -> Trace[Power]: ...
     @overload
@@ -254,6 +263,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[ActivityConcentration], other: Volume
     ) -> Trace[Activity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ActivityConcentration], other: VolumetricFlowRate
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __mul__(
         self: _TraceOperators[AmountOfSubstance], other: Frequency
@@ -328,6 +341,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[AngularVelocity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[AngularDisplacement], other: FrequencySquared
+    ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[AngularDisplacement], other: Length
     ) -> Trace[Length]: ...
     @overload
@@ -388,6 +405,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[AngularVelocity], other: Frequency
     ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[AngularVelocity], other: FrequencySquared
+    ) -> Trace[AngularJerk]: ...
     @overload
     def __mul__(
         self: _TraceOperators[AngularVelocity], other: Length
@@ -564,6 +585,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(self: _TraceOperators[Charge], other: Proportion) -> Trace[Charge]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Charge], other: ReciprocalArea
+    ) -> Trace[SurfaceChargeDensity]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Charge], other: Resistance
     ) -> Trace[MagneticFlux]: ...
     @overload
@@ -640,6 +665,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[Current], other: Proportion
     ) -> Trace[Current]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Current], other: ReciprocalArea
+    ) -> Trace[CurrentDensity]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Current], other: Resistance
@@ -890,6 +919,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricalConductivity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[ElectricalConductivity], other: ResistancePerLength
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[ElectricalConductivity], other: Time
     ) -> Trace[Permittivity]: ...
     @overload
@@ -922,6 +955,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricalResistivity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[ElectricalResistivity], other: ReciprocalArea
+    ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[ElectricalResistivity], other: VolumeChargeDensity
     ) -> Trace[MagneticFluxDensity]: ...
     @overload
@@ -936,6 +973,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousEnergy]: ...
     @overload
     def __mul__(self: _TraceOperators[Energy], other: Proportion) -> Trace[Energy]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Energy], other: ReciprocalArea
+    ) -> Trace[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Energy], other: ReciprocalTemperature
@@ -1052,6 +1093,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Momentum]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[FirstMomentOfMass], other: FrequencySquared
+    ) -> Trace[Force]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[FirstMomentOfMass], other: Jerk
     ) -> Trace[Power]: ...
     @overload
@@ -1136,6 +1181,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(self: _TraceOperators[Frequency], other: Energy) -> Trace[Power]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Frequency], other: Frequency
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Frequency], other: HeatCapacity
     ) -> Trace[ThermalConductance]: ...
     @overload
@@ -1188,6 +1237,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Frequency], other: ReciprocalArea
+    ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Frequency], other: SpecificCharge
     ) -> Trace[SpecificCurrent]: ...
     @overload
@@ -1230,6 +1283,84 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[Frequency], other: Volume
     ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencyDrift], other: Length
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencyDrift], other: Proportion
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencyDrift], other: Time
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: Acceleration
+    ) -> Trace[Snap]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: AngularDisplacement
+    ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: AngularVelocity
+    ) -> Trace[AngularJerk]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: FirstMomentOfMass
+    ) -> Trace[Force]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: KinematicViscosity
+    ) -> Trace[SpecificPower]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: Length
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: Mass
+    ) -> Trace[SurfaceTension]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: MassFlowRate
+    ) -> Trace[HeatFlux]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: Proportion
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: Time
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: TimeCubed
+    ) -> Trace[Time]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: TimeFourthPower
+    ) -> Trace[TimeSquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FrequencySquared], other: Velocity
+    ) -> Trace[Jerk]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FuelConsumption], other: Length
+    ) -> Trace[Volume]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FuelConsumption], other: Proportion
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[FuelEconomy], other: Proportion
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __mul__(self: _TraceOperators[FuelEconomy], other: Volume) -> Trace[Length]: ...
     @overload
     def __mul__(
         self: _TraceOperators[HeatCapacity], other: EntitiesPerAmount
@@ -1328,6 +1459,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Impulse]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Impulse], other: ReciprocalArea
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Impulse], other: SpecificActivity
     ) -> Trace[Acceleration]: ...
     @overload
@@ -1394,6 +1529,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Force]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[KinematicViscosity], other: FrequencySquared
+    ) -> Trace[SpecificPower]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[KinematicViscosity], other: Length
     ) -> Trace[VolumetricFlowRate]: ...
     @overload
@@ -1416,6 +1555,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[KinematicViscosity], other: Proportion
     ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[KinematicViscosity], other: ReciprocalArea
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[KinematicViscosity], other: SurfaceActivity
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __mul__(
         self: _TraceOperators[KinematicViscosity], other: SurfaceChargeDensity
@@ -1488,6 +1635,18 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(self: _TraceOperators[Length], other: Force) -> Trace[Energy]: ...
     @overload
     def __mul__(self: _TraceOperators[Length], other: Frequency) -> Trace[Velocity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Length], other: FrequencyDrift
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Length], other: FrequencySquared
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Length], other: FuelConsumption
+    ) -> Trace[Volume]: ...
     @overload
     def __mul__(self: _TraceOperators[Length], other: Jerk) -> Trace[SpecificPower]: ...
     @overload
@@ -1564,6 +1723,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LengthTemperature]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[LengthTemperature], other: ReciprocalArea
+    ) -> Trace[TemperatureGradient]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[LengthTemperature], other: ReciprocalTemperature
     ) -> Trace[Length]: ...
     @overload
@@ -1594,6 +1757,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[LinearChargeDensity], other: Proportion
     ) -> Trace[LinearChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[LinearChargeDensity], other: ReciprocalArea
+    ) -> Trace[VolumeChargeDensity]: ...
     @overload
     def __mul__(
         self: _TraceOperators[LinearChargeDensity], other: ResistancePerLength
@@ -1648,6 +1815,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousEnergy]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[LuminousEnergy], other: ReciprocalArea
+    ) -> Trace[LuminousExposure]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[LuminousEnergy], other: SurfaceActivity
     ) -> Trace[Illuminance]: ...
     @overload
@@ -1672,12 +1843,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousFlux]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[LuminousFlux], other: ReciprocalArea
+    ) -> Trace[Illuminance]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[LuminousFlux], other: Time
     ) -> Trace[LuminousEnergy]: ...
     @overload
     def __mul__(
         self: _TraceOperators[LuminousIntensity], other: Proportion
     ) -> Trace[LuminousIntensity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[LuminousIntensity], other: ReciprocalArea
+    ) -> Trace[Luminance]: ...
     @overload
     def __mul__(
         self: _TraceOperators[LuminousIntensity], other: SolidAngle
@@ -1748,6 +1927,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MagneticFlux]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[MagneticFlux], other: ReciprocalArea
+    ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[MagneticFlux], other: SpecificCharge
     ) -> Trace[KinematicViscosity]: ...
     @overload
@@ -1800,6 +1983,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[MagneticFluxDensity], other: SpecificCurrent
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[MagneticFluxDensity], other: Velocity
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
@@ -1818,6 +2005,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[Mass], other: Frequency
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Mass], other: FrequencySquared
+    ) -> Trace[SurfaceTension]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Mass], other: Length
@@ -1866,6 +2057,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceTension]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[MassFlowRate], other: FrequencySquared
+    ) -> Trace[HeatFlux]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[MassFlowRate], other: KinematicViscosity
     ) -> Trace[Energy]: ...
     @overload
@@ -1876,6 +2071,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[MassFlowRate], other: Proportion
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[MassFlowRate], other: SpecificActivity
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __mul__(
         self: _TraceOperators[MassFlowRate], other: SpecificCharge
@@ -2134,6 +2333,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Momentum]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Momentum], other: ReciprocalArea
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Momentum], other: SpecificActivity
     ) -> Trace[Acceleration]: ...
     @overload
@@ -2216,6 +2419,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousFlux]: ...
     @overload
     def __mul__(self: _TraceOperators[Power], other: Proportion) -> Trace[Power]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Power], other: ReciprocalArea
+    ) -> Trace[HeatFlux]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Power], other: ReciprocalTemperature
@@ -2422,6 +2629,22 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Proportion], other: FrequencyDrift
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Proportion], other: FrequencySquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Proportion], other: FuelConsumption
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Proportion], other: FuelEconomy
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Proportion], other: HeatCapacity
     ) -> Trace[HeatCapacity]: ...
     @overload
@@ -2582,6 +2805,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ReactivePower]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Proportion], other: ReciprocalArea
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Proportion], other: ReciprocalTemperature
     ) -> Trace[ReciprocalTemperature]: ...
     @overload
@@ -2720,6 +2947,90 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ReactivePower]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Charge
+    ) -> Trace[SurfaceChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Current
+    ) -> Trace[CurrentDensity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: ElectricalResistivity
+    ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Energy
+    ) -> Trace[SurfaceTension]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Frequency
+    ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Impulse
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: KinematicViscosity
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: LengthTemperature
+    ) -> Trace[TemperatureGradient]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: LinearChargeDensity
+    ) -> Trace[VolumeChargeDensity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousEnergy
+    ) -> Trace[LuminousExposure]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousFlux
+    ) -> Trace[Illuminance]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousIntensity
+    ) -> Trace[Luminance]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: MagneticFlux
+    ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Momentum
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Power
+    ) -> Trace[HeatFlux]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Proportion
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: SpecificEnergy
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: VelocitySquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: VoltageSquared
+    ) -> Trace[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: Volume
+    ) -> Trace[Length]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[ReciprocalArea], other: VolumetricFlowRate
+    ) -> Trace[Velocity]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[ReciprocalTemperature], other: Energy
     ) -> Trace[HeatCapacity]: ...
     @overload
@@ -2804,6 +3115,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[ResistancePerLength], other: ElectricalConductivity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[ResistancePerLength], other: Length
     ) -> Trace[Resistance]: ...
     @overload
@@ -2882,6 +3197,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Activity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[SpecificActivity], other: MassFlowRate
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[SpecificActivity], other: Momentum
     ) -> Trace[Acceleration]: ...
     @overload
@@ -2934,6 +3253,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Jerk]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[SpecificCurrent], other: MagneticFluxDensity
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[SpecificCurrent], other: Mass
     ) -> Trace[Current]: ...
     @overload
@@ -2972,6 +3295,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[SpecificEnergy], other: Proportion
     ) -> Trace[SpecificEnergy]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[SpecificEnergy], other: ReciprocalArea
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __mul__(
         self: _TraceOperators[SpecificEnergy], other: ReciprocalTemperature
@@ -3066,12 +3393,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[SurfaceActivity], other: KinematicViscosity
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[SurfaceActivity], other: LuminousEnergy
     ) -> Trace[Illuminance]: ...
     @overload
     def __mul__(
         self: _TraceOperators[SurfaceActivity], other: Proportion
     ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[SurfaceActivity], other: Time
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __mul__(
         self: _TraceOperators[SurfaceActivity], other: Volume
@@ -3295,6 +3630,14 @@ class _TraceOperators(Generic[_LinearT]):
     @overload
     def __mul__(self: _TraceOperators[Time], other: Force) -> Trace[Impulse]: ...
     @overload
+    def __mul__(
+        self: _TraceOperators[Time], other: FrequencyDrift
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Time], other: FrequencySquared
+    ) -> Trace[Frequency]: ...
+    @overload
     def __mul__(self: _TraceOperators[Time], other: HeatFlux) -> Trace[Fluence]: ...
     @overload
     def __mul__(
@@ -3368,6 +3711,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[Time], other: SurfaceActivity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Time], other: SurfaceTension
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -3409,6 +3756,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[TimeCubed], other: Frequency
     ) -> Trace[TimeSquared]: ...
     @overload
+    def __mul__(
+        self: _TraceOperators[TimeCubed], other: FrequencySquared
+    ) -> Trace[Time]: ...
+    @overload
     def __mul__(self: _TraceOperators[TimeCubed], other: HeatFlux) -> Trace[Mass]: ...
     @overload
     def __mul__(self: _TraceOperators[TimeCubed], other: Jerk) -> Trace[Length]: ...
@@ -3430,6 +3781,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[TimeFourthPower], other: Frequency
     ) -> Trace[TimeCubed]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[TimeFourthPower], other: FrequencySquared
+    ) -> Trace[TimeSquared]: ...
     @overload
     def __mul__(
         self: _TraceOperators[TimeFourthPower], other: Proportion
@@ -3537,6 +3892,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[Velocity], other: Frequency
     ) -> Trace[Acceleration]: ...
     @overload
+    def __mul__(
+        self: _TraceOperators[Velocity], other: FrequencySquared
+    ) -> Trace[Jerk]: ...
+    @overload
     def __mul__(self: _TraceOperators[Velocity], other: Impulse) -> Trace[Energy]: ...
     @overload
     def __mul__(
@@ -3622,6 +3981,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[VelocitySquared]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[VelocitySquared], other: ReciprocalArea
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[VelocitySquared], other: ReciprocalTemperature
     ) -> Trace[SpecificHeatCapacity]: ...
     @overload
@@ -3700,6 +4063,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[VoltageSquared]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[VoltageSquared], other: ReciprocalArea
+    ) -> Trace[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[Volume], other: ActivityConcentration
     ) -> Trace[Activity]: ...
     @overload
@@ -3717,6 +4084,8 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[Volume], other: Frequency
     ) -> Trace[VolumetricFlowRate]: ...
     @overload
+    def __mul__(self: _TraceOperators[Volume], other: FuelEconomy) -> Trace[Length]: ...
+    @overload
     def __mul__(
         self: _TraceOperators[Volume], other: MolarConcentration
     ) -> Trace[AmountOfSubstance]: ...
@@ -3724,6 +4093,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(self: _TraceOperators[Volume], other: Pressure) -> Trace[Energy]: ...
     @overload
     def __mul__(self: _TraceOperators[Volume], other: Proportion) -> Trace[Volume]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[Volume], other: ReciprocalArea
+    ) -> Trace[Length]: ...
     @overload
     def __mul__(
         self: _TraceOperators[Volume], other: SurfaceActivity
@@ -3774,6 +4147,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Current]: ...
     @overload
     def __mul__(
+        self: _TraceOperators[VolumetricFlowRate], other: ActivityConcentration
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __mul__(
         self: _TraceOperators[VolumetricFlowRate], other: Density
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -3796,6 +4173,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __mul__(
         self: _TraceOperators[VolumetricFlowRate], other: Proportion
     ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __mul__(
+        self: _TraceOperators[VolumetricFlowRate], other: ReciprocalArea
+    ) -> Trace[Velocity]: ...
     @overload
     def __mul__(
         self: _TraceOperators[VolumetricFlowRate], other: SurfaceActivity
@@ -3825,6 +4206,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __pow__(
         self: _TraceOperators[ElectricFieldStrength], exponent: Literal[2]
     ) -> Trace[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __pow__(
+        self: _TraceOperators[Frequency], exponent: Literal[2]
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __pow__(self: _TraceOperators[Length], exponent: Literal[2]) -> Trace[Area]: ...
     @overload
@@ -3896,6 +4281,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Jerk]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Acceleration], other: FrequencySquared
+    ) -> Trace[Snap]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Acceleration], other: Impulse
     ) -> Trace[Power]: ...
     @overload
@@ -3940,6 +4329,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[ActivityConcentration], other: Volume
     ) -> Trace[Activity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ActivityConcentration], other: VolumetricFlowRate
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[AmountOfSubstance], other: Frequency
@@ -4014,6 +4407,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[AngularVelocity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[AngularDisplacement], other: FrequencySquared
+    ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[AngularDisplacement], other: Length
     ) -> Trace[Length]: ...
     @overload
@@ -4074,6 +4471,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[AngularVelocity], other: Frequency
     ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[AngularVelocity], other: FrequencySquared
+    ) -> Trace[AngularJerk]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[AngularVelocity], other: Length
@@ -4252,6 +4653,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(self: _TraceOperators[Charge], other: Proportion) -> Trace[Charge]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Charge], other: ReciprocalArea
+    ) -> Trace[SurfaceChargeDensity]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Charge], other: Resistance
     ) -> Trace[MagneticFlux]: ...
     @overload
@@ -4328,6 +4733,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[Current], other: Proportion
     ) -> Trace[Current]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Current], other: ReciprocalArea
+    ) -> Trace[CurrentDensity]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Current], other: Resistance
@@ -4578,6 +4987,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricalConductivity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[ElectricalConductivity], other: ResistancePerLength
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[ElectricalConductivity], other: Time
     ) -> Trace[Permittivity]: ...
     @overload
@@ -4610,6 +5023,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricalResistivity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[ElectricalResistivity], other: ReciprocalArea
+    ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[ElectricalResistivity], other: VolumeChargeDensity
     ) -> Trace[MagneticFluxDensity]: ...
     @overload
@@ -4624,6 +5041,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousEnergy]: ...
     @overload
     def __rmul__(self: _TraceOperators[Energy], other: Proportion) -> Trace[Energy]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Energy], other: ReciprocalArea
+    ) -> Trace[SurfaceTension]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Energy], other: ReciprocalTemperature
@@ -4740,6 +5161,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Momentum]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[FirstMomentOfMass], other: FrequencySquared
+    ) -> Trace[Force]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[FirstMomentOfMass], other: Jerk
     ) -> Trace[Power]: ...
     @overload
@@ -4824,6 +5249,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(self: _TraceOperators[Frequency], other: Energy) -> Trace[Power]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Frequency], other: Frequency
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Frequency], other: HeatCapacity
     ) -> Trace[ThermalConductance]: ...
     @overload
@@ -4878,6 +5307,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Frequency], other: ReciprocalArea
+    ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Frequency], other: SpecificCharge
     ) -> Trace[SpecificCurrent]: ...
     @overload
@@ -4920,6 +5353,86 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[Frequency], other: Volume
     ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencyDrift], other: Length
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencyDrift], other: Proportion
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencyDrift], other: Time
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: Acceleration
+    ) -> Trace[Snap]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: AngularDisplacement
+    ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: AngularVelocity
+    ) -> Trace[AngularJerk]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: FirstMomentOfMass
+    ) -> Trace[Force]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: KinematicViscosity
+    ) -> Trace[SpecificPower]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: Length
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: Mass
+    ) -> Trace[SurfaceTension]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: MassFlowRate
+    ) -> Trace[HeatFlux]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: Proportion
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: Time
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: TimeCubed
+    ) -> Trace[Time]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: TimeFourthPower
+    ) -> Trace[TimeSquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FrequencySquared], other: Velocity
+    ) -> Trace[Jerk]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FuelConsumption], other: Length
+    ) -> Trace[Volume]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FuelConsumption], other: Proportion
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FuelEconomy], other: Proportion
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[FuelEconomy], other: Volume
+    ) -> Trace[Length]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[HeatCapacity], other: EntitiesPerAmount
@@ -5018,6 +5531,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Impulse]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Impulse], other: ReciprocalArea
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Impulse], other: SpecificActivity
     ) -> Trace[Acceleration]: ...
     @overload
@@ -5088,6 +5605,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Force]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[KinematicViscosity], other: FrequencySquared
+    ) -> Trace[SpecificPower]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[KinematicViscosity], other: Length
     ) -> Trace[VolumetricFlowRate]: ...
     @overload
@@ -5110,6 +5631,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[KinematicViscosity], other: Proportion
     ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[KinematicViscosity], other: ReciprocalArea
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[KinematicViscosity], other: SurfaceActivity
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[KinematicViscosity], other: SurfaceChargeDensity
@@ -5184,6 +5713,18 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[Length], other: Frequency
     ) -> Trace[Velocity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Length], other: FrequencyDrift
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Length], other: FrequencySquared
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Length], other: FuelConsumption
+    ) -> Trace[Volume]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Length], other: Jerk
@@ -5262,6 +5803,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LengthTemperature]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[LengthTemperature], other: ReciprocalArea
+    ) -> Trace[TemperatureGradient]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[LengthTemperature], other: ReciprocalTemperature
     ) -> Trace[Length]: ...
     @overload
@@ -5292,6 +5837,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[LinearChargeDensity], other: Proportion
     ) -> Trace[LinearChargeDensity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[LinearChargeDensity], other: ReciprocalArea
+    ) -> Trace[VolumeChargeDensity]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[LinearChargeDensity], other: ResistancePerLength
@@ -5346,6 +5895,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousEnergy]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[LuminousEnergy], other: ReciprocalArea
+    ) -> Trace[LuminousExposure]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[LuminousEnergy], other: SurfaceActivity
     ) -> Trace[Illuminance]: ...
     @overload
@@ -5370,12 +5923,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousFlux]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[LuminousFlux], other: ReciprocalArea
+    ) -> Trace[Illuminance]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[LuminousFlux], other: Time
     ) -> Trace[LuminousEnergy]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[LuminousIntensity], other: Proportion
     ) -> Trace[LuminousIntensity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[LuminousIntensity], other: ReciprocalArea
+    ) -> Trace[Luminance]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[LuminousIntensity], other: SolidAngle
@@ -5446,6 +6007,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MagneticFlux]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[MagneticFlux], other: ReciprocalArea
+    ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[MagneticFlux], other: SpecificCharge
     ) -> Trace[KinematicViscosity]: ...
     @overload
@@ -5498,6 +6063,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[MagneticFluxDensity], other: SpecificCurrent
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[MagneticFluxDensity], other: Velocity
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
@@ -5518,6 +6087,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[Mass], other: Frequency
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Mass], other: FrequencySquared
+    ) -> Trace[SurfaceTension]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Mass], other: Length
@@ -5566,6 +6139,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceTension]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[MassFlowRate], other: FrequencySquared
+    ) -> Trace[HeatFlux]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[MassFlowRate], other: KinematicViscosity
     ) -> Trace[Energy]: ...
     @overload
@@ -5576,6 +6153,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[MassFlowRate], other: Proportion
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[MassFlowRate], other: SpecificActivity
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[MassFlowRate], other: SpecificCharge
@@ -5834,6 +6415,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Momentum]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Momentum], other: ReciprocalArea
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Momentum], other: SpecificActivity
     ) -> Trace[Acceleration]: ...
     @overload
@@ -5916,6 +6501,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[LuminousFlux]: ...
     @overload
     def __rmul__(self: _TraceOperators[Power], other: Proportion) -> Trace[Power]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Power], other: ReciprocalArea
+    ) -> Trace[HeatFlux]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Power], other: ReciprocalTemperature
@@ -6122,6 +6711,22 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Proportion], other: FrequencyDrift
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Proportion], other: FrequencySquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Proportion], other: FuelConsumption
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Proportion], other: FuelEconomy
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Proportion], other: HeatCapacity
     ) -> Trace[HeatCapacity]: ...
     @overload
@@ -6282,6 +6887,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ReactivePower]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Proportion], other: ReciprocalArea
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Proportion], other: ReciprocalTemperature
     ) -> Trace[ReciprocalTemperature]: ...
     @overload
@@ -6420,6 +7029,90 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ReactivePower]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Charge
+    ) -> Trace[SurfaceChargeDensity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Current
+    ) -> Trace[CurrentDensity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: ElectricalResistivity
+    ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Energy
+    ) -> Trace[SurfaceTension]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Frequency
+    ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Impulse
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: KinematicViscosity
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: LengthTemperature
+    ) -> Trace[TemperatureGradient]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: LinearChargeDensity
+    ) -> Trace[VolumeChargeDensity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousEnergy
+    ) -> Trace[LuminousExposure]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousFlux
+    ) -> Trace[Illuminance]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousIntensity
+    ) -> Trace[Luminance]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: MagneticFlux
+    ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Momentum
+    ) -> Trace[DynamicViscosity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Power
+    ) -> Trace[HeatFlux]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Proportion
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: SpecificEnergy
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: VelocitySquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: VoltageSquared
+    ) -> Trace[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: Volume
+    ) -> Trace[Length]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[ReciprocalArea], other: VolumetricFlowRate
+    ) -> Trace[Velocity]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[ReciprocalTemperature], other: Energy
     ) -> Trace[HeatCapacity]: ...
     @overload
@@ -6504,6 +7197,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[ResistancePerLength], other: ElectricalConductivity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[ResistancePerLength], other: Length
     ) -> Trace[Resistance]: ...
     @overload
@@ -6582,6 +7279,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Activity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[SpecificActivity], other: MassFlowRate
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[SpecificActivity], other: Momentum
     ) -> Trace[Acceleration]: ...
     @overload
@@ -6634,6 +7335,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Jerk]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[SpecificCurrent], other: MagneticFluxDensity
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[SpecificCurrent], other: Mass
     ) -> Trace[Current]: ...
     @overload
@@ -6672,6 +7377,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[SpecificEnergy], other: Proportion
     ) -> Trace[SpecificEnergy]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[SpecificEnergy], other: ReciprocalArea
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[SpecificEnergy], other: ReciprocalTemperature
@@ -6766,12 +7475,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[SurfaceActivity], other: KinematicViscosity
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[SurfaceActivity], other: LuminousEnergy
     ) -> Trace[Illuminance]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[SurfaceActivity], other: Proportion
     ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[SurfaceActivity], other: Time
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[SurfaceActivity], other: Volume
@@ -6995,6 +7712,14 @@ class _TraceOperators(Generic[_LinearT]):
     @overload
     def __rmul__(self: _TraceOperators[Time], other: Force) -> Trace[Impulse]: ...
     @overload
+    def __rmul__(
+        self: _TraceOperators[Time], other: FrequencyDrift
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Time], other: FrequencySquared
+    ) -> Trace[Frequency]: ...
+    @overload
     def __rmul__(self: _TraceOperators[Time], other: HeatFlux) -> Trace[Fluence]: ...
     @overload
     def __rmul__(
@@ -7068,6 +7793,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Time], other: SurfaceActivity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Time], other: SurfaceTension
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -7111,6 +7840,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[TimeCubed], other: Frequency
     ) -> Trace[TimeSquared]: ...
     @overload
+    def __rmul__(
+        self: _TraceOperators[TimeCubed], other: FrequencySquared
+    ) -> Trace[Time]: ...
+    @overload
     def __rmul__(self: _TraceOperators[TimeCubed], other: HeatFlux) -> Trace[Mass]: ...
     @overload
     def __rmul__(self: _TraceOperators[TimeCubed], other: Jerk) -> Trace[Length]: ...
@@ -7132,6 +7865,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[TimeFourthPower], other: Frequency
     ) -> Trace[TimeCubed]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[TimeFourthPower], other: FrequencySquared
+    ) -> Trace[TimeSquared]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[TimeFourthPower], other: Proportion
@@ -7241,6 +7978,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[Velocity], other: Frequency
     ) -> Trace[Acceleration]: ...
     @overload
+    def __rmul__(
+        self: _TraceOperators[Velocity], other: FrequencySquared
+    ) -> Trace[Jerk]: ...
+    @overload
     def __rmul__(self: _TraceOperators[Velocity], other: Impulse) -> Trace[Energy]: ...
     @overload
     def __rmul__(
@@ -7326,6 +8067,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[VelocitySquared]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[VelocitySquared], other: ReciprocalArea
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[VelocitySquared], other: ReciprocalTemperature
     ) -> Trace[SpecificHeatCapacity]: ...
     @overload
@@ -7406,6 +8151,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[VoltageSquared]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[VoltageSquared], other: ReciprocalArea
+    ) -> Trace[ElectricFieldStrengthSquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Volume], other: ActivityConcentration
     ) -> Trace[Activity]: ...
     @overload
@@ -7424,12 +8173,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[VolumetricFlowRate]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[Volume], other: FuelEconomy
+    ) -> Trace[Length]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[Volume], other: MolarConcentration
     ) -> Trace[AmountOfSubstance]: ...
     @overload
     def __rmul__(self: _TraceOperators[Volume], other: Pressure) -> Trace[Energy]: ...
     @overload
     def __rmul__(self: _TraceOperators[Volume], other: Proportion) -> Trace[Volume]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[Volume], other: ReciprocalArea
+    ) -> Trace[Length]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[Volume], other: SurfaceActivity
@@ -7480,6 +8237,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Current]: ...
     @overload
     def __rmul__(
+        self: _TraceOperators[VolumetricFlowRate], other: ActivityConcentration
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rmul__(
         self: _TraceOperators[VolumetricFlowRate], other: Density
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -7502,6 +8263,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rmul__(
         self: _TraceOperators[VolumetricFlowRate], other: Proportion
     ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __rmul__(
+        self: _TraceOperators[VolumetricFlowRate], other: ReciprocalArea
+    ) -> Trace[Velocity]: ...
     @overload
     def __rmul__(
         self: _TraceOperators[VolumetricFlowRate], other: SurfaceActivity
@@ -7557,6 +8322,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TimeSquared]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Acceleration], other: Snap
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Acceleration], other: SpecificEnergy
     ) -> Trace[Length]: ...
     @overload
@@ -7587,6 +8356,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[ActivityConcentration], other: Frequency
     ) -> Trace[Volume]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ActivityConcentration], other: FrequencySquared
+    ) -> Trace[VolumetricFlowRate]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[ActivityConcentration], other: SurfaceActivity
@@ -7661,6 +8434,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MomentOfInertia]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[AngularDisplacement], other: AngularAcceleration
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[AngularDisplacement], other: AngularDisplacement
     ) -> Trace[Proportion]: ...
     @overload
@@ -7727,6 +8504,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[AngularVelocity], other: AngularDisplacement
     ) -> Trace[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[AngularVelocity], other: AngularJerk
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[AngularVelocity], other: AngularMomentum
@@ -7845,6 +8626,18 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(self: _TraceOperators[Area], other: Power) -> Trace[HeatFlux]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Area], other: Proportion
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Area], other: SpecificEnergy
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Area], other: VelocitySquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Area], other: VoltageSquared
     ) -> Trace[ElectricFieldStrengthSquared]: ...
     @overload
@@ -7931,6 +8724,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SpecificActivity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Charge], other: SurfaceChargeDensity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Conductance], other: Capacitance
     ) -> Trace[Time]: ...
     @overload
@@ -7983,6 +8780,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Current], other: Current
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Current], other: CurrentDensity
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Current], other: CurrentSquared
@@ -8281,6 +9082,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricalResistivity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[ElectricalConductivity], other: ReciprocalArea
+    ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[ElectricalConductivity], other: VolumeChargeDensity
     ) -> Trace[MagneticFluxDensity]: ...
     @overload
@@ -8307,6 +9112,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[ElectricalResistivity], other: Proportion
     ) -> Trace[ElectricalConductivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ElectricalResistivity], other: ResistancePerLength
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[ElectricalResistivity], other: Time
@@ -8343,6 +9152,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Energy], other: SpecificPower
     ) -> Trace[SpecificActivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Energy], other: SurfaceTension
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[EnergyDensity], other: DynamicViscosity
@@ -8461,6 +9274,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[FirstMomentOfMass], other: Force
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[FirstMomentOfMass], other: Impulse
     ) -> Trace[Frequency]: ...
     @overload
@@ -8489,6 +9306,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(self: _TraceOperators[Force], other: Energy) -> Trace[Length]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Force], other: EnergyDensity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Force], other: FirstMomentOfMass
     ) -> Trace[TimeSquared]: ...
     @overload
@@ -8505,6 +9326,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(self: _TraceOperators[Force], other: Momentum) -> Trace[Time]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Force], other: Power) -> Trace[Velocity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Force], other: Pressure
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Force], other: Torque) -> Trace[Length]: ...
     @overload
@@ -8555,6 +9380,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Frequency], other: Frequency
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Frequency], other: FrequencySquared
+    ) -> Trace[Frequency]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Frequency], other: HeatFlux
@@ -8635,6 +9464,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Frequency], other: SurfaceActivity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Frequency], other: SurfaceTension
     ) -> Trace[MassFlowRate]: ...
     @overload
@@ -8673,6 +9506,106 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Frequency], other: VolumetricFlowRate
     ) -> Trace[Volume]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencyDrift], other: Acceleration
+    ) -> Trace[Length]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencyDrift], other: Frequency
+    ) -> Trace[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencyDrift], other: FrequencyDrift
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Acceleration
+    ) -> Trace[Length]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: AngularAcceleration
+    ) -> Trace[AngularDisplacement]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: AngularJerk
+    ) -> Trace[AngularVelocity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Force
+    ) -> Trace[FirstMomentOfMass]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Frequency
+    ) -> Trace[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: FrequencySquared
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: HeatFlux
+    ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Jerk
+    ) -> Trace[Velocity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Proportion
+    ) -> Trace[TimeSquared]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Snap
+    ) -> Trace[Acceleration]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: SpecificEnergy
+    ) -> Trace[Area]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: SpecificPower
+    ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: SurfaceTension
+    ) -> Trace[Mass]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Time
+    ) -> Trace[TimeCubed]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: TimeSquared
+    ) -> Trace[TimeFourthPower]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: VelocitySquared
+    ) -> Trace[Area]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelConsumption], other: FuelConsumption
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelConsumption], other: Proportion
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelConsumption], other: Volume
+    ) -> Trace[Length]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelEconomy], other: FuelEconomy
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelEconomy], other: Length
+    ) -> Trace[Volume]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelEconomy], other: Proportion
+    ) -> Trace[FuelConsumption]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[HeatCapacity], other: Energy
@@ -8771,6 +9704,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Impulse], other: Acceleration
     ) -> Trace[SpecificActivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Impulse], other: DynamicViscosity
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Impulse], other: Energy
@@ -8885,6 +9822,14 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[KinematicViscosity], other: Frequency
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[KinematicViscosity], other: FrequencySquared
+    ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[KinematicViscosity], other: KinematicViscosity
     ) -> Trace[Proportion]: ...
     @overload
@@ -8905,6 +9850,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[KinematicViscosity], other: SpecificPower
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[KinematicViscosity], other: VelocitySquared
     ) -> Trace[Frequency]: ...
     @overload
@@ -8915,6 +9864,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[KinematicViscosity], other: VolumetricFlowRate
     ) -> Trace[Length]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Length], other: Acceleration
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Length], other: Area) -> Trace[Length]: ...
     @overload
@@ -9053,6 +10006,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ThermalConductivity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[LengthTemperature], other: TemperatureGradient
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[LinearChargeDensity], other: Charge
     ) -> Trace[Length]: ...
     @overload
@@ -9097,6 +10054,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[LinearChargeDensity], other: VolumeChargeDensity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Luminance], other: Illuminance
     ) -> Trace[SolidAngle]: ...
     @overload
@@ -9137,6 +10098,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[LuminousEnergy], other: LuminousExposure
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[LuminousEnergy], other: LuminousFlux
     ) -> Trace[Frequency]: ...
     @overload
@@ -9157,12 +10122,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[KinematicViscosity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[LuminousFlux], other: Illuminance
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[LuminousFlux], other: LuminousEnergy
     ) -> Trace[Time]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[LuminousFlux], other: LuminousFlux
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[LuminousIntensity], other: Luminance
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[LuminousIntensity], other: LuminousFlux
@@ -9245,6 +10218,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[MagneticFlux], other: MagneticFluxDensity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[MagneticFlux], other: MassFlowRate
     ) -> Trace[SurfaceChargeDensity]: ...
     @overload
@@ -9283,6 +10260,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[MagneticFluxDensity], other: Frequency
     ) -> Trace[SpecificCharge]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[MagneticFluxDensity], other: FrequencySquared
+    ) -> Trace[SpecificCurrent]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[MagneticFluxDensity], other: MagneticFlux
@@ -9387,6 +10368,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SpecificPower]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Mass], other: SurfaceTension
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[MassFlowRate], other: Current
     ) -> Trace[SpecificCharge]: ...
     @overload
@@ -9397,6 +10382,14 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[MassFlowRate], other: Force
     ) -> Trace[Velocity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[MassFlowRate], other: FrequencySquared
+    ) -> Trace[SpecificActivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[MassFlowRate], other: HeatFlux
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[MassFlowRate], other: Impulse
@@ -9683,6 +10676,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SpecificActivity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Momentum], other: DynamicViscosity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Momentum], other: Energy
     ) -> Trace[Velocity]: ...
     @overload
@@ -9791,6 +10788,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Conductance]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Power], other: Energy) -> Trace[Time]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Power], other: HeatFlux
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Power], other: LuminousFlux
@@ -10015,6 +11016,22 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Proportion], other: FrequencyDrift
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Proportion], other: FrequencySquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Proportion], other: FuelConsumption
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Proportion], other: FuelEconomy
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Proportion], other: HeatCapacity
     ) -> Trace[HeatCapacity]: ...
     @overload
@@ -10179,6 +11196,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ReactivePower]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Proportion], other: ReciprocalArea
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Proportion], other: ReciprocalTemperature
     ) -> Trace[ReciprocalTemperature]: ...
     @overload
@@ -10323,6 +11344,86 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: CurrentDensity
+    ) -> Trace[Current]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: ElectricFieldStrengthSquared
+    ) -> Trace[VoltageSquared]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: EnergyDensity
+    ) -> Trace[Force]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Frequency
+    ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: HeatFlux
+    ) -> Trace[Power]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Illuminance
+    ) -> Trace[LuminousFlux]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Length
+    ) -> Trace[Volume]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Luminance
+    ) -> Trace[LuminousIntensity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: LuminousExposure
+    ) -> Trace[LuminousEnergy]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: MagneticFluxDensity
+    ) -> Trace[MagneticFlux]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Pressure
+    ) -> Trace[Force]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Proportion
+    ) -> Trace[Area]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: ReciprocalArea
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: ResistancePerLength
+    ) -> Trace[ElectricalResistivity]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: SurfaceActivity
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: SurfaceChargeDensity
+    ) -> Trace[Charge]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: SurfaceTension
+    ) -> Trace[Energy]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: TemperatureGradient
+    ) -> Trace[LengthTemperature]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Velocity
+    ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: VolumeChargeDensity
+    ) -> Trace[LinearChargeDensity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[ReciprocalTemperature], other: Frequency
     ) -> Trace[HeatingRate]: ...
     @overload
@@ -10415,6 +11516,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Time]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[ResistancePerLength], other: ReciprocalArea
+    ) -> Trace[ElectricalConductivity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[ResistancePerLength], other: Resistance
     ) -> Trace[Length]: ...
     @overload
@@ -10477,6 +11582,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[SpecificActivity], other: Frequency
     ) -> Trace[Mass]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[SpecificActivity], other: FrequencySquared
+    ) -> Trace[MassFlowRate]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[SpecificActivity], other: Jerk
@@ -10551,6 +11660,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Mass]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[SpecificCurrent], other: FrequencySquared
+    ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[SpecificCurrent], other: Jerk
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
@@ -10585,6 +11698,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[SpecificEnergy], other: EnergyDensity
     ) -> Trace[Density]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[SpecificEnergy], other: FrequencySquared
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[SpecificEnergy], other: KinematicViscosity
@@ -10711,12 +11828,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Area]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[SurfaceActivity], other: FrequencySquared
+    ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[SurfaceActivity], other: HeatFlux
     ) -> Trace[Energy]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[SurfaceActivity], other: Illuminance
     ) -> Trace[LuminousEnergy]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[SurfaceActivity], other: ReciprocalArea
+    ) -> Trace[Time]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[SurfaceActivity], other: SurfaceActivity
@@ -10969,6 +12094,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatFlux]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Time], other: Frequency
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Time], other: HeatCapacity
     ) -> Trace[ThermalConductance]: ...
     @overload
@@ -11019,6 +12148,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Time], other: Proportion
     ) -> Trace[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Time], other: ReciprocalArea
+    ) -> Trace[SurfaceActivity]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Time], other: SpecificCharge
@@ -11083,6 +12216,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatFlux]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[TimeCubed], other: Time
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[TimeCubed], other: TimeCubed
     ) -> Trace[Proportion]: ...
     @overload
@@ -11109,6 +12246,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[TimeFourthPower], other: TimeFourthPower
     ) -> Trace[Proportion]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[TimeFourthPower], other: TimeSquared
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[TimeSquared], other: Acceleration
@@ -11141,6 +12282,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[TimeSquared], other: MassFlowRate
     ) -> Trace[HeatFlux]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[TimeSquared], other: Proportion
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[TimeSquared], other: Time
@@ -11215,6 +12360,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Mass]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[Velocity], other: Jerk
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Velocity], other: KinematicViscosity
     ) -> Trace[Length]: ...
     @overload
@@ -11269,6 +12418,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[VelocitySquared], other: EnergyDensity
     ) -> Trace[Density]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[VelocitySquared], other: FrequencySquared
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[VelocitySquared], other: KinematicViscosity
@@ -11375,6 +12528,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Voltage]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[VoltageSquared], other: ElectricFieldStrengthSquared
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[VoltageSquared], other: Energy
     ) -> Trace[Capacitance]: ...
     @overload
@@ -11409,6 +12566,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Volume], other: Frequency
     ) -> Trace[ActivityConcentration]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Volume], other: Length
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(self: _TraceOperators[Volume], other: Mass) -> Trace[Density]: ...
     @overload
@@ -11489,12 +12650,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[DynamicViscosity]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[VolumetricFlowRate], other: FrequencySquared
+    ) -> Trace[ActivityConcentration]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[VolumetricFlowRate], other: MassFlowRate
     ) -> Trace[Density]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[VolumetricFlowRate], other: MolarFlowRate
     ) -> Trace[MolarConcentration]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[VolumetricFlowRate], other: Velocity
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[VolumetricFlowRate], other: Volume
@@ -11507,6 +12676,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[AmountOfSubstance], other: Numeric
     ) -> Trace[EntitiesPerAmount]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[Area], other: Numeric
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[Conductance], other: Numeric
@@ -11529,6 +12702,18 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Time]: ...
     @overload
     def __rtruediv__(
+        self: _TraceOperators[FrequencySquared], other: Numeric
+    ) -> Trace[TimeSquared]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelConsumption], other: Numeric
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[FuelEconomy], other: Numeric
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __rtruediv__(
         self: _TraceOperators[Molality], other: Numeric
     ) -> Trace[MolarMass]: ...
     @overload
@@ -11543,6 +12728,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[MolarVolume], other: Numeric
     ) -> Trace[MolarConcentration]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[ReciprocalArea], other: Numeric
+    ) -> Trace[Area]: ...
     @overload
     def __rtruediv__(
         self: _TraceOperators[ReciprocalTemperature], other: Numeric
@@ -11575,6 +12764,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __rtruediv__(
         self: _TraceOperators[Time], other: Numeric
     ) -> Trace[Frequency]: ...
+    @overload
+    def __rtruediv__(
+        self: _TraceOperators[TimeSquared], other: Numeric
+    ) -> Trace[FrequencySquared]: ...
     def __rtruediv__(self, other: Any) -> Any:
         return self._operate("__rtruediv__", other)
 
@@ -11628,12 +12821,24 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Velocity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Acceleration], other: FrequencyDrift
+    ) -> Trace[Length]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Acceleration], other: FrequencySquared
+    ) -> Trace[Length]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Acceleration], other: Impulse
     ) -> Trace[SpecificActivity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Acceleration], other: Jerk
     ) -> Trace[Time]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Acceleration], other: Length
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Acceleration], other: Momentum
@@ -11764,6 +12969,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[AngularAcceleration], other: AngularDisplacement
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[AngularAcceleration], other: AngularJerk
     ) -> Trace[Time]: ...
     @overload
@@ -11774,6 +12983,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[AngularAcceleration], other: Frequency
     ) -> Trace[AngularVelocity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[AngularAcceleration], other: FrequencySquared
+    ) -> Trace[AngularDisplacement]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[AngularAcceleration], other: Proportion
@@ -11824,8 +13037,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[AngularJerk], other: AngularVelocity
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[AngularJerk], other: Frequency
     ) -> Trace[AngularAcceleration]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[AngularJerk], other: FrequencySquared
+    ) -> Trace[AngularVelocity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[AngularJerk], other: Proportion
@@ -12178,6 +13399,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceActivity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[CurrentDensity], other: Current
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[CurrentDensity], other: CurrentDensity
     ) -> Trace[Proportion]: ...
     @overload
@@ -12196,6 +13421,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[CurrentDensity], other: Proportion
     ) -> Trace[CurrentDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[CurrentDensity], other: ReciprocalArea
+    ) -> Trace[Current]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[CurrentDensity], other: SurfaceActivity
@@ -12290,6 +13519,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceActivity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[DynamicViscosity], other: Impulse
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[DynamicViscosity], other: KinematicViscosity
     ) -> Trace[Density]: ...
     @overload
@@ -12304,6 +13537,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[DynamicViscosity], other: MagneticFluxDensity
     ) -> Trace[LinearChargeDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[DynamicViscosity], other: Momentum
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[DynamicViscosity], other: Pressure
@@ -12380,8 +13617,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricFieldStrengthSquared]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[ElectricFieldStrengthSquared], other: ReciprocalArea
+    ) -> Trace[VoltageSquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[ElectricFieldStrengthSquared], other: Resistance
     ) -> Trace[HeatFlux]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ElectricFieldStrengthSquared], other: VoltageSquared
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[ElectricFluxDensity], other: ElectricFieldStrength
@@ -12624,6 +13869,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[EnergyDensity], other: Force
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[EnergyDensity], other: Frequency
     ) -> Trace[DynamicViscosity]: ...
     @overload
@@ -12662,6 +13911,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[EnergyDensity], other: Proportion
     ) -> Trace[EnergyDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[EnergyDensity], other: ReciprocalArea
+    ) -> Trace[Force]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[EnergyDensity], other: SpecificEnergy
@@ -12838,12 +14091,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Area]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Force], other: FirstMomentOfMass
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Force], other: Force
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Force], other: Frequency
     ) -> Trace[Impulse]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Force], other: FrequencySquared
+    ) -> Trace[FirstMomentOfMass]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Force], other: HeatCapacity
@@ -12936,8 +14197,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Frequency], other: FrequencyDrift
+    ) -> Trace[Time]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Frequency], other: FrequencySquared
+    ) -> Trace[Time]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Frequency], other: HeatingRate
     ) -> Trace[ReciprocalTemperature]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Frequency], other: KinematicViscosity
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Frequency], other: MagneticFluxDensity
@@ -12956,6 +14229,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Frequency], other: ReciprocalArea
+    ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Frequency], other: ReciprocalTemperature
     ) -> Trace[HeatingRate]: ...
     @overload
@@ -12972,8 +14249,88 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Area]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Frequency], other: Time
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Frequency], other: Volume
     ) -> Trace[ActivityConcentration]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencyDrift], other: FrequencyDrift
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencyDrift], other: Proportion
+    ) -> Trace[FrequencyDrift]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: ActivityConcentration
+    ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: Frequency
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: FrequencySquared
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: KinematicViscosity
+    ) -> Trace[SurfaceActivity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: MagneticFluxDensity
+    ) -> Trace[SpecificCurrent]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: MassFlowRate
+    ) -> Trace[SpecificActivity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: Proportion
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: SpecificActivity
+    ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: SpecificCurrent
+    ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: SpecificEnergy
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: SurfaceActivity
+    ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: VelocitySquared
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FrequencySquared], other: VolumetricFlowRate
+    ) -> Trace[ActivityConcentration]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FuelConsumption], other: FuelConsumption
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FuelConsumption], other: Proportion
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FuelEconomy], other: FuelEconomy
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[FuelEconomy], other: Proportion
+    ) -> Trace[FuelEconomy]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[HeatCapacity], other: AmountOfSubstance
@@ -13052,6 +14409,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceTension]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[HeatFlux], other: FrequencySquared
+    ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[HeatFlux], other: HeatFlux
     ) -> Trace[Proportion]: ...
     @overload
@@ -13060,12 +14421,24 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[HeatFlux], other: MassFlowRate
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[HeatFlux], other: Power
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[HeatFlux], other: Pressure
     ) -> Trace[Velocity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[HeatFlux], other: Proportion
     ) -> Trace[HeatFlux]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[HeatFlux], other: ReciprocalArea
+    ) -> Trace[Power]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[HeatFlux], other: SurfaceActivity
@@ -13140,8 +14513,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Illuminance], other: LuminousFlux
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Illuminance], other: Proportion
     ) -> Trace[Illuminance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Illuminance], other: ReciprocalArea
+    ) -> Trace[LuminousFlux]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Illuminance], other: SolidAngle
@@ -13255,6 +14636,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[Jerk], other: Frequency
     ) -> Trace[Acceleration]: ...
     @overload
+    def __truediv__(
+        self: _TraceOperators[Jerk], other: FrequencySquared
+    ) -> Trace[Velocity]: ...
+    @overload
     def __truediv__(self: _TraceOperators[Jerk], other: Jerk) -> Trace[Proportion]: ...
     @overload
     def __truediv__(self: _TraceOperators[Jerk], other: Proportion) -> Trace[Jerk]: ...
@@ -13270,6 +14655,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[ElectricFieldStrength]: ...
     @overload
     def __truediv__(self: _TraceOperators[Jerk], other: Time) -> Trace[Snap]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Jerk], other: Velocity
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[KinematicViscosity], other: Area
@@ -13335,6 +14724,10 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[Length], other: ElectricalResistivity
     ) -> Trace[Conductance]: ...
     @overload
+    def __truediv__(
+        self: _TraceOperators[Length], other: FuelEconomy
+    ) -> Trace[Volume]: ...
+    @overload
     def __truediv__(self: _TraceOperators[Length], other: Jerk) -> Trace[TimeCubed]: ...
     @overload
     def __truediv__(
@@ -13348,6 +14741,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[Length], other: Proportion
     ) -> Trace[Length]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Length], other: ReciprocalArea
+    ) -> Trace[Volume]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Length], other: ReciprocalTemperature
@@ -13370,6 +14767,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Acceleration]: ...
     @overload
     def __truediv__(self: _TraceOperators[Length], other: Velocity) -> Trace[Time]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Length], other: Volume
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[LengthTemperature], other: Area
@@ -13456,8 +14857,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Luminance], other: LuminousIntensity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Luminance], other: Proportion
     ) -> Trace[Luminance]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Luminance], other: ReciprocalArea
+    ) -> Trace[LuminousIntensity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[LuminousEfficacy], other: LuminousEfficacy
@@ -13508,12 +14917,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceTension]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[LuminousExposure], other: LuminousEnergy
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[LuminousExposure], other: LuminousExposure
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[LuminousExposure], other: Proportion
     ) -> Trace[LuminousExposure]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[LuminousExposure], other: ReciprocalArea
+    ) -> Trace[LuminousEnergy]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[LuminousExposure], other: SurfaceTension
@@ -13720,6 +15137,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Permeability]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[MagneticFluxDensity], other: MagneticFlux
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[MagneticFluxDensity], other: MagneticFluxDensity
     ) -> Trace[Proportion]: ...
     @overload
@@ -13730,6 +15151,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[MagneticFluxDensity], other: Proportion
     ) -> Trace[MagneticFluxDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[MagneticFluxDensity], other: ReciprocalArea
+    ) -> Trace[MagneticFlux]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[MagneticFluxDensity], other: Resistance
@@ -14368,6 +15793,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Proportion]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Pressure], other: Force
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Pressure], other: Frequency
     ) -> Trace[DynamicViscosity]: ...
     @overload
@@ -14408,6 +15837,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Pressure]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Pressure], other: ReciprocalArea
+    ) -> Trace[Force]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Pressure], other: SpecificEnergy
     ) -> Trace[Density]: ...
     @overload
@@ -14432,6 +15865,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[EntitiesPerAmount]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Proportion], other: Area
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Proportion], other: Conductance
     ) -> Trace[Resistance]: ...
     @overload
@@ -14452,6 +15889,18 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Time]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Proportion], other: FrequencySquared
+    ) -> Trace[TimeSquared]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Proportion], other: FuelConsumption
+    ) -> Trace[FuelEconomy]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Proportion], other: FuelEconomy
+    ) -> Trace[FuelConsumption]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Proportion], other: Molality
     ) -> Trace[MolarMass]: ...
     @overload
@@ -14470,6 +15919,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[Proportion], other: Proportion
     ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Proportion], other: ReciprocalArea
+    ) -> Trace[Area]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Proportion], other: ReciprocalTemperature
@@ -14504,6 +15957,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Frequency]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Proportion], other: TimeSquared
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Reactance], other: Proportion
     ) -> Trace[Reactance]: ...
     @overload
@@ -14518,6 +15975,30 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[ReactivePower], other: ReactivePower
     ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ReciprocalArea], other: ElectricalConductivity
+    ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ReciprocalArea], other: Proportion
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ReciprocalArea], other: ReciprocalArea
+    ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ReciprocalArea], other: ResistancePerLength
+    ) -> Trace[ElectricalConductivity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ReciprocalArea], other: SurfaceActivity
+    ) -> Trace[Time]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ReciprocalArea], other: Time
+    ) -> Trace[SurfaceActivity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[ReciprocalTemperature], other: Proportion
@@ -14560,6 +16041,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Permeability]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[ResistancePerLength], other: ElectricalResistivity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[ResistancePerLength], other: Frequency
     ) -> Trace[Permeability]: ...
     @overload
@@ -14570,6 +16055,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[ResistancePerLength], other: Proportion
     ) -> Trace[ResistancePerLength]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[ResistancePerLength], other: ReciprocalArea
+    ) -> Trace[ElectricalResistivity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[ResistancePerLength], other: ResistancePerLength
@@ -14591,7 +16080,15 @@ class _TraceOperators(Generic[_LinearT]):
         self: _TraceOperators[SamplingPeriod], other: SamplingPeriod
     ) -> Trace[Proportion]: ...
     @overload
+    def __truediv__(
+        self: _TraceOperators[Snap], other: Acceleration
+    ) -> Trace[FrequencySquared]: ...
+    @overload
     def __truediv__(self: _TraceOperators[Snap], other: Frequency) -> Trace[Jerk]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Snap], other: FrequencySquared
+    ) -> Trace[Acceleration]: ...
     @overload
     def __truediv__(self: _TraceOperators[Snap], other: Jerk) -> Trace[Frequency]: ...
     @overload
@@ -14668,8 +16165,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Length]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[SpecificEnergy], other: Area
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[SpecificEnergy], other: Frequency
     ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[SpecificEnergy], other: FrequencySquared
+    ) -> Trace[Area]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SpecificEnergy], other: KinematicViscosity
@@ -14776,12 +16281,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SpecificActivity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[SpecificPower], other: FrequencySquared
+    ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[SpecificPower], other: HeatingRate
     ) -> Trace[SpecificHeatCapacity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SpecificPower], other: Jerk
     ) -> Trace[Length]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[SpecificPower], other: KinematicViscosity
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SpecificPower], other: Length
@@ -14844,6 +16357,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Length]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[SurfaceActivity], other: Frequency
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[SurfaceActivity], other: Length
     ) -> Trace[ActivityConcentration]: ...
     @overload
@@ -14852,8 +16369,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceActivity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[SurfaceActivity], other: ReciprocalArea
+    ) -> Trace[Frequency]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[SurfaceActivity], other: SurfaceActivity
     ) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[SurfaceChargeDensity], other: Charge
+    ) -> Trace[ReciprocalArea]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SurfaceChargeDensity], other: Conductance
@@ -14882,6 +16407,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[SurfaceChargeDensity], other: Proportion
     ) -> Trace[SurfaceChargeDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[SurfaceChargeDensity], other: ReciprocalArea
+    ) -> Trace[Charge]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SurfaceChargeDensity], other: SurfaceChargeDensity
@@ -14920,12 +16449,20 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Capacitance]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[SurfaceTension], other: Energy
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[SurfaceTension], other: EnergyDensity
     ) -> Trace[Length]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SurfaceTension], other: Frequency
     ) -> Trace[MassFlowRate]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[SurfaceTension], other: FrequencySquared
+    ) -> Trace[Mass]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SurfaceTension], other: HeatFlux
@@ -14948,6 +16485,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Current]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[SurfaceTension], other: Mass
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[SurfaceTension], other: MassFlowRate
     ) -> Trace[Frequency]: ...
     @overload
@@ -14958,6 +16499,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[SurfaceTension], other: Proportion
     ) -> Trace[SurfaceTension]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[SurfaceTension], other: ReciprocalArea
+    ) -> Trace[Energy]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[SurfaceTension], other: SurfaceChargeDensity
@@ -15012,8 +16557,16 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatingRate]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[TemperatureGradient], other: LengthTemperature
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[TemperatureGradient], other: Proportion
     ) -> Trace[TemperatureGradient]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[TemperatureGradient], other: ReciprocalArea
+    ) -> Trace[LengthTemperature]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[TemperatureGradient], other: TemperatureGradient
@@ -15108,6 +16661,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TimeSquared]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Time], other: FrequencySquared
+    ) -> Trace[TimeCubed]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Time], other: HeatCapacity
     ) -> Trace[ThermalResistance]: ...
     @overload
@@ -15130,6 +16687,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[HeatCapacity]: ...
     @overload
     def __truediv__(self: _TraceOperators[Time], other: Time) -> Trace[Proportion]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[Time], other: TimeCubed
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[Time], other: TimeSquared
@@ -15188,6 +16749,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[TimeCubed]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[TimeSquared], other: FrequencySquared
+    ) -> Trace[TimeFourthPower]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[TimeSquared], other: Inductance
     ) -> Trace[Capacitance]: ...
     @overload
@@ -15200,6 +16765,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[TimeSquared], other: TimeCubed
     ) -> Trace[Frequency]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[TimeSquared], other: TimeFourthPower
+    ) -> Trace[FrequencySquared]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[TimeSquared], other: TimeSquared
@@ -15262,6 +16831,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[Velocity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Velocity], other: ReciprocalArea
+    ) -> Trace[VolumetricFlowRate]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[Velocity], other: Snap
     ) -> Trace[TimeCubed]: ...
     @overload
@@ -15294,12 +16867,24 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[SurfaceActivity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[Velocity], other: VolumetricFlowRate
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[VelocitySquared], other: Acceleration
     ) -> Trace[Length]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[VelocitySquared], other: Area
+    ) -> Trace[FrequencySquared]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[VelocitySquared], other: Frequency
     ) -> Trace[KinematicViscosity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[VelocitySquared], other: FrequencySquared
+    ) -> Trace[Area]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[VelocitySquared], other: KinematicViscosity
@@ -15447,6 +17032,10 @@ class _TraceOperators(Generic[_LinearT]):
     @overload
     def __truediv__(self: _TraceOperators[Volume], other: Area) -> Trace[Length]: ...
     @overload
+    def __truediv__(
+        self: _TraceOperators[Volume], other: FuelConsumption
+    ) -> Trace[Length]: ...
+    @overload
     def __truediv__(self: _TraceOperators[Volume], other: Length) -> Trace[Area]: ...
     @overload
     def __truediv__(
@@ -15478,6 +17067,10 @@ class _TraceOperators(Generic[_LinearT]):
     ) -> Trace[MagneticFluxDensity]: ...
     @overload
     def __truediv__(
+        self: _TraceOperators[VolumeChargeDensity], other: LinearChargeDensity
+    ) -> Trace[ReciprocalArea]: ...
+    @overload
+    def __truediv__(
         self: _TraceOperators[VolumeChargeDensity], other: MagneticFluxDensity
     ) -> Trace[ElectricalConductivity]: ...
     @overload
@@ -15492,6 +17085,10 @@ class _TraceOperators(Generic[_LinearT]):
     def __truediv__(
         self: _TraceOperators[VolumeChargeDensity], other: Proportion
     ) -> Trace[VolumeChargeDensity]: ...
+    @overload
+    def __truediv__(
+        self: _TraceOperators[VolumeChargeDensity], other: ReciprocalArea
+    ) -> Trace[LinearChargeDensity]: ...
     @overload
     def __truediv__(
         self: _TraceOperators[VolumeChargeDensity], other: SpecificCharge

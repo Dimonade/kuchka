@@ -95,6 +95,8 @@ from kuchka.units.electromagnetics.voltage_level import *
 from kuchka.units.electromagnetics.voltage_squared import *
 from kuchka.units.electromagnetics.volume_charge_density import *
 from kuchka.units.geometry.area import *
+from kuchka.units.geometry.fuel import *
+from kuchka.units.geometry.reciprocal_area import *
 from kuchka.units.geometry.volume import *
 from kuchka.units.information.data import *
 from kuchka.units.information.data_rate import *
@@ -103,6 +105,8 @@ from kuchka.units.kinematics.angular_acceleration import *
 from kuchka.units.kinematics.angular_jerk import *
 from kuchka.units.kinematics.angular_velocity import *
 from kuchka.units.kinematics.angular_velocity_squared import *
+from kuchka.units.kinematics.frequency_drift import *
+from kuchka.units.kinematics.frequency_squared import *
 from kuchka.units.kinematics.jerk import *
 from kuchka.units.kinematics.snap import *
 from kuchka.units.kinematics.time_cubed import *
@@ -205,6 +209,11 @@ _TABLE_OF: dict[type[Any], Mapping[str, Callable[..., Any]]] = {
     quantities.FirstMomentOfMass: FIRST_MOMENT_OF_MASS_UNITS,
     quantities.MomentOfInertia: MOMENT_OF_INERTIA_UNITS,
     quantities.ThermalConductance: THERMAL_CONDUCTANCE_UNITS,
+    quantities.FrequencyDrift: FREQUENCY_DRIFT_UNITS,
+    quantities.FrequencySquared: FREQUENCY_SQUARED_UNITS,
+    quantities.ReciprocalArea: RECIPROCAL_AREA_UNITS,
+    quantities.FuelConsumption: FUEL_CONSUMPTION_UNITS,
+    quantities.FuelEconomy: FUEL_ECONOMY_UNITS,
     quantities.ThermalConductivity: THERMAL_CONDUCTIVITY_UNITS,
     quantities.ThermalResistance: THERMAL_RESISTANCE_UNITS,
     quantities.Torque: TORQUE_UNITS,
@@ -406,6 +415,8 @@ _LADDERS_OF = {
     quantities.Temperature: TEMPERATURE_LADDERS,
     quantities.TemperatureDelta: TEMPERATURE_DELTA_LADDERS,
     quantities.ThermalConductance: THERMAL_CONDUCTANCE_LADDERS,
+    quantities.FrequencyDrift: FREQUENCY_DRIFT_LADDERS,
+    quantities.FuelEconomy: FUEL_ECONOMY_LADDERS,
     quantities.ThermalConductivity: THERMAL_CONDUCTIVITY_LADDERS,
     quantities.Time: TIME_LADDERS,
     quantities.Torque: TORQUE_LADDERS,

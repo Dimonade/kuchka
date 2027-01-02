@@ -84,6 +84,9 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.fuel import FuelConsumption
+    from kuchka.quantities.geometry.fuel import FuelEconomy
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.information.data import Data
     from kuchka.quantities.information.data_rate import DataRate
@@ -94,6 +97,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_drift import FrequencyDrift
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
@@ -237,6 +242,10 @@ _S = TypeVar(
     "Fluence",
     "Force",
     "Frequency",
+    "FrequencyDrift",
+    "FrequencySquared",
+    "FuelConsumption",
+    "FuelEconomy",
     "HeatCapacity",
     "HeatFlux",
     "HeatingRate",
@@ -280,6 +289,7 @@ _S = TypeVar(
     "Proportion",
     "Reactance",
     "ReactivePower",
+    "ReciprocalArea",
     "ReciprocalTemperature",
     "Resistance",
     "ResistancePerLength",
