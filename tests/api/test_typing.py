@@ -42,6 +42,11 @@ FIXTURES: dict[str, tuple[Path, str | None, tuple[str, ...]]] = {
         "attrs",
         ("mypy", "pyright", "pyrefly"),
     ),
+    "attrs_field_parser": (
+        _FIXTURES / "attrs_field_parser.py",
+        "attrs",
+        ("mypy", "pyright", "pyrefly", "ty"),
+    ),
     "attrs_fields": (
         _FIXTURES / "attrs_fields.py",
         "attrs",
@@ -90,8 +95,9 @@ KNOWN_GAPS: dict[tuple[str, str], str] = {
     ("mypy", "attrs_fields"): (
         "mypy's attrs plugin reads only named functions, types, and lambdas as "
         "converters, so `converter=parse_field(Voltage)` is reported as unsupported "
-        "and the `__init__` parameter is `Any`; see the ticket on typing `attrs` "
-        "quantity fields. When this test starts to pass, mypy reads such converters: "
+        "and the `__init__` parameter is `Any`; `FieldParser[Voltage]` is the "
+        "spelling mypy reads. When this test starts to pass, mypy reads such "
+        "converters: "
         "remove the entry and update docs/concepts/wire_form.md."
     ),
 }

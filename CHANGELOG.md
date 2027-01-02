@@ -9,6 +9,13 @@ See the `Stability` section in `README.md` for what versioning means.
 
 ### Added
 
+- **`FieldParser[Voltage]`** in `kuchka.attrs` and `kuchka.uncertainty.attrs`:
+  the `attrs` converter in a spelling `mypy` reads, with no plugin.
+
+- **Field names in `attrs` errors:** what `parse_field` raises begins with the name of the field, with the exception type unchanged.
+
+- **Bare `ScalarQuantity` and `AffineQuantity` annotations** are accepted by `mypy --disallow-any-generics`, and mean `[Any]`.
+
 - **Measurement uncertainty** (`from kuchka.uncertainty import plus_minus`):
   `Uncertain[Q]` holds a quantity with its standard uncertainty and propagates it to first order, with the result types of the quantities.
   `UncertainVector2`, `UncertainVector3`, and `kuchka.numpy.uncertain_array.UncertainArray` do the same for vectors and captures.

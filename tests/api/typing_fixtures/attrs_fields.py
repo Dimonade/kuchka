@@ -5,7 +5,7 @@ the exact quantity type, the `__init__` takes what the converter reads, and a ba
 number for a field that needs a unit is refused before the program runs.
 `pyright` holds it; `mypy` does not yet, because its `attrs` plugin reads only named
 functions, types, and lambdas as converters, and the test for `mypy` is an `xfail` that
-fails when `mypy` starts to hold it (see the ticket on typing `attrs` quantity fields).
+fails when `mypy` starts to hold it; `FieldParser` is the spelling every checker holds.
 """
 
 import attrs

@@ -187,7 +187,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
         """Return what the operator `method` gives with `other`."""
         raise NotImplementedError
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __mul__(
         self: _QuantityArrayOperators[AbsorbedDose],
         other: QuantityArray[Proportion] | Proportion,
@@ -4966,7 +4966,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __pow__(self, exponent: Any) -> Any:
         return self._operate("__pow__", exponent)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __rmul__(
         self: _QuantityArrayOperators[AbsorbedDose], other: Proportion
     ) -> QuantityArray[AbsorbedDose]: ...
@@ -8802,7 +8802,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rmul__(self, other: Any) -> Any:
         return self._operate("__rmul__", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __rtruediv__(
         self: _QuantityArrayOperators[AbsorbedDose], other: AbsorbedDose
     ) -> QuantityArray[Proportion]: ...
@@ -12737,7 +12737,7 @@ class _QuantityArrayOperators(Generic[_LinearT]):
     def __rtruediv__(self, other: Any) -> Any:
         return self._operate("__rtruediv__", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __truediv__(
         self: _QuantityArrayOperators[AbsorbedDose],
         other: QuantityArray[AbsorbedDose] | AbsorbedDose,

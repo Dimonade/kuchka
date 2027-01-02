@@ -203,8 +203,10 @@ mypy compares the overloads of a method pairwise when it checks the module that 
 them, and from 2.5 it reports an error for a method with this many, and compares fewer
 of them.
 The report is a message about the checker and not about the code, so the first overload
-of such a method carries an ignore for it, which also names `unused-ignore` so that the
-releases before 2.5 do not report the comment.
+of such a method in a quantity class carries an ignore for it, which also names
+`unused-ignore` so that the releases before 2.5 do not report the comment.
+mypy reports no errors for the operator modules of the containers, so their
+declarations carry no ignore.
 """
 LIMIT_IGNORE = "  # type: ignore[performance-limit, unused-ignore]"
 
@@ -663,13 +665,11 @@ class _Declarer:
             )
             raise SystemExit(msg)
         return {
-            method: mark_limit(
-                [
-                    line
-                    for kind, operand, result in self.signatures(method)
-                    for line in self.signature(method, kind, operand, result)
-                ]
-            )
+            method: [
+                line
+                for kind, operand, result in self.signatures(method)
+                for line in self.signature(method, kind, operand, result)
+            ]
             for method in self.entries
         }
 

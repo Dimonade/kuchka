@@ -308,7 +308,7 @@ class _Vector3Operators(Generic[_LinearT]):
         """Return what the operator `method` gives with `other`."""
         raise NotImplementedError
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __mul__(
         self: _Vector3Operators[Acceleration], other: DynamicViscosity
     ) -> Vector3[HeatFlux]: ...
@@ -1119,7 +1119,7 @@ class _Vector3Operators(Generic[_LinearT]):
     def __mul__(self, other: Any) -> Any:
         return self._operate("__mul__", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __rmul__(
         self: _Vector3Operators[Acceleration], other: DynamicViscosity
     ) -> Vector3[HeatFlux]: ...
@@ -1938,7 +1938,7 @@ class _Vector3Operators(Generic[_LinearT]):
     def __rmul__(self, other: Any) -> Any:
         return self._operate("__rmul__", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __truediv__(
         self: _Vector3Operators[Acceleration], other: Acceleration
     ) -> Vector3[Proportion]: ...
@@ -2958,7 +2958,7 @@ class _Vector3Operators(Generic[_LinearT]):
     def cross(self, other: Any) -> Any:
         return self._operate("cross", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def dot(
         self: _Vector3Operators[Acceleration], other: Vector3[FirstMomentOfMass]
     ) -> Energy: ...

@@ -146,7 +146,7 @@ class _UncertainVector3Operators(Generic[_LinearT]):
         """Return what the operator `method` gives with `other`."""
         raise NotImplementedError
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __mul__(
         self: _UncertainVector3Operators[Acceleration],
         other: Uncertain[DynamicViscosity] | DynamicViscosity,
@@ -1163,7 +1163,7 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     def __mul__(self, other: Any) -> Any:
         return self._operate("__mul__", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __rmul__(
         self: _UncertainVector3Operators[Acceleration],
         other: Uncertain[DynamicViscosity] | DynamicViscosity,
@@ -2180,7 +2180,7 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     def __rmul__(self, other: Any) -> Any:
         return self._operate("__rmul__", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def __truediv__(
         self: _UncertainVector3Operators[Acceleration],
         other: Uncertain[Acceleration] | Acceleration,
@@ -3397,7 +3397,7 @@ class _UncertainVector3Operators(Generic[_LinearT]):
     def cross(self, other: Any) -> Any:
         return self._operate("cross", other)
 
-    @overload  # type: ignore[performance-limit, unused-ignore]
+    @overload
     def dot(
         self: _UncertainVector3Operators[Acceleration],
         other: UncertainVector3[FirstMomentOfMass] | Vector3[FirstMomentOfMass],
