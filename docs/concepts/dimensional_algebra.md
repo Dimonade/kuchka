@@ -187,8 +187,8 @@ A first step with no kind raises, even where another grouping of the same factor
 from kuchka import Hertz
 from kuchka import Metre
 
-Metre(1) * Hertz(2) * Hertz(2)  # an Acceleration of 4 m/s².
-Hertz(2) * Hertz(2) * Metre(1)  # rejected: `UnrepresentableDimensionError`.
+Metre(1) * Hertz(2) * Hertz(2) * Hertz(2)  # a Jerk of 8 m/s³.
+Hertz(2) * Hertz(2) * Hertz(2) * Metre(1)  # rejected: `UnrepresentableDimensionError`.
 ```
 
 ## Ratios
@@ -293,6 +293,13 @@ def third(quantity: _QuantityT) -> _QuantityT:
 
 third(Volt(6))  # 2 V
 ```
+
+Fuel figures are a pair of roles that share a dimension with a geometric kind.
+A volume over a distance is an `Area`, which `to_fuel_consumption()` reads as `FuelConsumption` in L/100 km.
+A distance over a volume is a `ReciprocalArea`, which `to_fuel_economy()` reads as `FuelEconomy` in km/L or mpg.
+
+A frequency over a time is a `FrequencyDrift` in Hz/s, the role of `FrequencySquared` that reads as a change.
+`Hertz * Hertz`, `Acceleration / Length`, and a number over a `TimeSquared` are a `FrequencySquared` in 1/s², and `to_frequency_drift()` reads one as the other.
 
 ## Unrepresentable dimensions
 

@@ -16,6 +16,13 @@ See the `Stability` section in `README.md` for what versioning means.
 
 - **Bare `ScalarQuantity` and `AffineQuantity` annotations** are accepted by `mypy --disallow-any-generics`, and mean `[Any]`.
 
+- **`FrequencySquared`** (1/s²), the T⁻² kind, and its role **`FrequencyDrift`** (Hz/s, to MHz/µs and MHz/h):
+  `Frequency / Time`, with `to_angular_acceleration()` and back.
+
+- **`FuelConsumption`** (L/100 km) and **`FuelEconomy`** (km/L, mpg), reciprocals of each other, read from an area or from `Length / Volume`.
+
+- **`ReciprocalArea`** (1/m²) and **`ImperialGallon`**.
+
 - **Measurement uncertainty** (`from kuchka.uncertainty import plus_minus`):
   `Uncertain[Q]` holds a quantity with its standard uncertainty and propagates it to first order, with the result types of the quantities.
   `UncertainVector2`, `UncertainVector3`, and `kuchka.numpy.uncertain_array.UncertainArray` do the same for vectors and captures.
