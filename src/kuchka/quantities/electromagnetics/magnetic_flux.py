@@ -46,6 +46,7 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
     from kuchka.quantities.mechanics.energy import Energy
     from kuchka.quantities.mechanics.force import Force
@@ -78,6 +79,8 @@ class MagneticFlux(LinearQuantity):
     def __mul__(self, other: MagneticFieldStrength) -> Force: ...
     @overload
     def __mul__(self, other: Proportion) -> MagneticFlux: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> MagneticFluxDensity: ...
     @overload
     def __mul__(self, other: SpecificCharge) -> KinematicViscosity: ...
     @overload

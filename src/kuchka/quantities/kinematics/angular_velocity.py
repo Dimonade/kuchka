@@ -38,6 +38,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.mechanics.angular_momentum import AngularMomentum
     from kuchka.quantities.mechanics.energy import Energy
@@ -74,6 +75,8 @@ class AngularVelocity(LinearQuantity):
     def __mul__(self, other: FirstMomentOfMass) -> Momentum: ...
     @overload
     def __mul__(self, other: Frequency) -> AngularAcceleration: ...
+    @overload
+    def __mul__(self, other: FrequencySquared) -> AngularJerk: ...
     @overload
     def __mul__(self, other: Length) -> Velocity: ...
     @overload

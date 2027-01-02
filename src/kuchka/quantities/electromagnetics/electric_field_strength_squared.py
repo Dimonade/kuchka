@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.resistance import Resistance
     from kuchka.quantities.electromagnetics.voltage_squared import VoltageSquared
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.mechanics.surface_tension import SurfaceTension
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.thermodynamics.heat_flux import HeatFlux
@@ -83,7 +84,11 @@ class ElectricFieldStrengthSquared(LinearQuantity):
     @overload
     def __truediv__(self, other: Proportion) -> ElectricFieldStrengthSquared: ...
     @overload
+    def __truediv__(self, other: ReciprocalArea) -> VoltageSquared: ...
+    @overload
     def __truediv__(self, other: Resistance) -> HeatFlux: ...
+    @overload
+    def __truediv__(self, other: VoltageSquared) -> ReciprocalArea: ...
     @overload
     def __truediv__(self, other: Numeric) -> ElectricFieldStrengthSquared: ...
     @overload

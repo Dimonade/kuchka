@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.acceleration import Acceleration
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_squared import TimeSquared
@@ -87,9 +88,13 @@ class SpecificPower(LinearQuantity):
     @overload
     def __truediv__(self, other: Energy) -> SpecificActivity: ...
     @overload
+    def __truediv__(self, other: FrequencySquared) -> KinematicViscosity: ...
+    @overload
     def __truediv__(self, other: HeatingRate) -> SpecificHeatCapacity: ...
     @overload
     def __truediv__(self, other: Jerk) -> Length: ...
+    @overload
+    def __truediv__(self, other: KinematicViscosity) -> FrequencySquared: ...
     @overload
     def __truediv__(self, other: Length) -> Jerk: ...
     @overload

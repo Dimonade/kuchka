@@ -44,6 +44,7 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.energy_density import EnergyDensity
@@ -105,6 +106,8 @@ class SurfaceChargeDensity(LinearQuantity):
 
     # BEGIN GENERATED __truediv__
     @overload
+    def __truediv__(self, other: Charge) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: Conductance) -> MagneticFluxDensity: ...
     @overload
     def __truediv__(self, other: CurrentDensity) -> Time: ...
@@ -118,6 +121,8 @@ class SurfaceChargeDensity(LinearQuantity):
     def __truediv__(self, other: Permittivity) -> ElectricFieldStrength: ...
     @overload
     def __truediv__(self, other: Proportion) -> SurfaceChargeDensity: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> Charge: ...
     @overload
     def __truediv__(self, other: SurfaceChargeDensity) -> Proportion: ...
     @overload

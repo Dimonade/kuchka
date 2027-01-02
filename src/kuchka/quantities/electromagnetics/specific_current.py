@@ -21,8 +21,12 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.electric_field_strength import (
         ElectricFieldStrength,
     )
+    from kuchka.quantities.electromagnetics.magnetic_flux_density import (
+        MagneticFluxDensity,
+    )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
     from kuchka.quantities.electromagnetics.voltage import Voltage
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.mass import Mass
     from kuchka.quantities.mechanics.specific_power import SpecificPower
@@ -51,6 +55,8 @@ class SpecificCurrent(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: ElectricFieldStrength) -> Jerk: ...
+    @overload
+    def __mul__(self, other: MagneticFluxDensity) -> FrequencySquared: ...
     @overload
     def __mul__(self, other: Mass) -> Current: ...
     @overload

@@ -24,8 +24,10 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.kinematics.acceleration import Acceleration
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.density import Density
@@ -37,6 +39,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.mechanics.pressure import Pressure
     from kuchka.quantities.proportion import Proportion
+    from kuchka.quantities.radiation.activity_concentration import ActivityConcentration
     from kuchka.quantities.radiation.surface_activity import SurfaceActivity
     from kuchka.quantities.temporal import Frequency
     from kuchka.quantities.temporal import Time
@@ -50,6 +53,8 @@ class VolumetricFlowRate(LinearQuantity):
 
     # BEGIN GENERATED __mul__
     @overload
+    def __mul__(self, other: ActivityConcentration) -> FrequencySquared: ...
+    @overload
     def __mul__(self, other: Density) -> MassFlowRate: ...
     @overload
     def __mul__(self, other: DynamicViscosity) -> Energy: ...
@@ -61,6 +66,8 @@ class VolumetricFlowRate(LinearQuantity):
     def __mul__(self, other: Pressure) -> Power: ...
     @overload
     def __mul__(self, other: Proportion) -> VolumetricFlowRate: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> Velocity: ...
     @overload
     def __mul__(self, other: SurfaceActivity) -> Acceleration: ...
     @overload

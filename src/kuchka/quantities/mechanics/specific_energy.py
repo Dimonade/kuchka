@@ -33,6 +33,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.mechanics.energy_density import EnergyDensity
@@ -80,6 +82,8 @@ class SpecificEnergy(LinearQuantity):
     @overload
     def __mul__(self, other: Proportion) -> SpecificEnergy: ...
     @overload
+    def __mul__(self, other: ReciprocalArea) -> FrequencySquared: ...
+    @overload
     def __mul__(self, other: ReciprocalTemperature) -> SpecificHeatCapacity: ...
     @overload
     def __mul__(self, other: Time) -> KinematicViscosity: ...
@@ -100,7 +104,11 @@ class SpecificEnergy(LinearQuantity):
     @overload
     def __truediv__(self, other: Acceleration) -> Length: ...
     @overload
+    def __truediv__(self, other: Area) -> FrequencySquared: ...
+    @overload
     def __truediv__(self, other: Frequency) -> KinematicViscosity: ...
+    @overload
+    def __truediv__(self, other: FrequencySquared) -> Area: ...
     @overload
     def __truediv__(self, other: KinematicViscosity) -> Frequency: ...
     @overload

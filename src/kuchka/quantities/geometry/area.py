@@ -10,6 +10,7 @@ from kuchka.dimensions import AREA
 from kuchka.internal.typing import override
 from kuchka.quantities.base import LinearQuantity
 from kuchka.quantities.base.registry import _register
+from kuchka.quantities.base.registry import _result_unit
 
 if TYPE_CHECKING:
     from fractions import Fraction
@@ -45,6 +46,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
+    from kuchka.quantities.geometry.fuel import FuelConsumption
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.geometry.volume import Volume
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_squared import TimeSquared
@@ -120,6 +123,8 @@ class Area(LinearQuantity):
     @overload
     def __mul__(self, other: Proportion) -> Area: ...
     @overload
+    def __mul__(self, other: ReciprocalArea) -> Fraction: ...
+    @overload
     def __mul__(self, other: ResistancePerLength) -> ElectricalResistivity: ...
     @overload
     def __mul__(self, other: SurfaceActivity) -> Activity: ...
@@ -175,6 +180,28 @@ class Area(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    def to_fuel_consumption(self) -> FuelConsumption:
+        """Read this volume per length as fuel burnt per distance, shown in L/100 km."""
+        from kuchka.quantities.geometry.fuel import FuelConsumption  # noqa: PLC0415
+
+        return FuelConsumption._make(self._magnitude, _result_unit(FuelConsumption))
+
+    # BEGIN GENERATED __rtruediv__
+    @overload
+    def __rtruediv__(self, other: Numeric) -> ReciprocalArea: ...
+    @overload
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction:
+        return super().__rtruediv__(other)
 
 
 _register(AREA, Area)

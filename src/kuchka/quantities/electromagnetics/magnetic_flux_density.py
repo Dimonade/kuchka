@@ -43,6 +43,7 @@ if TYPE_CHECKING:
         ResistancePerLength,
     )
     from kuchka.quantities.electromagnetics.specific_charge import SpecificCharge
+    from kuchka.quantities.electromagnetics.specific_current import SpecificCurrent
     from kuchka.quantities.electromagnetics.surface_charge_density import (
         SurfaceChargeDensity,
     )
@@ -51,6 +52,8 @@ if TYPE_CHECKING:
         VolumeChargeDensity,
     )
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.velocity import Velocity
     from kuchka.quantities.mechanics.dynamic_viscosity import DynamicViscosity
     from kuchka.quantities.mechanics.energy_density import EnergyDensity
@@ -89,6 +92,8 @@ class MagneticFluxDensity(LinearQuantity):
     @overload
     def __mul__(self, other: SpecificCharge) -> Frequency: ...
     @overload
+    def __mul__(self, other: SpecificCurrent) -> FrequencySquared: ...
+    @overload
     def __mul__(self, other: Velocity) -> ElectricFieldStrength: ...
     @overload
     def __mul__(self, other: Numeric) -> MagneticFluxDensity: ...
@@ -113,11 +118,15 @@ class MagneticFluxDensity(LinearQuantity):
     @overload
     def __truediv__(self, other: MagneticFieldStrength) -> Permeability: ...
     @overload
+    def __truediv__(self, other: MagneticFlux) -> ReciprocalArea: ...
+    @overload
     def __truediv__(self, other: MagneticFluxDensity) -> Proportion: ...
     @overload
     def __truediv__(self, other: Permeability) -> MagneticFieldStrength: ...
     @overload
     def __truediv__(self, other: Proportion) -> MagneticFluxDensity: ...
+    @overload
+    def __truediv__(self, other: ReciprocalArea) -> MagneticFlux: ...
     @overload
     def __truediv__(self, other: Resistance) -> SurfaceChargeDensity: ...
     @overload

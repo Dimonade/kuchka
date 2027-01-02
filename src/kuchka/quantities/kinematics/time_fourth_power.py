@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
     from kuchka.quantities.kinematics.time_squared import TimeSquared
@@ -41,6 +42,8 @@ class TimeFourthPower(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: Frequency) -> TimeCubed: ...
+    @overload
+    def __mul__(self, other: FrequencySquared) -> TimeSquared: ...
     @overload
     def __mul__(self, other: Proportion) -> TimeFourthPower: ...
     @overload

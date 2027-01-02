@@ -30,6 +30,8 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_velocity_squared import (
         AngularVelocitySquared,
     )
+    from kuchka.quantities.kinematics.frequency_drift import FrequencyDrift
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.time_squared import TimeSquared
     from kuchka.quantities.mechanics.angular_momentum import AngularMomentum
     from kuchka.quantities.mechanics.moment_of_inertia import MomentOfInertia
@@ -85,11 +87,15 @@ class AngularAcceleration(LinearQuantity):
     @overload
     def __truediv__(self, other: AngularAcceleration) -> Proportion: ...
     @overload
+    def __truediv__(self, other: AngularDisplacement) -> FrequencySquared: ...
+    @overload
     def __truediv__(self, other: AngularJerk) -> Time: ...
     @overload
     def __truediv__(self, other: AngularVelocity) -> Frequency: ...
     @overload
     def __truediv__(self, other: Frequency) -> AngularVelocity: ...
+    @overload
+    def __truediv__(self, other: FrequencySquared) -> AngularDisplacement: ...
     @overload
     def __truediv__(self, other: Proportion) -> AngularAcceleration: ...
     @overload
@@ -106,6 +112,15 @@ class AngularAcceleration(LinearQuantity):
     @override
     def __truediv__(self, other: LinearQuantity | Numeric) -> LinearQuantity | Fraction:
         return super().__truediv__(other)
+
+    def to_frequency_drift(self) -> FrequencyDrift:
+        """View this angular acceleration as the drift of the rotation's frequency.
+
+        One turn per second squared is one hertz per second.
+        """
+        from kuchka.quantities.kinematics.frequency_drift import FrequencyDrift  # noqa: PLC0415
+
+        return FrequencyDrift._make(self._magnitude, FrequencyDrift.canonical_unit)
 
 
 _register(ANGULAR_ACCELERATION, AngularAcceleration)

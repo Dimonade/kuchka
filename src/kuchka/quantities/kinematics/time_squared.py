@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.kinematics.angular_acceleration import AngularAcceleration
     from kuchka.quantities.kinematics.angular_jerk import AngularJerk
     from kuchka.quantities.kinematics.angular_velocity import AngularVelocity
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_cubed import TimeCubed
@@ -72,6 +73,8 @@ class TimeSquared(LinearQuantity):
     @overload
     def __mul__(self, other: Frequency) -> Time: ...
     @overload
+    def __mul__(self, other: FrequencySquared) -> Fraction: ...
+    @overload
     def __mul__(self, other: HeatFlux) -> MassFlowRate: ...
     @overload
     def __mul__(self, other: Jerk) -> Velocity: ...
@@ -108,6 +111,8 @@ class TimeSquared(LinearQuantity):
     @overload
     def __truediv__(self, other: Frequency) -> TimeCubed: ...
     @overload
+    def __truediv__(self, other: FrequencySquared) -> TimeFourthPower: ...
+    @overload
     def __truediv__(self, other: Inductance) -> Capacitance: ...
     @overload
     def __truediv__(self, other: Proportion) -> TimeSquared: ...
@@ -115,6 +120,8 @@ class TimeSquared(LinearQuantity):
     def __truediv__(self, other: Time) -> Time: ...
     @overload
     def __truediv__(self, other: TimeCubed) -> Frequency: ...
+    @overload
+    def __truediv__(self, other: TimeFourthPower) -> FrequencySquared: ...
     @overload
     def __truediv__(self, other: TimeSquared) -> Proportion: ...
     @overload
@@ -141,6 +148,22 @@ class TimeSquared(LinearQuantity):
     @override
     def __pow__(self, exponent: int) -> LinearQuantity | Fraction:
         return super().__pow__(exponent)
+
+    # BEGIN GENERATED __rtruediv__
+    @overload
+    def __rtruediv__(self, other: Numeric) -> FrequencySquared: ...
+    @overload
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction: ...
+
+    # END GENERATED
+
+    @override
+    def __rtruediv__(
+        self, other: LinearQuantity | Numeric
+    ) -> LinearQuantity | Fraction:
+        return super().__rtruediv__(other)
 
 
 _register(TIME_SQUARED, TimeSquared)

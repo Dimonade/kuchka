@@ -35,10 +35,14 @@ if TYPE_CHECKING:
         MagneticFluxDensity,
     )
     from kuchka.quantities.electromagnetics.permittivity import Permittivity
+    from kuchka.quantities.electromagnetics.resistance_per_length import (
+        ResistancePerLength,
+    )
     from kuchka.quantities.electromagnetics.voltage import Voltage
     from kuchka.quantities.electromagnetics.volume_charge_density import (
         VolumeChargeDensity,
     )
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.length import Length
     from kuchka.quantities.proportion import Proportion
     from kuchka.quantities.temporal import Frequency
@@ -71,6 +75,8 @@ class ElectricalConductivity(LinearQuantity):
     def __mul__(self, other: MagneticFluxDensity) -> VolumeChargeDensity: ...
     @overload
     def __mul__(self, other: Proportion) -> ElectricalConductivity: ...
+    @overload
+    def __mul__(self, other: ResistancePerLength) -> ReciprocalArea: ...
     @overload
     def __mul__(self, other: Time) -> Permittivity: ...
     @overload

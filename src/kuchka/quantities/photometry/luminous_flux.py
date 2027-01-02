@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.luminous_intensity import LuminousIntensity
     from kuchka.quantities.mechanics.kinematic_viscosity import KinematicViscosity
     from kuchka.quantities.mechanics.power import Power
@@ -39,6 +40,8 @@ class LuminousFlux(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: Proportion) -> LuminousFlux: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> Illuminance: ...
     @overload
     def __mul__(self, other: Time) -> LuminousEnergy: ...
     @overload

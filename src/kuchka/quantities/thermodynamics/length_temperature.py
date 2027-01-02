@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from kuchka.dimensions import Dimension
     from kuchka.numeric import Numeric
     from kuchka.quantities.geometry.area import Area
+    from kuchka.quantities.geometry.reciprocal_area import ReciprocalArea
     from kuchka.quantities.length import Length
     from kuchka.quantities.mechanics.power import Power
     from kuchka.quantities.proportion import Proportion
@@ -54,6 +55,8 @@ class LengthTemperature(LinearQuantity):
     # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: Proportion) -> LengthTemperature: ...
+    @overload
+    def __mul__(self, other: ReciprocalArea) -> TemperatureGradient: ...
     @overload
     def __mul__(self, other: ReciprocalTemperature) -> Length: ...
     @overload

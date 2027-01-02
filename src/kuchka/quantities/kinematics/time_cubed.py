@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from kuchka.quantities.angular import AngularDisplacement
     from kuchka.quantities.geometry.area import Area
     from kuchka.quantities.kinematics.angular_jerk import AngularJerk
+    from kuchka.quantities.kinematics.frequency_squared import FrequencySquared
     from kuchka.quantities.kinematics.jerk import Jerk
     from kuchka.quantities.kinematics.snap import Snap
     from kuchka.quantities.kinematics.time_fourth_power import TimeFourthPower
@@ -52,6 +53,8 @@ class TimeCubed(LinearQuantity):
     def __mul__(self, other: AngularJerk) -> AngularDisplacement: ...
     @overload
     def __mul__(self, other: Frequency) -> TimeSquared: ...
+    @overload
+    def __mul__(self, other: FrequencySquared) -> Time: ...
     @overload
     def __mul__(self, other: HeatFlux) -> Mass: ...
     @overload
