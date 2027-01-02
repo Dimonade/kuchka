@@ -37,12 +37,12 @@ def test_a_refused_second_type_leaves_the_first_in_place() -> None:
 
 @pytest.mark.usefixtures("open_registry")
 def test_an_open_registry_accepts_a_new_dimension() -> None:
-    novel = FREQUENCY * FREQUENCY
+    novel = FREQUENCY * FREQUENCY * FREQUENCY * FREQUENCY * FREQUENCY
 
-    class PerSecondSquared(LinearQuantity):
+    class PerSecondToTheFifth(LinearQuantity):
         dimension = novel
         __slots__ = ()
 
-    registry._register(novel, PerSecondSquared)  # noqa: SLF001
-    assert registry._DIMENSION_REGISTRY[novel] is PerSecondSquared  # noqa: SLF001
+    registry._register(novel, PerSecondToTheFifth)  # noqa: SLF001
+    assert registry._DIMENSION_REGISTRY[novel] is PerSecondToTheFifth  # noqa: SLF001
     assert novel not in REGISTERED

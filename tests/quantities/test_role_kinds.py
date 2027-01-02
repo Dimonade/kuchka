@@ -20,6 +20,9 @@ from kuchka import EquivalentDoseRate
 from kuchka import Exposure
 from kuchka import ExposureRate
 from kuchka import Fluence
+from kuchka import FrequencyDrift
+from kuchka import FuelConsumption
+from kuchka import FuelEconomy
 from kuchka import Impedance
 from kuchka import IncompatibleDimensionError
 from kuchka import Magnetization
@@ -65,6 +68,9 @@ CONVERSION = {
     SampleRate: "to_frequency",
     SamplingPeriod: "to_time",
     Stress: "to_pressure",
+    FrequencyDrift: "to_frequency_squared",
+    FuelConsumption: "to_area",
+    FuelEconomy: "to_reciprocal_area",
 }
 
 
@@ -87,6 +93,7 @@ REFUSED = [
     for other in OTHERS
     if other.quantity is not role.quantity
     and {role.quantity, other.quantity} != {SampleRate, SamplingPeriod}
+    and {role.quantity, other.quantity} != {FuelConsumption, FuelEconomy}
     and not _is_ruled(role.quantity, other.quantity)
 ]
 
@@ -107,7 +114,8 @@ def test_the_refusal_names_the_conversion_out_of_the_role(role) -> None:
     other = next(
         f
         for f in OTHERS
-        if f.quantity not in {SampleRate, SamplingPeriod, BaudRate}
+        if f.quantity not in {SampleRate, SamplingPeriod, BaudRate, FuelEconomy}
+        and {role.quantity, f.quantity} != {FuelConsumption, FuelEconomy}
         and not _is_ruled(role.quantity, f.quantity)
     )
     with pytest.raises(IncompatibleDimensionError, match=CONVERSION[role.quantity]):
